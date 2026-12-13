@@ -151,7 +151,13 @@ export const GET: APIRoute = async ({ url }) => {
       ) rec ON rec.expert_id = e.id
       ${where ? where.replace(/\b(advisor_type|expertise_tags|countries_expertise|office_address|city|state|country|email|contact_number|service_category|about_me)\b/g, 'e.$1') : ''}
       GROUP BY e.id
-      ORDER BY e.created_at DESC
+      ORDER BY
+        CASE
+          WHEN LOWER(COALESCE(e.business_name, '')) LIKE '%matrix venture%' THEN 0
+          WHEN LOWER(COALESCE(e.business_name, '')) LIKE '%one point%' THEN 2
+          ELSE 1
+        END,
+        e.created_at DESC
       LIMIT 100`;
 
     let result;

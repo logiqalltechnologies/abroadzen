@@ -875,6 +875,15 @@ export function FindExpertsPortal() {
         if (sortBy === "rating") return (b.rating || 0) - (a.rating || 0);
         if (sortBy === "price-low") return (parseFloat(a.hourly_rate || a.price || 0)) - (parseFloat(b.hourly_rate || b.price || 0));
         if (sortBy === "price-high") return (parseFloat(b.hourly_rate || b.price || 0)) - (parseFloat(a.hourly_rate || a.price || 0));
+        const getPriorityRank = (item: any) => {
+            const n = `${item?.businessName || ''} ${item?.name || ''}`.toLowerCase();
+            if (n.includes('matrix venture')) return 2;
+            if (n.includes('one point')) return -1;
+            return 0;
+        };
+        const pA = getPriorityRank(a);
+        const pB = getPriorityRank(b);
+        if (pB !== pA) return pB - pA;
         return (b.rating || 0) - (a.rating || 0);
     });
 
