@@ -6,29 +6,29 @@ const pathname = Astro.url.pathname;
 const isHome = pathname === '/' || pathname === '';
 ---
 
-<!-- Atlys-Style Clean Sticky Header matching Landing Page Theme -->
-<header id="main-header" class="sticky top-0 left-0 w-full z-40 bg-white backdrop-blur-md border-b border-[rgba(67,15,122,0.08)] shadow-[0_4px_20px_-8px_rgba(67,15,122,0.08)] transition-all duration-200">
-  <div class="max-w-[1360px] mx-auto px-4 sm:px-8 h-[72px] flex min-[1220px]:grid min-[1220px]:grid-cols-[minmax(max-content,1fr)_auto_minmax(max-content,1fr)] items-center justify-between gap-4">
+<!-- AbroadZen Fixed Header matching Landing Page Theme -->
+<header id="main-header" class="fixed top-0 left-0 right-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-[rgba(67,15,122,0.08)] shadow-[0_4px_20px_-8px_rgba(67,15,122,0.08)] transition-all duration-200">
+  <div class="max-w-[1360px] mx-auto px-4 sm:px-7 h-[72px] flex items-center justify-between gap-3 xl:gap-4">
     
     <!-- 1. LEFT: Abroad Zen Brand Logo -->
-    <div class="flex items-center gap-3 min-[1220px]:gap-5 shrink-0 justify-self-start">
+    <div class="flex items-center gap-3 shrink-0">
       <a href="/" class="flex items-center gap-2 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#581db5] rounded-lg shrink-0" aria-label="Abroad Zen Home">
         <img 
           id="header-logo-img" 
           src="/logo.png?v=24" 
           alt="AbroadZen Logo" 
-          class="h-7 sm:h-9 min-[1220px]:h-[36px] xl:h-[40px] max-h-[42px] w-auto object-contain transition-transform group-hover:scale-[1.02] duration-150" 
+          class="h-7 sm:h-9 min-[1220px]:h-[36px] xl:h-[38px] max-h-[40px] w-auto object-contain transition-transform group-hover:scale-[1.02] duration-150" 
         />
       </a>
 
       <span class="hidden min-[1220px]:block w-px h-6 bg-slate-200 shrink-0" aria-hidden="true"></span>
     </div>
 
-    <nav class="hidden min-[1220px]:flex items-center justify-center justify-self-center gap-0.5 xl:gap-1 min-w-0 shrink" aria-label="Primary Navigation">
-      <a href="/find-experts" class="inline-flex items-center px-2 xl:px-3 py-2 rounded-xl text-[12.5px] xl:text-[13.5px] font-semibold text-slate-800 hover:bg-[#f7f2fe] hover:text-[#430f7a] transition whitespace-nowrap shrink-0">Find Experts</a>
+    <nav class="hidden min-[1220px]:flex items-center justify-start mr-auto gap-0.5 xl:gap-1 min-w-0 flex-1" aria-label="Primary Navigation">
+      <a href="/find-experts" class="inline-flex items-center px-2 xl:px-2.5 py-2 rounded-xl text-[12.5px] xl:text-[13px] font-semibold text-slate-800 hover:bg-[#f7f2fe] hover:text-[#430f7a] transition whitespace-nowrap shrink-0">Find Experts</a>
 
       <div class="relative group shrink-0">
-        <button type="button" class="inline-flex items-center gap-1 xl:gap-1.5 px-2 xl:px-3 py-2 rounded-xl text-[12.5px] xl:text-[13.5px] font-semibold text-slate-800 hover:bg-[#f7f2fe] hover:text-[#430f7a] transition cursor-pointer whitespace-nowrap">
+        <button type="button" class="inline-flex items-center gap-1 px-2 xl:px-2.5 py-2 rounded-xl text-[12.5px] xl:text-[13px] font-semibold text-slate-800 hover:bg-[#f7f2fe] hover:text-[#430f7a] transition cursor-pointer whitespace-nowrap">
           <span>Visa &amp; Immigration</span>
           <svg class="w-3.5 h-3.5 text-slate-500 group-hover:text-[#430f7a] group-hover:rotate-180 transition-transform shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
@@ -36,21 +36,21 @@ const isHome = pathname === '/' || pathname === '';
           <div class="w-56 bg-white rounded-2xl border border-[#eee3fc] shadow-xl p-2 flex flex-col gap-0.5">
             <a href="/visa" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-slate-800 hover:bg-[#f7f2fe] hover:text-[#430f7a] transition"><span>✨</span><span>AI Visa Engine</span></a>
             <a href="/readiness" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-slate-800 hover:bg-[#f7f2fe] hover:text-[#430f7a] transition"><span>📊</span><span>Visa Readiness Check</span></a>
-            <a href="/find-experts?tab=visas" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-slate-800 hover:bg-[#f7f2fe] hover:text-[#430f7a] transition"><span>🛂</span><span>Residency &amp; PR</span></a>
+            <a href="/find-experts?category=PR" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-slate-800 hover:bg-[#f7f2fe] hover:text-[#430f7a] transition"><span>🛂</span><span>PR &amp; Residency</span></a>
           </div>
         </div>
       </div>
 
-      <a href="/jobs" class="inline-flex items-center px-2 xl:px-3 py-2 rounded-xl text-[12.5px] xl:text-[13.5px] font-semibold text-slate-800 hover:bg-[#f7f2fe] hover:text-[#430f7a] transition whitespace-nowrap shrink-0">Jobs</a>
+      <a href="/jobs" class="inline-flex items-center px-2 xl:px-2.5 py-2 rounded-xl text-[12.5px] xl:text-[13px] font-semibold text-slate-800 hover:bg-[#f7f2fe] hover:text-[#430f7a] transition whitespace-nowrap shrink-0">Jobs</a>
 
-      <a href="/universities" class="inline-flex items-center px-2 xl:px-3 py-2 rounded-xl text-[12.5px] xl:text-[13.5px] font-semibold text-slate-800 hover:bg-[#f7f2fe] hover:text-[#430f7a] transition whitespace-nowrap shrink-0">Universities</a>
+      <a href="/universities" class="inline-flex items-center px-2 xl:px-2.5 py-2 rounded-xl text-[12.5px] xl:text-[13px] font-semibold text-slate-800 hover:bg-[#f7f2fe] hover:text-[#430f7a] transition whitespace-nowrap shrink-0">Universities</a>
 
-      <a href="/tours" class="inline-flex items-center px-2 xl:px-3 py-2 rounded-xl text-[12.5px] xl:text-[13.5px] font-semibold text-slate-800 hover:bg-[#f7f2fe] hover:text-[#430f7a] transition whitespace-nowrap shrink-0">Tours</a>
+      <a href="/tours" class="inline-flex items-center px-2 xl:px-2.5 py-2 rounded-xl text-[12.5px] xl:text-[13px] font-semibold text-slate-800 hover:bg-[#f7f2fe] hover:text-[#430f7a] transition whitespace-nowrap shrink-0">Tours</a>
 
-      <a href="/community" class="inline-flex items-center px-2 xl:px-3 py-2 rounded-xl text-[12.5px] xl:text-[13.5px] font-semibold text-slate-800 hover:bg-[#f7f2fe] hover:text-[#430f7a] transition whitespace-nowrap shrink-0">Community</a>
+      <a href="/community" class="inline-flex items-center px-2 xl:px-2.5 py-2 rounded-xl text-[12.5px] xl:text-[13px] font-semibold text-slate-800 hover:bg-[#f7f2fe] hover:text-[#430f7a] transition whitespace-nowrap shrink-0">Communities</a>
 
-      <a href="/ai-tools" class="inline-flex items-center px-2 xl:px-3 py-2 rounded-xl text-[12.5px] xl:text-[13.5px] font-semibold text-slate-800 hover:bg-[#f7f2fe] hover:text-[#430f7a] transition whitespace-nowrap shrink-0">Tools</a>
-      <a href="/support" class="inline-flex items-center px-2 xl:px-3 py-2 rounded-xl text-[12.5px] xl:text-[13.5px] font-semibold text-slate-800 hover:bg-[#f7f2fe] hover:text-[#430f7a] transition whitespace-nowrap shrink-0">Contact</a>
+      <a href="/tools" class="inline-flex items-center px-2 xl:px-2.5 py-2 rounded-xl text-[12.5px] xl:text-[13px] font-semibold text-slate-800 hover:bg-[#f7f2fe] hover:text-[#430f7a] transition whitespace-nowrap shrink-0">Migration Calculators</a>
+      <a href="/find-experts?category=PR" class="inline-flex items-center px-2 xl:px-2.5 py-2 rounded-xl text-[12.5px] xl:text-[13px] font-semibold text-slate-800 hover:bg-[#f7f2fe] hover:text-[#430f7a] transition whitespace-nowrap shrink-0">PR &amp; Residency</a>
     </nav>
 
     <!-- 3. RIGHT: Search Icon + Log In / Sign Up Buttons / User Avatar Dropdown -->
@@ -227,15 +227,16 @@ const isHome = pathname === '/' || pathname === '';
       <a href="/jobs" class="px-3 py-2.5 rounded-xl hover:bg-[#f7f2fe] hover:text-[#430f7a] transition">Jobs</a>
       <a href="/universities" class="px-3 py-2.5 rounded-xl hover:bg-[#f7f2fe] hover:text-[#430f7a] transition">Universities</a>
       <a href="/tours" class="px-3 py-2.5 rounded-xl hover:bg-[#f7f2fe] hover:text-[#430f7a] transition">Tours</a>
-      <a href="/community" class="px-3 py-2.5 rounded-xl hover:bg-[#f7f2fe] hover:text-[#430f7a] transition">Community</a>
-      <a href="/ai-tools" class="px-3 py-2.5 rounded-xl hover:bg-[#f7f2fe] hover:text-[#430f7a] transition">Tools</a>
-      <a href="/support" class="px-3 py-2.5 rounded-xl hover:bg-[#f7f2fe] hover:text-[#430f7a] transition">Contact</a>
+      <a href="/community" class="px-3 py-2.5 rounded-xl hover:bg-[#f7f2fe] hover:text-[#430f7a] transition">Communities</a>
+      <a href="/tools" class="px-3 py-2.5 rounded-xl hover:bg-[#f7f2fe] hover:text-[#430f7a] transition">Migration Calculators</a>
+      <a href="/find-experts?category=PR" class="px-3 py-2.5 rounded-xl hover:bg-[#f7f2fe] hover:text-[#430f7a] transition">PR &amp; Residency</a>
     </div>
   </div>
 
   <!-- Trip Planner Modal preserved for compatibility -->
   <TripPlannerModal client:load />
 </header>
+<div class="h-[72px] w-full shrink-0" aria-hidden="true"></div>
 
 <!-- Global OmniSearch Modal with Landing Page Theme -->
 <div 

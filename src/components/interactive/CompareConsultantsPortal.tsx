@@ -1,7 +1,7 @@
 // src/components/interactive/CompareConsultantsPortal.tsx
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   Scale,
   CheckCircle2,
@@ -166,6 +166,28 @@ export function CompareConsultantsPortal() {
 
   // Sorting
   const [sortBy, setSortBy] = useState<'rating' | 'feeAsc' | 'feeDesc' | 'experience'>('rating');
+
+  // Pre-fill comparison criteria from URL search params if navigated from Hero tab
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const sp = new URLSearchParams(window.location.search);
+    const dest = sp.get('destination');
+    const visa = sp.get('visa');
+    const mode = sp.get('mode');
+    const sort = sp.get('sort') || '';
+    if (dest || visa || mode) {
+      setSearchCriteria((prev) => ({
+        ...prev,
+        ...(dest ? { destinationCountry: dest } : {}),
+        ...(visa ? { visaType: visa } : {}),
+        ...(mode ? { serviceType: mode } : {})
+      }));
+    }
+    const sortLower = sort.toLowerCase();
+    if (sortLower.includes('fee')) setSortBy('feeAsc');
+    else if (sortLower.includes('experience')) setSortBy('experience');
+    else if (sortLower.includes('rating')) setSortBy('rating');
+  }, []);
 
   // Toggle Shortlist
   const toggleShortlist = (id: string) => {
