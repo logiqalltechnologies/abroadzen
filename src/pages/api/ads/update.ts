@@ -61,7 +61,7 @@ export const POST: APIRoute = async ({ request }) => {
 
     const params = [
       title,
-      company || 'Verified Immigration Agency',
+      company || 'Service Provider',
       category,
       primaryCover,
       JSON.stringify(normalizedImages),

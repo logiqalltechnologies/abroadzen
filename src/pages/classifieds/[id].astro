@@ -15,9 +15,9 @@ const allClassifieds = [
     flag: '🇨🇦',
     category: 'Skilled Migration',
     postedBy: 'Apex Licensed Immigration',
-    verified: true,
+    verified: false,
     location: 'Toronto, Ontario, Canada',
-    time: 'Verified Today',
+    time: 'Posted Today',
     price: 'VERIFIED PATHWAY',
     img: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=1200&auto=format&fit=crop',
     description: 'Direct assistance and licensing guidance for qualified medical professionals, nurses, doctors, and allied healthcare specialists seeking Canadian permanent residency through Federal Skilled Worker and category-based Express Entry draws.',
@@ -32,7 +32,7 @@ const allClassifieds = [
     flag: '🇨🇦',
     category: 'Accommodation',
     postedBy: 'Canada Student Hub',
-    verified: true,
+    verified: false,
     location: 'Etobicoke / Toronto, ON',
     time: 'Posted 5 hours ago',
     price: '$650 CAD / Month',
@@ -49,7 +49,7 @@ const allClassifieds = [
     flag: '🇨🇦',
     category: 'Study Abroad',
     postedBy: 'Canam Overseas Experts',
-    verified: true,
+    verified: false,
     location: 'Toronto / Vancouver / Montreal',
     time: 'Posted Just Now',
     price: 'FREE Application Fee Waiver',
@@ -66,7 +66,7 @@ const allClassifieds = [
     flag: '🇦🇪',
     category: 'Business',
     postedBy: 'Global Business Advisors',
-    verified: true,
+    verified: false,
     location: 'Business Bay, Dubai, UAE',
     time: 'Posted 1 day ago',
     price: 'AED 1,200,000',
@@ -83,7 +83,7 @@ const allClassifieds = [
     flag: '🇬🇧',
     category: 'Visa Appeals',
     postedBy: 'Immigration Law Partners',
-    verified: true,
+    verified: false,
     location: 'London / Remote',
     time: 'Posted 3 hours ago',
     price: 'Free Legal Case Assessment',
@@ -100,7 +100,7 @@ const allClassifieds = [
     flag: '🇪🇸',
     category: 'Digital Nomad',
     postedBy: 'Remote Life Mobility',
-    verified: true,
+    verified: false,
     location: 'Europe / Remote',
     time: 'Posted 4 hours ago',
     price: 'EUR 499',
@@ -117,7 +117,7 @@ const allClassifieds = [
     flag: '🇩🇪',
     category: 'Jobs Abroad',
     postedBy: 'EU Careers & Mobility',
-    verified: true,
+    verified: false,
     location: 'Berlin / Munich / Remote',
     time: 'Posted 2 hours ago',
     price: 'EUR 350',
@@ -134,7 +134,7 @@ const allClassifieds = [
     flag: '🇦🇪',
     category: 'Business',
     postedBy: 'Emirates Corporate Mobility',
-    verified: true,
+    verified: false,
     location: 'Dubai, UAE',
     time: 'Posted 8 hours ago',
     price: 'AED 7,500',
@@ -201,8 +201,8 @@ if (id && !allClassifieds.some(c => c.id === id)) {
           country: cleanCountry,
           flag: cleanCountry ? '🌍' : '',
           category: row.category || 'Classified',
-          postedBy: row.company || 'Verified Service Provider',
-          verified: true,
+          postedBy: row.company || 'Service Provider',
+          verified: Boolean(row.is_verified),
           location: cleanCountry,
           time: 'Live Listing',
           price: row.price || 'Contact for Price',
@@ -293,11 +293,13 @@ const formatted = formatClassifiedContent(classified.description || '', classifi
             />
             <div class="absolute inset-0 bg-gradient-to-t from-[#1b1233]/75 via-transparent to-black/20 pointer-events-none"></div>
             
-            <div class="absolute top-3.5 left-3.5 z-10">
-              <span class="bg-[#00b070] text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow-lg flex items-center gap-1.5">
-                <ShieldCheck class="w-3.5 h-3.5" /> Verified Offer
-              </span>
-            </div>
+            {classified.verified && (
+              <div class="absolute top-3.5 left-3.5 z-10">
+                <span class="bg-[#00b070] text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow-lg flex items-center gap-1.5">
+                  <ShieldCheck class="w-3.5 h-3.5" /> Verified Offer
+                </span>
+              </div>
+            )}
 
             <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white z-10 flex items-center justify-between gap-2">
               {displayLocation ? (
@@ -359,10 +361,14 @@ const formatted = formatClassifiedContent(classified.description || '', classifi
               </div>
               <div>
                 <div class="flex items-center gap-1">
-                  <h3 class="text-xs font-extrabold text-[#1b1233]">{classified.postedBy}</h3>
-                  <ShieldCheck class="w-3.5 h-3.5 text-[#00b070] shrink-0" />
+                  <h3 id="classified-poster-name" class="text-xs font-extrabold text-[#1b1233]">{classified.postedBy}</h3>
+                  {classified.verified && (
+                    <ShieldCheck class="w-3.5 h-3.5 text-[#00b070] shrink-0" />
+                  )}
                 </div>
-                <p class="text-[10.5px] font-semibold text-[#675f80]">Verified Consultant · Active Member</p>
+                <p class="text-[10.5px] font-semibold text-[#675f80]">
+                  {classified.verified ? 'Verified Consultant · Active Member' : 'Service Provider · Active Member'}
+                </p>
               </div>
             </div>
           </div>
@@ -448,7 +454,7 @@ const formatted = formatClassifiedContent(classified.description || '', classifi
 
             <div class="flex items-center justify-center gap-2 sm:gap-3 text-[11px] font-semibold text-[#675f80] flex-wrap pt-1">
               <span class="inline-flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#00b070]"></span> Verified Listing
+                <span class="w-1.5 h-1.5 rounded-full bg-[#00b070]"></span> {classified.verified ? 'Verified Listing' : 'Active Listing'}
               </span>
               <span class="inline-flex items-center gap-1.5">
                 <span class="w-1.5 h-1.5 rounded-full bg-[#00b070]"></span> AbroadZen Security Guard
@@ -507,7 +513,7 @@ const formatted = formatClassifiedContent(classified.description || '', classifi
           imgEl.src = match.cover_photo || match.images[0];
         }
 
-        const posterEl = document.querySelector('h3.text-slate-900');
+        const posterEl = document.getElementById('classified-poster-name');
         if (posterEl && match.company) posterEl.textContent = match.company;
 
         if (match.contactPhone) {
