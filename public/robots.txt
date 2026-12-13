@@ -1,4 +1,4 @@
-# TravlTik - Enterprise Robots Configuration
+# AbroadZen - Robots Configuration
 User-agent: *
 Allow: /
 Disallow: /api/
@@ -12,11 +12,17 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-# AI Crawlers & Scrapers Directives
+# AI Crawlers & Search Directives
 User-agent: Google-Extended
 Allow: /
 
 User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: ClaudeBot
@@ -28,4 +34,4 @@ Allow: /
 User-agent: CCBot
 Disallow: /
 
-Sitemap: https://abroadzen.com/sitemap.xml
+Sitemap: https://www.abroadzen.com/sitemap.xml

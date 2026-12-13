@@ -1,5 +1,5 @@
-# TravlTik — Global Immigration Marketplace
-# Apache .htaccess — Canonical Domain & Security Rules
+# AbroadZen — Global Immigration Marketplace
+# Apache/LiteSpeed .htaccess — Canonical Domain & Security Rules
 
 RewriteEngine On
 
@@ -7,10 +7,10 @@ RewriteEngine On
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-# 2. www -> non-www canonical redirect (preserve static asset paths)
-RewriteCond %{HTTP_HOST} ^www\.travltik\.com [NC]
+# 2. Apex -> www canonical redirect (matches Astro middleware)
+RewriteCond %{HTTP_HOST} ^abroadzen\.com$ [NC]
 RewriteCond %{REQUEST_URI} !^/_astro/
-RewriteRule ^ https://travltik.com%{REQUEST_URI} [L,R=301]
+RewriteRule ^ https://www.abroadzen.com%{REQUEST_URI} [L,R=301]
 
 # 3. Static Asset Fallback: If any requested CSS in /_astro/ is missing due to cache skew, serve current stylesheet with text/css
 <IfModule mod_rewrite.c>

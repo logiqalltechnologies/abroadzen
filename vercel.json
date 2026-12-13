@@ -6,10 +6,10 @@
       "has": [
         {
           "type": "host",
-          "value": "travltik.com"
+          "value": "abroadzen.com"
         }
       ],
-      "destination": "https://www.travltik.com/:path*",
+      "destination": "https://www.abroadzen.com/:path*",
       "permanent": true
     }
   ],
