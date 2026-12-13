@@ -474,7 +474,7 @@ function LoginPortalContent() {
                         <div className="grid grid-cols-2 gap-2.5">
                             <a
                                 href={`/signup/traveller${referralCode ? `?ref=${encodeURIComponent(referralCode)}` : ''}`}
-                                className="h-10 py-2 bg-[#00b070] hover:bg-[#008f5a] text-white font-bold px-2 rounded-full text-xs transition-all shadow-xs flex items-center justify-center text-center cursor-pointer"
+                                className="h-10 py-2 bg-[#1b1233] hover:bg-slate-900 text-white font-bold px-2 rounded-full text-xs transition-all shadow-xs flex items-center justify-center text-center cursor-pointer"
                             >
                                 Register as Traveller
                             </a>

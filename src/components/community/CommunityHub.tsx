@@ -207,8 +207,9 @@ export default function CommunityHub() {
 
   // Real Database Members & Stats
   const [registeredMembers, setRegisteredMembers] = useState<GroupMember[]>([]);
-  const [totalMembersCount, setTotalMembersCount] = useState<number>(0);
+  const [totalMembersCount, setTotalMembersCount] = useState<number | null>(null);
   const [isLoadingMessages, setIsLoadingMessages] = useState<boolean>(true);
+  const prevMsgCountRef = useRef<number>(0);
 
   // Clean Curated Rooms (NO dummy last message snippets, NO fake unread counts)
   const [rooms, setRooms] = useState<ChatRoom[]>([
@@ -483,7 +484,10 @@ export default function CommunityHub() {
       if (isInitialLoad) {
         setIsLoadingMessages(true);
       }
-      const res = await fetch(`/api/community/messages?channel=${encodeURIComponent(channelSlug)}`, {
+      const url = isInitialLoad
+        ? `/api/community/messages?channel=${encodeURIComponent(channelSlug)}`
+        : `/api/community/messages?channel=${encodeURIComponent(channelSlug)}&mode=poll`;
+      const res = await fetch(url, {
         cache: 'no-store'
       });
       if (res.ok) {
@@ -493,12 +497,14 @@ export default function CommunityHub() {
             setTotalMembersCount(data.stats.total_members);
           }
 
-          // Populate real registered members (Travellers only)
-          if (data.seniors && Array.isArray(data.seniors)) {
+          // Populate real registered members (Travellers only, fast local initials without external image requests)
+          if (!isInitialLoad && registeredMembers.length > 0) {
+            // Keep existing member DOM stable during fast polling
+          } else if (data.seniors && Array.isArray(data.seniors)) {
             const cleanMembers: GroupMember[] = data.seniors.map((s: any) => ({
               id: String(s.id),
               name: s.name,
-              avatar: s.avatar_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(s.name)}&background=random&color=fff&bold=true`,
+              avatar: s.avatar_url || '',
               role: s.role || 'Member'
             }));
             setRegisteredMembers(cleanMembers);
@@ -525,7 +531,7 @@ export default function CommunityHub() {
             return {
               id: String(m.id),
               senderName: isMe ? 'You' : (m.sender_name || 'Community Member'),
-              senderAvatar: m.sender_avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(m.sender_name || 'User')}&background=581db5&color=fff&bold=true`,
+              senderAvatar: (m.sender_avatar && !String(m.sender_avatar).includes('ui-avatars.com')) ? m.sender_avatar : '',
               isSelf: isMe,
               text: m.content,
               timestamp: m.created_at ? new Date(m.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Recently'
@@ -590,15 +596,16 @@ export default function CommunityHub() {
     }
   };
 
-  // Real-time Active-Window Polling (every 3.5s only while tab/window is visible)
+  // Real-time Active-Window Polling (every 4s only while tab/window is visible)
   useEffect(() => {
+    prevMsgCountRef.current = 0;
     fetchChannelData(activeRoomId, true);
 
     const pollInterval = setInterval(() => {
       if (typeof document === 'undefined' || document.visibilityState === 'visible') {
         fetchChannelData(activeRoomId, false);
       }
-    }, 3500);
+    }, 4000);
 
     const handleVisibilityOrFocus = () => {
       if (document.visibilityState === 'visible') {
@@ -616,13 +623,16 @@ export default function CommunityHub() {
     };
   }, [activeRoomId, currentUser.id, currentUser.name, currentUser.isLoggedIn]);
 
-  // Auto scroll to bottom
-  useEffect(() => {
-    chatBottomRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messagesMap, activeRoomId]);
-
   const activeRoom = rooms.find(r => r.id === activeRoomId) || rooms[0];
   const activeMessages = messagesMap[activeRoomId] || [];
+
+  // Auto scroll only when message count grows or switching rooms
+  useEffect(() => {
+    if (activeMessages.length > 0 && activeMessages.length !== prevMsgCountRef.current) {
+      prevMsgCountRef.current = activeMessages.length;
+      chatBottomRef.current?.scrollIntoView({ behavior: 'auto' });
+    }
+  }, [activeMessages.length, activeRoomId]);
 
   const filteredRooms = rooms.filter(room => {
     const matchesSearch = room.title.toLowerCase().includes(roomSearchQuery.toLowerCase()) ||
@@ -756,15 +766,10 @@ export default function CommunityHub() {
   const EMOJIS = ['👍', '❤️', '🎉', '🔥', '👏', '🙏', '💯', '✨', '🇨🇦', '🇩🇪', '🇬🇧', '🇦🇺', '✈️', '💼', '🏡', '🤝'];
 
   return (
-    <div className="h-[100dvh] w-full flex flex-col bg-[#fdfcff] text-[#1b1233] font-sans overflow-hidden relative">
-      {/* Ambient Landing Page Radial Glows */}
-      <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
-        <div className="absolute -top-32 -right-32 w-[480px] h-[480px] rounded-full bg-[#eee3fc]/70 blur-[90px]" />
-        <div className="absolute -bottom-32 -left-32 w-[420px] h-[420px] rounded-full bg-[#e2f7ee]/70 blur-[90px]" />
-      </div>
+    <div className="h-[100dvh] w-full flex flex-col bg-[radial-gradient(ellipse_at_top_right,_#f3ecfc_0%,_#fdfcff_45%,_#edf9f4_100%)] text-[#1b1233] font-sans overflow-hidden relative">
 
       {/* ── TOP HEADER (AbroadZen Community — Centered Logo, No Bell) ── */}
-      <header className="h-[72px] bg-white/95 backdrop-blur-md border-b border-[#eceaf4] px-3 sm:px-6 lg:px-8 grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4 shrink-0 z-30 shadow-[0_2px_14px_-6px_rgba(67,15,122,0.08)]">
+      <header className="h-[72px] bg-white border-b border-[#eceaf4] px-3 sm:px-6 lg:px-8 grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4 shrink-0 z-30 shadow-[0_2px_14px_-6px_rgba(67,15,122,0.08)]">
         
         {/* Left: Mobile Drawer Toggle & Desktop Search */}
         <div className="flex items-center gap-2 sm:gap-3 min-w-0 justify-self-start w-full max-w-sm">
@@ -819,8 +824,17 @@ export default function CommunityHub() {
         {/* Center: AbroadZen Official Brand Logo (Centered only on /community) */}
         <a href="/" className="justify-self-center flex items-center gap-2.5 shrink-0 group" title="Return to Abroad Zen Home">
           <img
-            src="/logo.png?v=24"
+            src="/logo.png?v=25"
             alt="AbroadZen"
+            loading="eager"
+            decoding="sync"
+            onError={(e) => {
+              const img = e.currentTarget;
+              if (!img.dataset.fallback) {
+                img.dataset.fallback = '1';
+                img.src = '/logo.svg';
+              }
+            }}
             className="h-8 sm:h-9 w-auto max-h-[38px] object-contain transition-transform duration-200 group-hover:scale-[1.03]"
           />
           <div className="hidden xl:flex items-center pl-2.5 border-l border-slate-200">
@@ -973,10 +987,7 @@ export default function CommunityHub() {
             </div>
             
             <div className="flex items-center gap-1.5 text-slate-400">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00b070]"></span>
-              </span>
+              <span className="inline-flex h-2 w-2 rounded-full bg-[#00b070]"></span>
               <span className="text-[10px] font-bold text-[#008f5a]">Live Hub</span>
             </div>
           </div>
@@ -1076,7 +1087,7 @@ export default function CommunityHub() {
         <main className="flex-1 flex flex-col bg-white rounded-2xl sm:rounded-3xl border border-[#eee3fc] shadow-[0_18px_48px_-16px_rgba(67,15,122,0.12)] min-w-0 overflow-hidden relative">
 
           {/* Active Room Header */}
-          <div className="h-16 px-4 sm:px-6 border-b border-[#f1eef9] flex items-center justify-between bg-white/95 backdrop-blur-sm shrink-0">
+          <div className="h-16 px-4 sm:px-6 border-b border-[#f1eef9] flex items-center justify-between bg-white shrink-0">
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-10 h-10 rounded-full overflow-hidden shrink-0 border border-[#eee3fc] shadow-2xs flex items-center justify-center">
                 {activeRoom.flagComponent ? (
@@ -1097,7 +1108,7 @@ export default function CommunityHub() {
                   </span>
                 </div>
                 <p className="text-[11px] text-[#675f80] font-medium mt-0.5 flex items-center gap-1.5">
-                  <span>{totalMembersCount} registered expats</span>
+                  <span>{totalMembersCount !== null ? `${totalMembersCount} registered expats` : 'Official Expat Hub'}</span>
                   <span>•</span>
                   <span className="text-[#008f5a] font-bold">Live Sync</span>
                 </p>
@@ -1187,7 +1198,7 @@ export default function CommunityHub() {
                 {activeMessages.map((msg) => {
                   if (msg.isSelf) {
                     return (
-                      <div key={msg.id} className="flex items-end justify-end gap-2 sm:gap-2.5 pl-6 sm:pl-16 animate-in fade-in duration-150">
+                      <div key={msg.id} className="flex items-end justify-end gap-2 sm:gap-2.5 pl-6 sm:pl-16">
                         <div className="flex flex-col items-end max-w-[85%] sm:max-w-md">
                           <div className="bg-gradient-to-br from-[#6b34b3] via-[#581db5] to-[#430f7a] text-white rounded-2xl rounded-br-sm px-4 py-2.5 text-xs sm:text-sm shadow-[0_8px_20px_-8px_rgba(67,15,122,0.45)] leading-relaxed whitespace-pre-wrap break-words">
                             {msg.text}
@@ -1215,7 +1226,7 @@ export default function CommunityHub() {
                   }
 
                   return (
-                    <div key={msg.id} className="flex items-start gap-2 sm:gap-2.5 pr-6 sm:pr-16 animate-in fade-in duration-150">
+                    <div key={msg.id} className="flex items-start gap-2 sm:gap-2.5 pr-6 sm:pr-16">
                       {msg.senderAvatar ? (
                         <img
                           src={msg.senderAvatar}
@@ -1282,7 +1293,7 @@ export default function CommunityHub() {
           ) : (
             <div
               id="community-chat-composer"
-              className="sticky bottom-0 z-20 p-2.5 sm:p-4 bg-white/95 backdrop-blur-md border-t border-[#f1eef9] flex items-center gap-2 sm:gap-2.5 shrink-0"
+              className="sticky bottom-0 z-20 p-2.5 sm:p-4 bg-white border-t border-[#f1eef9] flex items-center gap-2 sm:gap-2.5 shrink-0"
             >
               <div className="relative shrink-0">
                 <button
@@ -1387,7 +1398,7 @@ export default function CommunityHub() {
                 <CheckCircle2 className="w-4 h-4 text-[#00b070] shrink-0" />
               </div>
               <p className="text-xs text-[#675f80] font-medium mt-0.5">
-                {totalMembersCount} Registered Expats • Public Group
+                {totalMembersCount !== null ? `${totalMembersCount} Registered Expats • ` : ''}Public Group
               </p>
             </div>
 
@@ -1403,7 +1414,7 @@ export default function CommunityHub() {
                 ${currentUser.isExpert
                   ? 'bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100'
                   : activeRoom.isJoined
-                  ? 'bg-[#00b070] hover:bg-[#008f5a] text-white shadow-[0_6px_16px_-4px_rgba(0,176,112,0.4)]'
+                  ? 'bg-[#1b1233] hover:bg-slate-900 text-white shadow-[0_6px_16px_-4px_rgba(27,18,51,0.35)]'
                   : 'bg-gradient-to-r from-[#6b34b3] to-[#430f7a] hover:brightness-105 text-white shadow-[0_6px_16px_-4px_rgba(67,15,122,0.4)]'
                 }
               `}
@@ -1431,7 +1442,7 @@ export default function CommunityHub() {
           <div className="px-5 pb-6">
             <div className="flex items-center justify-between mb-3">
               <h3 className="text-xs font-bold text-slate-900">
-                Group Members ({totalMembersCount})
+                Group Members {totalMembersCount !== null ? `(${totalMembersCount})` : ''}
               </h3>
             </div>
 

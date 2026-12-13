@@ -5,26 +5,46 @@ import { verifySession } from '../../../backend/auth';
 
 export const prerender = false;
 
+let cachedMembersMeta: {
+  expiresAt: number;
+  seniors: any[];
+  totalMembers: number;
+  snippets: any[];
+} | null = null;
+
 export const GET: APIRoute = async ({ request }) => {
   try {
     const url = new URL(request.url);
     const channelSlug = (url.searchParams.get('channel') || 'canada').trim() || 'canada';
+    const isPollOnly = url.searchParams.get('mode') === 'poll';
 
     const pool = getPool();
     const runFeedQueries = async () => {
+      const messagesPromise = pool.query(
+        `SELECT id, channel_slug, user_id, sender_name, sender_avatar, is_verified_senior, content, reactions, created_at
+         FROM (
+           SELECT id, channel_slug, user_id, sender_name, sender_avatar, is_verified_senior, content, reactions, created_at
+           FROM chat_messages
+           WHERE channel_slug = $1
+           ORDER BY created_at DESC, id DESC
+           LIMIT 50
+         ) recent
+         ORDER BY created_at ASC, id ASC`,
+        [channelSlug]
+      );
+
+      if (isPollOnly && cachedMembersMeta && Date.now() < cachedMembersMeta.expiresAt) {
+        const messagesRes = await messagesPromise;
+        return {
+          messagesRes,
+          seniors: cachedMembersMeta.seniors,
+          totalMembers: cachedMembersMeta.totalMembers,
+          snippets: cachedMembersMeta.snippets
+        };
+      }
+
       const [messagesRes, membersRes, statsRes, snippetsRes] = await Promise.all([
-        pool.query(
-          `SELECT id, channel_slug, user_id, sender_name, sender_avatar, is_verified_senior, content, reactions, created_at
-           FROM (
-             SELECT id, channel_slug, user_id, sender_name, sender_avatar, is_verified_senior, content, reactions, created_at
-             FROM chat_messages
-             WHERE channel_slug = $1
-             ORDER BY created_at DESC, id DESC
-             LIMIT 50
-           ) recent
-           ORDER BY created_at ASC, id ASC`,
-          [channelSlug]
-        ),
+        messagesPromise,
         pool.query(
           `SELECT DISTINCT ON (name) id, name, avatar_url, role, status
            FROM (
@@ -50,7 +70,21 @@ export const GET: APIRoute = async ({ request }) => {
            ORDER BY channel_slug, created_at DESC, id DESC`
         )
       ]);
-      return { messagesRes, membersRes, statsRes, snippetsRes };
+
+      const seekerCount = parseInt(String(statsRes.rows[0]?.seeker_count || '0'), 10);
+      cachedMembersMeta = {
+        expiresAt: Date.now() + 20000,
+        seniors: membersRes.rows,
+        totalMembers: seekerCount,
+        snippets: snippetsRes.rows
+      };
+
+      return {
+        messagesRes,
+        seniors: membersRes.rows,
+        totalMembers: seekerCount,
+        snippets: snippetsRes.rows
+      };
     };
 
     let feed;
@@ -65,17 +99,15 @@ export const GET: APIRoute = async ({ request }) => {
       }
     }
 
-    const seekerCount = parseInt(String(feed.statsRes.rows[0]?.seeker_count || '0'), 10);
-
     return new Response(JSON.stringify({
       success: true,
       channel: channelSlug,
       messages: feed.messagesRes.rows,
-      seniors: feed.membersRes.rows,
-      snippets: feed.snippetsRes.rows,
+      seniors: feed.seniors,
+      snippets: feed.snippets,
       stats: {
-        online_seniors: feed.membersRes.rows.length,
-        total_members: seekerCount
+        online_seniors: feed.seniors.length,
+        total_members: feed.totalMembers
       }
     }), {
       status: 200,
