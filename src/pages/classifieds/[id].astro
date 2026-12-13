@@ -233,59 +233,81 @@ const galleryImages: string[] = Array.isArray((classified as any).images) && (cl
 const formatted = formatClassifiedContent(classified.description || '', classified.title || '');
 ---
 
-<Layout title={`${classified.title} | Abroad Zen Classifieds`}>
-  {/* Modal Overlay Box with Dark Blurred Background (matching Registration/Readiness modal style) */}
+<Layout
+  title={`${classified.title} | Abroad Zen Classifieds`}
+  hideHeader={true}
+  hideFooter={true}
+  hideWidgets={true}
+>
+  <!-- Landing Page Bright Luminous Canvas -->
+  <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none select-none bg-[#fdfcff]" aria-hidden="true">
+    <div class="absolute -top-36 -right-32 w-[620px] h-[620px] rounded-full bg-[#eee3fc]/85 blur-[90px]"></div>
+    <div class="absolute top-1/4 -left-40 w-[560px] h-[560px] rounded-full bg-[#e2f7ee]/85 blur-[85px]"></div>
+    <div class="absolute -bottom-24 right-1/4 w-[520px] h-[520px] rounded-full bg-[#dccaf7]/55 blur-[90px]"></div>
+  </div>
+
   <div 
     id="classified-modal-backdrop"
-    class="fixed inset-0 z-[9999] bg-slate-900/60 backdrop-blur-md flex flex-col items-center p-3 sm:p-6 font-sans overflow-y-auto selection:bg-[#00a896] selection:text-white"
+    class="relative z-10 min-h-screen w-full flex flex-col items-center p-3 sm:p-6 font-sans selection:bg-[#581db5] selection:text-white az-auth-crisp"
   >
-    <div class="relative z-10 w-full max-w-3xl flex flex-col items-center my-auto py-3 font-sans">
+    <div class="w-full max-w-3xl flex flex-col items-center my-auto py-3 sm:py-5 font-sans">
       
-      {/* Top Header Row with Back Button */}
-      <div class="w-full flex items-center justify-between mb-3 px-1 shrink-0 gap-2 font-sans">
-        <a href="/" class="flex items-center gap-1.5 text-xs font-semibold text-white bg-white/20 hover:bg-white/30 transition-all px-4 py-2 rounded-full border border-white/30 backdrop-blur-md shadow-md shrink-0">
-          <ArrowLeft class="w-4 h-4" /> <span>Back to Home</span>
+      {/* Top Pill Navigation Strip matching Landing / Auth Theme */}
+      <div class="w-full flex items-center justify-between mb-3.5 px-0.5 shrink-0 gap-2 font-sans">
+        <a 
+          href="/" 
+          class="inline-flex items-center gap-1.5 text-xs font-bold text-[#1b1233] bg-white hover:bg-[#f7f2fe] transition-colors px-4 py-2 rounded-full border border-[#dccaf7] shadow-xs shrink-0"
+        >
+          <ArrowLeft class="w-3.5 h-3.5 text-[#00b070]" /> <span>Back to Home</span>
         </a>
+
+        <a href="/" class="hidden sm:inline-flex items-center shrink-0">
+          <img src="/logo.png?v=24" alt="Abroad Zen" class="h-7 w-auto object-contain" />
+        </a>
+
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#f7f2fe] text-[#430f7a] text-xs font-bold border border-[#dccaf7] shadow-xs whitespace-nowrap">
+          <span class="w-2 h-2 rounded-full bg-[#00b070] shadow-[0_0_0_3px_rgba(0,176,112,0.2)]"></span> Escrow Secured
+        </span>
       </div>
 
-      {/* Main Vertical Rectangle Card: Top Photo, Bottom Details */}
-      <div class="bg-white border border-slate-200/90 rounded-[28px] shadow-2xl relative w-full p-4 sm:p-6 font-sans overflow-hidden text-slate-900 space-y-4">
+      {/* Main Landing-Style Vertical Rectangle Card: Top Photo, Bottom Details */}
+      <div class="bg-white border-[1.5px] border-[#430f7a]/15 rounded-[28px] shadow-[0_24px_60px_-18px_rgba(67,15,122,0.16),0_4px_14px_rgba(0,0,0,0.03)] relative w-full p-4 sm:p-6 font-sans overflow-hidden text-[#1b1233] space-y-4 sm:space-y-5">
         
         {/* Close Button */}
         <a 
           href="/"
           title="Close and return to homepage"
-          class="absolute top-6 right-6 w-8 h-8 rounded-full bg-white/95 hover:bg-white text-slate-700 hover:text-slate-950 flex items-center justify-center transition-all cursor-pointer shadow-md border border-slate-200/90 z-30"
+          class="absolute top-6 right-6 w-8 h-8 rounded-full bg-white/95 hover:bg-[#f7f2fe] text-[#430f7a] flex items-center justify-center transition-all cursor-pointer shadow-md border border-[#dccaf7] z-30"
         >
           <X class="w-4 h-4" />
         </a>
 
         {/* TOP SECTION: Rectangular Hero Image + Optional Thumbnails */}
         <div class="space-y-2.5">
-          <div class="relative w-full h-[210px] sm:h-[270px] rounded-2xl bg-slate-900 overflow-hidden group shadow-sm">
+          <div class="relative w-full h-[210px] sm:h-[275px] rounded-2xl bg-[#1b1233] overflow-hidden group shadow-sm border border-[#eee3fc]">
             <img 
               id="classified-main-img"
               src={classified.img} 
               alt={classified.title}
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-95"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-black/25 pointer-events-none"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#1b1233]/75 via-transparent to-black/20 pointer-events-none"></div>
             
             <div class="absolute top-3.5 left-3.5 z-10">
-              <span class="bg-[#00a896] text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow-lg flex items-center gap-1.5">
+              <span class="bg-[#00b070] text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow-lg flex items-center gap-1.5">
                 <ShieldCheck class="w-3.5 h-3.5" /> Verified Offer
               </span>
             </div>
 
             <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white z-10 flex items-center justify-between gap-2">
               {displayLocation ? (
-                <span class="text-[11px] font-bold text-slate-100 bg-slate-900/80 backdrop-blur-md px-3 py-1 rounded-xl border border-white/20">
+                <span class="text-[11px] font-bold text-white bg-[#1b1233]/80 backdrop-blur-md px-3 py-1 rounded-full border border-white/20">
                   📍 {displayLocation}
                 </span>
               ) : (
                 <span></span>
               )}
-              <span class="text-[11px] font-semibold text-slate-200 bg-slate-900/75 backdrop-blur-md px-2.5 py-1 rounded-xl border border-white/15">
+              <span class="text-[11px] font-semibold text-white/95 bg-[#1b1233]/75 backdrop-blur-md px-3 py-1 rounded-full border border-white/20">
                 {classified.time}
               </span>
             </div>
@@ -297,7 +319,7 @@ const formatted = formatClassifiedContent(classified.description || '', classifi
                 <button
                   type="button"
                   data-thumb-src={thumb}
-                  class={`classified-thumb-btn relative w-20 h-14 rounded-xl overflow-hidden border-2 shrink-0 transition-all cursor-pointer ${idx === 0 ? 'border-[#00a896] ring-2 ring-[#00a896]/25' : 'border-slate-200 hover:border-slate-400 opacity-80 hover:opacity-100'}`}
+                  class={`classified-thumb-btn relative w-20 h-14 rounded-xl overflow-hidden border-2 shrink-0 transition-all cursor-pointer ${idx === 0 ? 'border-[#581db5] ring-2 ring-[#581db5]/25' : 'border-[#eee3fc] hover:border-[#6b34b3] opacity-80 hover:opacity-100'}`}
                 >
                   <img src={thumb} alt={`${classified.title} photo ${idx + 1}`} class="w-full h-full object-cover" />
                 </button>
@@ -307,47 +329,48 @@ const formatted = formatClassifiedContent(classified.description || '', classifi
         </div>
 
         {/* BOTTOM SECTION: Details Below Image */}
-        <div class="space-y-3.5">
-          {/* Badges + Title + Consultant Strip */}
+        <div class="space-y-4">
+          {/* Badges & Price Row */}
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="inline-flex items-center gap-1.5 bg-teal-50 border border-teal-200 text-[#00a896] text-xs font-extrabold px-3 py-1 rounded-full">
-                <Tag class="w-3.5 h-3.5" /> {classified.category}
+              <span class="inline-flex items-center gap-1.5 bg-[#f7f2fe] border border-[#dccaf7] text-[#430f7a] text-xs font-extrabold px-3.5 py-1 rounded-full">
+                <Tag class="w-3.5 h-3.5 text-[#581db5]" /> {classified.category}
               </span>
               {displayCountry && (
-                <span class="inline-flex items-center gap-1.5 bg-slate-900 text-white text-xs font-extrabold px-3 py-1 rounded-full">
+                <span class="inline-flex items-center gap-1.5 bg-[#1b1233] text-white text-xs font-extrabold px-3.5 py-1 rounded-full">
                   {classified.flag} {displayCountry}
                 </span>
               )}
             </div>
-            <span class="text-xs sm:text-sm font-black text-emerald-700 bg-emerald-50 px-3.5 py-1 rounded-xl border border-emerald-200 shadow-2xs">
+            <span class="text-xs sm:text-sm font-extrabold text-[#008f5a] bg-[#e2f7ee] px-3.5 py-1 rounded-full border border-[#00b070]/25 shadow-2xs">
               {classified.price}
             </span>
           </div>
 
+          {/* Title + Consultant Pill */}
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <h1 class="text-xl sm:text-2xl font-bold text-slate-900 leading-tight">
+            <h1 class="text-xl sm:text-[26px] font-extrabold text-[#1b1233] tracking-tight leading-snug">
               {formatted.formattedTitle || classified.title}
             </h1>
 
-            {/* Poster Info Pill */}
-            <div class="px-3 py-2 bg-slate-50 border border-slate-200/90 rounded-2xl flex items-center gap-2.5 shrink-0">
-              <div class="w-8 h-8 rounded-xl bg-[#00a896] text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0">
+            <div class="px-3.5 py-2 bg-[#faf8ff] border border-[#eee3fc] rounded-2xl flex items-center gap-2.5 shrink-0">
+              <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#430f7a] via-[#581db5] to-[#6c22c3] text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0 uppercase">
                 {classified.postedBy.charAt(0)}
               </div>
               <div>
                 <div class="flex items-center gap-1">
-                  <h3 class="text-xs font-bold text-slate-900">{classified.postedBy}</h3>
-                  <ShieldCheck class="w-3.5 h-3.5 text-[#00a896] shrink-0" />
+                  <h3 class="text-xs font-extrabold text-[#1b1233]">{classified.postedBy}</h3>
+                  <ShieldCheck class="w-3.5 h-3.5 text-[#00b070] shrink-0" />
                 </div>
-                <p class="text-[10px] font-semibold text-slate-500">Verified Consultant · Active Member</p>
+                <p class="text-[10.5px] font-semibold text-[#675f80]">Verified Consultant · Active Member</p>
               </div>
             </div>
           </div>
 
-          <div id="classified-formatted-desc" class="bg-slate-50/80 border border-slate-200/80 rounded-2xl p-4 space-y-3 text-slate-700">
+          {/* Formatted Description Container */}
+          <div id="classified-formatted-desc" class="bg-[#faf8ff] border border-[#eee3fc] rounded-2xl p-4 sm:p-5 space-y-3.5 text-[#1b1233]">
             {formatted.lead && (
-              <p class="text-[13px] sm:text-sm font-semibold text-slate-800 leading-relaxed">
+              <p class="text-[13.5px] sm:text-sm font-bold text-[#1b1233] leading-relaxed">
                 {formatted.lead}
               </p>
             )}
@@ -355,11 +378,11 @@ const formatted = formatClassifiedContent(classified.description || '', classifi
             {formatted.details.length > 0 && (
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {formatted.details.map((item) => (
-                  <div class="bg-white border border-slate-200/80 rounded-xl px-3.5 py-2.5">
-                    <div class="text-[10px] font-bold uppercase tracking-wider text-[#00a896]">
+                  <div class="bg-white border border-[#eee3fc] rounded-xl px-3.5 py-2.5 shadow-2xs">
+                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#581db5]">
                       {item.label}
                     </div>
-                    <div class="text-xs font-bold text-slate-900 mt-0.5 leading-snug">
+                    <div class="text-xs font-extrabold text-[#1b1233] mt-0.5 leading-snug">
                       {item.value}
                     </div>
                   </div>
@@ -368,15 +391,15 @@ const formatted = formatClassifiedContent(classified.description || '', classifi
             )}
 
             {formatted.highlights.length > 0 && (
-              <div class="space-y-1.5 pt-0.5">
-                <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-                  <Calendar class="w-3.5 h-3.5 text-[#00a896]" />
+              <div class="space-y-2 pt-0.5">
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#675f80] flex items-center gap-1.5">
+                  <Calendar class="w-3.5 h-3.5 text-[#581db5]" />
                   <span>{formatted.highlightsHeading}</span>
                 </p>
-                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5">
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2">
                   {formatted.highlights.map((bullet) => (
-                    <li class="flex items-start gap-2 text-xs text-slate-700 font-medium leading-relaxed">
-                      <CheckCircle2 class="w-3.5 h-3.5 text-[#00a896] shrink-0 mt-0.5" />
+                    <li class="flex items-start gap-2 text-xs text-[#4b4268] font-semibold leading-relaxed">
+                      <CheckCircle2 class="w-4 h-4 text-[#00b070] shrink-0 mt-0.5" />
                       <span>{bullet}</span>
                     </li>
                   ))}
@@ -387,7 +410,7 @@ const formatted = formatClassifiedContent(classified.description || '', classifi
             {formatted.paragraphs.length > 0 && (
               <div class="space-y-2">
                 {formatted.paragraphs.map((para) => (
-                  <p class="text-xs text-slate-600 font-medium leading-relaxed">
+                  <p class="text-xs text-[#4b4268] font-medium leading-relaxed">
                     {para}
                   </p>
                 ))}
@@ -395,20 +418,20 @@ const formatted = formatClassifiedContent(classified.description || '', classifi
             )}
 
             {!formatted.lead && formatted.details.length === 0 && formatted.highlights.length === 0 && formatted.paragraphs.length === 0 && (
-              <p class="text-xs text-slate-600 font-medium leading-relaxed whitespace-pre-line">
+              <p class="text-xs text-[#4b4268] font-medium leading-relaxed whitespace-pre-line">
                 {classified.description}
               </p>
             )}
           </div>
 
           {/* Quick Action Buttons */}
-          <div class="space-y-2 pt-2 border-t border-slate-100">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="space-y-2.5 pt-2 border-t border-[#f1eef9]">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <a 
                 href={`https://wa.me/${classified.whatsapp.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hi! I am interested in your classified listing: ${classified.title}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="py-3 px-4 bg-[#00a896] hover:bg-[#008f80] text-white font-bold text-xs rounded-2xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+                class="py-3 px-5 bg-[#00b070] hover:bg-[#008f5a] text-white font-bold text-xs sm:text-sm rounded-full shadow-[0_8px_20px_-6px_rgba(0,176,112,0.45)] transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
               >
                 <MessageSquare class="w-4 h-4" />
                 <span>Chat on WhatsApp</span>
@@ -416,17 +439,21 @@ const formatted = formatClassifiedContent(classified.description || '', classifi
 
               <a 
                 href={`tel:${classified.contactPhone}`}
-                class="py-3 px-4 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-2xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+                class="py-3 px-5 bg-gradient-to-r from-[#430f7a] via-[#581db5] to-[#6c22c3] hover:brightness-105 text-white font-bold text-xs sm:text-sm rounded-full shadow-[0_8px_20px_-6px_rgba(67,15,122,0.45)] transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
               >
-                <Phone class="w-4 h-4 text-[#00a896]" />
+                <Phone class="w-4 h-4 text-[#e2f7ee]" />
                 <span>Call Expert Now</span>
               </a>
             </div>
 
-            <p class="text-[10px] font-semibold text-slate-400 text-center flex items-center justify-center gap-1.5 pt-0.5">
-              <ShieldCheck class="w-3.5 h-3.5 text-[#00a896]" />
-              <span>Verified Listing — Powered by Abroad Zen Security Guard</span>
-            </p>
+            <div class="flex items-center justify-center gap-2 sm:gap-3 text-[11px] font-semibold text-[#675f80] flex-wrap pt-1">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#00b070]"></span> Verified Listing
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#00b070]"></span> AbroadZen Security Guard
+              </span>
+            </div>
           </div>
         </div>
 
@@ -455,11 +482,11 @@ const formatted = formatClassifiedContent(classified.description || '', classifi
       if (mainImg && nextSrc) {
         mainImg.src = nextSrc;
         document.querySelectorAll('.classified-thumb-btn').forEach((b) => {
-          b.classList.remove('border-[#00a896]', 'ring-2', 'ring-[#00a896]/25');
-          b.classList.add('border-slate-200', 'opacity-80');
+          b.classList.remove('border-[#581db5]', 'ring-2', 'ring-[#581db5]/25');
+          b.classList.add('border-[#eee3fc]', 'opacity-80');
         });
-        btn.classList.remove('border-slate-200', 'opacity-80');
-        btn.classList.add('border-[#00a896]', 'ring-2', 'ring-[#00a896]/25');
+        btn.classList.remove('border-[#eee3fc]', 'opacity-80');
+        btn.classList.add('border-[#581db5]', 'ring-2', 'ring-[#581db5]/25');
       }
     });
   });
