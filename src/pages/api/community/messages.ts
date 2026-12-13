@@ -8,70 +8,85 @@ export const prerender = false;
 export const GET: APIRoute = async ({ request }) => {
   try {
     const url = new URL(request.url);
-    const channelSlug = url.searchParams.get('channel') || 'russia-mbbs-2026';
+    const channelSlug = (url.searchParams.get('channel') || 'canada').trim() || 'canada';
 
     const pool = getPool();
-    const messagesRes = await pool.query(
-      `SELECT id, channel_slug, user_id, sender_name, sender_avatar, is_verified_senior, content, reactions, created_at
-       FROM chat_messages
-       WHERE channel_slug = $1
-       ORDER BY created_at ASC
-       LIMIT 100`,
-      [channelSlug]
-    );
+    const runFeedQueries = async () => {
+      const [messagesRes, membersRes, statsRes, snippetsRes] = await Promise.all([
+        pool.query(
+          `SELECT id, channel_slug, user_id, sender_name, sender_avatar, is_verified_senior, content, reactions, created_at
+           FROM (
+             SELECT id, channel_slug, user_id, sender_name, sender_avatar, is_verified_senior, content, reactions, created_at
+             FROM chat_messages
+             WHERE channel_slug = $1
+             ORDER BY created_at DESC, id DESC
+             LIMIT 50
+           ) recent
+           ORDER BY created_at ASC, id ASC`,
+          [channelSlug]
+        ),
+        pool.query(
+          `SELECT DISTINCT ON (name) id, name, avatar_url, role, status
+           FROM (
+             SELECT 
+               id, 
+               TRIM(first_name || ' ' || COALESCE(last_name, '')) as name, 
+               '' as avatar_url, 
+               CASE 
+                 WHEN first_name ILIKE '%prashant%' OR first_name ILIKE '%lellwyn%' THEN 'Admin'
+                 ELSE 'Member'
+               END as role,
+               'Online' as status 
+             FROM seekers 
+             WHERE first_name IS NOT NULL AND TRIM(first_name) != ''
+           ) members
+           ORDER BY name ASC
+           LIMIT 12`
+        ),
+        pool.query(`SELECT COUNT(*)::int as seeker_count FROM seekers`),
+        pool.query(
+          `SELECT DISTINCT ON (channel_slug) channel_slug, user_id, content, sender_name, created_at
+           FROM chat_messages
+           ORDER BY channel_slug, created_at DESC, id DESC`
+        )
+      ]);
+      return { messagesRes, membersRes, statsRes, snippetsRes };
+    };
 
-    const [membersRes, statsRes, snippetsRes] = await Promise.all([
-      pool.query(
-        `SELECT DISTINCT ON (name) id, name, avatar_url, role, status
-         FROM (
-           SELECT 
-             id, 
-             TRIM(first_name || ' ' || COALESCE(last_name, '')) as name, 
-             '' as avatar_url, 
-             CASE 
-               WHEN first_name ILIKE '%prashant%' OR first_name ILIKE '%lellwyn%' THEN 'Admin'
-               WHEN first_name ILIKE '%tejas%' THEN 'Moderator'
-               ELSE 'Member'
-             END as role,
-             'Online' as status 
-           FROM seekers 
-           WHERE first_name IS NOT NULL AND TRIM(first_name) != ''
-         ) members
-         ORDER BY name ASC
-         LIMIT 12`
-      ),
-      pool.query(
-        `SELECT COUNT(*) as seeker_count FROM seekers`
-      ),
-      pool.query(
-        `SELECT DISTINCT ON (channel_slug) channel_slug, content, sender_name, created_at
-         FROM chat_messages
-         ORDER BY channel_slug, created_at DESC`
-      )
-    ]);
+    let feed;
+    try {
+      feed = await runFeedQueries();
+    } catch (qErr: any) {
+      if (qErr?.code === '42P01') {
+        await runMigrations();
+        feed = await runFeedQueries();
+      } else {
+        throw qErr;
+      }
+    }
 
-    const seekerCount = parseInt(statsRes.rows[0]?.seeker_count || '0', 10);
+    const seekerCount = parseInt(String(feed.statsRes.rows[0]?.seeker_count || '0'), 10);
 
     return new Response(JSON.stringify({
       success: true,
       channel: channelSlug,
-      messages: messagesRes.rows,
-      seniors: membersRes.rows,
-      snippets: snippetsRes.rows,
+      messages: feed.messagesRes.rows,
+      seniors: feed.membersRes.rows,
+      snippets: feed.snippetsRes.rows,
       stats: {
-        online_seniors: membersRes.rows.length,
-        total_members: seekerCount > 0 ? seekerCount : 49
+        online_seniors: feed.membersRes.rows.length,
+        total_members: seekerCount
       }
     }), {
       status: 200,
-      headers: { 'Content-Type': 'application/json' }
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }
     });
 
   } catch (err: any) {
     console.error('[Community GET /messages]', err);
     return new Response(JSON.stringify({ success: false, message: 'Failed to fetch community feed.' }), {
       status: 500,
-      headers: { 'Content-Type': 'application/json' }
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }
     });
   }
 };
@@ -80,68 +95,75 @@ export const POST: APIRoute = async ({ request }) => {
   try {
     await runMigrations();
 
-    // Check session if available
+    // Check verified server session cookie
     let authUser: any = null;
     const cookieHeader = request.headers.get('Cookie') || '';
-    const match = cookieHeader.match(/(?:travltik_sid|travltik_sid)=([^;]+)/);
+    const match = cookieHeader.match(/(?:travltik_sid)=([^;]+)/);
     if (match && match[1]) {
       const authResult = await verifySession(match[1]);
       if (authResult) authUser = authResult;
     }
 
-    const body = await request.json();
+    const body = await request.json().catch(() => ({}));
     const {
       channel_slug = 'canada',
       content,
-      sender_name,
-      sender_avatar,
-      is_verified_senior = false,
-      user_id,
       user_type
     } = body;
 
-    // Strict Rule: Experts / Service Providers CANNOT chat in Expat Community
+    // Strict Access Control Rule:
+    // 1. Experts / Service Providers cannot participate in community chats (API-enforced)
     if ((authUser && authUser.type === 'expert') || user_type === 'expert') {
       return new Response(JSON.stringify({
         success: false,
         message: 'Experts and service providers cannot participate in community chat. A Traveller account is required.'
       }), {
         status: 403,
-        headers: { 'Content-Type': 'application/json' }
+        headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }
       });
     }
 
-    if (!content || !content.trim()) {
+    // 2. Only authenticated Travellers (seekers) can send messages
+    if (!authUser || authUser.type !== 'seeker') {
+      return new Response(JSON.stringify({
+        success: false,
+        message: 'Please log in with a Traveller account to send messages.'
+      }), {
+        status: 401,
+        headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }
+      });
+    }
+
+    const cleanContent = typeof content === 'string' ? content.trim() : '';
+    if (!cleanContent) {
       return new Response(JSON.stringify({ success: false, message: 'Message content cannot be empty.' }), {
         status: 400,
-        headers: { 'Content-Type': 'application/json' }
+        headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }
+      });
+    }
+    if (cleanContent.length > 2000) {
+      return new Response(JSON.stringify({ success: false, message: 'Message is too long (max 2000 characters).' }), {
+        status: 400,
+        headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }
       });
     }
 
-    // Determine final sender identity
-    let finalSenderName = 'Community Member';
-    let finalAvatar = 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80';
-    let finalUserId = user_id || 'guest-user';
-    let isSenior = Boolean(is_verified_senior);
-
-    if (authUser) {
-      finalSenderName = authUser.type === 'seeker'
-        ? `${authUser.user.first_name || ''} ${authUser.user.last_name || ''}`.trim() || authUser.user.email.split('@')[0]
-        : authUser.user.business_name || 'Verified Expert';
-      finalUserId = `${authUser.type}_${authUser.user.id}`;
-      finalAvatar = authUser.user.profile_photo || authUser.user.avatar_url || finalAvatar;
-      if (authUser.type === 'expert') isSenior = true;
-    } else if (sender_name && sender_name !== 'Aman Verma') {
-      finalSenderName = sender_name.trim();
-      finalAvatar = sender_avatar || finalAvatar;
-    }
+    const finalSenderName =
+      `${authUser.user.first_name || ''} ${authUser.user.last_name || ''}`.trim() ||
+      authUser.user.email?.split('@')[0] ||
+      'Traveller';
+    const finalUserId = `seeker_${authUser.user.id}`;
+    const finalAvatar =
+      authUser.user.profile_photo ||
+      authUser.user.avatar_url ||
+      `https://ui-avatars.com/api/?name=${encodeURIComponent(finalSenderName)}&background=581db5&color=fff&bold=true`;
 
     const pool = getPool();
     const insertRes = await pool.query(
       `INSERT INTO chat_messages (channel_slug, user_id, sender_name, sender_avatar, is_verified_senior, content, reactions, created_at)
-       VALUES ($1, $2, $3, $4, $5, $6, '[]'::jsonb, NOW())
+       VALUES ($1, $2, $3, $4, false, $5, '[]'::jsonb, NOW())
        RETURNING id, channel_slug, user_id, sender_name, sender_avatar, is_verified_senior, content, reactions, created_at`,
-      [channel_slug, finalUserId, finalSenderName, finalAvatar, isSenior, content.trim()]
+      [String(channel_slug || 'canada').slice(0, 100), finalUserId, finalSenderName, finalAvatar, cleanContent]
     );
 
     return new Response(JSON.stringify({
@@ -149,14 +171,14 @@ export const POST: APIRoute = async ({ request }) => {
       message: insertRes.rows[0]
     }), {
       status: 201,
-      headers: { 'Content-Type': 'application/json' }
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }
     });
 
   } catch (err: any) {
     console.error('[Community POST /messages]', err);
     return new Response(JSON.stringify({ success: false, message: err?.message || 'Failed to send message.' }), {
       status: 500,
-      headers: { 'Content-Type': 'application/json' }
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }
     });
   }
 };

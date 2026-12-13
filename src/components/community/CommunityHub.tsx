@@ -190,7 +190,7 @@ export default function CommunityHub() {
     return 'canada';
   });
   const [roomSearchQuery, setRoomSearchQuery] = useState('');
-  const [activeCategoryTab, setActiveCategoryTab] = useState<'All' | 'Direct' | 'Groups'>('All');
+  const [activeCategoryTab, setActiveCategoryTab] = useState<'All' | 'Joined'>('All');
   const [globalSearch, setGlobalSearch] = useState('');
 
   const [showLeftSidebarMobile, setShowLeftSidebarMobile] = useState(false);
@@ -199,12 +199,16 @@ export default function CommunityHub() {
 
   const [inputText, setInputText] = useState('');
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [chatError, setChatError] = useState('');
   const chatBottomRef = useRef<HTMLDivElement>(null);
+  const currentUserRef = useRef(currentUser);
+  currentUserRef.current = currentUser;
 
   // Real Database Members & Stats
   const [registeredMembers, setRegisteredMembers] = useState<GroupMember[]>([]);
-  const [totalMembersCount, setTotalMembersCount] = useState<number>(49);
-  const [isLoadingMessages, setIsLoadingMessages] = useState<boolean>(false);
+  const [totalMembersCount, setTotalMembersCount] = useState<number>(0);
+  const [isLoadingMessages, setIsLoadingMessages] = useState<boolean>(true);
 
   // Clean Curated Rooms (NO dummy last message snippets, NO fake unread counts)
   const [rooms, setRooms] = useState<ChatRoom[]>([
@@ -466,17 +470,26 @@ export default function CommunityHub() {
     setShowUserDropdown(false);
   };
 
+  const handleSwitchToTraveller = async () => {
+    await handleLogout();
+    if (typeof window !== 'undefined') {
+      window.location.href = '/login?redirect=%2Fcommunity';
+    }
+  };
+
   // 2. Fetch Real Messages & Real Registered Members from Backend
   const fetchChannelData = async (channelSlug: string, isInitialLoad: boolean = false) => {
     try {
       if (isInitialLoad) {
         setIsLoadingMessages(true);
       }
-      const res = await fetch(`/api/community/messages?channel=${encodeURIComponent(channelSlug)}`);
+      const res = await fetch(`/api/community/messages?channel=${encodeURIComponent(channelSlug)}`, {
+        cache: 'no-store'
+      });
       if (res.ok) {
         const data = await res.json();
         if (data.success) {
-          if (data.stats && data.stats.total_members) {
+          if (typeof data.stats?.total_members === 'number') {
             setTotalMembersCount(data.stats.total_members);
           }
 
@@ -491,17 +504,28 @@ export default function CommunityHub() {
             setRegisteredMembers(cleanMembers);
           }
 
+          const activeUser = currentUserRef.current;
+          const isOwnUserMessage = (msgUserId: any, msgSenderName: any) => {
+            if (!activeUser.isLoggedIn) return false;
+            const cleanUid = String(msgUserId || '').trim();
+            const myUid = String(activeUser.id || '').trim();
+            if (cleanUid && myUid && (cleanUid === myUid || cleanUid === `seeker_${myUid}`)) {
+              return true;
+            }
+            if (activeUser.name && msgSenderName && String(msgSenderName).toLowerCase().trim() === activeUser.name.toLowerCase().trim()) {
+              return true;
+            }
+            return false;
+          };
+
           // Map database messages
           const mappedMessages: ChatMessage[] = (data.messages || []).map((m: any) => {
-            const isMe = (currentUser.isLoggedIn && (
-              (currentUser.id && String(m.user_id) === String(currentUser.id)) ||
-              (currentUser.name && m.sender_name && m.sender_name.toLowerCase().trim() === currentUser.name.toLowerCase().trim())
-            ));
+            const isMe = isOwnUserMessage(m.user_id, m.sender_name);
 
             return {
               id: String(m.id),
               senderName: isMe ? 'You' : (m.sender_name || 'Community Member'),
-              senderAvatar: m.sender_avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(m.sender_name || 'User')}&background=random&color=fff&bold=true`,
+              senderAvatar: m.sender_avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(m.sender_name || 'User')}&background=581db5&color=fff&bold=true`,
               isSelf: isMe,
               text: m.content,
               timestamp: m.created_at ? new Date(m.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Recently'
@@ -510,12 +534,14 @@ export default function CommunityHub() {
 
           setMessagesMap(prev => {
             const currentList = prev[channelSlug] || [];
-            const pendingOptimistic = currentList.filter(m => m.id.startsWith('temp-'));
+            const pendingOptimistic = currentList.filter(
+              (m) => m.id.startsWith('temp-') && !mappedMessages.some((dbM) => dbM.text === m.text && dbM.isSelf)
+            );
             const combined = [...mappedMessages, ...pendingOptimistic];
 
             if (
               currentList.length === combined.length &&
-              currentList.every((item, idx) => item.id === combined[idx].id && item.text === combined[idx].text)
+              currentList.every((item, idx) => item.id === combined[idx].id && item.text === combined[idx].text && item.isSelf === combined[idx].isSelf)
             ) {
               return prev;
             }
@@ -525,20 +551,34 @@ export default function CommunityHub() {
             };
           });
 
-          // Update active room snippet
-          if (mappedMessages.length > 0) {
-            const last = mappedMessages[mappedMessages.length - 1];
-            setRooms(prevRooms => prevRooms.map(r => {
-              if (r.id === channelSlug) {
-                return {
-                  ...r,
-                  lastMessageSnippet: last.text ? (last.isSelf ? `You: ${last.text}` : `${last.senderName}: ${last.text}`) : 'Active discussion',
-                  lastMessageTime: last.timestamp
-                };
-              }
-              return r;
-            }));
+          // Sync snippets across all channels from persisted DB rows
+          const snippetBySlug = new Map<string, any>();
+          if (Array.isArray(data.snippets)) {
+            data.snippets.forEach((sn: any) => {
+              if (sn?.channel_slug) snippetBySlug.set(String(sn.channel_slug), sn);
+            });
           }
+
+          setRooms(prevRooms => prevRooms.map(r => {
+            if (r.id === channelSlug && mappedMessages.length > 0) {
+              const last = mappedMessages[mappedMessages.length - 1];
+              return {
+                ...r,
+                lastMessageSnippet: last.text ? (last.isSelf ? `You: ${last.text}` : `${last.senderName}: ${last.text}`) : 'Active discussion',
+                lastMessageTime: last.timestamp
+              };
+            }
+            const sn = snippetBySlug.get(r.id);
+            if (sn && sn.content) {
+              const isSnMe = isOwnUserMessage(sn.user_id, sn.sender_name);
+              return {
+                ...r,
+                lastMessageSnippet: isSnMe ? `You: ${sn.content}` : `${sn.sender_name || 'Member'}: ${sn.content}`,
+                lastMessageTime: sn.created_at ? new Date(sn.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : r.lastMessageTime
+              };
+            }
+            return r;
+          }));
         }
       }
     } catch (err) {
@@ -550,16 +590,31 @@ export default function CommunityHub() {
     }
   };
 
-  // Real-time synchronization
+  // Real-time Active-Window Polling (every 3.5s only while tab/window is visible)
   useEffect(() => {
     fetchChannelData(activeRoomId, true);
 
     const pollInterval = setInterval(() => {
-      fetchChannelData(activeRoomId, false);
-    }, 2500);
+      if (typeof document === 'undefined' || document.visibilityState === 'visible') {
+        fetchChannelData(activeRoomId, false);
+      }
+    }, 3500);
 
-    return () => clearInterval(pollInterval);
-  }, [activeRoomId, currentUser.id, currentUser.name]);
+    const handleVisibilityOrFocus = () => {
+      if (document.visibilityState === 'visible') {
+        fetchChannelData(activeRoomId, false);
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityOrFocus);
+    window.addEventListener('focus', handleVisibilityOrFocus);
+
+    return () => {
+      clearInterval(pollInterval);
+      document.removeEventListener('visibilitychange', handleVisibilityOrFocus);
+      window.removeEventListener('focus', handleVisibilityOrFocus);
+    };
+  }, [activeRoomId, currentUser.id, currentUser.name, currentUser.isLoggedIn]);
 
   // Auto scroll to bottom
   useEffect(() => {
@@ -573,13 +628,13 @@ export default function CommunityHub() {
     const matchesSearch = room.title.toLowerCase().includes(roomSearchQuery.toLowerCase()) ||
                           room.lastMessageSnippet.toLowerCase().includes(roomSearchQuery.toLowerCase());
     if (!matchesSearch) return false;
-    if (activeCategoryTab === 'Direct') return room.type === 'direct';
-    if (activeCategoryTab === 'Groups') return room.type === 'group';
+    if (activeCategoryTab === 'Joined') return room.isJoined;
     return true;
   });
 
   const handleSelectRoom = (roomId: string) => {
     setActiveRoomId(roomId);
+    setChatError('');
     setShowLeftSidebarMobile(false);
     setRooms(prev => prev.map(r => r.id === roomId ? { ...r, unreadCount: 0 } : r));
   };
@@ -597,8 +652,8 @@ export default function CommunityHub() {
     }));
   };
 
-  // Real Message Sending to PostgreSQL DB (Travellers Only)
-  const handleSendMessage = async () => {
+  // Real Message Sending to PostgreSQL DB (Travellers Only + Optimistic Rollback on Error)
+  const handleSendMessage = async (overrideText?: string) => {
     if (!currentUser.isLoggedIn) {
       setShowAuthModal(true);
       return;
@@ -607,10 +662,14 @@ export default function CommunityHub() {
       setShowExpertAlertModal(true);
       return;
     }
-    if (!inputText.trim()) return;
-    const textToSend = inputText.trim();
-    setInputText('');
+    const rawText = typeof overrideText === 'string' ? overrideText : inputText;
+    const textToSend = rawText.trim();
+    if (!textToSend || isSending) return;
+
+    setChatError('');
+    if (!overrideText) setInputText('');
     setShowEmojiPicker(false);
+    setIsSending(true);
 
     const now = new Date();
     const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -625,7 +684,6 @@ export default function CommunityHub() {
       timestamp: timeString
     };
 
-    // Instant optimistic update
     setMessagesMap(prev => ({
       ...prev,
       [activeRoomId]: [...(prev[activeRoomId] || []), optimisticMsg]
@@ -642,7 +700,6 @@ export default function CommunityHub() {
       return r;
     }));
 
-    // Save to real database
     try {
       const res = await fetch('/api/community/messages', {
         method: 'POST',
@@ -650,37 +707,61 @@ export default function CommunityHub() {
         body: JSON.stringify({
           channel_slug: activeRoomId,
           content: textToSend,
-          sender_name: currentUser.name || 'Community Member',
-          sender_avatar: currentUser.avatar,
-          user_id: currentUser.id || currentUser.email || 'user_' + Date.now(),
           user_type: currentUser.userType
         })
       });
 
-      if (res.ok) {
-        const data = await res.json();
-        if (data.success && data.message) {
-          setMessagesMap(prev => {
-            const list = prev[activeRoomId] || [];
-            return {
-              ...prev,
-              [activeRoomId]: list.map(m => m.id === tempId ? {
-                ...m,
-                id: String(data.message.id)
-              } : m)
-            };
-          });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.success && data.message) {
+        setMessagesMap(prev => {
+          const list = prev[activeRoomId] || [];
+          return {
+            ...prev,
+            [activeRoomId]: list.map(m => m.id === tempId ? {
+              ...m,
+              id: String(data.message.id),
+              timestamp: data.message.created_at
+                ? new Date(data.message.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                : m.timestamp
+            } : m)
+          };
+        });
+      } else {
+        // Rollback unsaved optimistic bubble
+        setMessagesMap(prev => ({
+          ...prev,
+          [activeRoomId]: (prev[activeRoomId] || []).filter(m => m.id !== tempId)
+        }));
+        if (res.status === 401) {
+          setShowAuthModal(true);
+        } else if (res.status === 403) {
+          setShowExpertAlertModal(true);
+        } else {
+          if (!overrideText) setInputText(textToSend);
+          setChatError(data.message || 'Could not send message. Please try again.');
         }
       }
     } catch (err) {
-      console.warn('Network error saving message:', err);
+      setMessagesMap(prev => ({
+        ...prev,
+        [activeRoomId]: (prev[activeRoomId] || []).filter(m => m.id !== tempId)
+      }));
+      if (!overrideText) setInputText(textToSend);
+      setChatError('Connection interrupted. Please check your network and try again.');
+    } finally {
+      setIsSending(false);
     }
   };
 
   const EMOJIS = ['👍', '❤️', '🎉', '🔥', '👏', '🙏', '💯', '✨', '🇨🇦', '🇩🇪', '🇬🇧', '🇦🇺', '✈️', '💼', '🏡', '🤝'];
 
   return (
-    <div className="h-screen w-full flex flex-col bg-[#faf8ff] text-[#1b1233] font-sans overflow-hidden">
+    <div className="h-[100dvh] w-full flex flex-col bg-[#fdfcff] text-[#1b1233] font-sans overflow-hidden relative">
+      {/* Ambient Landing Page Radial Glows */}
+      <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
+        <div className="absolute -top-32 -right-32 w-[480px] h-[480px] rounded-full bg-[#eee3fc]/70 blur-[90px]" />
+        <div className="absolute -bottom-32 -left-32 w-[420px] h-[420px] rounded-full bg-[#e2f7ee]/70 blur-[90px]" />
+      </div>
 
       {/* ── TOP HEADER (AbroadZen Community — Centered Logo, No Bell) ── */}
       <header className="h-[72px] bg-white/95 backdrop-blur-md border-b border-[#eceaf4] px-3 sm:px-6 lg:px-8 grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4 shrink-0 z-30 shadow-[0_2px_14px_-6px_rgba(67,15,122,0.08)]">
@@ -834,13 +915,13 @@ export default function CommunityHub() {
           ) : (
             <div className="flex items-center gap-1.5 sm:gap-2 pl-1 xl:pl-3 xl:border-l border-slate-200/80">
               <a
-                href="/login?return=/community"
+                href="/login?redirect=%2Fcommunity"
                 className="hidden sm:inline-flex px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:text-slate-950 border border-slate-200 hover:border-slate-300 bg-white hover:bg-slate-50 rounded-xl transition-all shadow-2xs whitespace-nowrap cursor-pointer"
               >
                 Log in
               </a>
               <a
-                href="/signup?return=/community"
+                href="/signup?redirect=%2Fcommunity"
                 className="px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs font-bold text-white bg-gradient-to-r from-[#6b34b3] to-[#430f7a] hover:brightness-105 rounded-xl transition-all shadow-[0_6px_16px_-4px_rgba(67,15,122,0.4)] whitespace-nowrap cursor-pointer"
               >
                 Sign Up
@@ -860,8 +941,8 @@ export default function CommunityHub() {
         </div>
       </header>
 
-      {/* ── 3-COLUMN MAIN LAYOUT ── */}
-      <div className="flex-1 flex overflow-hidden relative">
+      {/* ── 3-COLUMN FLOATING CARDS LAYOUT (Airbnb / Landing Page Style) ── */}
+      <div className="relative z-10 flex-1 min-h-0 max-w-[1440px] w-full mx-auto flex gap-3 lg:gap-4 p-2 sm:p-4 overflow-hidden">
         {(showLeftSidebarMobile || showRightDetailsMobile) && (
           <div
             onClick={() => {
@@ -872,15 +953,15 @@ export default function CommunityHub() {
           />
         )}
 
-        {/* COLUMN 1: LEFT SIDEBAR (Official Curated Chat Channels) */}
+        {/* COLUMN 1: LEFT SIDEBAR CARD (Official Curated Chat Channels) */}
         <aside
           className={`
-            fixed md:relative inset-y-0 left-0 z-40 w-[285px] lg:w-[310px] bg-white border-r border-[#eceaf4]
-            flex flex-col shrink-0 transition-transform duration-300 md:translate-x-0 shadow-xs md:shadow-none
+            fixed md:relative inset-y-0 left-0 z-40 w-[290px] lg:w-[310px] bg-white border border-[#eee3fc] md:rounded-3xl
+            flex flex-col shrink-0 transition-transform duration-300 md:translate-x-0 shadow-[0_14px_38px_-14px_rgba(67,15,122,0.10)] overflow-hidden
             ${showLeftSidebarMobile ? 'translate-x-0 shadow-2xl' : '-translate-x-full md:translate-x-0'}
           `}
         >
-          {/* Header: Clean Channel Title with Active Counter (NO Create Button) */}
+          {/* Header: Clean Channel Title with Active Counter */}
           <div className="p-4 flex items-center justify-between border-b border-[#f1eef9]">
             <div className="flex items-center gap-2">
               <h2 className="text-sm font-extrabold text-[#1b1233] tracking-tight">
@@ -909,46 +990,49 @@ export default function CommunityHub() {
                 value={roomSearchQuery}
                 onChange={(e) => setRoomSearchQuery(e.target.value)}
                 placeholder="Search channels..."
-                className="w-full pl-8 pr-3 py-1.5 bg-[#f7f2fe]/70 border border-[#eee3fc] focus:border-[#6b34b3] focus:bg-white rounded-xl text-xs font-medium text-[#1b1233] placeholder-[#675f80] outline-none transition-all"
+                className="w-full pl-8 pr-3 py-2 bg-[#f7f2fe]/70 border border-[#eee3fc] focus:border-[#6b34b3] focus:bg-white rounded-2xl text-xs font-medium text-[#1b1233] placeholder-[#675f80] outline-none transition-all"
               />
             </div>
           </div>
 
-          {/* Category Tabs: All | Direct | Groups */}
-          <div className="flex items-center border-b border-[#f1eef9] px-4 text-xs font-semibold text-[#675f80]">
-            {(['All', 'Direct', 'Groups'] as const).map((tab) => {
+          {/* Category Filter Pills: All | Joined */}
+          <div className="flex items-center gap-1.5 border-b border-[#f1eef9] px-3.5 py-2 text-xs font-semibold text-[#675f80]">
+            {(['All', 'Joined'] as const).map((tab) => {
               const isActive = activeCategoryTab === tab;
               return (
                 <button
                   key={tab}
                   type="button"
                   onClick={() => setActiveCategoryTab(tab)}
-                  className={`py-2.5 px-3 transition-colors relative cursor-pointer ${
-                    isActive ? 'text-[#430f7a] font-extrabold' : 'text-[#675f80] hover:text-[#1b1233]'
+                  className={`py-1.5 px-3 rounded-full transition-all text-[11px] cursor-pointer ${
+                    isActive
+                      ? 'bg-[#430f7a] text-white font-bold shadow-xs'
+                      : 'text-[#675f80] hover:text-[#430f7a] hover:bg-[#f7f2fe]'
                   }`}
                 >
-                  <span>{tab}</span>
-                  {isActive && (
-                    <div className="absolute bottom-0 left-2 right-2 h-0.5 bg-gradient-to-r from-[#430f7a] to-[#6b34b3] rounded-full" />
-                  )}
+                  {tab === 'All' ? `All Channels (${rooms.length})` : 'Joined Rooms'}
                 </button>
               );
             })}
           </div>
 
           {/* Official Channel List */}
-          <div className="flex-1 overflow-y-auto divide-y divide-[#f5f2fc] no-scrollbar">
-            {filteredRooms.map((room) => {
+          <div className="flex-1 overflow-y-auto p-2 space-y-1 no-scrollbar">
+            {filteredRooms.length === 0 ? (
+              <div className="p-6 text-center text-xs text-[#675f80]">
+                No channels match &ldquo;{roomSearchQuery}&rdquo;.
+              </div>
+            ) : filteredRooms.map((room) => {
               const isSelected = room.id === activeRoomId;
               return (
                 <div
                   key={room.id}
                   onClick={() => handleSelectRoom(room.id)}
                   className={`
-                    px-3.5 py-3 flex items-center gap-3 cursor-pointer transition-all relative
+                    px-3 py-2.5 flex items-center gap-3 cursor-pointer transition-all rounded-2xl border
                     ${isSelected 
-                      ? 'bg-gradient-to-r from-[#f7f2fe] to-[#fbf9ff] border-l-[3px] border-[#430f7a]' 
-                      : 'hover:bg-[#faf8ff] bg-white border-l-[3px] border-transparent'
+                      ? 'bg-gradient-to-r from-[#f7f2fe] to-white border-[#dccaf7] shadow-xs' 
+                      : 'hover:bg-[#faf8ff] bg-white border-transparent hover:border-[#f1eef9]'
                     }
                   `}
                 >
@@ -988,11 +1072,11 @@ export default function CommunityHub() {
           </div>
         </aside>
 
-        {/* COLUMN 2: CENTER (Live Chat Messages & Input Composer) */}
-        <main className="flex-1 flex flex-col bg-gradient-to-b from-[#faf8ff] via-[#fdfcff] to-[#f7f2fe]/50 min-w-0 border-r border-[#eceaf4] relative">
+        {/* COLUMN 2: CENTER FLOATING CHAT CARD */}
+        <main className="flex-1 flex flex-col bg-white rounded-2xl sm:rounded-3xl border border-[#eee3fc] shadow-[0_18px_48px_-16px_rgba(67,15,122,0.12)] min-w-0 overflow-hidden relative">
 
           {/* Active Room Header */}
-          <div className="h-16 px-4 sm:px-6 border-b border-[#eceaf4] flex items-center justify-between bg-white/95 backdrop-blur-sm shrink-0">
+          <div className="h-16 px-4 sm:px-6 border-b border-[#f1eef9] flex items-center justify-between bg-white/95 backdrop-blur-sm shrink-0">
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-10 h-10 rounded-full overflow-hidden shrink-0 border border-[#eee3fc] shadow-2xs flex items-center justify-center">
                 {activeRoom.flagComponent ? (
@@ -1012,8 +1096,10 @@ export default function CommunityHub() {
                     <span>Verified</span>
                   </span>
                 </div>
-                <p className="text-[11px] text-[#675f80] font-medium mt-0.5">
-                  {totalMembersCount} registered expats • <span className="text-[#008f5a] font-bold">Active Community</span>
+                <p className="text-[11px] text-[#675f80] font-medium mt-0.5 flex items-center gap-1.5">
+                  <span>{totalMembersCount} registered expats</span>
+                  <span>•</span>
+                  <span className="text-[#008f5a] font-bold">Live Sync</span>
                 </p>
               </div>
             </div>
@@ -1031,12 +1117,25 @@ export default function CommunityHub() {
           </div>
 
           {/* Messages Feed Stream */}
-          <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
+          <div className="flex-1 min-h-0 overflow-y-auto p-3.5 sm:p-6 space-y-4 bg-gradient-to-b from-[#faf8ff]/70 via-white to-[#faf8ff]/40">
             
-            {/* If NO messages exist in this room yet -> Show Beautiful Clean Empty State */}
-            {activeMessages.length === 0 ? (
-              <div className="h-full flex flex-col items-center justify-center text-center p-6 sm:p-10 max-w-lg mx-auto my-auto">
-                <div className="bg-white/95 backdrop-blur-md rounded-3xl border border-[#eee3fc] shadow-[0_24px_60px_-18px_rgba(67,15,122,0.16)] p-7 sm:p-9 w-full flex flex-col items-center">
+            {isLoadingMessages && activeMessages.length === 0 ? (
+              <div className="space-y-4 p-2 animate-pulse">
+                <div className="flex items-start gap-2.5 max-w-sm">
+                  <div className="w-8 h-8 rounded-full bg-[#eee3fc] shrink-0" />
+                  <div className="space-y-1.5 flex-1">
+                    <div className="h-3 w-24 bg-[#eee3fc] rounded" />
+                    <div className="h-12 bg-slate-100 rounded-2xl" />
+                  </div>
+                </div>
+                <div className="flex items-end justify-end gap-2.5 max-w-sm ml-auto">
+                  <div className="h-10 w-56 bg-[#eee3fc] rounded-2xl" />
+                  <div className="w-8 h-8 rounded-full bg-[#dccaf7] shrink-0" />
+                </div>
+              </div>
+            ) : activeMessages.length === 0 ? (
+              <div className="min-h-full flex flex-col items-center justify-center text-center p-4 sm:p-8 max-w-lg mx-auto">
+                <div className="bg-white rounded-3xl border border-[#eee3fc] shadow-[0_24px_60px_-18px_rgba(67,15,122,0.14)] p-6 sm:p-9 w-full flex flex-col items-center">
                   <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-white shadow-md mb-4 flex items-center justify-center bg-[#f7f2fe] ring-4 ring-[#eee3fc]">
                     {activeRoom.flagComponent ? (
                       activeRoom.flagComponent
@@ -1055,23 +1154,23 @@ export default function CommunityHub() {
                   </h3>
                   
                   <p className="text-xs sm:text-[13px] text-[#675f80] leading-relaxed mb-6">
-                    Official community discussion hub for verified expats and travellers. Ask visa queries, share timeline experiences, or discuss settlement advice below!
+                    Connect with verified travellers and expats heading abroad. Ask visa questions, compare processing timelines, or share housing tips.
                   </p>
 
                   <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-2.5 w-full">
                     <button
                       type="button"
-                      onClick={() => setInputText("Hello everyone! Glad to join this community 👋")}
-                      className="px-4 py-2.5 rounded-xl bg-[#faf8ff] hover:bg-[#f7f2fe] border border-[#eee3fc] hover:border-[#c4a6f0] text-[#1b1233] hover:text-[#430f7a] text-xs font-bold transition-all cursor-pointer shadow-2xs"
+                      onClick={() => handleSendMessage("Hello everyone! Glad to join this community 👋")}
+                      className="px-4 py-2.5 rounded-2xl bg-[#faf8ff] hover:bg-[#f7f2fe] border border-[#eee3fc] hover:border-[#6b34b3] text-[#1b1233] hover:text-[#430f7a] text-xs font-bold transition-all cursor-pointer shadow-2xs"
                     >
-                      👋 "Hello everyone! Glad to join"
+                      👋 &ldquo;Hello everyone! Glad to join&rdquo;
                     </button>
                     <button
                       type="button"
-                      onClick={() => setInputText("What are current visa processing times?")}
-                      className="px-4 py-2.5 rounded-xl bg-[#faf8ff] hover:bg-[#f7f2fe] border border-[#eee3fc] hover:border-[#c4a6f0] text-[#1b1233] hover:text-[#430f7a] text-xs font-bold transition-all cursor-pointer shadow-2xs"
+                      onClick={() => handleSendMessage("What are current visa processing times?")}
+                      className="px-4 py-2.5 rounded-2xl bg-[#faf8ff] hover:bg-[#f7f2fe] border border-[#eee3fc] hover:border-[#6b34b3] text-[#1b1233] hover:text-[#430f7a] text-xs font-bold transition-all cursor-pointer shadow-2xs"
                     >
-                      ⏱️ "What are current visa processing times?"
+                      ⏱️ &ldquo;What are current visa processing times?&rdquo;
                     </button>
                   </div>
                 </div>
@@ -1080,23 +1179,23 @@ export default function CommunityHub() {
               <>
                 {/* Centered Date Badge */}
                 <div className="flex items-center justify-center my-2">
-                  <span className="px-3.5 py-1 rounded-full bg-white/90 backdrop-blur-md border border-slate-200/80 text-slate-500 text-[11px] font-semibold shadow-2xs">
-                    Today
+                  <span className="px-3.5 py-1 rounded-full bg-white border border-[#eee3fc] text-[#675f80] text-[11px] font-bold shadow-2xs">
+                    Live Channel Messages
                   </span>
                 </div>
 
                 {activeMessages.map((msg) => {
                   if (msg.isSelf) {
                     return (
-                      <div key={msg.id} className="flex items-end justify-end gap-2.5 pl-8 sm:pl-16 animate-in fade-in duration-150">
+                      <div key={msg.id} className="flex items-end justify-end gap-2 sm:gap-2.5 pl-6 sm:pl-16 animate-in fade-in duration-150">
                         <div className="flex flex-col items-end max-w-[85%] sm:max-w-md">
-                          <div className="bg-gradient-to-r from-[#6b34b3] to-[#430f7a] text-white rounded-2xl rounded-tr-xs px-4 py-2.5 text-xs sm:text-sm shadow-sm leading-relaxed whitespace-pre-wrap">
+                          <div className="bg-gradient-to-br from-[#6b34b3] via-[#581db5] to-[#430f7a] text-white rounded-2xl rounded-br-sm px-4 py-2.5 text-xs sm:text-sm shadow-[0_8px_20px_-8px_rgba(67,15,122,0.45)] leading-relaxed whitespace-pre-wrap break-words">
                             {msg.text}
                           </div>
                           
-                          <div className="flex items-center gap-1 mt-1 text-[10px] text-slate-400 font-medium">
+                          <div className="flex items-center gap-1 mt-1 text-[10px] text-[#675f80] font-medium">
                             <span>{msg.timestamp}</span>
-                            <CheckCheck className="w-3.5 h-3.5 text-emerald-600 stroke-[2.2]" />
+                            <CheckCheck className="w-3.5 h-3.5 text-[#00b070] stroke-[2.2]" />
                           </div>
                         </div>
 
@@ -1104,10 +1203,10 @@ export default function CommunityHub() {
                           <img
                             src={currentUser.avatar}
                             alt="You"
-                            className="w-7 h-7 rounded-full object-cover shrink-0 border border-slate-200 mb-4"
+                            className="w-7 h-7 rounded-full object-cover shrink-0 border border-[#dccaf7] mb-4"
                           />
                         ) : (
-                          <div className={`w-7 h-7 rounded-full bg-gradient-to-tr ${getAvatarGradient('You')} text-white font-bold text-[10px] flex items-center justify-center mb-4 shadow-2xs`}>
+                          <div className={`w-7 h-7 rounded-full bg-gradient-to-tr ${getAvatarGradient('You')} text-white font-bold text-[10px] flex items-center justify-center mb-4 shadow-2xs shrink-0`}>
                             Y
                           </div>
                         )}
@@ -1116,7 +1215,7 @@ export default function CommunityHub() {
                   }
 
                   return (
-                    <div key={msg.id} className="flex items-start gap-2.5 pr-8 sm:pr-16 animate-in fade-in duration-150">
+                    <div key={msg.id} className="flex items-start gap-2 sm:gap-2.5 pr-6 sm:pr-16 animate-in fade-in duration-150">
                       {msg.senderAvatar ? (
                         <img
                           src={msg.senderAvatar}
@@ -1130,17 +1229,17 @@ export default function CommunityHub() {
                       )}
 
                       <div className="flex flex-col items-start max-w-[85%] sm:max-w-md">
-                        <span className="text-[11px] font-bold text-slate-700 mb-1">
+                        <span className="text-[11px] font-bold text-[#430f7a] mb-1">
                           {msg.senderName}
                         </span>
 
                         {msg.text && (
-                          <div className="bg-white border border-slate-200/80 text-slate-800 rounded-2xl rounded-tl-xs px-4 py-2.5 text-xs sm:text-sm shadow-xs leading-relaxed">
+                          <div className="bg-slate-100 border border-slate-200/80 text-slate-900 rounded-2xl rounded-bl-sm px-4 py-2.5 text-xs sm:text-sm shadow-2xs leading-relaxed whitespace-pre-wrap break-words">
                             <p>{msg.text}</p>
                           </div>
                         )}
 
-                        <span className="text-[10px] text-slate-400 font-medium mt-1">
+                        <span className="text-[10px] text-[#675f80] font-medium mt-1">
                           {msg.timestamp}
                         </span>
                       </div>
@@ -1153,37 +1252,51 @@ export default function CommunityHub() {
             )}
           </div>
 
-          {/* ── CHAT COMPOSER (Text & Emoji Only • Modern Floating Style) ── */}
+          {chatError && (
+            <div className="mx-3 sm:mx-5 mb-2 px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center justify-between gap-2 shrink-0">
+              <span>{chatError}</span>
+              <button type="button" onClick={() => setChatError('')} className="p-0.5 text-rose-500 hover:text-rose-800 cursor-pointer">
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          )}
+
+          {/* ── STICKY BOTTOM CHAT COMPOSER (Desktop & 375px Mobile Safe) ── */}
           {currentUser.isExpert ? (
             /* Warning banner if logged in as expert */
-            <div className="mx-4 sm:mx-6 mb-4 p-3 sm:p-4 bg-amber-50/95 border border-amber-200/90 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3 text-amber-900 shadow-xs">
+            <div className="sticky bottom-0 z-20 mx-3 sm:mx-5 mb-3 sm:mb-4 p-3 sm:p-4 bg-amber-50 border border-amber-200 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3 text-amber-900 shadow-xs shrink-0">
               <div className="flex items-center gap-2.5 text-left">
                 <ShieldAlert className="w-5 h-5 text-amber-600 shrink-0" />
                 <p className="text-xs sm:text-sm font-medium">
                   <strong className="font-bold">Expat Community Chat is for Travellers only.</strong> Service Providers and Experts cannot participate in community chats.
                 </p>
               </div>
-              <a
-                href="/login?return=/community"
-                className="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold whitespace-nowrap transition-colors shadow-2xs cursor-pointer"
+              <button
+                type="button"
+                onClick={handleSwitchToTraveller}
+                className="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold whitespace-nowrap transition-colors shadow-2xs cursor-pointer shrink-0"
               >
                 Switch to Traveller Account
-              </a>
+              </button>
             </div>
           ) : (
-            <div className="p-3 sm:p-4 bg-white border-t border-slate-200/80 flex items-center gap-2 sm:gap-3 relative">
-              <div className="relative">
+            <div
+              id="community-chat-composer"
+              className="sticky bottom-0 z-20 p-2.5 sm:p-4 bg-white/95 backdrop-blur-md border-t border-[#f1eef9] flex items-center gap-2 sm:gap-2.5 shrink-0"
+            >
+              <div className="relative shrink-0">
                 <button
                   type="button"
                   onClick={() => setShowEmojiPicker(!showEmojiPicker)}
-                  className="p-2 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 transition-colors cursor-pointer"
+                  className="p-2 text-[#675f80] hover:text-[#430f7a] rounded-full hover:bg-[#f7f2fe] transition-colors cursor-pointer"
                   title="Add Emoji"
+                  aria-label="Add Emoji"
                 >
                   <Smile className="w-5 h-5 stroke-[1.8]" />
                 </button>
 
                 {showEmojiPicker && (
-                  <div className="absolute bottom-12 left-0 bg-white rounded-2xl border border-slate-200 shadow-xl p-2.5 grid grid-cols-4 gap-2 z-50 animate-in fade-in zoom-in-95 duration-150">
+                  <div className="absolute bottom-12 left-0 bg-white rounded-2xl border border-[#eee3fc] shadow-xl p-2.5 grid grid-cols-4 gap-2 z-50 animate-in fade-in zoom-in-95 duration-150">
                     {EMOJIS.map(emoji => (
                       <button
                         key={emoji}
@@ -1192,7 +1305,7 @@ export default function CommunityHub() {
                           setInputText(prev => prev + emoji);
                           setShowEmojiPicker(false);
                         }}
-                        className="w-8 h-8 flex items-center justify-center text-lg hover:bg-slate-100 rounded-lg cursor-pointer"
+                        className="w-8 h-8 flex items-center justify-center text-lg hover:bg-[#f7f2fe] rounded-lg cursor-pointer"
                       >
                         {emoji}
                       </button>
@@ -1211,15 +1324,18 @@ export default function CommunityHub() {
                     handleSendMessage();
                   }
                 }}
-                placeholder={currentUser.isLoggedIn ? "Type a message..." : "Type a message... (Sign in to chat)"}
-                className="flex-1 bg-[#f7f2fe]/70 hover:bg-[#f7f2fe] focus:bg-white border border-[#eee3fc] focus:border-[#6b34b3] focus:ring-2 focus:ring-[#430f7a]/10 rounded-full px-4 py-2.5 text-xs sm:text-sm text-[#1b1233] placeholder-[#675f80] outline-none transition-all"
+                placeholder={currentUser.isLoggedIn ? "Type your message..." : "Sign in as a Traveller to chat..."}
+                aria-label="Type a community message"
+                className="min-w-0 flex-1 bg-[#f7f2fe]/80 hover:bg-[#f7f2fe] focus:bg-white border border-[#dccaf7] focus:border-[#581db5] focus:ring-2 focus:ring-[#430f7a]/10 rounded-full px-4 py-2.5 text-xs sm:text-sm text-[#1b1233] placeholder-[#675f80] outline-none transition-all"
               />
 
               <button
                 type="button"
-                onClick={handleSendMessage}
-                className="w-10 h-10 rounded-full bg-gradient-to-r from-[#6b34b3] to-[#430f7a] hover:brightness-110 text-white flex items-center justify-center shadow-[0_6px_18px_-4px_rgba(67,15,122,0.45)] transition-all active:scale-95 cursor-pointer shrink-0"
+                onClick={() => handleSendMessage()}
+                disabled={isSending}
+                className="w-10 h-10 rounded-full bg-gradient-to-r from-[#6b34b3] to-[#430f7a] hover:brightness-110 disabled:opacity-60 text-white flex items-center justify-center shadow-[0_6px_18px_-4px_rgba(67,15,122,0.45)] transition-all active:scale-95 cursor-pointer shrink-0"
                 title="Send Message"
+                aria-label="Send Message"
               >
                 <Send className="w-4 h-4 translate-x-0.5" />
               </button>
@@ -1227,11 +1343,11 @@ export default function CommunityHub() {
           )}
         </main>
 
-        {/* COLUMN 3: RIGHT SIDEBAR (Real Group Details & Verified Travellers) */}
+        {/* COLUMN 3: RIGHT SIDEBAR CARD (Real Group Details & Verified Travellers) */}
         <aside
           className={`
-            fixed xl:relative inset-y-0 right-0 z-40 w-[300px] lg:w-[330px] bg-white border-l border-[#eceaf4]
-            flex flex-col shrink-0 overflow-y-auto transition-transform duration-300 xl:translate-x-0 no-scrollbar shadow-xs xl:shadow-none
+            fixed xl:relative inset-y-0 right-0 z-40 w-[300px] lg:w-[330px] bg-white border border-[#eee3fc] xl:rounded-3xl
+            flex flex-col shrink-0 overflow-y-auto transition-transform duration-300 xl:translate-x-0 no-scrollbar shadow-[0_14px_38px_-14px_rgba(67,15,122,0.10)]
             ${showRightDetailsMobile ? 'translate-x-0 shadow-2xl' : 'translate-x-full xl:translate-x-0'}
           `}
         >
@@ -1373,12 +1489,13 @@ export default function CommunityHub() {
                     <p className="text-[11px] text-amber-800 leading-snug">
                       You are logged in as an Expert. Expat community groups and chats are reserved for Travellers.
                     </p>
-                    <a
-                      href="/login?return=/community"
-                      className="inline-block mt-2 text-[11px] font-bold text-amber-900 underline hover:text-amber-950"
+                    <button
+                      type="button"
+                      onClick={handleSwitchToTraveller}
+                      className="inline-block mt-2 text-[11px] font-bold text-amber-900 underline hover:text-amber-950 cursor-pointer text-left"
                     >
                       Switch to Traveller Account →
-                    </a>
+                    </button>
                   </div>
                 ) : (
                   <div className="flex items-center justify-between gap-3 p-2 rounded-xl bg-emerald-50/50 border border-emerald-200/60">
@@ -1417,8 +1534,8 @@ export default function CommunityHub() {
                 <div className="p-3 rounded-2xl bg-slate-50 border border-dashed border-slate-200 text-center">
                   <p className="text-[11px] font-medium text-slate-600">Want to join the conversation?</p>
                   <a
-                    href="/login?return=/community"
-                    className="inline-block mt-1.5 text-xs font-bold text-[#00A86B] hover:underline"
+                    href="/login?redirect=%2Fcommunity"
+                    className="inline-block mt-1.5 text-xs font-bold text-[#430f7a] hover:underline"
                   >
                     Log in or Sign Up →
                   </a>
@@ -1476,29 +1593,29 @@ export default function CommunityHub() {
               <X className="w-5 h-5" />
             </button>
 
-            <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#00A86B] shadow-inner">
+            <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-[#f7f2fe] border border-[#eee3fc] flex items-center justify-center text-[#581db5] shadow-inner">
               <MessageSquare className="w-7 h-7" />
             </div>
 
-            <h3 className="text-xl font-bold text-slate-900">
+            <h3 className="text-xl font-bold text-[#1b1233]">
               Join the Expat Community
             </h3>
-            <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-              Log in or create a free account to join live discussions, ask questions, and connect directly with verified expats and visa holders worldwide.
+            <p className="text-xs sm:text-sm text-[#675f80] mt-2 leading-relaxed">
+              Log in or create a free Traveller account to join live discussions, ask questions, and connect directly with verified expats worldwide.
             </p>
 
             <div className="mt-6 flex flex-col gap-2.5">
               <a
-                href="/login?return=/community"
-                className="w-full py-3 px-4 bg-[#00A86B] hover:bg-[#00925d] text-white font-bold rounded-xl text-sm transition-all shadow-md shadow-[#00A86B]/25 active:scale-98 text-center"
+                href="/login?redirect=%2Fcommunity"
+                className="w-full py-3 px-4 bg-gradient-to-r from-[#6b34b3] to-[#430f7a] hover:brightness-105 text-white font-bold rounded-full text-sm transition-all shadow-[0_8px_20px_-6px_rgba(67,15,122,0.45)] active:scale-98 text-center"
               >
                 Log In to Chat
               </a>
               <a
-                href="/signup?return=/community"
-                className="w-full py-3 px-4 bg-slate-100 hover:bg-slate-200/80 text-slate-800 font-bold rounded-xl text-sm transition-all active:scale-98 text-center"
+                href="/signup/traveller?redirect=%2Fcommunity"
+                className="w-full py-3 px-4 bg-[#f7f2fe] hover:bg-[#eee3fc] text-[#430f7a] font-bold rounded-full text-sm transition-all active:scale-98 text-center border border-[#dccaf7]"
               >
-                Create Free Account
+                Create Traveller Account
               </a>
             </div>
           </div>
@@ -1529,16 +1646,17 @@ export default function CommunityHub() {
             </p>
 
             <div className="mt-6 flex flex-col gap-2.5">
-              <a
-                href="/login?return=/community"
-                className="w-full py-3 px-4 bg-[#00A86B] hover:bg-[#00925d] text-white font-bold rounded-xl text-sm transition-all shadow-md shadow-[#00A86B]/25 active:scale-98 text-center"
+              <button
+                type="button"
+                onClick={handleSwitchToTraveller}
+                className="w-full py-3 px-4 bg-gradient-to-r from-[#6b34b3] to-[#430f7a] hover:brightness-105 text-white font-bold rounded-full text-sm transition-all shadow-[0_8px_20px_-6px_rgba(67,15,122,0.45)] active:scale-98 text-center cursor-pointer"
               >
                 Switch to a Traveller Account
-              </a>
+              </button>
               <button
                 type="button"
                 onClick={() => setShowExpertAlertModal(false)}
-                className="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200/80 text-slate-700 font-semibold rounded-xl text-xs transition-all cursor-pointer"
+                className="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200/80 text-slate-700 font-semibold rounded-full text-xs transition-all cursor-pointer"
               >
                 Continue Viewing (Read Only)
               </button>

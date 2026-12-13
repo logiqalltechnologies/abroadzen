@@ -885,8 +885,14 @@ export async function runMigrations() {
       ('russia-mbbs-2026', 'VFS Russia Student Visa Checklist.pdf', '1.2 MB', 'pdf', '#')
     ON CONFLICT DO NOTHING;
 
-    -- Clean up any dummy test messages so community starts purely with real user chats
-    DELETE FROM chat_messages WHERE user_id LIKE 'senior-%' OR user_id LIKE 'user-arjun' OR user_id LIKE 'user-neha' OR user_id = 'user-current';
+    -- Clean up any dummy or QA test messages so community starts purely with real user chats
+    DELETE FROM chat_messages
+    WHERE user_id LIKE 'senior-%'
+       OR user_id LIKE 'user-arjun'
+       OR user_id LIKE 'user-neha'
+       OR user_id = 'user-current'
+       OR content ILIKE '%qa test%'
+       OR sender_name ILIKE 'QA %';
 
     -- ── VERIFIED TRIP READINESS PAYLOADS CACHE TABLE ──
     CREATE TABLE IF NOT EXISTS verified_readiness_payloads (
