@@ -1870,15 +1870,42 @@ section{padding:96px 0;position:relative}
   text-align:center;
   margin:0 0 10px;
 }
-.az-hero-go{
+.az-hero-go,
+.rotator{
   display:block;
-  color:#5b21b6;
-  background:linear-gradient(135deg,#6b34b3 0%,#581db5 52%,#430f7a 100%);
-  -webkit-background-clip:text;
-  background-clip:text;
-  -webkit-text-fill-color:transparent;
+  color:#6545bc;
   font-weight:800;
-  padding:0 0.1em 0.04em;
+  position:relative;
+  text-align:center;
+  padding:0 0.08em 0.04em;
+}
+.rotator span{
+  display:inline-block;
+  animation:wordIn 0.5s ease both;
+}
+@keyframes wordIn{
+  from{
+    opacity:0;
+    transform:translateY(17px);
+    filter:blur(5px);
+  }
+  to{
+    opacity:1;
+    transform:none;
+    filter:blur(0);
+  }
+}
+@media (max-width:600px){
+  .rotator{
+    min-width:0;
+    display:block;
+    margin-top:4px;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .rotator span{
+    animation:none !important;
+  }
 }
 .az-hero-sub{
   font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;
@@ -3508,9 +3535,11 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
       <span>YOUR VISA &amp; IMMIGRATION SERVICES DIRECTORY</span>
     </p>
 
-    <h1 class="az-hero-h1">
+    <h1 class="az-hero-h1 hero-title">
       Find the right expert for
-      <span class="az-hero-go" id="az-hero-dynamic-word">permanent residency</span>
+      <span class="az-hero-go rotator">
+        <span id="rotatingWord">your student visa</span>
+      </span>
     </h1>
 
     <p class="az-hero-sub">
@@ -6316,12 +6345,38 @@ $$('.az-dir-pill').forEach(pill => {
       p.classList.toggle('active', on);
       p.setAttribute('aria-selected', on ? 'true' : 'false');
     });
-    const wordEl = document.getElementById('az-hero-dynamic-word');
-    if (wordEl && pill.dataset.dirWord) wordEl.textContent = pill.dataset.dirWord;
+    const rotatingWordEl = document.getElementById('rotatingWord');
+    if (rotatingWordEl && pill.dataset.dirWord) {
+      rotatingWordEl.style.animation = 'none';
+      void rotatingWordEl.offsetWidth;
+      rotatingWordEl.textContent = pill.dataset.dirWord;
+      rotatingWordEl.style.animation = 'wordIn 0.5s ease both';
+    }
     const helperEl = document.getElementById('az-hero-helper');
     if (helperEl && pill.dataset.dirHelper) helperEl.textContent = pill.dataset.dirHelper;
   });
 });
+
+// Hero H1 Dynamic Word Rotation (every 2.4s)
+const heroWords = [
+  'your student visa',
+  'a work permit',
+  'permanent residency',
+  'a family visa',
+  'a visa appeal',
+  'business immigration'
+];
+let heroWordIndex = 0;
+const rotatingEl = document.getElementById('rotatingWord');
+if (rotatingEl) {
+  setInterval(() => {
+    heroWordIndex = (heroWordIndex + 1) % heroWords.length;
+    rotatingEl.style.animation = 'none';
+    void rotatingEl.offsetWidth;
+    rotatingEl.textContent = heroWords[heroWordIndex];
+    rotatingEl.style.animation = 'wordIn 0.5s ease both';
+  }, 2400);
+}
 
 // Header Navigation Click/Outside Close & Mobile Drawer
 $$('button.az-nav-trigger').forEach(trig => {
