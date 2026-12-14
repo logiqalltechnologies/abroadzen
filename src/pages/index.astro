@@ -1751,10 +1751,13 @@ section{padding:96px 0;position:relative}
 /* NEW DIRECTORY HERO SECTION (Centered High-Craft AbroadZen Theme) */
 .az-hero-section{
   position:relative;
-  background:linear-gradient(120deg,#f2fbf8 0%,#fdfcff 42%,#f4edfe 100%);
+  background:radial-gradient(ellipse 80% 70% at 15% 15%,rgba(226,247,238,0.88) 0%,transparent 55%),radial-gradient(ellipse 75% 75% at 88% 12%,rgba(238,227,252,0.92) 0%,transparent 55%),linear-gradient(180deg,#fdfcff 0%,#f7f3fe 68%,#ffffff 100%);
   overflow:visible;
-  padding:106px 0 42px;
-  border-bottom:1px solid rgba(67,15,122,0.06);
+  padding:94px 0 34px;
+  border-bottom:1px solid rgba(67,15,122,0.08);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
 }
 .az-hero-bg-wrap{
   position:absolute;
@@ -1763,25 +1766,62 @@ section{padding:96px 0;position:relative}
   pointer-events:none;
   z-index:1;
 }
+.az-hero-dot-grid{
+  position:absolute;
+  inset:0;
+  background-image:radial-gradient(rgba(88,29,181,0.13) 1.15px,transparent 1.15px);
+  background-size:24px 24px;
+  -webkit-mask-image:radial-gradient(ellipse 72% 65% at 50% 42%,rgba(0,0,0,0.08) 10%,rgba(0,0,0,0.85) 75%,rgba(0,0,0,0.2) 100%);
+  mask-image:radial-gradient(ellipse 72% 65% at 50% 42%,rgba(0,0,0,0.08) 10%,rgba(0,0,0,0.85) 75%,rgba(0,0,0,0.2) 100%);
+}
+.az-hero-landmarks-backdrop{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:74%;
+  width:100%;
+  object-fit:cover;
+  object-position:center bottom;
+  opacity:0.17;
+  filter:saturate(0.85) contrast(1.06);
+  -webkit-mask-image:radial-gradient(ellipse 88% 82% at 50% 45%,rgba(0,0,0,0.22) 22%,rgba(0,0,0,0.92) 72%,transparent 100%);
+  mask-image:radial-gradient(ellipse 88% 82% at 50% 45%,rgba(0,0,0,0.22) 22%,rgba(0,0,0,0.92) 72%,transparent 100%);
+}
+.az-hero-arcs-svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  opacity:0.75;
+}
 .az-hero-ring{
   position:absolute;
   border-radius:50%;
-  border:26px solid rgba(107,52,179,0.045);
+  border:24px solid rgba(107,52,179,0.05);
   pointer-events:none;
 }
 .az-hero-ring-1{
-  width:520px;
-  height:520px;
-  top:-130px;
-  right:-120px;
+  width:500px;
+  height:500px;
+  top:-140px;
+  right:-110px;
 }
 .az-hero-ring-2{
-  width:340px;
-  height:340px;
+  width:320px;
+  height:320px;
   top:-40px;
-  right:-30px;
-  border-width:22px;
-  border-color:rgba(0,176,112,0.045);
+  right:-25px;
+  border-width:20px;
+  border-color:rgba(0,176,112,0.055);
+}
+.az-hero-ring-3{
+  width:360px;
+  height:360px;
+  bottom:-140px;
+  left:-110px;
+  border-width:20px;
+  border-color:rgba(88,29,181,0.04);
 }
 .az-hero-inner{
   position:relative;
@@ -1795,29 +1835,45 @@ section{padding:96px 0;position:relative}
   align-items:center;
 }
 .az-hero-eyebrow-top{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:5px 14px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.88);
+  border:1px solid rgba(88,29,181,0.16);
+  box-shadow:0 4px 14px -4px rgba(67,15,122,0.12);
   font-family:'Plus Jakarta Sans',system-ui,sans-serif;
-  font-size:11.5px;
+  font-size:11px;
   font-weight:800;
-  letter-spacing:0.14em;
+  letter-spacing:0.13em;
   text-transform:uppercase;
-  color:#581db5;
+  color:#430f7a;
   text-align:center;
   margin:0 0 12px;
 }
+.az-hero-eyebrow-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#00b070;
+  box-shadow:0 0 0 3px rgba(0,176,112,0.18);
+  flex-shrink:0;
+}
 .az-hero-h1{
   font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;
-  font-size:clamp(32px,4.5vw,56px);
+  font-size:clamp(32px,4.2vw,52px);
   font-weight:800;
   line-height:1.08;
-  letter-spacing:-0.035em;
+  letter-spacing:-0.036em;
   color:#131b2e;
   text-align:center;
-  margin:0 0 14px;
+  margin:0 0 10px;
 }
 .az-hero-go{
   display:block;
   color:#5b21b6;
-  background:linear-gradient(135deg,#5b21b6 0%,#6d28d9 60%,#430f7a 100%);
+  background:linear-gradient(135deg,#6b34b3 0%,#581db5 52%,#430f7a 100%);
   -webkit-background-clip:text;
   background-clip:text;
   -webkit-text-fill-color:transparent;
@@ -1826,13 +1882,13 @@ section{padding:96px 0;position:relative}
 }
 .az-hero-sub{
   font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;
-  font-size:clamp(14px,1.25vw,16px);
+  font-size:clamp(13.5px,1.15vw,15.5px);
   line-height:1.55;
-  color:#4b5563;
+  color:#475569;
   font-weight:500;
   text-align:center;
-  margin:0 auto 28px;
-  max-width:720px;
+  margin:0 auto 20px;
+  max-width:700px;
 }
 
 /* Directory White Floating Search Card */
@@ -1840,10 +1896,10 @@ section{padding:96px 0;position:relative}
   width:100%;
   max-width:1080px;
   background:#ffffff;
-  border-radius:20px;
-  padding:22px 24px 18px;
-  border:1px solid rgba(67,15,122,0.10);
-  box-shadow:0 24px 60px -18px rgba(67,15,122,0.14),0 4px 16px rgba(15,23,42,0.04);
+  border-radius:22px;
+  padding:20px 22px 16px;
+  border:1px solid rgba(67,15,122,0.12);
+  box-shadow:0 28px 70px -18px rgba(67,15,122,0.18),0 8px 24px -6px rgba(15,23,42,0.06),inset 0 1px 0 rgba(255,255,255,0.95);
   position:relative;
   z-index:20;
   box-sizing:border-box;
@@ -2006,6 +2062,27 @@ section{padding:96px 0;position:relative}
   border-color:#6b34b3;
   box-shadow:0 0 0 3px rgba(88,29,181,0.1);
 }
+.az-field-prefix{
+  width:15px;
+  height:15px;
+  color:#581db5;
+  opacity:0.78;
+  flex-shrink:0;
+}
+.az-dir-input-wrap{
+  position:relative;
+  width:100%;
+  display:flex;
+  align-items:center;
+}
+.az-dir-input-wrap .az-field-prefix{
+  position:absolute;
+  left:12px;
+  pointer-events:none;
+}
+.az-dir-input-wrap .az-dir-input{
+  padding-left:34px;
+}
 .az-field-val{
   flex:1;
   min-width:0;
@@ -2086,7 +2163,7 @@ section{padding:96px 0;position:relative}
   justify-content:center;
   flex-wrap:wrap;
   gap:10px 26px;
-  margin-top:16px;
+  margin-top:13px;
 }
 .az-dir-check-item{
   display:inline-flex;
@@ -2111,7 +2188,7 @@ section{padding:96px 0;position:relative}
   display:grid;
   grid-template-columns:repeat(6,minmax(0,1fr));
   gap:13px;
-  margin-top:26px;
+  margin-top:18px;
 }
 .az-dir-quick-card{
   background:#ffffff;
@@ -3390,12 +3467,27 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
 <!-- NEW DIRECTORY HERO SECTION -->
 <section class="az-hero-section" id="hero-milestones">
   <div class="az-hero-bg-wrap" aria-hidden="true">
+    <div class="az-hero-dot-grid"></div>
+    <img src="/images/hero_landmarks_skyline.jpg" alt="" class="az-hero-landmarks-backdrop" loading="eager" />
+    <svg class="az-hero-arcs-svg" viewBox="0 0 1440 620" preserveAspectRatio="none" fill="none">
+      <path d="M-40 310 C 210 110, 420 120, 560 240" stroke="rgba(0,176,112,0.22)" stroke-width="1.6" stroke-dasharray="6 7" />
+      <path d="M880 230 C 1050 90, 1260 110, 1480 290" stroke="rgba(88,29,181,0.22)" stroke-width="1.6" stroke-dasharray="6 7" />
+      <path d="M60 520 C 360 400, 1080 400, 1380 520" stroke="rgba(88,29,181,0.12)" stroke-width="1.2" stroke-dasharray="4 6" />
+      <circle cx="145" cy="195" r="5" fill="#00b070" fill-opacity="0.35" />
+      <circle cx="145" cy="195" r="12" stroke="rgba(0,176,112,0.25)" stroke-width="1.5" />
+      <circle cx="1295" cy="180" r="5" fill="#581db5" fill-opacity="0.35" />
+      <circle cx="1295" cy="180" r="12" stroke="rgba(88,29,181,0.25)" stroke-width="1.5" />
+    </svg>
     <div class="az-hero-ring az-hero-ring-1"></div>
     <div class="az-hero-ring az-hero-ring-2"></div>
+    <div class="az-hero-ring az-hero-ring-3"></div>
   </div>
 
   <div class="az-hero-inner">
-    <p class="az-hero-eyebrow-top">YOUR VISA &amp; IMMIGRATION SERVICES DIRECTORY</p>
+    <p class="az-hero-eyebrow-top">
+      <span class="az-hero-eyebrow-dot" aria-hidden="true"></span>
+      <span>YOUR VISA &amp; IMMIGRATION SERVICES DIRECTORY</span>
+    </p>
 
     <h1 class="az-hero-h1">
       Find the right expert for
@@ -3430,6 +3522,7 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
         <div class="az-hero-field c-drop" id="pill-specialist-drop">
           <label class="az-field-label">I NEED A</label>
           <button type="button" class="az-field-box c-drop-trigger" id="pill-specialist-btn">
+            <svg class="az-field-prefix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>
             <span class="az-field-val" id="pill-specialist-val-text" data-placeholder="Select specialist"><span class="pill-placeholder">Select specialist</span></span>
             <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
           </button>
@@ -3457,6 +3550,7 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
         <div class="az-hero-field c-drop" id="pill-dest-drop">
           <label class="az-field-label">DESTINATION COUNTRY</label>
           <button type="button" class="az-field-box c-drop-trigger" id="pill-dest-btn">
+            <svg class="az-field-prefix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
             <span class="az-field-val" id="pill-dest-val-text" data-placeholder="Select country"><span class="pill-placeholder">Select country</span></span>
             <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
           </button>
@@ -3489,6 +3583,7 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
         <div class="az-hero-field c-drop" id="pill-req-drop">
           <label class="az-field-label">SERVICE REQUIRED</label>
           <button type="button" class="az-field-box c-drop-trigger" id="pill-req-btn">
+            <svg class="az-field-prefix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
             <span class="az-field-val" id="pill-req-val-text" data-placeholder="Select requirement"><span class="pill-placeholder">Select requirement</span></span>
             <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
           </button>
@@ -3516,7 +3611,10 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
         <!-- 4. YOUR LOCATION -->
         <div class="az-hero-field">
           <label class="az-field-label" for="hero-loc-input">YOUR LOCATION</label>
-          <input type="text" id="hero-loc-input" class="az-dir-input" placeholder="City or country" autocomplete="off" />
+          <div class="az-dir-input-wrap">
+            <svg class="az-field-prefix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <input type="text" id="hero-loc-input" class="az-dir-input" placeholder="City or country" autocomplete="off" />
+          </div>
         </div>
 
         <!-- 5. CTA BUTTON -->
