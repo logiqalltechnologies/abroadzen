@@ -165,6 +165,9 @@ export function PostClassifiedAdForm({ onBack, onAdCreated, initialData, expertE
     const [cardCvv, setCardCvv] = useState("");
     const [selectedBank, setSelectedBank] = useState("HDFC Bank");
     const [confirmedPaymentId, setConfirmedPaymentId] = useState("");
+    const [providerAgreed, setProviderAgreed] = useState(false);
+    const [providerError, setProviderError] = useState("");
+    const [providerShake, setProviderShake] = useState(false);
 
     const showToast = (msg: string) => {
         setToastMessage(msg);
@@ -306,12 +309,20 @@ export function PostClassifiedAdForm({ onBack, onAdCreated, initialData, expertE
 
     // Primary Click on Publish Ad button
     const handlePublishButtonClick = () => {
+        setProviderError("");
         if (!adTitle.trim()) {
             showToast("Please enter an Ad Title");
             return;
         }
         if (!description.trim()) {
             showToast("Please enter a description for your ad");
+            return;
+        }
+        if (!providerAgreed) {
+            setProviderError("You must agree to the Commission Structure and Escrow Settlement Policy to continue.");
+            setProviderShake(false);
+            requestAnimationFrame(() => setProviderShake(true));
+            setTimeout(() => setProviderShake(false), 500);
             return;
         }
 
@@ -328,6 +339,13 @@ export function PostClassifiedAdForm({ onBack, onAdCreated, initialData, expertE
 
     // Razorpay Payment Simulation & Confirmation
     const handlePayRazorpay = async () => {
+        if (!providerAgreed) {
+            setProviderError("You must agree to the Commission Structure and Escrow Settlement Policy to continue.");
+            setProviderShake(false);
+            requestAnimationFrame(() => setProviderShake(true));
+            setTimeout(() => setProviderShake(false), 500);
+            return;
+        }
         setRazorpayStep("processing");
 
         // Simulate Razorpay Gateway Verification handshake
@@ -407,7 +425,10 @@ export function PostClassifiedAdForm({ onBack, onAdCreated, initialData, expertE
                 price: adPriceText,
                 ad_type: classifiedType,
                 contact_phone: fullPhone,
-                hashtags: hashtags
+                hashtags: hashtags,
+                terms_accepted: true,
+                terms_accepted_at: new Date().toISOString(),
+                commission_rate: 15.0
             };
 
             const isNumericDbId = isEditMode && !String(initialData.id).startsWith("ad-") && !Number.isNaN(Number(initialData.id));
@@ -1065,6 +1086,37 @@ export function PostClassifiedAdForm({ onBack, onAdCreated, initialData, expertE
                         <p className="text-xs text-slate-500 font-medium">
                             Review your ad before publishing. You can edit or deactivate it anytime from your dashboard.
                         </p>
+
+                        {/* Mandatory Service Provider Commission & Escrow Agreement */}
+                        <div className={`p-3.5 rounded-2xl bg-slate-50 border transition-colors ${providerShake ? "input-error" : providerError ? "border-red-400" : "border-slate-200"}`}>
+                            <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                                <input
+                                    type="checkbox"
+                                    checked={providerAgreed}
+                                    onChange={(e) => {
+                                        setProviderAgreed(e.target.checked);
+                                        if (e.target.checked) {
+                                            setProviderError("");
+                                            setProviderShake(false);
+                                        }
+                                    }}
+                                    className="mt-0.5 w-4 h-4 rounded accent-purple-600 cursor-pointer shrink-0"
+                                />
+                                <span className="text-sm text-slate-600 leading-relaxed font-medium">
+                                    I agree to the{" "}
+                                    <a href="/terms" target="_blank" rel="noopener noreferrer" className="text-purple-700 font-bold underline hover:text-purple-900">
+                                        Service Provider Terms
+                                    </a>
+                                    , Platform Commission Structure, and{" "}
+                                    <a href="/escrow" target="_blank" rel="noopener noreferrer" className="text-purple-700 font-bold underline hover:text-purple-900">
+                                        Escrow Settlement Policy
+                                    </a>. I authorize AbroadZen / Logiqall Technologies to deduct the agreed platform commission/service fee from each released milestone.
+                                </span>
+                            </label>
+                            {providerError && (
+                                <p className="text-xs text-red-600 font-semibold mt-2 pl-6">{providerError}</p>
+                            )}
+                        </div>
 
                         <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-[#f7f2fe]">
                             {/* Save Draft */}

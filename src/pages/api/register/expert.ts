@@ -26,8 +26,16 @@ export const POST: APIRoute = async ({ request }) => {
       website, city, state, country, pin_code, full_name,
       experience, experience_years, languages_spoken, services, is_google_verified,
       escrow_accepted, milestone_payment,
+      terms_accepted, terms_accepted_at, commission_rate,
       referral_code, invite_code
     } = body;
+
+    if (terms_accepted === false) {
+      return new Response(JSON.stringify({
+        status: 'error',
+        message: 'You must agree to the Commission Structure and Escrow Settlement Policy to continue.'
+      }), { status: 400, headers: { 'Content-Type': 'application/json' } });
+    }
 
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     if (!email || !emailRegex.test(email)) {
@@ -111,6 +119,11 @@ export const POST: APIRoute = async ({ request }) => {
       const resolvedExperience = String(experience || experience_years || '').trim();
       const resolvedEscrowAccepted = escrow_accepted !== false;
       const resolvedMilestonePayment = milestone_payment !== false;
+      const isTermsAccepted = Boolean(terms_accepted);
+      const parsedAcceptedAt = isTermsAccepted
+        ? (terms_accepted_at && !isNaN(Date.parse(terms_accepted_at)) ? new Date(terms_accepted_at) : new Date())
+        : null;
+      const resolvedCommissionRate = Number.isFinite(Number(commission_rate)) ? Number(commission_rate) : 15.0;
 
       await pool.query(`
         INSERT INTO experts (
@@ -121,9 +134,10 @@ export const POST: APIRoute = async ({ request }) => {
           website, city, state, country, pin_code, full_name,
           experience, experience_years, languages_spoken, is_google_verified, service_category,
           escrow_protected, escrow_accepted, milestone_payment,
+          terms_accepted, terms_accepted_at, commission_rate,
           referral_code, channel_partner_id
         )
-        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $30, $31, $32);
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $30, $31, $32, $33, $34, $35);
       `, [
         resolvedBusinessName,
         cleanEmail,
@@ -155,6 +169,9 @@ export const POST: APIRoute = async ({ request }) => {
         resolvedEscrowAccepted,
         resolvedEscrowAccepted,
         resolvedMilestonePayment,
+        isTermsAccepted,
+        parsedAcceptedAt,
+        resolvedCommissionRate,
         cleanReferralCode || null,
         matchedChannelPartnerId
       ]);

@@ -59,6 +59,28 @@ const total = embassyFee + platformFee;
       <p class="text-xs text-slate-600 mt-3">{selected.desc}</p>
     </div>
 
+    <!-- Mandatory Escrow & Refund Consent -->
+    <div id="escrowConsentBox" class="p-4 rounded-2xl bg-white border border-slate-200 mb-5 transition-colors">
+      <label class="flex items-start gap-2.5 cursor-pointer select-none">
+        <input
+          id="escrowAgreedCheckbox"
+          type="checkbox"
+          class="mt-0.5 w-4 h-4 rounded accent-purple-600 cursor-pointer shrink-0"
+        />
+        <span class="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+          I agree to the
+          <a href="/terms#escrow" target="_blank" rel="noopener noreferrer" class="text-purple-700 font-bold underline hover:text-purple-900">Escrow Milestone Agreement</a>
+          and
+          <a href="/refund-policy" target="_blank" rel="noopener noreferrer" class="text-purple-700 font-bold underline hover:text-purple-900">Refund Policy</a>.
+          I understand that funds are held securely in escrow and released to the consultant only after I confirm the agreed milestone is fulfilled.
+        </span>
+      </label>
+      <p id="escrowConsentError" class="hidden text-xs text-red-600 font-semibold mt-2 pl-6"></p>
+      <p class="text-[11px] text-slate-500 mt-2 pl-6 leading-relaxed">
+        AbroadZen / Logiqall Technologies acts only as a technology facilitator. Refund responsibility for unmet milestones lies with the respective service provider as per the mutually agreed milestone terms.
+      </p>
+    </div>
+
     <!-- Razorpay Checkout Trigger -->
     <div class="space-y-3">
       <button
@@ -84,9 +106,34 @@ const total = embassyFee + platformFee;
   const payBtn = document.getElementById('payBtn');
   const btnText = document.getElementById('btnText');
   const btnSpinner = document.getElementById('btnSpinner');
+  const escrowBox = document.getElementById('escrowConsentBox');
+  const escrowChk = document.getElementById('escrowAgreedCheckbox');
+  const escrowErr = document.getElementById('escrowConsentError');
+
+  if (escrowChk) {
+    escrowChk.addEventListener('change', () => {
+      if (escrowChk.checked) {
+        if (escrowErr) { escrowErr.textContent = ''; escrowErr.classList.add('hidden'); }
+        if (escrowBox) escrowBox.classList.remove('input-error', 'border-red-400');
+      }
+    });
+  }
 
   if (payBtn) {
     payBtn.addEventListener('click', async () => {
+      if (!escrowChk || !escrowChk.checked) {
+        if (escrowErr) {
+          escrowErr.textContent = 'Please accept the Escrow Milestone Agreement and Refund Policy to proceed.';
+          escrowErr.classList.remove('hidden');
+        }
+        if (escrowBox) {
+          escrowBox.classList.remove('input-error');
+          void escrowBox.offsetWidth;
+          escrowBox.classList.add('input-error');
+        }
+        return;
+      }
+
       try {
         payBtn.setAttribute('disabled', 'true');
         if (btnSpinner) btnSpinner.classList.remove('hidden');
@@ -103,7 +150,9 @@ const total = embassyFee + platformFee;
             targetCountry: countryParam,
             passport: passportParam,
             selectedPurpose: purposeParam,
-            currency: 'USD'
+            currency: 'USD',
+            terms_accepted: true,
+            terms_accepted_at: new Date().toISOString()
           })
         });
 

@@ -1626,19 +1626,26 @@ export function WorkPermitOrderForm({ isEmbedded = false, onCancel }: { isEmbedd
               </div>
 
               <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3.5">
-                {/* Checkbox 1 */}
+                {/* Checkbox 1: Provider Terms, Commission Structure & Escrow Settlement Policy */}
                 <label className="flex items-start gap-3 cursor-pointer select-none group">
                   <input
                     type="checkbox"
                     checked={agreeTerms}
                     onChange={(e) => setAgreeTerms(e.target.checked)}
-                    className="mt-1 w-4 h-4 rounded text-emerald-600 border-slate-300 focus:ring-emerald-500 accent-emerald-600 cursor-pointer"
+                    className="mt-1 w-4 h-4 rounded border-slate-300 accent-purple-600 cursor-pointer shrink-0"
                   />
-                  <div className="text-xs text-slate-700 leading-relaxed font-medium">
-                    <span className="font-bold text-slate-900 block group-hover:text-emerald-600 transition-colors">
-                      I agree to all Abroad Zen Terms & Conditions, Platform Policies, and Escrow Milestone Rules *
+                  <div className="text-sm text-slate-600 leading-relaxed font-medium">
+                    <span className="font-bold text-slate-900 block group-hover:text-purple-700 transition-colors">
+                      Service Provider &amp; Commission Agreement *
                     </span>
-                    I understand that milestone payments are released according to documented stages and verified work permit approvals.
+                    I agree to the{" "}
+                    <a href="/terms" target="_blank" rel="noopener noreferrer" className="text-purple-700 font-bold underline hover:text-purple-900">
+                      Service Provider Terms
+                    </a>
+                    , Platform Commission Structure, and{" "}
+                    <a href="/escrow" target="_blank" rel="noopener noreferrer" className="text-purple-700 font-bold underline hover:text-purple-900">
+                      Escrow Settlement Policy
+                    </a>. I authorize AbroadZen / Logiqall Technologies to deduct the agreed platform commission/service fee from each released milestone.
                   </div>
                 </label>
 

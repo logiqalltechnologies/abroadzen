@@ -10,6 +10,9 @@ export function PaymentPortal({ bookingId }: { bookingId: string }) {
     const [cardCvv, setCardCvv] = useState("");
     const [selectedBank, setSelectedBank] = useState("HDFC Bank");
     const [isProcessing, setIsProcessing] = useState(false);
+    const [escrowAgreed, setEscrowAgreed] = useState(false);
+    const [escrowError, setEscrowError] = useState("");
+    const [escrowShake, setEscrowShake] = useState(false);
 
     // Dynamic Checkout Data from Query Parameters or localStorage
     const [country, setCountry] = useState("Singapore");
@@ -59,7 +62,32 @@ export function PaymentPortal({ bookingId }: { bookingId: string }) {
 
     const handlePayment = (e: React.FormEvent) => {
         e.preventDefault();
+        setEscrowError("");
+        if (!escrowAgreed) {
+            setEscrowError("Please accept the Escrow Milestone Agreement and Refund Policy to proceed.");
+            setEscrowShake(false);
+            requestAnimationFrame(() => setEscrowShake(true));
+            setTimeout(() => setEscrowShake(false), 500);
+            return;
+        }
         setIsProcessing(true);
+        try {
+            fetch('/api/payment/create-order', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    amount,
+                    currency: 'INR',
+                    plan: variant || 'Escrow Booking',
+                    targetCountry: country,
+                    userName: applicantName,
+                    userEmail: applicantEmail,
+                    userPhone: applicantPhone,
+                    terms_accepted: true,
+                    terms_accepted_at: new Date().toISOString()
+                })
+            }).catch(() => {});
+        } catch {}
         setTimeout(() => {
             setIsProcessing(false);
             setSubmitted(true);
@@ -263,10 +291,44 @@ export function PaymentPortal({ bookingId }: { bookingId: string }) {
                                     </div>
                                 )}
 
+                                {/* Mandatory Escrow & Refund Consent */}
+                                <div className={`mt-5 rounded-2xl border p-4 bg-slate-50/90 transition-colors ${escrowShake ? "input-error" : escrowError ? "border-red-400" : "border-slate-200"}`}>
+                                    <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                                        <input
+                                            type="checkbox"
+                                            checked={escrowAgreed}
+                                            onChange={e => {
+                                                setEscrowAgreed(e.target.checked);
+                                                if (e.target.checked) {
+                                                    setEscrowError("");
+                                                    setEscrowShake(false);
+                                                }
+                                            }}
+                                            className="mt-0.5 w-4 h-4 rounded accent-purple-600 cursor-pointer shrink-0"
+                                        />
+                                        <span className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+                                            I agree to the{" "}
+                                            <a href="/terms#escrow" target="_blank" rel="noopener noreferrer" className="text-purple-700 font-bold underline hover:text-purple-900">
+                                                Escrow Milestone Agreement
+                                            </a>{" "}
+                                            and{" "}
+                                            <a href="/refund-policy" target="_blank" rel="noopener noreferrer" className="text-purple-700 font-bold underline hover:text-purple-900">
+                                                Refund Policy
+                                            </a>. I understand that funds are held securely in escrow and released to the consultant only after I confirm the agreed milestone is fulfilled.
+                                        </span>
+                                    </label>
+                                    {escrowError && (
+                                        <p className="text-xs text-red-600 font-semibold mt-2 pl-6">{escrowError}</p>
+                                    )}
+                                    <p className="text-[11px] text-slate-500 mt-2 pl-6 leading-relaxed">
+                                        AbroadZen / Logiqall Technologies acts only as a technology facilitator. Refund responsibility for unmet milestones lies with the respective service provider as per the mutually agreed milestone terms.
+                                    </p>
+                                </div>
+
                                 <button 
                                     type="submit" 
                                     disabled={isProcessing}
-                                    className="mt-6 w-full bg-slate-900 hover:bg-slate-800 text-white py-4 rounded-2xl font-black text-sm tracking-wide shadow-xl shadow-slate-900/20 transition-all flex items-center justify-center gap-2 active:scale-[0.98] cursor-pointer disabled:opacity-75"
+                                    className="mt-4 w-full bg-slate-900 hover:bg-slate-800 text-white py-4 rounded-2xl font-black text-sm tracking-wide shadow-xl shadow-slate-900/20 transition-all flex items-center justify-center gap-2 active:scale-[0.98] cursor-pointer disabled:opacity-75"
                                 >
                                     {isProcessing ? (
                                         <>

@@ -50,7 +50,7 @@ export function isCountryMatched(expertCountries: any, targetCountry: string): b
     // Aliases
     if ((tLower.includes('uk') || tLower.includes('united kingdom') || tLower.includes('britain')) && (c.includes('uk') || c.includes('united kingdom'))) return true;
     if ((tLower.includes('usa') || tLower.includes('united states') || tLower.includes('america')) && (c.includes('usa') || c.includes('united states'))) return true;
-    if (tLower.includes('uae') && (c.includes('uae') || c.includes('dubai') || c.includes('emirates'))) return true;
+    if ((tLower.includes('uae') || tLower.includes('united arab emirates') || tLower.includes('dubai') || tLower.includes('emirates')) && (c.includes('uae') || c.includes('united arab emirates') || c.includes('dubai') || c.includes('emirates'))) return true;
 
     // Schengen & European matching
     if (isTargetSchengen) {
@@ -140,6 +140,7 @@ export function FindExpertsPortal() {
     const [appliedPurpose, setAppliedPurpose] = useState("");
     const [appliedExpertType, setAppliedExpertType] = useState("");
     const [appliedSituation, setAppliedSituation] = useState("");
+    const [appliedLocation, setAppliedLocation] = useState("");
     const [consultantType, setConsultantType] = useState("All");
     const [consultantMode, setConsultantMode] = useState("All");
     const [sortOpen, setSortOpen] = useState(false);
@@ -293,10 +294,12 @@ export function FindExpertsPortal() {
                 if (relaxed.length > 0) result = relaxed;
             }
             if (cityParam && cityParam !== "All Cities") {
-                const cityLower = cityParam.toLowerCase();
+                const cityLower = cityParam.toLowerCase().trim();
                 result = result.filter(e => {
-                    const cName = String(e.city || e.office_address || '').toLowerCase();
-                    return cName.includes(cityLower);
+                    const locHaystack = [e.city, e.office_address, e.state, e.country].filter(Boolean).join(' ').toLowerCase();
+                    if (locHaystack.includes(cityLower)) return true;
+                    if (cityLower.includes('delhi') && locHaystack.includes('delhi')) return true;
+                    return false;
                 });
             }
             return result;
@@ -525,10 +528,12 @@ export function FindExpertsPortal() {
             }
 
             if (cityParam && cityParam !== "All Cities") {
-                const cityLower = cityParam.toLowerCase();
+                const cityLower = cityParam.toLowerCase().trim();
                 filtered = filtered.filter(e => {
-                    const cName = String(e.city || e.office_address || '').toLowerCase();
-                    return cName.includes(cityLower);
+                    const locHaystack = [e.city, e.office_address, e.state, e.country].filter(Boolean).join(' ').toLowerCase();
+                    if (locHaystack.includes(cityLower)) return true;
+                    if (cityLower.includes('delhi') && locHaystack.includes('delhi')) return true;
+                    return false;
                 });
             }
 
@@ -576,6 +581,7 @@ export function FindExpertsPortal() {
                         (cLower.includes("united states") && cfLower === "usa") ||
                         (cLower.includes("usa") && cfLower === "usa") ||
                         (cLower.includes("uae") && cfLower === "uae") ||
+                        ((cLower.includes("united arab emirates") || cLower.includes("dubai") || cLower.includes("emirates")) && cfLower === "uae") ||
                         (cLower.includes("australia") && cfLower === "australia") ||
                         (cLower.includes("canada") && cfLower === "canada") ||
                         (cLower.includes("germany") && cfLower === "germany") ||
@@ -600,8 +606,8 @@ export function FindExpertsPortal() {
                     setCity(matchCity);
                     initCity = matchCity;
                 } else {
-                    setSearchText(cityQuery);
-                    if (!initQ) initQ = cityQuery;
+                    setAppliedLocation(cityQuery);
+                    initCity = cityQuery;
                 }
             }
 
@@ -746,7 +752,7 @@ export function FindExpertsPortal() {
                     bio.toLowerCase().includes("visitor") ||
                     tags.some((t: string) => {
                         const tl = String(t).toLowerCase();
-                        return tl.includes("visit") || tl.includes("tourist") || tl.includes("travel") || tl.includes("super visa");
+                        return tl.includes("visit") || tl.includes("tourist") || tl.includes("travel") || tl.includes("super visa") || tl.includes("business") || tl.includes("investor") || tl.includes("sports");
                     });
                 if (!matchesVisit) return false;
             } else if (category === "PR") {
@@ -755,7 +761,7 @@ export function FindExpertsPortal() {
                     bio.toLowerCase().includes("permanent residen") ||
                     tags.some((t: string) => {
                         const tl = String(t).toLowerCase();
-                        return tl.includes("pr") || tl.includes("express") || tl.includes("permanent") || tl.includes("migrat") || tl.includes("blue card") || tl.includes("skilled");
+                        return tl.includes("pr") || tl.includes("residen") || tl.includes("settle") || tl.includes("citizenship") || tl.includes("express") || tl.includes("permanent") || tl.includes("migrat") || tl.includes("blue card") || tl.includes("skilled");
                     });
                 if (!matchesPR) return false;
             } else if (category === "Visa Appeals") {
@@ -788,8 +794,19 @@ export function FindExpertsPortal() {
         }
 
         if (city !== "All Cities") {
-            if (city === "Remote" && !expert.isRemote) return false;
-            if (city !== "Remote" && !cityStr.toLowerCase().includes(city.toLowerCase())) return false;
+            if (city === "Remote" && !expert.isRemote && !cityStr.toLowerCase().includes("remote")) return false;
+            if (city !== "Remote") {
+                const cLow = city.toLowerCase();
+                const locHaystack = [cityStr, expert.state || '', expert.country || ''].join(' ').toLowerCase();
+                if (!locHaystack.includes(cLow)) return false;
+            }
+        }
+
+        if (appliedLocation.trim() !== "") {
+            const locLow = appliedLocation.toLowerCase().trim();
+            const locHaystack = [cityStr, expert.state || '', expert.country || ''].join(' ').toLowerCase();
+            const matchesLoc = locHaystack.includes(locLow) || (locLow.includes('delhi') && locHaystack.includes('delhi'));
+            if (!matchesLoc) return false;
         }
 
         if (rating !== "Any") {
@@ -810,7 +827,7 @@ export function FindExpertsPortal() {
         }
 
         if (searchText && searchText.trim() !== "") {
-            const fullText = [name, role, cityStr, bio, expert.email || '', expert.phone || expert.contact_number || '', ...tags, ...countries].join(' ');
+            const fullText = [name, fullName, role, cityStr, expert.state || '', expert.country || '', bio, expert.email || '', expert.phone || expert.contact_number || '', ...tags, ...countries].join(' ');
             if (!isTextMatchingQuery(fullText, searchText)) return false;
         }
 
@@ -857,13 +874,23 @@ export function FindExpertsPortal() {
         if (isDbB !== isDbA) return isDbB - isDbA;
 
         if (sortBy === "relevance") {
-            const expertParts = appliedExpertType
-                ? appliedExpertType.split(',').map(s => s.trim()).filter(Boolean)
-                : [];
+            const extraTokens = [appliedPurpose, appliedSituation, appliedExpertType]
+                .filter(Boolean)
+                .join(' ')
+                .toLowerCase()
+                .replace(/[/()&,-]/g, ' ')
+                .split(/\s+/)
+                .filter(w => w.length > 2 && !['and', 'the', 'for', 'with', 'visa', 'expert'].includes(w));
             const scoreFor = (item: any) => {
-                let s = getRelevanceScore(item, [searchText, appliedPurpose, appliedSituation].filter(Boolean).join(' '));
-                for (const ep of expertParts) {
-                    s += getRelevanceScore(item, ep);
+                let s = getRelevanceScore(item, searchText);
+                const haystack = [
+                    item.name || item.business_name || '',
+                    item.role || item.advisor_type || '',
+                    item.bio || item.about_me || '',
+                    ...(Array.isArray(item.tags) ? item.tags : [item.tags || ''])
+                ].join(' ').toLowerCase();
+                for (const tok of extraTokens) {
+                    if (haystack.includes(tok)) s += 18;
                 }
                 return s;
             };
@@ -1024,6 +1051,7 @@ export function FindExpertsPortal() {
                     setAppliedPurpose("");
                     setAppliedExpertType("");
                     setAppliedSituation("");
+                    setAppliedLocation("");
                     setConsultantType("All"); 
                     setConsultantMode("All"); 
                     setCity("All Cities"); 
@@ -1343,18 +1371,25 @@ export function FindExpertsPortal() {
                                     <button onClick={() => setCity("All Cities")} className="hover:text-red-300 font-extrabold text-[13px] ml-1 cursor-pointer">×</button>
                                 </span>
                             )}
+                            {appliedLocation && (
+                                <span className="text-[11px] bg-[#430f7a] text-white px-3 py-1 rounded-full font-bold flex items-center gap-1.5 shadow-xs font-sans">
+                                    📍 Location: {appliedLocation}
+                                    <button onClick={() => { setAppliedLocation(""); fetchExperts(searchText, selectedCountry, "", "All Cities"); }} className="hover:text-red-300 font-extrabold text-[13px] ml-1 cursor-pointer">×</button>
+                                </span>
+                            )}
                             {searchText.trim() !== "" && (
                                 <span className="text-[11px] bg-[#430f7a] text-white px-3 py-1 rounded-full font-bold flex items-center gap-1.5 shadow-xs font-sans">
                                     🔍 "{searchText}"
                                     <button onClick={() => { setSearchText(""); fetchExperts("", selectedCountry); }} className="hover:text-red-300 font-extrabold text-[13px] ml-1 cursor-pointer">×</button>
                                 </span>
                             )}
-                            {(category !== "All" || city !== "All Cities" || selectedCountry !== "All" || appliedFrom !== "" || appliedPurpose !== "" || appliedExpertType !== "" || appliedSituation !== "" || searchText.trim() !== "" || rating !== "Any" || avail !== "Anytime") && (
+                            {(category !== "All" || city !== "All Cities" || appliedLocation !== "" || selectedCountry !== "All" || appliedFrom !== "" || appliedPurpose !== "" || appliedExpertType !== "" || appliedSituation !== "" || searchText.trim() !== "" || rating !== "Any" || avail !== "Anytime") && (
                                 <button
                                     onClick={() => {
                                         setSearchText("");
                                         setCategory("All");
                                         setCity("All Cities");
+                                        setAppliedLocation("");
                                         setRating("Any");
                                         setAvail("Anytime");
                                         setSelectedCountry("All");

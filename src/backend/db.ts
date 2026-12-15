@@ -286,6 +286,9 @@ export async function runMigrations() {
   await p.query(`ALTER TABLE experts ADD COLUMN IF NOT EXISTS escrow_protected BOOLEAN DEFAULT TRUE;`);
   await p.query(`ALTER TABLE experts ADD COLUMN IF NOT EXISTS escrow_accepted BOOLEAN DEFAULT TRUE;`);
   await p.query(`ALTER TABLE experts ADD COLUMN IF NOT EXISTS milestone_payment BOOLEAN DEFAULT TRUE;`);
+  await p.query(`ALTER TABLE experts ADD COLUMN IF NOT EXISTS terms_accepted BOOLEAN DEFAULT FALSE;`);
+  await p.query(`ALTER TABLE experts ADD COLUMN IF NOT EXISTS terms_accepted_at TIMESTAMP;`);
+  await p.query(`ALTER TABLE experts ADD COLUMN IF NOT EXISTS commission_rate NUMERIC(5,2) DEFAULT 15.00;`);
   await p.query(`ALTER TABLE experts ADD COLUMN IF NOT EXISTS rating DECIMAL(2,1) DEFAULT 4.8;`);
   await p.query(`ALTER TABLE experts ADD COLUMN IF NOT EXISTS review_count INTEGER DEFAULT 12;`);
   await p.query(`ALTER TABLE experts ADD COLUMN IF NOT EXISTS referral_code VARCHAR(50);`);
@@ -367,6 +370,9 @@ export async function runMigrations() {
   await p.query(`ALTER TABLE bookings ADD COLUMN IF NOT EXISTS expert_name VARCHAR(100);`);
   await p.query(`ALTER TABLE bookings ADD COLUMN IF NOT EXISTS expert_email VARCHAR(255);`);
   await p.query(`ALTER TABLE bookings ADD COLUMN IF NOT EXISTS visa_category VARCHAR(100);`);
+  await p.query(`ALTER TABLE bookings ADD COLUMN IF NOT EXISTS terms_accepted BOOLEAN DEFAULT FALSE;`);
+  await p.query(`ALTER TABLE bookings ADD COLUMN IF NOT EXISTS terms_accepted_at TIMESTAMP;`);
+  await p.query(`ALTER TABLE bookings ADD COLUMN IF NOT EXISTS commission_rate NUMERIC(5,2) DEFAULT 15.00;`);
   await p.query(`ALTER TABLE bookings ALTER COLUMN seeker_id DROP NOT NULL;`);
   await p.query(`ALTER TABLE bookings ALTER COLUMN expert_id DROP NOT NULL;`);
   await p.query(`ALTER TABLE bookings ALTER COLUMN seeker_id SET DEFAULT 0;`);
@@ -474,6 +480,9 @@ export async function runMigrations() {
   await p.query(`ALTER TABLE ads ADD COLUMN IF NOT EXISTS contact_phone VARCHAR(100);`);
   await p.query(`ALTER TABLE ads ADD COLUMN IF NOT EXISTS hashtags JSONB;`);
   await p.query(`ALTER TABLE ads ADD COLUMN IF NOT EXISTS images TEXT;`);
+  await p.query(`ALTER TABLE ads ADD COLUMN IF NOT EXISTS terms_accepted BOOLEAN DEFAULT FALSE;`);
+  await p.query(`ALTER TABLE ads ADD COLUMN IF NOT EXISTS terms_accepted_at TIMESTAMP;`);
+  await p.query(`ALTER TABLE ads ADD COLUMN IF NOT EXISTS commission_rate NUMERIC(5,2) DEFAULT 15.00;`);
   await p.query(`CREATE INDEX IF NOT EXISTS idx_ads_category ON ads (category);`);
   await p.query(`CREATE INDEX IF NOT EXISTS idx_ads_expert_email ON ads (expert_email);`);
   await p.query(`DELETE FROM ads WHERE title = '7-Day Spanish Fiesta Tour: Madrid & Barcelona (Schengen Visa Included)' AND LOWER(expert_email) = 'contact.accelerate10x@gmail.com';`);
@@ -654,6 +663,9 @@ export async function runMigrations() {
   `);
   await p.query(`CREATE INDEX IF NOT EXISTS idx_payment_orders_booking ON payment_orders (booking_id);`);
   await p.query(`CREATE INDEX IF NOT EXISTS idx_payment_orders_order_id ON payment_orders (order_id);`);
+  await p.query(`ALTER TABLE payment_orders ADD COLUMN IF NOT EXISTS terms_accepted BOOLEAN DEFAULT FALSE;`);
+  await p.query(`ALTER TABLE payment_orders ADD COLUMN IF NOT EXISTS terms_accepted_at TIMESTAMP;`);
+  await p.query(`ALTER TABLE payment_orders ADD COLUMN IF NOT EXISTS commission_rate NUMERIC(5,2);`);
 
   // 18. User Journey Checklists Table (Flow 1 Parental Security Engine)
   await p.query(`

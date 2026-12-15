@@ -1,7 +1,7 @@
 // src/pages/api/payment/create-order.ts
 // Creates real Razorpay order for $5 AI Visa Plan (3 queries)
 import type { APIRoute } from 'astro';
-import { getPool } from '../../../backend/db';
+import { getPool, runMigrations } from '../../../backend/db';
 import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
@@ -39,8 +39,24 @@ export const POST: APIRoute = async ({ request }) => {
       selectedPurpose = 'Student',
       userEmail = '',
       userName = '',
-      userPhone = ''
+      userPhone = '',
+      terms_accepted,
+      terms_accepted_at,
+      commission_rate
     } = body;
+
+    if (terms_accepted === false) {
+      return new Response(
+        JSON.stringify({ success: false, error: 'Please accept the Escrow Milestone Agreement and Refund Policy to proceed.' }),
+        { status: 400, headers: { 'Content-Type': 'application/json' } }
+      );
+    }
+
+    const isTermsAccepted = Boolean(terms_accepted);
+    const parsedAcceptedAt = isTermsAccepted
+      ? (terms_accepted_at && !isNaN(Date.parse(terms_accepted_at)) ? new Date(terms_accepted_at) : new Date())
+      : null;
+    const resolvedCommissionRate = Number.isFinite(Number(commission_rate)) ? Number(commission_rate) : null;
 
     const keyId =
       getEnvVar('RAZORPAY_KEY_ID') ||
@@ -59,6 +75,19 @@ export const POST: APIRoute = async ({ request }) => {
 
     if (!keyId || !keySecret) {
       const fallbackOrderId = `order_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
+      try {
+        await runMigrations();
+        const pool = getPool();
+        await pool.query(
+          `INSERT INTO payment_orders (
+            order_id, booking_id, amount, currency, provider, status,
+            terms_accepted, terms_accepted_at, commission_rate
+          ) VALUES ($1, $2, $3, $4, 'razorpay', 'created', $5, $6, $7)`,
+          [fallbackOrderId, 0, amountVal, currency, isTermsAccepted, parsedAcceptedAt, resolvedCommissionRate]
+        );
+      } catch (dbErr) {
+        console.warn('[payment/create-order] DB fallback order warning:', dbErr);
+      }
       return new Response(
         JSON.stringify({
           success: true,
@@ -118,6 +147,7 @@ export const POST: APIRoute = async ({ request }) => {
 
     // Record order in database
     try {
+      await runMigrations();
       const pool = getPool();
       await pool.query(
         `INSERT INTO payment_orders (
@@ -126,9 +156,12 @@ export const POST: APIRoute = async ({ request }) => {
           amount,
           currency,
           provider,
-          status
-        ) VALUES ($1, $2, $3, $4, 'razorpay', 'created')`,
-        [rzpData.id, 0, amountInDollars, currency]
+          status,
+          terms_accepted,
+          terms_accepted_at,
+          commission_rate
+        ) VALUES ($1, $2, $3, $4, 'razorpay', 'created', $5, $6, $7)`,
+        [rzpData.id, 0, amountInDollars, currency, isTermsAccepted, parsedAcceptedAt, resolvedCommissionRate]
       );
     } catch (dbErr) {
       console.warn('[payment/create-order] DB order record warning:', dbErr);

@@ -23,8 +23,24 @@ export const POST: APIRoute = async ({ request }) => {
       amount = 49.00,
       currency = 'INR',
       visaCategory = 'General Consultation',
-      bookingDate = new Date().toISOString()
+      bookingDate = new Date().toISOString(),
+      terms_accepted,
+      terms_accepted_at,
+      commission_rate = 15.0
     } = body;
+
+    if (terms_accepted === false) {
+      return new Response(
+        JSON.stringify({ success: false, error: 'Please accept the Escrow Milestone Agreement and Refund Policy to proceed.' }),
+        { status: 400, headers: { 'Content-Type': 'application/json' } }
+      );
+    }
+
+    const isTermsAccepted = Boolean(terms_accepted);
+    const parsedAcceptedAt = isTermsAccepted
+      ? (terms_accepted_at && !isNaN(Date.parse(terms_accepted_at)) ? new Date(terms_accepted_at) : new Date())
+      : null;
+    const resolvedCommissionRate = Number.isFinite(Number(commission_rate)) ? Number(commission_rate) : 15.0;
 
     if (!seekerEmail || !expertId) {
       return new Response(
@@ -48,8 +64,11 @@ export const POST: APIRoute = async ({ request }) => {
           visa_category,
           booking_date,
           status,
-          details
-        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'pending', $9)
+          details,
+          terms_accepted,
+          terms_accepted_at,
+          commission_rate
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'pending', $9, $10, $11, $12)
         RETURNING id`,
         [
           seekerName || 'Consultation Client',
@@ -60,7 +79,10 @@ export const POST: APIRoute = async ({ request }) => {
           expertEmail || '',
           visaCategory,
           bookingDate,
-          `Consultation fee: ${amount} ${currency}`
+          `Consultation fee: ${amount} ${currency}`,
+          isTermsAccepted,
+          parsedAcceptedAt,
+          resolvedCommissionRate
         ]
       );
       actualBookingId = bookRes.rows[0].id;
@@ -78,9 +100,12 @@ export const POST: APIRoute = async ({ request }) => {
         amount,
         currency,
         provider,
-        status
-      ) VALUES ($1, $2, $3, $4, 'razorpay', 'created')`,
-      [orderId, actualBookingId, numAmount, currency]
+        status,
+        terms_accepted,
+        terms_accepted_at,
+        commission_rate
+      ) VALUES ($1, $2, $3, $4, 'razorpay', 'created', $5, $6, $7)`,
+      [orderId, actualBookingId, numAmount, currency, isTermsAccepted, parsedAcceptedAt, resolvedCommissionRate]
     );
 
     const razorpayKeyId = import.meta?.env?.RAZORPAY_KEY_ID || process.env.RAZORPAY_KEY_ID || 'rzp_test_travltik_live';

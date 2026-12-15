@@ -3578,6 +3578,10 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
           <input type="hidden" id="specialist-val" value="" />
           <div class="pill-drop-menu" id="pill-specialist-menu">
             <div class="pill-menu-eyebrow">Choose specialist type</div>
+            <div class="c-drop-opt" data-v="">
+              <div class="pill-text-block"><div class="pill-item-title">All Specialists</div></div>
+              <svg class="i chk"><use href="#check"/></svg>
+            </div>
             {[
               'Education Consultant / Agency',
               'Licensed Immigration Consultant (RCIC / MARA / OISC)',
@@ -3609,6 +3613,13 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
             <div class="c-drop-search-wrap">
               <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
             </div>
+            <div class="c-drop-opt" data-v="">
+              <div class="pill-icon-tile" style="background:#f7f2fe;color:#6b34b3;border:1px solid #eee3fc;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/></svg>
+              </div>
+              <div class="pill-text-block"><div class="pill-item-title">All Countries</div></div>
+              <svg class="i chk"><use href="#check"/></svg>
+            </div>
             {DEST_COUNTRIES_LIST.map((c) => (
               <div class="c-drop-opt" data-v={c.name} data-f={c.code}>
                 <div class="pill-icon-tile">
@@ -3639,6 +3650,10 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
           <input type="hidden" id="req-val" name="purpose" value="" />
           <div class="pill-drop-menu" id="pill-req-menu" style="left:auto;right:0;">
             <div class="pill-menu-eyebrow">What service do you need?</div>
+            <div class="c-drop-opt" data-v="">
+              <div class="pill-text-block"><div class="pill-item-title">All Requirements</div></div>
+              <svg class="i chk"><use href="#check"/></svg>
+            </div>
             {[
               'Complete Visa Application & Filing',
               'Eligibility & Points Assessment',
@@ -4733,6 +4748,13 @@ function initCustomDropdown(dropId, valInputId, textSpanId) {
         }
       });
     });
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const firstVis = Array.from(drop.querySelectorAll('.c-drop-opt')).find(opt => opt.style.display !== 'none');
+        if (firstVis) firstVis.click();
+      }
+    });
   }
 
   // Click on segment or trigger toggles dropdown
@@ -4779,7 +4801,11 @@ function initCustomDropdown(dropId, valInputId, textSpanId) {
           if (dropId === '#pill-service-drop') {
             textSpan.innerHTML = `<span class="flag-icon" style="font-size:16px">🌐</span> <span>All Services</span>`;
           } else if (dropId === '#pill-dest-drop') {
-            textSpan.innerHTML = `<span class="pill-placeholder">Select Country</span>`;
+            textSpan.innerHTML = `<span class="pill-placeholder">Select country</span>`;
+          } else if (dropId === '#pill-specialist-drop') {
+            textSpan.innerHTML = `<span class="pill-placeholder">Select specialist</span>`;
+          } else if (dropId === '#pill-req-drop') {
+            textSpan.innerHTML = `<span class="pill-placeholder">Select requirement</span>`;
           } else {
             textSpan.innerHTML = `<span class="pill-placeholder">All</span>`;
           }
@@ -6318,6 +6344,7 @@ if (mobSheetSearchBtn) {
 
 // Directory Hero 7-Pill Category Switching & Helpers
 let activeDirCategory = 'Student Visa';
+let userPickedDirCat = false;
 
 function hideHeroValidation() {
   const valBox = document.getElementById('az-hero-validation');
@@ -6338,6 +6365,7 @@ function showHeroValidation(msg) {
 $$('.az-dir-pill').forEach(pill => {
   pill.addEventListener('click', () => {
     hideHeroValidation();
+    userPickedDirCat = true;
     activeDirCategory = pill.dataset.dirCat || 'Student Visa';
     const wrapEl = document.getElementById('az-hero-search-wrap');
     if (wrapEl) wrapEl.setAttribute('data-active-cat', activeDirCategory);
@@ -6436,13 +6464,14 @@ if (goBtn) {
     hideHeroValidation();
 
     const params = new URLSearchParams();
-    let resolvedCategory = activeDirCategory || 'Student Visa';
+    let resolvedCategory = '';
     const rLow = reqVal.toLowerCase();
     const sLow = specialistVal.toLowerCase();
     if (rLow.includes('refusal') || rLow.includes('appeal') || sLow.includes('appeal')) resolvedCategory = 'Visa Appeals';
     else if (rLow.includes('pr') || rLow.includes('express entry')) resolvedCategory = 'PR';
     else if (rLow.includes('work') || rLow.includes('lmia') || sLow.includes('work permit')) resolvedCategory = 'Work Permit';
-    else if (rLow.includes('study') || rLow.includes('university')) resolvedCategory = 'Student Visa';
+    else if (rLow.includes('study') || rLow.includes('university') || sLow.includes('education') || sLow.includes('university')) resolvedCategory = 'Student Visa';
+    else if (userPickedDirCat && activeDirCategory) resolvedCategory = activeDirCategory;
 
     if (resolvedCategory) params.set('category', resolvedCategory);
     if (specialistVal) params.set('expertType', specialistVal);

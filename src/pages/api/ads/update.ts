@@ -22,8 +22,24 @@ export const POST: APIRoute = async ({ request }) => {
       price,
       ad_type,
       contact_phone,
-      hashtags
+      hashtags,
+      terms_accepted,
+      terms_accepted_at,
+      commission_rate
     } = body;
+
+    if (terms_accepted === false) {
+      return new Response(JSON.stringify({ status: 'error', message: 'You must agree to the Commission Structure and Escrow Settlement Policy to continue.' }), {
+        status: 400,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
+
+    const isTermsAccepted = Boolean(terms_accepted);
+    const parsedAcceptedAt = isTermsAccepted
+      ? (terms_accepted_at && !isNaN(Date.parse(terms_accepted_at)) ? new Date(terms_accepted_at) : new Date())
+      : null;
+    const resolvedCommissionRate = Number.isFinite(Number(commission_rate)) ? Number(commission_rate) : 15.0;
 
     if (!rawId || Number.isNaN(numericId)) {
       return new Response(JSON.stringify({ status: 'error', message: 'Valid ad ID required.' }), {
@@ -71,6 +87,9 @@ export const POST: APIRoute = async ({ request }) => {
       ad_type || 'free',
       contact_phone || '',
       JSON.stringify(Array.isArray(hashtags) ? hashtags : []),
+      isTermsAccepted,
+      parsedAcceptedAt,
+      resolvedCommissionRate,
       numericId
     ];
 
@@ -78,16 +97,18 @@ export const POST: APIRoute = async ({ request }) => {
       ? await pool.query(
           `UPDATE ads
            SET title = $1, company = $2, category = $3, cover_photo = $4, images = $5, description = $6,
-               country = $7, price = $8, ad_type = $9, contact_phone = $10, hashtags = $11
-           WHERE id = $12 AND (LOWER(expert_email) = LOWER($13) OR expert_email IS NULL OR expert_email = '')
+               country = $7, price = $8, ad_type = $9, contact_phone = $10, hashtags = $11,
+               terms_accepted = COALESCE($12, terms_accepted), terms_accepted_at = COALESCE($13, terms_accepted_at), commission_rate = COALESCE($14, commission_rate)
+           WHERE id = $15 AND (LOWER(expert_email) = LOWER($16) OR expert_email IS NULL OR expert_email = '')
            RETURNING *;`,
           [...params, resolvedEmail]
         )
       : await pool.query(
           `UPDATE ads
            SET title = $1, company = $2, category = $3, cover_photo = $4, images = $5, description = $6,
-               country = $7, price = $8, ad_type = $9, contact_phone = $10, hashtags = $11
-           WHERE id = $12
+               country = $7, price = $8, ad_type = $9, contact_phone = $10, hashtags = $11,
+               terms_accepted = COALESCE($12, terms_accepted), terms_accepted_at = COALESCE($13, terms_accepted_at), commission_rate = COALESCE($14, commission_rate)
+           WHERE id = $15
            RETURNING *;`,
           params
         );

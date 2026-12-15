@@ -19,8 +19,24 @@ export const POST: APIRoute = async ({ request }) => {
       price,
       ad_type,
       contact_phone,
-      hashtags
+      hashtags,
+      terms_accepted,
+      terms_accepted_at,
+      commission_rate
     } = body;
+
+    if (terms_accepted === false) {
+      return new Response(JSON.stringify({ status: 'error', message: 'You must agree to the Commission Structure and Escrow Settlement Policy to continue.' }), {
+        status: 400,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
+
+    const isTermsAccepted = Boolean(terms_accepted);
+    const parsedAcceptedAt = isTermsAccepted
+      ? (terms_accepted_at && !isNaN(Date.parse(terms_accepted_at)) ? new Date(terms_accepted_at) : new Date())
+      : null;
+    const resolvedCommissionRate = Number.isFinite(Number(commission_rate)) ? Number(commission_rate) : 15.0;
 
     if (!title || !company || !category || !description) {
       return new Response(JSON.stringify({ status: 'error', message: 'Missing required advertisement details.' }), {
@@ -52,8 +68,8 @@ export const POST: APIRoute = async ({ request }) => {
     const primaryCover = (cover_photo && String(cover_photo).trim()) || normalizedImages[0] || '';
 
     const result = await pool.query(
-      `INSERT INTO ads (title, company, category, cover_photo, images, description, expert_email, country, price, ad_type, contact_phone, hashtags, status)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, 'active')
+      `INSERT INTO ads (title, company, category, cover_photo, images, description, expert_email, country, price, ad_type, contact_phone, hashtags, terms_accepted, terms_accepted_at, commission_rate, status)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, 'active')
        RETURNING *;`,
       [
         title,
@@ -67,7 +83,10 @@ export const POST: APIRoute = async ({ request }) => {
         price || 'FREE',
         ad_type || 'free',
         contact_phone || '',
-        JSON.stringify(Array.isArray(hashtags) ? hashtags : [])
+        JSON.stringify(Array.isArray(hashtags) ? hashtags : []),
+        isTermsAccepted,
+        parsedAcceptedAt,
+        resolvedCommissionRate
       ]
     );
 

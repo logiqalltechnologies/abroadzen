@@ -240,6 +240,9 @@ function ExpertSignupPortalContent() {
 
   // ─── General Wizard State ──────────────────────────────────────────────────
   const [errorMsg, setErrorMsg] = useState("");
+  const [providerAgreed, setProviderAgreed] = useState(false);
+  const [providerError, setProviderError] = useState("");
+  const [providerShake, setProviderShake] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isCheckingEmail, setIsCheckingEmail] = useState(false);
   const [showAlreadyRegisteredModal, setShowAlreadyRegisteredModal] = useState(false);
@@ -463,6 +466,14 @@ function ExpertSignupPortalContent() {
   const handleInitiateEmailVerification = async () => {
     setErrorMsg("");
     setOtpError("");
+    setProviderError("");
+    if (!providerAgreed) {
+      setProviderError("You must agree to the Commission Structure and Escrow Settlement Policy to continue.");
+      setProviderShake(false);
+      requestAnimationFrame(() => setProviderShake(true));
+      setTimeout(() => setProviderShake(false), 500);
+      return;
+    }
     const targetEmail = (businessEmail || email).toLowerCase().trim();
     if (!targetEmail) {
       setErrorMsg("Please provide a valid email address.");
@@ -631,6 +642,9 @@ function ExpertSignupPortalContent() {
         languages_spoken: JSON.stringify(selectedLanguages),
         escrow_accepted: escrowAccepted,
         milestone_payment: milestonePayment,
+        terms_accepted: true,
+        terms_accepted_at: new Date().toISOString(),
+        commission_rate: 15.0,
         service_category: selectedServices.includes("work_permit") ? "work_permit" : (selectedServices[0] || "work_permit"),
         serviceCategory: selectedServices.includes("work_permit") ? "work_permit" : (selectedServices[0] || "work_permit"),
         referral_code: referralCode.trim() || undefined,
@@ -1882,15 +1896,35 @@ function ExpertSignupPortalContent() {
                   )}
                 </div>
 
-                {/* Confirmation Box */}
-                <div className="flex items-start gap-2.5 p-3.5 rounded-2xl bg-purple-50/50 border border-purple-200/80 text-[11px] sm:text-xs text-slate-700">
-                  <CheckCircle2 className="w-4 h-4 text-[#481268] shrink-0 mt-0.5" />
-                  <span className="leading-relaxed">
-                    By submitting, you confirm that all the information provided is accurate and you agree to our{" "}
-                    <a href="/terms" target="_blank" className="font-bold text-[#481268] hover:underline">
-                      Terms & Conditions
-                    </a>.
-                  </span>
+                {/* Mandatory Service Provider Commission & Escrow Agreement */}
+                <div className={`p-4 rounded-2xl bg-purple-50/50 border transition-colors ${providerShake ? "input-error" : providerError ? "border-red-400" : "border-purple-200/80"}`}>
+                  <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      checked={providerAgreed}
+                      onChange={(e) => {
+                        setProviderAgreed(e.target.checked);
+                        if (e.target.checked) {
+                          setProviderError("");
+                          setProviderShake(false);
+                        }
+                      }}
+                      className="mt-0.5 w-4 h-4 rounded accent-purple-600 cursor-pointer shrink-0"
+                    />
+                    <span className="text-sm text-slate-600 leading-relaxed font-medium">
+                      I agree to the{" "}
+                      <a href="/terms" target="_blank" rel="noopener noreferrer" className="font-bold text-[#481268] underline hover:text-purple-900">
+                        Service Provider Terms
+                      </a>
+                      , Platform Commission Structure, and{" "}
+                      <a href="/escrow" target="_blank" rel="noopener noreferrer" className="font-bold text-[#481268] underline hover:text-purple-900">
+                        Escrow Settlement Policy
+                      </a>. I authorize AbroadZen / Logiqall Technologies to deduct the agreed platform commission/service fee from each released milestone.
+                    </span>
+                  </label>
+                  {providerError && (
+                    <p className="text-xs text-red-600 font-semibold mt-2 pl-6">{providerError}</p>
+                  )}
                 </div>
 
                 {/* Step 4 Error Banner */}
