@@ -73,175 +73,188 @@ export function CookieConsent() {
   if (!visible) return null;
 
   return (
-    <aside
-      aria-label="Cookie & Privacy Consent"
-      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 left-4 sm:left-auto z-[999999] max-w-[430px] w-auto bg-white text-slate-900 p-5 rounded-2xl border border-slate-200/90 shadow-[0_24px_55px_-12px_rgba(27,18,51,0.22),0_0_1px_1px_rgba(27,18,51,0.06)] transition-all animate-in fade-in slide-in-from-bottom-5 duration-300 font-sans"
-    >
-      {/* Top Row: Icon + Title + DPDP/GDPR Badge + Close Button */}
-      <div className="flex items-start gap-3.5">
-        <div className="relative w-10 h-10 rounded-xl bg-gradient-to-br from-[#370c63]/10 via-[#370c63]/5 to-[#00b070]/10 border border-[#370c63]/15 flex items-center justify-center shrink-0 shadow-xs">
-          <svg className="w-5 h-5 text-[#370c63]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-          </svg>
-          {/* Active status ping */}
-          <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+    <>
+      <style>{`
+        .az-cc-aside{position:fixed;bottom:24px;right:24px;z-index:999999;max-width:430px;width:calc(100vw - 32px);background:#ffffff;color:#0f172a;padding:20px;border-radius:16px;border:1px solid rgba(226,232,240,0.92);box-shadow:0 24px 55px -12px rgba(27,18,51,0.22),0 0 1px 1px rgba(27,18,51,0.06);font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;box-sizing:border-box;animation:azCcFadeIn .28s ease-out both}
+        @keyframes azCcFadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+        @media(max-width:640px){.az-cc-aside{left:16px;right:16px;bottom:76px;width:auto;padding:16px}}
+        .az-cc-top{display:flex;align-items:flex-start;gap:14px}
+        .az-cc-shield-box{position:relative;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,rgba(55,12,99,0.10),rgba(55,12,99,0.05) 55%,rgba(0,176,112,0.10));border:1px solid rgba(55,12,99,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+        .az-cc-shield-box svg{width:20px;height:20px;color:#370c63}
+        .az-cc-ping-wrap{position:absolute;top:-4px;right:-4px;width:10px;height:10px;display:flex}
+        .az-cc-ping{position:absolute;inset:0;border-radius:9999px;background:#34d399;opacity:0.75;animation:azCcPing 1.4s cubic-bezier(0,0,0.2,1) infinite}
+        .az-cc-ping-dot{position:relative;width:10px;height:10px;border-radius:9999px;background:#10b981}
+        @keyframes azCcPing{75%,100%{transform:scale(2);opacity:0}}
+        .az-cc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+        .az-cc-title{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:#0f172a;margin:0}
+        .az-cc-badge{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:9999px;font-size:10px;font-weight:700;background:#ecfdf5;color:#047857;border:1px solid rgba(167,243,208,0.8)}
+        .az-cc-badge-dot{width:6px;height:6px;border-radius:9999px;background:#10b981}
+        .az-cc-desc{font-size:12px;color:#475569;margin-top:6px;line-height:1.55}
+        .az-cc-close{color:#94a3b8;padding:4px;border-radius:8px;cursor:pointer;background:transparent;border:none;flex-shrink:0;margin:-4px -4px 0 0;transition:background-color .15s,color .15s}
+        .az-cc-close:hover{color:#334155;background:#f1f5f9}
+        .az-cc-close svg{width:16px;height:16px;display:block}
+        .az-cc-prefs{margin-top:14px;padding:12px;border-radius:12px;background:rgba(248,250,252,0.9);border:1px solid #e2e8f0;display:flex;flex-direction:column;gap:10px}
+        .az-cc-pref-row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px}
+        .az-cc-pref-row + .az-cc-pref-row{padding-top:8px;border-top:1px solid rgba(226,232,240,0.7)}
+        .az-cc-pref-title{font-weight:700;color:#1e293b;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+        .az-cc-always{font-size:9px;text-transform:uppercase;padding:1px 6px;border-radius:4px;font-weight:800;background:#e2e8f0;color:#334155}
+        .az-cc-pref-sub{font-size:11px;color:#64748b;margin-top:2px;line-height:1.4}
+        .az-cc-toggle{width:36px;height:20px;border-radius:9999px;display:flex;align-items:center;padding:0 3px;border:none;cursor:pointer;flex-shrink:0;transition:background-color .15s}
+        .az-cc-knob{width:14px;height:14px;border-radius:9999px;background:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,0.18)}
+        .az-cc-links-row{margin-top:10px;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#64748b}
+        .az-cc-manage-btn{color:#475569;font-weight:600;text-decoration:underline;text-underline-offset:2px;display:inline-flex;align-items:center;gap:4px;cursor:pointer;background:transparent;border:none;padding:0}
+        .az-cc-manage-btn:hover{color:#370c63}
+        .az-cc-actions{margin-top:14px;padding-top:12px;border-top:1px solid #f1f5f9;display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+        .az-cc-btn-sec{padding:8px 14px;font-size:12px;font-weight:700;color:#475569;background:#f1f5f9;border:1px solid rgba(226,232,240,0.9);border-radius:12px;cursor:pointer;transition:background-color .15s,color .15s}
+        .az-cc-btn-sec:hover{background:#e2e8f0;color:#0f172a}
+        .az-cc-btn-pri{padding:8px 16px;font-size:12px;font-weight:700;color:#ffffff;background:linear-gradient(90deg,#370c63 0%,#2d0950 50%,#130c3a 100%);border:none;border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 6px 16px -4px rgba(55,12,99,0.28);transition:opacity .15s}
+        .az-cc-btn-pri:hover{opacity:0.94}
+        .az-cc-foot{margin-top:10px;padding-top:8px;border-top:1px solid rgba(241,245,249,0.9);display:flex;align-items:center;justify-content:space-between;font-size:10px;color:#475569;font-weight:500}
+      `}</style>
+      <aside aria-label="Cookie & Privacy Consent" className="az-cc-aside">
+        <div className="az-cc-top">
+          <div className="az-cc-shield-box">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+            <span className="az-cc-ping-wrap">
+              <span className="az-cc-ping"></span>
+              <span className="az-cc-ping-dot"></span>
+            </span>
+          </div>
+
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div className="az-cc-head">
+              <h3 className="az-cc-title">Privacy &amp; Security</h3>
+              <span className="az-cc-badge">
+                <span className="az-cc-badge-dot"></span>
+                DPDP / GDPR
+              </span>
+            </div>
+            <p className="az-cc-desc">
+              Abroad Zen uses essential technical cookies for authenticated logins, bank-grade escrow milestone verification, and fraud prevention under India&apos;s DPDP Act &amp; EU GDPR.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleRejectNonEssential}
+            aria-label="Dismiss cookie notice"
+            className="az-cc-close"
+          >
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.4" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        {showPreferences && (
+          <div className="az-cc-prefs">
+            <div className="az-cc-pref-row">
+              <div style={{ flex: 1 }}>
+                <div className="az-cc-pref-title">
+                  <span>Essential &amp; Escrow Security</span>
+                  <span className="az-cc-always">Always Active</span>
+                </div>
+                <p className="az-cc-pref-sub">Required for user sessions, CSRF safety, and Razorpay/Stripe escrow holds.</p>
+              </div>
+              <div className="az-cc-toggle" style={{ background: '#10b981', justifyContent: 'flex-end', opacity: 0.9, cursor: 'not-allowed' }}>
+                <div className="az-cc-knob"></div>
+              </div>
+            </div>
+
+            <div className="az-cc-pref-row">
+              <div style={{ flex: 1 }}>
+                <div className="az-cc-pref-title">Performance &amp; Fast Search</div>
+                <p className="az-cc-pref-sub">Remembers your destination filters and speeds up route caching.</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPerformanceCookies(!performanceCookies)}
+                className="az-cc-toggle"
+                style={{
+                  background: performanceCookies ? '#370c63' : '#cbd5e1',
+                  justifyContent: performanceCookies ? 'flex-end' : 'flex-start'
+                }}
+              >
+                <div className="az-cc-knob"></div>
+              </button>
+            </div>
+
+            <div className="az-cc-pref-row">
+              <div style={{ flex: 1 }}>
+                <div className="az-cc-pref-title">Personalized Visa Recommendations</div>
+                <p className="az-cc-pref-sub">Tailors suggested consultants and tour alerts for your citizenship.</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPersonalizedCookies(!personalizedCookies)}
+                className="az-cc-toggle"
+                style={{
+                  background: personalizedCookies ? '#370c63' : '#cbd5e1',
+                  justifyContent: personalizedCookies ? 'flex-end' : 'flex-start'
+                }}
+              >
+                <div className="az-cc-knob"></div>
+              </button>
+            </div>
+          </div>
+        )}
+
+        <div className="az-cc-links-row">
+          <button
+            type="button"
+            onClick={() => setShowPreferences(!showPreferences)}
+            className="az-cc-manage-btn"
+          >
+            <span>{showPreferences ? 'Hide Preferences' : 'Manage Preferences'}</span>
+            <svg width="12" height="12" style={{ transform: showPreferences ? 'rotate(180deg)' : 'none', transition: 'transform .15s' }} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <span style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#94a3b8' }}>
+            <a href="/privacy" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '2px' }}>Privacy</a>
+            <span>•</span>
+            <a href="/terms" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '2px' }}>Terms</a>
           </span>
         </div>
 
-        <div className="flex-1 min-w-0 pr-1">
-          <div className="flex items-center justify-between gap-2 flex-wrap">
-            <h3 className="text-[13px] font-extrabold uppercase tracking-wide text-slate-900 flex items-center gap-1.5">
-              <span>Privacy &amp; Security</span>
-            </h3>
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80 shadow-2xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-              DPDP / GDPR
-            </span>
-          </div>
-          <p className="text-[12px] text-slate-600 mt-1.5 leading-relaxed">
-            Abroad Zen uses essential technical cookies for authenticated logins, bank-grade escrow milestone verification, and fraud prevention under India&apos;s DPDP Act &amp; EU GDPR.
-          </p>
+        <div className="az-cc-actions">
+          {showPreferences ? (
+            <>
+              <button type="button" onClick={handleSaveCustom} className="az-cc-btn-sec">
+                Save Preferences
+              </button>
+              <button type="button" onClick={handleAcceptAll} className="az-cc-btn-pri">
+                Accept All
+              </button>
+            </>
+          ) : (
+            <>
+              <button type="button" onClick={handleRejectNonEssential} className="az-cc-btn-sec">
+                Reject Non-Essential
+              </button>
+              <button type="button" onClick={handleAcceptAll} className="az-cc-btn-pri">
+                <svg width="14" height="14" style={{ color: '#34d399' }} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>Accept All</span>
+              </button>
+            </>
+          )}
         </div>
 
-        {/* Quick Close Button */}
-        <button
-          onClick={handleRejectNonEssential}
-          aria-label="Dismiss cookie notice"
-          className="text-slate-400 hover:text-slate-700 hover:bg-slate-100 p-1 rounded-lg transition-colors shrink-0 -mr-1 -mt-1 cursor-pointer"
-        >
-          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.4" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      {/* Expandable Preferences Section */}
-      {showPreferences && (
-        <div className="mt-3.5 pt-3 border-t border-slate-100 flex flex-col gap-2.5 bg-slate-50/80 p-3 rounded-xl border">
-          {/* 1. Essential */}
-          <div className="flex items-center justify-between gap-3 text-xs">
-            <div className="flex-1">
-              <div className="font-bold text-slate-800 flex items-center gap-1.5">
-                <span>Essential &amp; Escrow Security</span>
-                <span className="text-[9px] uppercase px-1.5 py-0.2 rounded font-extrabold bg-slate-200 text-slate-700">Always Active</span>
-              </div>
-              <p className="text-[11px] text-slate-500 mt-0.5">Required for user sessions, CSRF safety, and Razorpay/Stripe escrow holds.</p>
-            </div>
-            <div className="w-9 h-5 bg-emerald-500 rounded-full flex items-center justify-end px-1 opacity-90 cursor-not-allowed">
-              <div className="w-3.5 h-3.5 bg-white rounded-full shadow-xs"></div>
-            </div>
-          </div>
-
-          {/* 2. Performance & Speed */}
-          <div className="flex items-center justify-between gap-3 text-xs pt-2 border-t border-slate-200/60">
-            <div className="flex-1">
-              <div className="font-bold text-slate-800">Performance &amp; Fast Search</div>
-              <p className="text-[11px] text-slate-500 mt-0.5">Remembers your destination filters and speeds up route caching.</p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setPerformanceCookies(!performanceCookies)}
-              className={`w-9 h-5 rounded-full transition-colors flex items-center px-1 cursor-pointer ${
-                performanceCookies ? 'bg-[#370c63] justify-end' : 'bg-slate-300 justify-start'
-              }`}
-            >
-              <div className="w-3.5 h-3.5 bg-white rounded-full shadow-xs"></div>
-            </button>
-          </div>
-
-          {/* 3. Personalized Guidance */}
-          <div className="flex items-center justify-between gap-3 text-xs pt-2 border-t border-slate-200/60">
-            <div className="flex-1">
-              <div className="font-bold text-slate-800">Personalized Visa Recommendations</div>
-              <p className="text-[11px] text-slate-500 mt-0.5">Tailors suggested consultants and tour alerts for your citizenship.</p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setPersonalizedCookies(!personalizedCookies)}
-              className={`w-9 h-5 rounded-full transition-colors flex items-center px-1 cursor-pointer ${
-                personalizedCookies ? 'bg-[#370c63] justify-end' : 'bg-slate-300 justify-start'
-              }`}
-            >
-              <div className="w-3.5 h-3.5 bg-white rounded-full shadow-xs"></div>
-            </button>
-          </div>
+        <div className="az-cc-foot">
+          <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+            <svg width="12" height="12" style={{ color: '#047857' }} fill="currentColor" viewBox="0 0 20 20">
+              <path fillRule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+            </svg>
+            256-bit SSL &amp; Escrow Protection
+          </span>
+          <span>No ad-broker tracking</span>
         </div>
-      )}
-
-      {/* Trust & Policy link row */}
-      <div className="mt-2.5 flex items-center justify-between text-[11px] text-slate-500">
-        <button
-          type="button"
-          onClick={() => setShowPreferences(!showPreferences)}
-          className="text-slate-600 hover:text-[#370c63] font-semibold underline underline-offset-2 flex items-center gap-1 transition-colors cursor-pointer"
-        >
-          <span>{showPreferences ? 'Hide Preferences' : 'Manage Preferences'}</span>
-          <svg className={`w-3 h-3 transition-transform ${showPreferences ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M19 9l-7 7-7-7" />
-          </svg>
-        </button>
-
-        <span className="flex items-center gap-1.5 text-slate-400">
-          <a href="/privacy" className="hover:text-slate-700 underline underline-offset-2">Privacy</a>
-          <span>•</span>
-          <a href="/terms" className="hover:text-slate-700 underline underline-offset-2">Terms</a>
-        </span>
-      </div>
-
-      {/* Action Buttons Row */}
-      <div className="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
-        {showPreferences ? (
-          <>
-            <button
-              type="button"
-              onClick={handleSaveCustom}
-              className="px-3.5 py-2 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-all border border-slate-200/80 cursor-pointer"
-            >
-              Save Preferences
-            </button>
-            <button
-              type="button"
-              onClick={handleAcceptAll}
-              className="px-4 py-2 text-xs font-bold text-white bg-gradient-to-r from-[#370c63] to-[#130c3a] hover:opacity-95 rounded-xl transition-all shadow-md shadow-[#370c63]/20 cursor-pointer"
-            >
-              Accept All
-            </button>
-          </>
-        ) : (
-          <>
-            <button
-              type="button"
-              onClick={handleRejectNonEssential}
-              className="px-3.5 py-2 text-xs font-bold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/80 rounded-xl transition-all border border-slate-200/80 cursor-pointer"
-            >
-              Reject Non-Essential
-            </button>
-            <button
-              type="button"
-              onClick={handleAcceptAll}
-              className="px-4 py-2 text-xs font-bold text-white bg-gradient-to-r from-[#370c63] via-[#2d0950] to-[#130c3a] hover:opacity-95 rounded-xl transition-all shadow-md shadow-[#370c63]/20 cursor-pointer flex items-center gap-1.5"
-            >
-              <svg className="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7" />
-              </svg>
-              <span>Accept All</span>
-            </button>
-          </>
-        )}
-      </div>
-
-      {/* Micro-guarantee strip */}
-      <div className="mt-2.5 pt-2 border-t border-slate-100/80 flex items-center justify-between text-[10px] text-slate-600 font-medium tracking-tight">
-        <span className="flex items-center gap-1 text-slate-600">
-          <svg className="w-3 h-3 text-emerald-700" fill="currentColor" viewBox="0 0 20 20">
-            <path fillRule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-          </svg>
-          256-bit SSL &amp; Escrow Protection
-        </span>
-        <span className="text-slate-600">No ad-broker tracking</span>
-      </div>
-    </aside>
+      </aside>
+    </>
   );
 }

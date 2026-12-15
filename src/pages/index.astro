@@ -2,6 +2,7 @@
 // src/pages/index.astro
 import { ALL_COUNTRIES } from '../data/countries';
 import { getPool, runMigrations } from '../backend/db';
+import { CookieConsent } from '../components/legal/CookieConsent';
 
 const PRIORITY_DEST_COUNTRIES = [
   { name: 'Canada', code: 'ca' },
@@ -7063,6 +7064,8 @@ window.shareItem = async function(title, path) {
     window.showShareToast('Link copied to clipboard!');
   }
 };
-</script></body></html>
+</script>
+<CookieConsent client:only="react" />
+</body></html>
 
 
