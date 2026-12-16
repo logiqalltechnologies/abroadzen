@@ -1,125 +1,644 @@
 ---
 // src/pages/privacy.astro
 import Layout from '../layouts/Layout.astro';
-import { Lock, ShieldAlert, Eye, Database, Shield } from 'lucide-react';
+import { Lock, AlertCircle } from 'lucide-react';
 ---
 
-<Layout 
-  title="Privacy Policy" 
-  description="Privacy Policy and Data Protection Rules for Abroad Zen - Global Immigration Marketplace."
+<Layout
+  title="Privacy Policy"
+  description="Privacy Policy for AbroadZen (https://www.abroadzen.com), operated by Logiqall Technologies."
 >
-  <div class="bg-gradient-to-b from-[#f8fafc] to-[#f1f5f9] min-h-screen py-16 px-4 sm:px-6 lg:px-8">
+  <div class="bg-gradient-to-b from-[#f8fafc] to-[#f1f5f9] min-h-screen py-14 px-4 sm:px-6 lg:px-8">
     <div class="max-w-4xl mx-auto">
-      
-      <!-- Premium Hero Section -->
-      <div class="text-center mb-16 animate-fade-in">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-100 text-xs font-bold text-emerald-600 mb-4">
+
+      <!-- Hero Section -->
+      <div class="text-center mb-10 animate-fade-in">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-xs font-bold text-emerald-700 mb-4">
           <Lock class="w-3.5 h-3.5" />
           <span>Security &amp; Privacy</span>
         </div>
-        <h1 class="font-sans text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight mb-4 leading-tight">
+        <h1 class="font-sans text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 tracking-[-0.03em] mb-4 leading-tight">
           Privacy Policy
         </h1>
-        <p class="font-sans text-sm sm:text-base text-slate-500 max-w-xl mx-auto font-medium">
-          Learn how we handle your personal details, documents, and data interactions between seekers and consultants.
+        <p class="font-sans text-sm sm:text-base text-slate-500 max-w-2xl mx-auto font-medium">
+          AbroadZen &ndash; Operated by Logiqall Technologies
         </p>
       </div>
 
-      <!-- Legal Document Layout -->
-      <div class="bg-white rounded-3xl border border-slate-100 shadow-xl overflow-hidden p-6 sm:p-10 md:p-12 space-y-10">
-        
-        <!-- Security Trust Callout -->
-        <div class="bg-emerald-50/50 border border-emerald-100 rounded-2xl p-5 sm:p-6 flex gap-4 items-start">
-          <Shield class="w-6 h-6 text-emerald-600 shrink-0 mt-0.5" />
-          <div>
-            <h4 class="font-sans text-sm font-bold text-emerald-900 mb-1">Our Commitment to Data Safety</h4>
-            <p class="font-sans text-xs sm:text-sm text-emerald-800 font-medium leading-relaxed">
-              Abroad Zen respects your privacy. We implement end-to-end industry-standard practices to protect your identification files, visa records, and consultation logs.
-            </p>
-          </div>
+      <!-- Platform & Legal Metadata Card -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 mb-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs sm:text-sm font-sans">
+        <div>
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Platform</span>
+          <span class="font-bold text-slate-900">AbroadZen</span>
         </div>
+        <div>
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Operator</span>
+          <span class="font-bold text-slate-900">Logiqall Technologies</span>
+        </div>
+        <div>
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Website</span>
+          <a href="https://www.abroadzen.com" class="font-bold text-brand hover:underline break-all">https://www.abroadzen.com</a>
+        </div>
+        <div>
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Effective Date / Last Updated</span>
+          <span class="font-bold text-slate-800">16 December 2026</span>
+        </div>
+      </div>
 
-        <!-- Section 1: Information Collection -->
-        <div class="space-y-4">
+      <!-- Legal Document Layout -->
+      <div class="bg-white rounded-3xl border border-slate-100 shadow-xl overflow-hidden p-6 sm:p-10 md:p-12 space-y-9">
+
+        <!-- Section 1 -->
+        <section class="space-y-4">
           <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
             <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0">1</span>
-            Information We Collect
+            <span>Introduction</span>
           </h2>
           <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
-            <p>
-              We collect information that you directly provide when signing up as a Traveller or Service Provider (such as your name, email address, phone number, passport country, goals, and credentials).
-            </p>
-            <p>
-              Additionally, when travellers upload documents for visa applications or request verification audits of third-party services, we process these files solely to execute the requested service.
-            </p>
+            <p>Welcome to AbroadZen.</p>
+            <p>AbroadZen (&ldquo;Platform&rdquo;, &ldquo;Website&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo; or &ldquo;our&rdquo;) is an online technology-enabled marketplace and networking platform operated by Logiqall Technologies (&ldquo;Company&rdquo;, &ldquo;Parent Company&rdquo;, &ldquo;Operator&rdquo;).</p>
+            <p>This Privacy Policy explains how we collect, receive, use, store, process, disclose and protect information when you visit or use AbroadZen, including its website, applications, services, marketplace, consultant directories, communication facilities, expat communities, classified advertisements, promotional services and associated features.</p>
+            <p>By accessing or using AbroadZen, you acknowledge that you have read this Privacy Policy. Where applicable law requires consent for a particular activity, we will request that consent separately and provide the relevant choices.</p>
+            <p>This Policy should be read together with our <a href="/terms" class="text-brand font-bold hover:underline">Terms and Conditions</a>, Cookie Policy, Community Guidelines and other applicable platform policies.</p>
           </div>
-        </div>
+        </section>
 
         <hr class="border-slate-100" />
 
-        <!-- Section 2: Shared Data and Liability -->
-        <div class="space-y-4">
+        <!-- Section 2 -->
+        <section class="space-y-4">
           <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
-            <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0">2</span>
-            Data Shared Between Travellers and Service Providers
+            <span class="w-7 h-7 rounded-lg bg-brand-light text-brand flex items-center justify-center text-xs font-bold shrink-0">2</span>
+            <span>Who We Are</span>
           </h2>
           <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
-            <p>
-              When a traveller books a service or enters into a milestone agreement with a service provider, relevant profile and contact details are shared to facilitate the consultation. 
-            </p>
-            <p>
-              Please note that <strong>Abroad Zen has no liability or control over how third-party service providers handle or store your shared data</strong>. Once information or files are passed to a service provider, their respective privacy policies and agreement rules apply.
-            </p>
+            <p>AbroadZen is a brand and digital platform operated by Logiqall Technologies.</p>
+            <p>For the purposes of applicable data protection laws, Logiqall Technologies determines the purposes and means of processing personal information collected through the Platform, except where another party independently determines its own processing activities.</p>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-1.5 text-slate-700">
+              <div><strong>Platform operator:</strong> Logiqall Technologies</div>
+              <div><strong>Brand:</strong> AbroadZen</div>
+              <div><strong>Website:</strong> <a href="https://www.abroadzen.com" class="text-brand font-bold hover:underline">https://www.abroadzen.com</a></div>
+              <div><strong>Privacy contact:</strong> [Insert official privacy email]</div>
+              <div><strong>Grievance contact:</strong> [Insert grievance officer email]</div>
+            </div>
+            <p>The precise legal name, registered office address and applicable corporate registration details of the operating entity will be published here.</p>
           </div>
-        </div>
+        </section>
 
         <hr class="border-slate-100" />
 
-        <!-- Section 3: Third Party Links and Offers -->
-        <div class="space-y-4">
+        <!-- Section 3 -->
+        <section class="space-y-5">
           <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
             <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0">3</span>
-            Third-Party Services and Links
+            <span>Information We Collect</span>
           </h2>
-          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
-            <p>
-              Our website may feature promotional links, special packages, or advertising campaigns from verified or unverified third parties. 
-            </p>
-            <p>
-              Abroad Zen does not govern the cookies, tracking mechanisms, or data collection policies of third-party sites. It is the seeker's responsibility to review their privacy protocols before sharing personal data.
-            </p>
+          <div class="pl-0 sm:pl-10 space-y-5 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>Depending on how you use AbroadZen, we may collect the following categories of information.</p>
+
+            <div class="space-y-2">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">3.1 Account and registration information</h3>
+              <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                <li>Name and surname.</li>
+                <li>Email address and mobile number.</li>
+                <li>Username and password credentials.</li>
+                <li>Country, city and general location.</li>
+                <li>Profile photograph and other information voluntarily added to your profile.</li>
+                <li>Account preferences and communication settings.</li>
+                <li>Social login information where you choose to register through a third-party account.</li>
+              </ul>
+            </div>
+
+            <div class="space-y-2">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">3.2 Immigration and enquiry information</h3>
+              <p>When you use our visa and immigration marketplace, we may collect information such as:</p>
+              <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                <li>Nationality and country of residence.</li>
+                <li>Intended destination country.</li>
+                <li>Visa category and immigration purpose.</li>
+                <li>Education, employment and professional background.</li>
+                <li>Relevant application history and general eligibility information.</li>
+                <li>Enquiry descriptions and communications with service providers.</li>
+                <li>Information voluntarily provided in connection with visa refusals, appeals or immigration applications.</li>
+              </ul>
+            </div>
+
+            <div class="space-y-2">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">3.3 Identity and immigration documents</h3>
+              <p>Where you choose to upload or provide documents, we may process information contained in:</p>
+              <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                <li>Passports and identity documents.</li>
+                <li>Visa application documents.</li>
+                <li>Educational certificates and transcripts.</li>
+                <li>Employment and financial documents.</li>
+                <li>Immigration correspondence and refusal letters.</li>
+                <li>Supporting documents submitted for a professional consultation.</li>
+              </ul>
+              <p>Please upload only documents reasonably necessary for the service you are seeking. Do not upload documents belonging to another person without lawful authority.</p>
+            </div>
+
+            <div class="space-y-2">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">3.4 Consultant and business information</h3>
+              <p>For consultants, lawyers, migration professionals, universities, service providers and other business users, we may collect:</p>
+              <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                <li>Business and trading names.</li>
+                <li>Business contact details.</li>
+                <li>Professional qualifications and credentials.</li>
+                <li>Registration and licensing details, where relevant.</li>
+                <li>Service descriptions and areas of specialisation.</li>
+                <li>Business photographs, logos and promotional material.</li>
+                <li>Advertisement, listing and subscription information.</li>
+                <li>Payment and billing records.</li>
+              </ul>
+            </div>
+
+            <div class="space-y-2">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">3.5 Community and communication information</h3>
+              <p>If you participate in AbroadZen communities, discussion groups, chat rooms or messaging features, we may process:</p>
+              <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                <li>Posts, comments and replies.</li>
+                <li>Messages and attachments.</li>
+                <li>Group membership and participation details.</li>
+                <li>Reactions, reports and moderation records.</li>
+                <li>Profile information displayed to other members.</li>
+              </ul>
+              <p>Information you post publicly or share in a group may be visible to other users and may be copied, shared or retained by recipients. Please exercise care before publishing personal information.</p>
+            </div>
+
+            <div class="space-y-2">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">3.6 Classified advertisements and promotional content</h3>
+              <p>We may collect information relating to classified advertisements, special promotions, featured listings, sponsored placements and business announcements, including the identity of the submitting provider, content, images, contact details, payment records, approval status and campaign performance.</p>
+            </div>
+
+            <div class="space-y-2">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">3.7 Technical and usage information</h3>
+              <p>When you access the Platform, we may automatically collect:</p>
+              <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                <li>IP address and device information.</li>
+                <li>Browser type and operating system.</li>
+                <li>Access dates, timestamps and pages visited.</li>
+                <li>Referral URLs and interaction records.</li>
+                <li>Cookie identifiers and similar technical information.</li>
+                <li>Security logs and diagnostic information.</li>
+              </ul>
+            </div>
           </div>
-        </div>
+        </section>
 
         <hr class="border-slate-100" />
 
-        <!-- Section 4: Document Verification Audit -->
-        <div class="space-y-4">
+        <!-- Section 4 -->
+        <section class="space-y-4">
           <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
-            <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0">4</span>
-            Data Handling for Audits &amp; Verification
+            <span class="w-7 h-7 rounded-lg bg-brand-light text-brand flex items-center justify-center text-xs font-bold shrink-0">4</span>
+            <span>How We Use Information</span>
           </h2>
           <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
-            <p>
-              If a visa seeker requests a chargeable verification audit of a third-party service or consultant offer, any data compiled during this audit is handled with strict confidentiality.
-            </p>
-            <p>
-              The resulting verification report will only be disclosed to the requesting seeker and will not be shared with external bodies unless legally required.
-            </p>
+            <p>We may use information for the following purposes:</p>
+            <ol class="list-decimal pl-5 space-y-1.5 text-slate-700">
+              <li>To create, maintain and administer user accounts.</li>
+              <li>To provide access to visa, immigration and professional service directories.</li>
+              <li>To facilitate enquiries between users and independent service providers.</li>
+              <li>To display relevant consultants, universities, service providers and other marketplace listings.</li>
+              <li>To operate expat communities, discussion groups and communication facilities.</li>
+              <li>To publish and administer classified advertisements.</li>
+              <li>To display featured consultants, sponsored listings and special promotions.</li>
+              <li>To process subscriptions, payments and applicable service charges.</li>
+              <li>To verify business information and professional credentials where appropriate.</li>
+              <li>To provide customer assistance and respond to complaints.</li>
+              <li>To detect fraudulent accounts, misleading advertisements, spam, abuse and unlawful activity.</li>
+              <li>To maintain platform security, prevent misuse and enforce our policies.</li>
+              <li>To analyse usage and improve the functionality, performance and user experience of the Platform.</li>
+              <li>To communicate service announcements, policy updates and relevant information.</li>
+              <li>To send marketing communications where permitted by law and subject to applicable preferences.</li>
+              <li>To comply with legal obligations, regulatory requirements and lawful requests from authorities.</li>
+              <li>To protect the rights, property, reputation, security and legitimate business interests of AbroadZen and Logiqall Technologies.</li>
+            </ol>
+            <p>We will not use personal information for purposes that are incompatible with applicable law or the permissions and notices provided to users.</p>
           </div>
-        </div>
+        </section>
 
         <hr class="border-slate-100" />
 
-        <!-- Section 5: Legal Disclosures -->
-        <div class="space-y-4">
+        <!-- Section 5 -->
+        <section class="space-y-4">
           <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
             <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0">5</span>
-            Updates and Legal Compliance
+            <span>Marketplace and Independent Service Providers</span>
           </h2>
           <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>AbroadZen operates as a technology platform that enables users to discover and communicate with independent third-party service providers.</p>
+            <p>These providers may include:</p>
+            <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+              <li>Immigration and visa consultants.</li>
+              <li>Licensed migration agents.</li>
+              <li>Immigration lawyers and law firms.</li>
+              <li>Universities and educational institutions.</li>
+              <li>Overseas education advisers.</li>
+              <li>Financial institutions and education loan providers.</li>
+              <li>Insurance providers.</li>
+              <li>Documentation and translation agencies.</li>
+              <li>Other travel, relocation and international service providers.</li>
+            </ul>
+            <p>When you submit an enquiry or choose to share information with a provider, relevant information may be made available to that provider so that they can respond to your enquiry or provide the service you requested.</p>
+            <p class="font-bold text-slate-900">Important:</p>
+            <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+              <li>Third-party providers are independent businesses and are not automatically employees, agents, partners or representatives of AbroadZen or Logiqall Technologies.</li>
+              <li>Their professional services, advice, qualifications, representations, fees, contracts and client relationships are their own responsibility.</li>
+              <li>Once information is shared with a provider, that provider may process it under its own privacy policy and legal obligations.</li>
+              <li>We do not control independent providers&apos; internal systems or guarantee their privacy practices.</li>
+              <li>Users should review a provider&apos;s credentials, terms and privacy practices before engaging them or sharing additional documents.</li>
+            </ul>
+            <p>AbroadZen does not guarantee that any consultant, professional or service provider will obtain a visa approval, immigration outcome, admission, employment opportunity or other result.</p>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 6 -->
+        <section class="space-y-5">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-brand-light text-brand flex items-center justify-center text-xs font-bold shrink-0">6</span>
+            <span>Sharing and Disclosure of Information</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-5 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>We may disclose information in the following circumstances:</p>
+
+            <div class="space-y-2">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">6.1 Service providers and technology partners</h3>
+              <p>We may engage hosting providers, cloud storage providers, analytics services, payment processors, communication platforms, customer-support providers, security services and other technology vendors to operate AbroadZen.</p>
+              <p>Such parties may process information on our behalf, subject to applicable contractual and legal requirements.</p>
+            </div>
+
+            <div class="space-y-2">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">6.2 Independent marketplace providers</h3>
+              <p>We may share information with consultants, professionals or businesses when necessary to fulfil a user-requested enquiry, consultation or service interaction.</p>
+            </div>
+
+            <div class="space-y-2">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">6.3 Advertising and promotional partners</h3>
+              <p>We may work with advertising networks, including Google, and other marketing partners to display advertisements, measure advertising performance and support monetisation of the Platform.</p>
+              <p>Third-party advertising providers may use cookies or similar technologies subject to their own policies and applicable consent requirements.</p>
+            </div>
+
+            <div class="space-y-2">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">6.4 Legal and regulatory disclosure</h3>
+              <p>We may disclose information where reasonably necessary to:</p>
+              <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                <li>Comply with applicable law or regulation.</li>
+                <li>Respond to valid legal processes or lawful government requests.</li>
+                <li>Investigate suspected fraud or unlawful conduct.</li>
+                <li>Protect users, the Company or the public from harm.</li>
+                <li>Enforce our Terms and Conditions.</li>
+                <li>Establish, exercise or defend legal claims.</li>
+              </ul>
+            </div>
+
+            <div class="space-y-2">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">6.5 Corporate restructuring and business transfers</h3>
+              <p>In the event of a merger, acquisition, investment, restructuring, financing, sale of business assets, transfer of operations or similar corporate transaction, information may be disclosed or transferred to relevant prospective or actual counterparties, successors or affiliates, subject to applicable legal requirements and appropriate safeguards.</p>
+            </div>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 7 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0">7</span>
+            <span>International Data Transfers</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>AbroadZen may be accessed by users and providers in different countries.</p>
+            <p>Depending on our infrastructure, service providers and business operations, information may be processed or stored in India or other jurisdictions.</p>
+            <p>Where personal information is transferred internationally, we will take steps required by applicable data protection laws, including any applicable restrictions, contractual safeguards or regulatory requirements.</p>
+            <p>Users should understand that data protection laws may differ between countries.</p>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 8 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-brand-light text-brand flex items-center justify-center text-xs font-bold shrink-0">8</span>
+            <span>Cookies and Similar Technologies</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>We may use cookies, pixels, tags, local storage and similar technologies to:</p>
+            <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+              <li>Keep the Platform functioning.</li>
+              <li>Remember user preferences.</li>
+              <li>Maintain account sessions.</li>
+              <li>Improve website performance.</li>
+              <li>Understand visitor activity.</li>
+              <li>Measure marketing effectiveness.</li>
+              <li>Support advertising and promotional activities.</li>
+            </ul>
+            <p>Some cookies may be provided by third parties, including analytics and advertising partners.</p>
+            <p>Where required, non-essential cookies will be used only in accordance with applicable consent requirements. Users may also manage cookies through their browser settings and any cookie preference tools made available on the Website.</p>
+            <p>Disabling certain cookies may affect the availability or functionality of some Platform features.</p>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 9 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0">9</span>
+            <span>Advertising, Sponsored Listings and Featured Consultants</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>AbroadZen may generate revenue through:</p>
+            <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+              <li>Display advertisements.</li>
+              <li>Google AdSense or other advertising networks.</li>
+              <li>Featured consultant placements.</li>
+              <li>Sponsored business listings.</li>
+              <li>Classified advertisements.</li>
+              <li>Paid promotional campaigns.</li>
+              <li>Special offers and partner promotions.</li>
+            </ul>
+            <p>Sponsored or paid placements may be identified as &ldquo;Sponsored&rdquo;, &ldquo;Featured&rdquo;, &ldquo;Promoted&rdquo; or similar labels.</p>
+            <p>The appearance of an advertisement, featured consultant or promotional listing does not constitute a guarantee, endorsement, certification or recommendation by AbroadZen.</p>
+            <p>Advertising partners may independently process information in accordance with their own privacy policies.</p>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 10 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-brand-light text-brand flex items-center justify-center text-xs font-bold shrink-0">10</span>
+            <span>Data Retention</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>We retain information only for as long as reasonably necessary for the purposes described in this Policy, subject to applicable law.</p>
+            <p>Retention periods may depend on:</p>
+            <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+              <li>The nature of the information.</li>
+              <li>The user&apos;s account status.</li>
+              <li>The purpose for which the information was collected.</li>
+              <li>Legal, regulatory, tax and accounting obligations.</li>
+              <li>Security, fraud prevention and dispute resolution requirements.</li>
+              <li>The need to establish, exercise or defend legal claims.</li>
+            </ul>
+            <p>We may retain certain records after an account is closed where legally permitted or required, including transaction records, consent records, complaints, security logs and records relevant to disputes.</p>
+            <p>Where information is no longer required, we may delete, anonymise or securely dispose of it, subject to applicable legal obligations and technical limitations.</p>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 11 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0">11</span>
+            <span>Information Security</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>We take reasonable technical, organisational and administrative measures designed to protect information against unauthorised access, disclosure, alteration, loss, misuse or destruction.</p>
+            <p>Measures may include access controls, authentication, encryption where appropriate, security monitoring, backups, restricted administrative access and vendor controls.</p>
+            <p>However, no internet-based platform, electronic transmission or storage system can be guaranteed to be completely secure.</p>
+            <p>Accordingly:</p>
+            <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+              <li>Users are responsible for keeping their passwords and login credentials confidential.</li>
+              <li>Users should not share account access with unauthorised persons.</li>
+              <li>Users should notify us promptly if they suspect unauthorised access.</li>
+              <li>Users should avoid sending sensitive documents through public community discussions or unsecured channels.</li>
+            </ul>
+            <p>To the extent permitted by applicable law, the Company shall not be responsible for security incidents caused by a user&apos;s compromised device, insecure external service, unauthorised sharing of credentials or actions outside the Company&apos;s reasonable control.</p>
+            <p>Nothing in this section excludes responsibilities that cannot lawfully be excluded.</p>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 12 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-brand-light text-brand flex items-center justify-center text-xs font-bold shrink-0">12</span>
+            <span>User Rights and Choices</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>Subject to applicable law, users may have the right to:</p>
+            <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+              <li>Request information about personal data processed by us.</li>
+              <li>Request correction or updating of inaccurate information.</li>
+              <li>Request erasure of personal information where legally applicable.</li>
+              <li>Withdraw consent where processing is based on consent.</li>
+              <li>Raise grievances concerning the processing of personal information.</li>
+              <li>Exercise other rights available under applicable data protection laws.</li>
+              <li>Nominate another person where such nomination is provided for by applicable law.</li>
+            </ul>
+            <p>Requests may be submitted using the privacy contact details published on the Website.</p>
+            <p>We may request reasonable information to verify the identity and authority of the person making a request.</p>
+            <p>Withdrawal of consent may affect our ability to provide certain features or services. It will not invalidate processing lawfully undertaken before withdrawal, and we may retain information where permitted or required by law.</p>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 13 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0">13</span>
+            <span>Third-Party Websites and Services</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>AbroadZen may contain links, integrations, advertisements or references to third-party websites, applications, payment services, social networks and external business platforms.</p>
+            <p>We do not own or control such third-party services and are not responsible for their content, security, availability, privacy policies or business practices.</p>
+            <p>Accessing an external service is at the user&apos;s discretion. Users should review the relevant third party&apos;s policies before submitting information or undertaking transactions.</p>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 14 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-brand-light text-brand flex items-center justify-center text-xs font-bold shrink-0">14</span>
+            <span>Community Content and User-Generated Material</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>Users may submit posts, comments, messages, reviews, photographs, documents, advertisements and other content.</p>
+            <p>Users remain responsible for the information and material they publish or transmit.</p>
+            <p>By submitting content to AbroadZen, users grant the Company a non-exclusive, worldwide, royalty-free licence, to the extent necessary and permitted by law, to host, store, reproduce, display, distribute, moderate and technically adapt that content for operating, maintaining, promoting and improving the Platform.</p>
+            <p>This licence does not transfer ownership of a user&apos;s underlying intellectual property.</p>
+            <p>Users must not publish:</p>
+            <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+              <li>False, misleading or fraudulent information.</li>
+              <li>Confidential or personal information belonging to another person without lawful authority.</li>
+              <li>Forged documents or misleading immigration claims.</li>
+              <li>Defamatory, threatening, harassing or abusive material.</li>
+              <li>Unlawful, infringing or deceptive advertisements.</li>
+              <li>Spam, malware or content designed to disrupt the Platform.</li>
+            </ul>
+            <p>We may remove, restrict, hide or disable content that violates our policies, creates legal or security risks, or may harm users or the Company.</p>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 15 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0">15</span>
+            <span>Children and Young Users</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>AbroadZen is primarily intended for individuals who are legally capable of creating and managing their own accounts.</p>
+            <p>Users under the age of eighteen should not independently create accounts or participate in restricted community or marketplace activities unless an applicable lawful process, including verifiable parental or guardian consent where required, has been implemented.</p>
+            <p>Where a parent or legal guardian provides information on behalf of a minor, the parent or guardian is responsible for ensuring that the information is provided lawfully and for an appropriate purpose.</p>
+            <p>We will handle children&apos;s personal information in accordance with applicable law.</p>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 16 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-brand-light text-brand flex items-center justify-center text-xs font-bold shrink-0">16</span>
+            <span>Suspension, Restriction and Termination</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>We reserve the right, subject to applicable law and our Terms and Conditions, to suspend, restrict, remove or terminate accounts, listings, advertisements, community participation or access to Platform features where we reasonably believe that:</p>
+            <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+              <li>A user has violated our policies or Terms and Conditions.</li>
+              <li>Information submitted is false, misleading or fraudulent.</li>
+              <li>A provider has misrepresented its identity, qualifications or services.</li>
+              <li>An account is being used for spam, scams, harassment or unlawful activity.</li>
+              <li>A user&apos;s conduct threatens the security, integrity or reputation of the Platform.</li>
+              <li>We are required to act by law or a competent authority.</li>
+            </ul>
+            <p>Such action may be taken with or without prior notice where reasonably necessary to protect the Platform, users or the Company, subject to applicable legal requirements.</p>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 17 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0">17</span>
+            <span>Intellectual Property and Company Rights</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>The AbroadZen name, branding, logos, website design, software, source code, platform architecture, databases, business processes, original content and other proprietary materials are owned by or licensed to Logiqall Technologies, unless otherwise indicated.</p>
+            <p>Nothing in this Privacy Policy grants users any ownership rights in the Company&apos;s intellectual property.</p>
+            <p>Users may not copy, reproduce, scrape, extract, reverse engineer, distribute, commercially exploit or create derivative works from the Platform or its proprietary content without prior written permission, except where permitted by law.</p>
+            <p>The Company reserves all rights not expressly granted.</p>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 18 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-brand-light text-brand flex items-center justify-center text-xs font-bold shrink-0">18</span>
+            <span>Limitation of Responsibility</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>To the maximum extent permitted by applicable law, AbroadZen and Logiqall Technologies shall not be responsible for:</p>
+            <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+              <li>The independent professional advice or services of consultants, lawyers, migration agents, universities or other third parties.</li>
+              <li>Decisions made by embassies, consulates, immigration departments, courts, universities, employers or government authorities.</li>
+              <li>Visa refusals, application delays, changes in immigration policy or changes in eligibility requirements.</li>
+              <li>The accuracy, completeness or timeliness of information supplied by independent providers or users.</li>
+              <li>Disputes, payments, refunds, contracts or service failures between users and independent providers, except to the extent the Company has expressly accepted a relevant obligation.</li>
+              <li>The content, conduct or privacy practices of external websites and third-party services.</li>
+              <li>Interruptions arising from internet failures, hosting outages, cyberattacks, maintenance or events beyond the Company&apos;s reasonable control.</li>
+            </ul>
+            <p>The Platform is provided as a technology-enabled discovery and communication service. It does not replace independent professional advice or official government information.</p>
+            <p>Nothing in this Policy excludes liability or statutory obligations that cannot legally be excluded or limited.</p>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 19 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0">19</span>
+            <span>Indemnification</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>To the extent permitted by applicable law and subject to the Platform&apos;s Terms and Conditions, users may be required to indemnify and hold harmless Logiqall Technologies, AbroadZen, their directors, officers, employees, contractors and authorised representatives against third-party claims, losses, liabilities and reasonable legal expenses arising from:</p>
+            <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+              <li>Their breach of the Terms and Conditions or applicable policies.</li>
+              <li>Their unlawful or fraudulent conduct.</li>
+              <li>Their infringement of another person&apos;s rights.</li>
+              <li>Their misleading advertisements or representations.</li>
+              <li>Their unauthorised use of another person&apos;s information or documents.</li>
+              <li>Their misuse of the Platform or its communication facilities.</li>
+            </ul>
+            <p>This clause does not remove any rights or remedies that users have under mandatory law.</p>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 20 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-brand-light text-brand flex items-center justify-center text-xs font-bold shrink-0">20</span>
+            <span>Changes to This Privacy Policy</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>We may revise this Privacy Policy from time to time to reflect changes in our services, technology, business operations or applicable law.</p>
+            <p>The updated version will be published on the Website with a revised &ldquo;Last updated&rdquo; date.</p>
+            <p>Where material changes require notification or renewed consent, we will provide the notice or obtain consent as required by applicable law.</p>
+            <p>Users are encouraged to review this Policy periodically.</p>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 21 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0">21</span>
+            <span>Governing Law</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>This Privacy Policy shall be governed by the laws of India, subject to applicable data protection, consumer protection and other mandatory legal provisions.</p>
+            <p>Any dispute concerning this Policy shall be subject to the jurisdiction of the competent courts in [Insert appropriate city and state], India, subject to mandatory statutory rights and forums.</p>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 22 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-brand-light text-brand flex items-center justify-center text-xs font-bold shrink-0">22</span>
+            <span>Contact and Grievance Redressal</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>For privacy-related questions, requests, complaints or grievances, please contact:</p>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-1.5 text-slate-700">
+              <div class="font-bold text-slate-900">Privacy and Grievance Officer</div>
+              <div><strong>Company:</strong> Logiqall Technologies</div>
+              <div><strong>Operating brand:</strong> AbroadZen</div>
+              <div><strong>Website:</strong> <a href="https://www.abroadzen.com" class="text-brand font-bold hover:underline">https://www.abroadzen.com</a></div>
+              <div><strong>Email:</strong> <a href="mailto:noreply@abroadzen.com" class="text-brand font-bold hover:underline">noreply@abroadzen.com</a></div>
+            </div>
+            <p>We will acknowledge and address complaints within the time limits prescribed by applicable law and our published grievance procedure.</p>
+          </div>
+        </section>
+
+        <!-- Important Notice Callout -->
+        <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-5 sm:p-6 flex gap-4 items-start">
+          <AlertCircle class="w-6 h-6 text-amber-600 shrink-0 mt-0.5" />
+          <div class="space-y-1.5 font-sans text-xs sm:text-sm text-amber-900 font-medium leading-relaxed">
+            <h3 class="text-sm font-extrabold text-amber-950 uppercase tracking-wide">Important Notice</h3>
             <p>
-              We may update our Privacy Policy periodically to adapt to changing legal frameworks or new platform features. By continuing to use the site, you consent to the collection practices defined here.
+              This Privacy Policy is intended to explain the Company&apos;s data practices and protect its legitimate business interests. It does not override statutory privacy rights, consumer rights or other mandatory legal obligations. The published version should reflect the Company&apos;s actual data collection, technology providers, retention practices and security controls.
             </p>
           </div>
         </div>

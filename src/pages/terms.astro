@@ -1,141 +1,847 @@
 ---
 // src/pages/terms.astro
 import Layout from '../layouts/Layout.astro';
-import { Shield, Scale, AlertCircle, FileText, CheckCircle } from 'lucide-react';
+import { Shield, AlertCircle } from 'lucide-react';
 ---
 
-<Layout 
-  title="Terms & Conditions" 
-  description="Terms of Service and Marketplace Rules for Abroad Zen - Global Immigration Marketplace."
+<Layout
+  title="Terms and Conditions of Use"
+  description="Terms and Conditions of Use for AbroadZen (www.abroadzen.com), owned and operated by Logiqall Technologies."
 >
-  <div class="bg-gradient-to-b from-[#f8fafc] to-[#f1f5f9] min-h-screen py-16 px-4 sm:px-6 lg:px-8">
+  <div class="bg-gradient-to-b from-[#f8fafc] to-[#f1f5f9] min-h-screen py-14 px-4 sm:px-6 lg:px-8">
     <div class="max-w-4xl mx-auto">
-      
-      <!-- Premium Hero Section -->
-      <div class="text-center mb-16 animate-fade-in">
+
+      <!-- Hero Section -->
+      <div class="text-center mb-10 animate-fade-in">
         <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-light border border-brand/20 text-xs font-bold text-brand mb-4">
           <Shield class="w-3.5 h-3.5" />
           <span>Legal Center</span>
         </div>
         <h1 class="font-sans text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 tracking-[-0.03em] mb-4 leading-tight">
-          Terms &amp; Conditions
+          Terms and Conditions of Use
         </h1>
-        <p class="font-sans text-sm sm:text-base text-slate-500 max-w-xl mx-auto font-medium">
-          Please read these terms carefully. By using our platform, you agree to these commitments and liability limitations.
+        <p class="font-sans text-sm sm:text-base text-slate-500 max-w-2xl mx-auto font-medium">
+          Please read these Terms and Conditions carefully before accessing, registering on, or using AbroadZen.
         </p>
       </div>
 
-      <!-- Legal Document Layout -->
-      <div class="bg-white rounded-3xl border border-slate-100 shadow-xl overflow-hidden p-6 sm:p-10 md:p-12 space-y-10">
-        
-        <!-- Important Alert Callout -->
-        <div class="bg-amber-50/60 border border-amber-200 rounded-2xl p-5 sm:p-6 flex gap-4 items-start">
-          <AlertCircle class="w-6 h-6 text-amber-600 shrink-0 mt-0.5" />
-          <div>
-            <h4 class="font-sans text-sm font-bold text-amber-900 mb-1">Important Disclaimer</h4>
-            <p class="font-sans text-xs sm:text-sm text-amber-800 font-medium leading-relaxed">
-              Abroad Zen acts as a directory and software marketplace connecting visa seekers with immigration consultants. We are not a legal firm, we do not guarantee visa approvals, and we do not represent either seekers or consultants in legal agreements.
-            </p>
-          </div>
+      <!-- Platform & Legal Metadata Card -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 mb-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs sm:text-sm font-sans">
+        <div>
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Website</span>
+          <a href="https://www.abroadzen.com" class="font-bold text-brand hover:underline">www.abroadzen.com</a>
         </div>
+        <div>
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Platform</span>
+          <span class="font-bold text-slate-900">AbroadZen</span>
+        </div>
+        <div>
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Parent Company / Platform Owner</span>
+          <span class="font-bold text-slate-900">Logiqall Technologies</span>
+        </div>
+        <div>
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Effective Date</span>
+          <span class="font-bold text-slate-800">16 December 2026</span>
+        </div>
+        <div>
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Last Updated</span>
+          <span class="font-bold text-slate-800">16 December 2026</span>
+        </div>
+      </div>
 
-        <!-- Section 1: Escrow Protection Guarantee (Step 36) -->
-        <div id="escrow" class="space-y-4 scroll-mt-24">
+      <!-- Legal Document Layout -->
+      <div class="bg-white rounded-3xl border border-slate-100 shadow-xl overflow-hidden p-6 sm:p-10 md:p-12 space-y-9">
+
+        <!-- Section 1 -->
+        <section class="space-y-4">
           <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
             <span class="w-7 h-7 rounded-lg bg-brand-light text-brand flex items-center justify-center text-xs font-bold shrink-0">1</span>
-            Escrow Protection Guarantee
+            <span>Introduction and Acceptance</span>
           </h2>
           <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
-            <p>
-              When an applicant contracts a Verified Consultant through Abroad Zen with Escrow Protection, <strong>funds are processed through our secure, RBI-compliant payment partners (such as Razorpay)</strong>. Abroad Zen tracks milestones and authorises the release of funds only upon your approval of agreed documentation milestones:
-            </p>
+            <p>Welcome to AbroadZen (hereinafter referred to as the &ldquo;Platform&rdquo;, &ldquo;Website&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo; or &ldquo;us&rdquo;).</p>
+            <p>AbroadZen is an online technology-enabled marketplace and networking platform owned, operated, managed and maintained by Logiqall Technologies (hereinafter referred to as the &ldquo;Parent Company&rdquo;).</p>
+            <p>AbroadZen provides a digital platform through which individuals, students, travellers, professionals, immigrants and other users may discover, connect with, communicate with, compare and engage independent third-party service providers, including but not limited to:</p>
             <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
-              <li><strong>Milestone 1: Document Check (20%):</strong> Verification of primary documents, eligibility assessment, and client checklist sign-off.</li>
-              <li><strong>Milestone 2: Application Filing (30%):</strong> Complete application dossier preparation, official form filing, and appointment booking.</li>
-              <li><strong>Milestone 3: Embassy Submission (40%):</strong> Official embassy/consular submission proof, biometric appointment completion, and consular acknowledgment receipt.</li>
-              <li><strong>Milestone 4: Visa Approval &amp; Handover (10%):</strong> Final visa grant confirmation, passport handover, and pre-departure settlement briefing.</li>
+              <li>Visa and immigration consultants.</li>
+              <li>Immigration lawyers and legal practitioners.</li>
+              <li>Universities, colleges and educational institutions.</li>
+              <li>Overseas recruitment agencies and employment service providers.</li>
+              <li>Banks, financial institutions and education loan providers.</li>
+              <li>Travel agencies, tour operators and accommodation providers.</li>
+              <li>Insurance companies and insurance intermediaries.</li>
+              <li>Foreign exchange, remittance and international payment service providers.</li>
+              <li>Document processing, translation and attestation service providers.</li>
+              <li>Other businesses and professionals offering services relating to international travel, education, migration, employment and settlement abroad.</li>
             </ul>
-            <p class="text-xs italic text-slate-500 mt-2">
-              (All milestone and payment percentages shall be decided and mutually agreed upon between the consultant and applicant before starting the process)
-            </p>
-            <p>
-              If a consultant fails to deliver the promised milestones or verified submission receipts, remaining protected funds are eligible for prompt return in accordance with our milestone policy. Abroad Zen does not hold client funds directly in its own accounts; all payment processing is conducted via licensed third-party payment gateways.
-            </p>
+            <p>The Platform may additionally provide expatriate communities, discussion forums, networking facilities, classifieds, advertisements, information resources, technology tools and other related services.</p>
+            <p>By accessing, browsing, registering on, or using AbroadZen, you acknowledge that you have read, understood and agreed to these Terms and Conditions, together with our <a href="/privacy" class="text-brand font-bold hover:underline">Privacy Policy</a>, applicable service-specific terms and other policies published on the Platform.</p>
+            <p>If you do not agree with these Terms, you must discontinue using the Platform.</p>
           </div>
-        </div>
+        </section>
 
         <hr class="border-slate-100" />
 
-        <!-- Section 2: Third-Party Offers -->
-        <div class="space-y-4">
+        <!-- Section 2 -->
+        <section class="space-y-4">
           <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
             <span class="w-7 h-7 rounded-lg bg-[#00b070]/10 text-[#00b070] flex items-center justify-center text-xs font-bold shrink-0">2</span>
-            Discretion of Special Offers &amp; Packages
+            <span>Legal Identity and Relationship with the Parent Company</span>
           </h2>
           <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
-            <p>
-              Any special offers, package deals, marketing discounts, or promotions offered by third parties (including visa consultants or companies) featured on this website are offered <strong>strictly at that party's sole discretion and authority</strong>.
-            </p>
-            <p>
-              The provider reserves the right to modify, restrict eligibility for, or withdraw any offer at any time. Abroad Zen does not guarantee the validity or availability of third-party promotions.
-            </p>
+            <p>AbroadZen is a brand and digital platform owned and operated by Logiqall Technologies.</p>
+            <p>For purposes of these Terms, references to &ldquo;AbroadZen&rdquo; shall include the Platform and, where the context requires, Logiqall Technologies, its owners, directors, officers, employees, affiliates, representatives, contractors, successors and permitted assigns.</p>
+            <p>Unless expressly stated otherwise:</p>
+            <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+              <li>AbroadZen operates as a technology intermediary and marketplace facilitating connections between users and independent third-party service providers.</li>
+              <li>AbroadZen is not automatically a party to agreements, contracts or service engagements entered into directly between users and third-party providers.</li>
+              <li>Third-party providers operate independently and are not employees, agents, partners, joint ventures or representatives of AbroadZen merely because they are listed, promoted, featured or accessible through the Platform.</li>
+              <li>No provider is authorised to bind AbroadZen or Logiqall Technologies to any obligation unless expressly authorised in writing.</li>
+              <li>The applicable legal entity details, registered office address and contact information shall be displayed on the Website.</li>
+            </ul>
           </div>
-        </div>
+        </section>
 
         <hr class="border-slate-100" />
 
-        <!-- Section 3: Traveller Verification Responsibility -->
-        <div class="space-y-4">
+        <!-- Section 3 -->
+        <section class="space-y-4">
           <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
-            <span class="w-7 h-7 rounded-lg bg-[#00b070]/10 text-[#00b070] flex items-center justify-center text-xs font-bold shrink-0">3</span>
-            Consultant Verification &amp; Traveller Due Diligence
+            <span class="w-7 h-7 rounded-lg bg-brand-light text-brand flex items-center justify-center text-xs font-bold shrink-0">3</span>
+            <span>Nature and Scope of Platform Services</span>
           </h2>
           <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
-            <p>
-              Abroad Zen conducts <strong>initial identity and licence verification</strong> for consultants listed on our platform, cross-referencing public registries including RCIC (Immigration Consultants of Canada Regulatory Council), MARA (Migration Agents Registration Authority), OISC (Office of the Immigration Services Commissioner), and equivalent licensing bodies. Only consultants who pass this initial check receive a "Licence verified" badge.
-            </p>
-            <p>
-              However, users are strongly encouraged to <strong>independently verify credentials</strong> on official government registries before entering into any binding agreement or transferring funds, as licence statuses can change after our initial verification.
-            </p>
-            <p>
-              Abroad Zen is not liable for any misrepresentation by consultants discovered after our initial verification process. Users retain the right to request a formal verification audit of any listed consultant through our Verification Request service (Section 4).
-            </p>
+            <p>AbroadZen provides an online marketplace and technology infrastructure intended to assist users in identifying and connecting with relevant service providers.</p>
+            <p>Depending on the features made available, the Platform may offer:</p>
+            <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+              <li>Provider listings, profiles and business information.</li>
+              <li>Search, filtering, comparison and recommendation facilities.</li>
+              <li>Enquiry forms, lead generation and communication facilities.</li>
+              <li>Reviews, ratings and user feedback.</li>
+              <li>Advertisements, sponsored listings and promotional opportunities.</li>
+              <li>Online booking, appointment scheduling and service requests.</li>
+              <li>Payment facilitation through authorised third-party payment partners.</li>
+              <li>Community discussions, expatriate networking and classifieds.</li>
+              <li>Travel planning and visa-related information resources.</li>
+              <li>Document management and other digital tools.</li>
+            </ul>
+            <p>AbroadZen does not guarantee that every listed provider will be available, suitable, qualified, competent, genuine, financially solvent or capable of delivering the services advertised.</p>
+            <p>The Platform does not guarantee that using its services will result in a visa approval, university admission, employment offer, overseas placement, immigration benefit, loan approval, insurance claim settlement or any other particular outcome.</p>
           </div>
-        </div>
+        </section>
 
         <hr class="border-slate-100" />
 
-        <!-- Section 4: Chargeable Verification Service -->
-        <div class="space-y-4">
+        <!-- Section 4 -->
+        <section class="space-y-4">
           <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
             <span class="w-7 h-7 rounded-lg bg-[#00b070]/10 text-[#00b070] flex items-center justify-center text-xs font-bold shrink-0">4</span>
-            Abroad Zen Verification Requests
+            <span>Independent Third-Party Service Providers</span>
           </h2>
           <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
-            <p>
-              Abroad Zen will only verify a service, credential, or promotion offered by a third party <strong>when and if explicitly requested by a traveller</strong>.
-            </p>
-            <p>
-              Please note that this is a <strong>separate chargeable service</strong>. When ordered, Abroad Zen will conduct a verification audit of the consultant's credentials, active registrations, or business standing and issue a report to the requesting seeker.
-            </p>
+            <p>This is one of the fundamental conditions governing the use of AbroadZen.</p>
+            <p>All third-party service providers listed on the Platform are independent entities or individuals who offer their own products and services.</p>
+            <p>Unless a particular service is expressly identified as being provided directly by AbroadZen:</p>
+            <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+              <li>The service agreement is between the user and the relevant third-party provider.</li>
+              <li>The provider alone is responsible for its professional services, representations, advice, performance, deliverables, commitments, charges, refunds and contractual obligations.</li>
+              <li>AbroadZen does not control the provider&apos;s internal business operations, employees, professional decisions, service delivery or financial affairs.</li>
+              <li>The provider is solely responsible for obtaining and maintaining all licences, registrations, authorisations, qualifications, professional memberships and statutory approvals applicable to its business.</li>
+              <li>Users are responsible for independently deciding whether to engage a provider.</li>
+              <li>The appearance of a provider on AbroadZen shall not be interpreted as a recommendation, endorsement, guarantee, partnership or certification by AbroadZen.</li>
+              <li>Any agreement, quotation, proposal, invoice, engagement letter, service contract or undertaking issued by a provider shall remain the responsibility of that provider and the user accepting it.</li>
+            </ul>
           </div>
-        </div>
+        </section>
 
         <hr class="border-slate-100" />
 
-        <!-- Section 5: Refunds & Payment Terms -->
-        <div class="space-y-4">
+        <!-- Section 5 -->
+        <section class="space-y-4">
           <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
             <span class="w-7 h-7 rounded-lg bg-brand-light text-brand flex items-center justify-center text-xs font-bold shrink-0">5</span>
-            Refund Policies &amp; Escrow Payments
+            <span>Provider Verification and User&apos;s Independent Due Diligence</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-5 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <div class="space-y-2.5">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">5.1 Verification by AbroadZen</h3>
+              <p>AbroadZen may, at its discretion and depending on the provider category, undertake certain verification or screening activities, which may include:</p>
+              <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                <li>Collection of business registration documents.</li>
+                <li>Identity and address verification.</li>
+                <li>Verification of professional qualifications or licences where applicable.</li>
+                <li>Review of submitted business documents.</li>
+                <li>Verification of publicly available registration information.</li>
+                <li>Telephone, email or other contact verification.</li>
+                <li>Reference checks or third-party verification services.</li>
+                <li>Periodic review of provider information.</li>
+              </ul>
+              <p>AbroadZen may also engage independent agencies, verification companies or other third parties to undertake such checks.</p>
+            </div>
+
+            <div class="space-y-2.5">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">5.2 Verification is not a guarantee</h3>
+              <p class="font-extrabold text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5">
+                IMPORTANT: VERIFICATION BY ABROADZEN DOES NOT CONSTITUTE A GUARANTEE OR WARRANTY.
+              </p>
+              <p>Even where a provider has been verified, approved, screened, authenticated, reviewed or awarded a verification badge by AbroadZen or its appointed third-party verification agencies:</p>
+              <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                <li>Such verification does not guarantee that all information supplied by the provider is complete, accurate or genuine.</li>
+                <li>Such verification does not guarantee the provider&apos;s present or future financial stability.</li>
+                <li>Such verification does not guarantee professional competence, ethical conduct or service quality.</li>
+                <li>Such verification does not guarantee that the provider will fulfil its contractual obligations.</li>
+                <li>Such verification does not guarantee that the provider has no pending litigation, complaints, disciplinary proceedings or undisclosed liabilities.</li>
+                <li>Such verification does not guarantee that the provider&apos;s licences or registrations will remain valid indefinitely.</li>
+                <li>Such verification does not establish that every advertisement, offer, quotation or representation made by the provider is accurate.</li>
+                <li>Such verification does not guarantee against fraud, impersonation, negligence, misconduct or future changes in circumstances.</li>
+              </ul>
+              <p>Verification is generally based on information and documentation available to AbroadZen at the time of the relevant check. Information may subsequently change, become outdated or be withdrawn.</p>
+              <p>AbroadZen does not undertake to continuously monitor every aspect of every provider&apos;s business.</p>
+            </div>
+
+            <div class="space-y-2.5">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">5.3 Mandatory independent verification by users</h3>
+              <p class="font-bold text-slate-800">
+                NOTWITHSTANDING ANY VERIFICATION, SCREENING, APPROVAL, BADGE, RATING OR RECOMMENDATION PROVIDED BY ABROADZEN OR ITS THIRD-PARTY VERIFICATION PARTNERS, EVERY USER IS STRONGLY ADVISED AND EXPECTED TO CONDUCT THEIR OWN INDEPENDENT DUE DILIGENCE BEFORE ENGAGING ANY SERVICE PROVIDER OR MAKING ANY PAYMENT.
+              </p>
+              <p>Users should independently:</p>
+              <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                <li>Verify the provider&apos;s legal business name, registration and physical address.</li>
+                <li>Confirm professional licences, qualifications and authorisations with the relevant issuing authorities.</li>
+                <li>Verify the identity and authority of the individual representing the provider.</li>
+                <li>Obtain and review a written service agreement.</li>
+                <li>Independently confirm the scope of services, deliverables, timelines and charges.</li>
+                <li>Verify the authenticity of university admission letters, employment offers, visa documentation, insurance policies and other relevant documents directly with the issuing institution wherever possible.</li>
+                <li>Obtain written confirmation of refund, cancellation and payment terms.</li>
+                <li>Check independent customer references and reviews.</li>
+                <li>Confirm that payment beneficiary details correspond to the contracting provider or an expressly authorised payment recipient.</li>
+                <li>Seek independent legal, financial or professional advice wherever appropriate.</li>
+              </ul>
+              <p>Users should never rely solely on an AbroadZen verification badge, listing, advertisement, rating, recommendation or representation as sufficient evidence of a provider&apos;s reliability.</p>
+              <p>The ultimate responsibility for selecting, evaluating and engaging a third-party provider rests with the user.</p>
+            </div>
+
+            <div class="space-y-2.5">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">5.4 Right to suspend or remove providers</h3>
+              <p>AbroadZen reserves the right, without being obligated to do so, to investigate complaints, request additional documentation, conduct further checks, suspend listings, restrict access, remove providers or terminate provider accounts where concerns arise.</p>
+              <p>Such action does not constitute a guarantee that all misconduct will be identified or prevented.</p>
+            </div>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 6 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-[#00b070]/10 text-[#00b070] flex items-center justify-center text-xs font-bold shrink-0">6</span>
+            <span>Third-Party Services, Advertisements and Offers</span>
           </h2>
           <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
-            <p>
-              All payments made under our <strong>Escrow Protected Tiers</strong> are managed under strict fiduciary holding. Unreleased milestone balances remain secure in escrow until verified delivery. In the event of unfulfilled milestone deliverables, users are entitled to refund processing of unreleased balances.
-            </p>
-            <p>
-              Direct external transactions arranged outside of Abroad Zen's official payment infrastructure are not protected by our escrow mechanism.
-            </p>
+            <p>AbroadZen may display service descriptions, advertisements, offers, packages, promotional content, testimonials, recommendations and sponsored listings submitted by third-party providers.</p>
+            <p>Unless expressly identified as AbroadZen&apos;s own service or offer:</p>
+            <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+              <li>All offers are made by the relevant third-party provider.</li>
+              <li>Prices, discounts, service availability and promotional conditions are determined by the provider.</li>
+              <li>Providers are responsible for the accuracy and legality of their advertisements and representations.</li>
+              <li>Users must independently verify all material terms before accepting an offer.</li>
+              <li>Sponsored or featured placement does not constitute an endorsement or quality certification.</li>
+              <li>AbroadZen may receive advertising revenue, listing fees, subscription fees, referral fees, commissions or other commercial consideration from providers.</li>
+              <li>Such commercial arrangements do not constitute a guarantee of the provider&apos;s performance or suitability.</li>
+              <li>AbroadZen may modify, suspend or discontinue any listing, advertisement, offer or promotional feature at its discretion, subject to applicable law and contractual commitments.</li>
+            </ul>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 7 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-brand-light text-brand flex items-center justify-center text-xs font-bold shrink-0">7</span>
+            <span>Payments and Financial Transactions</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-5 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <div class="space-y-2.5">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">7.1 General payment principles</h3>
+              <p>Payments for services discovered through AbroadZen may be made through different arrangements, including:</p>
+              <ol class="list-[lower-alpha] pl-5 space-y-1.5 text-slate-700">
+                <li>Direct payments made by users to third-party providers.</li>
+                <li>Payments processed through third-party payment gateways or authorised payment aggregators.</li>
+                <li>Payments collected through a permitted marketplace payment arrangement and subsequently settled to providers.</li>
+                <li>Payments handled through a separately contracted and appropriately authorised escrow or safeguarded payment service provider, where legally permissible.</li>
+              </ol>
+              <p>The applicable payment arrangement shall be disclosed to the user before payment.</p>
+            </div>
+
+            <div class="space-y-2.5">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">7.2 Direct payments to third-party providers</h3>
+              <p>Where a user pays a provider directly through bank transfer, UPI, credit card, debit card, cash, international transfer or any other payment method outside AbroadZen&apos;s payment infrastructure:</p>
+              <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                <li>The transaction is directly between the user and the provider.</li>
+                <li>AbroadZen does not receive, hold, control or safeguard such funds.</li>
+                <li>AbroadZen is not responsible for payment collection, settlement, reconciliation or refund by the provider.</li>
+                <li>Users must obtain an appropriate receipt or invoice from the provider.</li>
+                <li>Users must independently verify the payment beneficiary and bank account details before transferring funds.</li>
+                <li>Users are strongly discouraged from transferring money to personal bank accounts, unrelated entities or unauthorised intermediaries without independently verifying their legitimacy and authority.</li>
+              </ul>
+            </div>
+
+            <div class="space-y-2.5">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">7.3 Payments through payment gateways and payment aggregators</h3>
+              <p>AbroadZen may integrate with third-party payment gateways, payment aggregators, banks and other financial service providers to facilitate online payments.</p>
+              <p>Such payment service providers shall process transactions in accordance with their own applicable terms, security procedures, regulatory obligations and privacy policies.</p>
+              <p>AbroadZen does not guarantee uninterrupted payment processing, successful authorisation, settlement timelines or reversal of disputed transactions.</p>
+              <p>Users acknowledge that:</p>
+              <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                <li>Payment failures may occur due to banking or technical issues.</li>
+                <li>Transactions may be delayed, declined, reversed or placed under review.</li>
+                <li>Payment service providers may undertake KYC, fraud prevention and compliance checks.</li>
+                <li>Additional banking, currency conversion, foreign exchange or transaction charges may apply.</li>
+                <li>Users may need to communicate directly with the relevant bank or payment provider for certain transaction-related disputes.</li>
+              </ul>
+              <p>AbroadZen shall provide reasonable assistance in communicating with the relevant payment partner where the transaction has been facilitated through the Platform.</p>
+            </div>
+
+            <div class="space-y-2.5">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">7.4 Platform fees and commissions</h3>
+              <p>AbroadZen may charge users or providers for specific Platform services, including subscriptions, premium listings, advertising, featured placement, booking facilitation, technology services or other disclosed services.</p>
+              <p>Where applicable, the Platform shall disclose the relevant charges before the transaction is completed.</p>
+              <p>AbroadZen may also receive commissions or referral compensation from third-party providers.</p>
+              <p>Unless otherwise expressly stated, such commissions are commercial arrangements between AbroadZen and the relevant provider and do not increase or reduce the user&apos;s contractual rights against that provider.</p>
+            </div>
+
+            <div class="space-y-2.5">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">7.5 Payment confirmation and receipts</h3>
+              <p>Users should retain transaction IDs, payment confirmations, invoices, receipts, correspondence and service agreements.</p>
+              <p>A payment confirmation generated by AbroadZen or a payment partner confirms only the status reported by the relevant payment system. It does not independently establish that a third-party provider has fulfilled its contractual obligations.</p>
+            </div>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 8 -->
+        <section id="escrow" class="space-y-4 scroll-mt-24">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-[#00b070]/10 text-[#00b070] flex items-center justify-center text-xs font-bold shrink-0">8</span>
+            <span>Escrow and Conditional Payment Arrangements</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-5 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <div class="space-y-2.5">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">8.1 Availability of escrow services</h3>
+              <p>AbroadZen may, where commercially and legally permissible, facilitate access to conditional payment or escrow-style arrangements through an independent bank, regulated payment aggregator, authorised escrow service provider or other appropriately authorised financial intermediary.</p>
+              <p>The availability of such arrangements shall depend on the nature of the transaction, the applicable jurisdiction, the service provider and the regulatory framework.</p>
+            </div>
+
+            <div class="space-y-2.5">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">8.2 Role of AbroadZen</h3>
+              <p>Unless separately authorised and legally permitted to do so, AbroadZen and Logiqall Technologies shall not themselves act as a bank, trustee, custodian, deposit-taking institution, payment aggregator or independent escrow agent.</p>
+              <p>Where escrow facilities are offered through a third party:</p>
+              <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                <li>The third-party escrow or payment service provider shall be responsible for holding and administering the relevant funds.</li>
+                <li>The applicable escrow agreement and payment service provider&apos;s terms shall govern the custody, release, settlement and refund of funds.</li>
+                <li>AbroadZen may provide technology, communication, transaction tracking and administrative coordination facilities.</li>
+                <li>AbroadZen shall not be deemed to have custody or ownership of escrow funds merely because the transaction is initiated through its Website.</li>
+                <li>The applicable service provider&apos;s eligibility requirements, KYC procedures, fees and release conditions shall apply.</li>
+              </ul>
+            </div>
+
+            <div class="space-y-2.5">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">8.3 Conditional release of funds</h3>
+              <p>Where a genuine escrow arrangement is available, funds may be released according to the written conditions agreed between the user, provider and escrow service provider.</p>
+              <p>Such conditions may include:</p>
+              <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                <li>Completion of an agreed service milestone.</li>
+                <li>Submission of specified deliverables.</li>
+                <li>User confirmation of completion.</li>
+                <li>Expiry of a specified review period.</li>
+                <li>Resolution of a dispute under the escrow agreement.</li>
+                <li>Other expressly agreed release conditions.</li>
+              </ul>
+              <p>The release of funds shall be governed by the relevant escrow arrangement and applicable law, not by an automatic assumption that AbroadZen has authority to release or withhold funds.</p>
+            </div>
+
+            <div class="space-y-2.5">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">8.4 Disputes involving escrow payments</h3>
+              <p>Where a dispute arises concerning an escrow transaction, AbroadZen may assist by:</p>
+              <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                <li>Facilitating communication between the parties.</li>
+                <li>Collecting relevant documents and transaction records.</li>
+                <li>Referring the dispute to the escrow service provider.</li>
+                <li>Providing available transaction information.</li>
+                <li>Assisting with administrative coordination.</li>
+              </ul>
+              <p>However, unless expressly appointed and legally authorised under a separate agreement, AbroadZen shall not act as an arbitrator, adjudicator, trustee or final decision-maker concerning the ownership or release of escrow funds.</p>
+            </div>
+
+            <div class="space-y-2.5">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">8.5 No guarantee against loss</h3>
+              <p>An escrow or conditional payment arrangement is intended to provide a structured payment mechanism. It does not eliminate all risks of fraud, breach of contract, insolvency, non-performance, banking failure, regulatory restrictions or disputes.</p>
+              <p>Users must review the escrow provider&apos;s identity, legal status, applicable agreement, fund protection arrangements and dispute resolution procedures before depositing funds.</p>
+              <p>Users must not assume that a payment is protected by escrow merely because the words &ldquo;escrow&rdquo;, &ldquo;secure payment&rdquo; or &ldquo;protected transaction&rdquo; appear in an advertisement or communication.</p>
+            </div>
+
+            <div class="space-y-2.5">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">8.6 No unauthorised payment instructions</h3>
+              <p>Users must not rely on altered bank details, unofficial payment links, personal payment requests or instructions received through unverified telephone numbers, emails or messaging accounts.</p>
+              <p>Any change in payment instructions should be independently confirmed with the relevant contracting provider and authorised payment service provider.</p>
+            </div>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 9 -->
+        <section id="refunds" class="space-y-4 scroll-mt-24">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-brand-light text-brand flex items-center justify-center text-xs font-bold shrink-0">9</span>
+            <span>Refunds, Cancellations and Chargebacks</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-5 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <div class="space-y-2.5">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">9.1 Third-party service refunds</h3>
+              <p>Unless AbroadZen has expressly contracted to provide a particular service itself, refunds relating to third-party services shall primarily be governed by the refund and cancellation policy agreed between the user and the relevant provider.</p>
+              <p>The provider shall remain responsible for:</p>
+              <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                <li>Refund eligibility.</li>
+                <li>Cancellation charges.</li>
+                <li>Service discontinuation.</li>
+                <li>Refund calculations.</li>
+                <li>Refund processing.</li>
+                <li>Contractual deductions.</li>
+                <li>Refund timelines.</li>
+              </ul>
+              <p>AbroadZen does not independently guarantee refunds for payments made directly to third-party providers.</p>
+            </div>
+
+            <div class="space-y-2.5">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">9.2 Platform service refunds</h3>
+              <p>Fees paid directly to AbroadZen for its own services, subscriptions, advertising or premium features shall be governed by the applicable Platform <a href="/refund-policy" class="text-brand font-bold hover:underline">refund policy</a> disclosed at the time of purchase.</p>
+              <p>Where a service has been fully delivered, activated or consumed, fees may be non-refundable to the extent permitted by applicable law and the disclosed terms.</p>
+            </div>
+
+            <div class="space-y-2.5">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">9.3 Payment disputes and chargebacks</h3>
+              <p>Users should initially raise payment-related concerns with the relevant provider or payment service provider, depending on the transaction arrangement.</p>
+              <p>Where a transaction was processed through the Platform, AbroadZen may assist with the investigation and provision of relevant records.</p>
+              <p>Nothing in these Terms prevents a user from exercising lawful rights to initiate a bank dispute, payment reversal, chargeback or consumer complaint.</p>
+            </div>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 10 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-[#00b070]/10 text-[#00b070] flex items-center justify-center text-xs font-bold shrink-0">10</span>
+            <span>Visa, Immigration, Education and Employment Disclaimers</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>AbroadZen may provide access to information, resources, tools and independent professionals relating to international travel, visas, immigration, education, overseas employment and settlement.</p>
+            <p>Users acknowledge that:</p>
+            <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+              <li>Visa and immigration decisions are made solely by the relevant government, embassy, consulate, immigration authority or competent institution.</li>
+              <li>AbroadZen does not issue visas, immigration permits, work permits, residency permits or citizenship.</li>
+              <li>No visa approval, admission, job placement, immigration outcome or financial assistance is guaranteed.</li>
+              <li>Visa eligibility information, document checklists, processing estimates and other informational resources may change without notice.</li>
+              <li>Users must independently verify current requirements through the official government, embassy, consular, university or institutional sources.</li>
+              <li>Any professional immigration advice must be obtained from appropriately qualified and authorised professionals in the relevant jurisdiction.</li>
+              <li>Users are responsible for the accuracy, completeness and authenticity of all documents and information submitted in their applications.</li>
+              <li>Submission of false, forged, misleading or incomplete information may result in rejection, penalties, bans or other legal consequences.</li>
+              <li>Any automated visa readiness scores, eligibility indicators, recommendations or AI-generated information provided by AbroadZen are informational tools only and shall not be construed as official decisions, legal opinions or guarantees of success.</li>
+            </ul>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 11 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-brand-light text-brand flex items-center justify-center text-xs font-bold shrink-0">11</span>
+            <span>User Responsibilities and Conduct</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>Users agree to:</p>
+            <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+              <li>Provide accurate, current and complete registration information.</li>
+              <li>Use the Platform only for lawful purposes.</li>
+              <li>Independently verify providers before engagement.</li>
+              <li>Avoid sharing confidential documents with unverified persons.</li>
+              <li>Maintain the confidentiality of account credentials.</li>
+              <li>Avoid making false allegations, defamatory statements or misleading reviews.</li>
+              <li>Not upload forged documents or impersonate another person.</li>
+              <li>Not use the Platform for fraud, money laundering, unlawful recruitment, trafficking or other prohibited activities.</li>
+              <li>Respect the rights and privacy of other users.</li>
+              <li>Comply with applicable local, national and international laws.</li>
+            </ul>
+            <p>Users are solely responsible for the accuracy and legality of information, documents, advertisements and communications submitted through their accounts.</p>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 12 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-[#00b070]/10 text-[#00b070] flex items-center justify-center text-xs font-bold shrink-0">12</span>
+            <span>Expat Communities, Discussion Forums and Classifieds</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>AbroadZen may provide online communities, networking groups, discussion boards, classifieds and user-generated content facilities.</p>
+            <p>Such features are intended to facilitate information exchange and community interaction.</p>
+            <p>AbroadZen does not independently endorse or verify every post, discussion, comment, advertisement, offer, recommendation or representation made by users.</p>
+            <p>Users must exercise caution when:</p>
+            <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+              <li>Communicating with strangers.</li>
+              <li>Sharing personal or financial information.</li>
+              <li>Responding to employment or accommodation offers.</li>
+              <li>Making advance payments.</li>
+              <li>Arranging meetings or transactions outside the Platform.</li>
+            </ul>
+            <p>Users are responsible for transactions and interactions undertaken through classifieds or community facilities unless expressly stated otherwise.</p>
+            <p>AbroadZen reserves the right to remove content, restrict accounts, disable discussions or suspend community access where content violates applicable laws, these Terms or Platform policies.</p>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 13 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-brand-light text-brand flex items-center justify-center text-xs font-bold shrink-0">13</span>
+            <span>Reviews, Ratings and User-Generated Content</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>Reviews, testimonials, ratings and feedback represent the opinions or experiences of their respective contributors.</p>
+            <p>AbroadZen does not guarantee the accuracy or authenticity of every review or rating and may moderate, remove or restrict content in accordance with its policies and applicable law.</p>
+            <p>Users must not submit:</p>
+            <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+              <li>Fabricated reviews.</li>
+              <li>Paid or manipulated ratings presented as genuine experiences.</li>
+              <li>Threatening or defamatory content.</li>
+              <li>False accusations.</li>
+              <li>Confidential personal information belonging to others.</li>
+              <li>Content violating intellectual property rights.</li>
+            </ul>
+            <p>By submitting content to the Platform, users grant AbroadZen a non-exclusive, worldwide, royalty-free licence to host, display, reproduce, distribute and use such content for operating, improving and promoting the Platform, subject to applicable privacy and data protection laws.</p>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 14 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-[#00b070]/10 text-[#00b070] flex items-center justify-center text-xs font-bold shrink-0">14</span>
+            <span>Third-Party Websites and External Links</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>The Platform may contain links to external websites, payment portals, university websites, government websites, insurance providers, travel companies and other third-party services.</p>
+            <p>Such links are provided for convenience and informational purposes.</p>
+            <p>AbroadZen does not control or assume responsibility for the availability, security, accuracy, privacy practices, content or services of external websites.</p>
+            <p>Users accessing third-party websites do so at their own discretion and risk and should review the relevant third-party terms and privacy policies.</p>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 15 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-brand-light text-brand flex items-center justify-center text-xs font-bold shrink-0">15</span>
+            <span>Privacy and Personal Data</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>The collection, processing, storage, disclosure and use of personal information shall be governed by the AbroadZen <a href="/privacy" class="text-brand font-bold hover:underline">Privacy Policy</a> and applicable data protection legislation.</p>
+            <p>Users acknowledge that certain information may need to be shared with relevant service providers, payment partners, verification agencies, technology vendors or other authorised parties to provide requested Platform services.</p>
+            <p>Such sharing shall be subject to the applicable Privacy Policy, valid consent where required, contractual safeguards and applicable law.</p>
+            <p>Users should avoid uploading unnecessary sensitive documents or financial information to public profiles, discussion forums or classifieds.</p>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 16 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-[#00b070]/10 text-[#00b070] flex items-center justify-center text-xs font-bold shrink-0">16</span>
+            <span>Intellectual Property Rights</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>All intellectual property rights relating to the AbroadZen name, brand identity, logos, trademarks, website design, software, source code, databases, technology, platform architecture, content and proprietary materials are owned by or licensed to Logiqall Technologies.</p>
+            <p>No person may reproduce, copy, modify, distribute, reverse engineer, commercially exploit or otherwise use such materials without prior written permission, except as permitted by applicable law.</p>
+            <p>Third-party trademarks, logos and business names appearing on the Platform remain the property of their respective owners.</p>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 17 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-brand-light text-brand flex items-center justify-center text-xs font-bold shrink-0">17</span>
+            <span>Platform Availability and Modifications</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>AbroadZen may periodically modify, update, suspend or discontinue any feature, functionality, listing category, service or section of the Platform.</p>
+            <p>The Platform may occasionally be unavailable due to maintenance, upgrades, security incidents, third-party service interruptions, network failures or circumstances beyond our reasonable control.</p>
+            <p>AbroadZen does not guarantee uninterrupted or error-free access.</p>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 18 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-[#00b070]/10 text-[#00b070] flex items-center justify-center text-xs font-bold shrink-0">18</span>
+            <span>Disclaimer of Warranties</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>To the maximum extent permitted by applicable law, the Platform and its informational resources are provided on an &ldquo;as available&rdquo; and, where legally permissible, &ldquo;as is&rdquo; basis.</p>
+            <p>AbroadZen and Logiqall Technologies do not provide any blanket warranty concerning:</p>
+            <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+              <li>The accuracy or completeness of third-party information.</li>
+              <li>The conduct or reliability of third-party providers.</li>
+              <li>The quality or suitability of third-party services.</li>
+              <li>The success of visa, immigration, employment or education applications.</li>
+              <li>The uninterrupted availability of the Platform.</li>
+              <li>The outcome of transactions between users and independent providers.</li>
+              <li>The authenticity of third-party advertisements or representations beyond the specific checks expressly undertaken and disclosed.</li>
+            </ul>
+            <p>Nothing in this clause excludes any warranty or consumer right that cannot lawfully be excluded.</p>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 19 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-brand-light text-brand flex items-center justify-center text-xs font-bold shrink-0">19</span>
+            <span>Limitation of Liability</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>To the maximum extent permitted by applicable law, AbroadZen and Logiqall Technologies shall not be liable for indirect, incidental, special, exemplary or consequential losses arising from:</p>
+            <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+              <li>The acts, omissions, misconduct, negligence, fraud or breach of contract of independent third-party providers.</li>
+              <li>Incorrect or misleading information supplied by third parties.</li>
+              <li>Non-performance or delayed performance of third-party services.</li>
+              <li>Visa refusals, immigration decisions, university admissions or employment decisions.</li>
+              <li>Direct payments made by users to third-party providers outside the Platform.</li>
+              <li>Losses arising from user negligence, failure to verify information or failure to follow reasonable security precautions.</li>
+              <li>Failures of banks, payment gateways, payment aggregators or independent escrow providers.</li>
+              <li>Unauthorised access to user accounts arising from compromised user credentials.</li>
+              <li>External website failures or third-party technology interruptions.</li>
+            </ul>
+            <p>Nothing in these Terms shall exclude or restrict liability for fraud, wilful misconduct, gross negligence where legally non-excludable, death or personal injury caused by negligence, statutory obligations, or any liability that cannot be excluded under applicable law.</p>
+            <p>Where legally permissible, the aggregate liability of AbroadZen and Logiqall Technologies arising from a claim relating solely to the Platform&apos;s own services shall not exceed the amount of Platform fees actually paid by the user to AbroadZen for the specific service giving rise to the claim during the six months immediately preceding the event giving rise to the claim.</p>
+            <p>This monetary limitation shall not apply where prohibited by applicable law or to liabilities that cannot lawfully be limited.</p>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 20 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-[#00b070]/10 text-[#00b070] flex items-center justify-center text-xs font-bold shrink-0">20</span>
+            <span>Indemnification</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>To the extent permitted by applicable law, users agree to indemnify and hold harmless AbroadZen, Logiqall Technologies, their directors, officers, employees and representatives against third-party claims, losses, liabilities, damages and reasonable legal expenses arising from:</p>
+            <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+              <li>Violation of these Terms.</li>
+              <li>Fraudulent, unlawful or misleading conduct by the user.</li>
+              <li>Submission of forged or unauthorised documents.</li>
+              <li>Infringement of third-party intellectual property rights.</li>
+              <li>Misuse of the Platform.</li>
+              <li>Unlawful transactions or communications.</li>
+              <li>Breach of a contractual obligation owed by the user to another party.</li>
+            </ul>
+            <p>This clause shall not apply to the extent that a claim results from the negligence, misconduct or legal responsibility of AbroadZen or Logiqall Technologies.</p>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 21 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-brand-light text-brand flex items-center justify-center text-xs font-bold shrink-0">21</span>
+            <span>Suspension and Termination</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>AbroadZen may suspend, restrict or terminate user access where:</p>
+            <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+              <li>A user breaches these Terms.</li>
+              <li>Fraudulent or unlawful activities are suspected.</li>
+              <li>False information or documents are submitted.</li>
+              <li>A user threatens the safety or rights of other users.</li>
+              <li>The Platform is misused for prohibited activities.</li>
+              <li>Continued access presents legal, security or operational risks.</li>
+            </ul>
+            <p>Where reasonably practicable, notice may be provided before suspension or termination, except where immediate action is necessary for security, legal compliance or protection of users.</p>
+            <p>Termination shall not automatically extinguish accrued contractual or statutory rights or outstanding obligations.</p>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 22 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-[#00b070]/10 text-[#00b070] flex items-center justify-center text-xs font-bold shrink-0">22</span>
+            <span>Grievance Redressal</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>AbroadZen shall maintain a grievance redressal mechanism in accordance with applicable Indian laws.</p>
+            <p>Users may submit complaints concerning:</p>
+            <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+              <li>Platform functionality.</li>
+              <li>Provider listings and verification representations.</li>
+              <li>Payments facilitated through the Platform.</li>
+              <li>User accounts.</li>
+              <li>Content and community misuse.</li>
+              <li>Privacy concerns.</li>
+              <li>Other matters relating to the Platform.</li>
+            </ul>
+            <p>Complaints shall be acknowledged and addressed within the timelines prescribed under applicable law.</p>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-1.5 text-slate-700">
+              <div class="font-bold text-slate-900">Grievance Officer</div>
+              <div><strong>Name:</strong> [Insert authorised officer&apos;s name]</div>
+              <div><strong>Designation:</strong> Grievance Officer</div>
+              <div><strong>Email:</strong> [Insert official grievance email]</div>
+              <div><strong>Address:</strong> [Insert registered office address]</div>
+              <div><strong>Contact Number:</strong> [Insert official contact number]</div>
+            </div>
+            <p>Complaints should include the user&apos;s name, registered email address, relevant transaction or enquiry reference, a description of the issue and supporting documents where available.</p>
+            <p>Where a complaint concerns an independent provider, AbroadZen may facilitate communication and forward the complaint to the relevant provider, without assuming responsibility for resolving the provider&apos;s contractual obligations.</p>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 23 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-brand-light text-brand flex items-center justify-center text-xs font-bold shrink-0">23</span>
+            <span>Force Majeure</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>AbroadZen and Logiqall Technologies shall not be responsible for delays or failures in performing their obligations to the extent caused by circumstances beyond their reasonable control, including natural disasters, pandemics, wars, civil disturbances, government restrictions, regulatory changes, cyberattacks, telecommunications failures, banking disruptions, electricity outages or other force majeure events.</p>
+            <p>This provision shall not excuse obligations that cannot legally be suspended or excluded.</p>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 24 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-[#00b070]/10 text-[#00b070] flex items-center justify-center text-xs font-bold shrink-0">24</span>
+            <span>Governing Law and Jurisdiction</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>These Terms shall be governed by and interpreted in accordance with the laws of India.</p>
+            <p>Subject to applicable consumer protection laws and the jurisdiction of statutory authorities and forums that cannot lawfully be excluded, courts having competent jurisdiction at [Insert appropriate city and state] shall have jurisdiction over disputes arising out of these Terms.</p>
+            <p>Nothing in this clause shall deprive a consumer of any statutory remedy or jurisdictional right available under applicable law.</p>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 25 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-brand-light text-brand flex items-center justify-center text-xs font-bold shrink-0">25</span>
+            <span>Amendments to These Terms</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>AbroadZen reserves the right to amend, modify or update these Terms from time to time to reflect changes in the Platform, business operations, technology, services or applicable laws.</p>
+            <p>Updated Terms shall be published on the Website with the revised effective date.</p>
+            <p>Where required by law, material changes shall be notified to users and appropriate consent shall be obtained.</p>
+            <p>Continued use of the Platform after the effective date of changes shall constitute acceptance to the extent legally permissible.</p>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 26 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-[#00b070]/10 text-[#00b070] flex items-center justify-center text-xs font-bold shrink-0">26</span>
+            <span>Severability</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>If any provision of these Terms is held invalid, unlawful or unenforceable by a competent court or authority, the remaining provisions shall continue in effect to the extent legally permissible.</p>
+            <p>The invalid provision shall be interpreted or modified only to the minimum extent necessary to make it enforceable, where permitted by law.</p>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 27 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-brand-light text-brand flex items-center justify-center text-xs font-bold shrink-0">27</span>
+            <span>No Waiver</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>Failure or delay by AbroadZen or Logiqall Technologies in exercising any right under these Terms shall not constitute a waiver of that right.</p>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 28 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-[#00b070]/10 text-[#00b070] flex items-center justify-center text-xs font-bold shrink-0">28</span>
+            <span>Entire Agreement</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>These Terms, together with the <a href="/privacy" class="text-brand font-bold hover:underline">Privacy Policy</a>, applicable payment policies, <a href="/refund-policy" class="text-brand font-bold hover:underline">refund policies</a>, provider-specific terms and other policies published on the Platform, constitute the agreement governing the use of AbroadZen.</p>
+            <p>Where a specific service is governed by a separate written agreement, that agreement shall apply to the relevant service to the extent of any inconsistency, subject to applicable law.</p>
+          </div>
+        </section>
+
+        <hr class="border-slate-100" />
+
+        <!-- Section 29 -->
+        <section class="space-y-4">
+          <h2 class="font-sans text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-brand-light text-brand flex items-center justify-center text-xs font-bold shrink-0">29</span>
+            <span>Contact Information</span>
+          </h2>
+          <div class="pl-0 sm:pl-10 space-y-3 font-sans text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p>For general enquiries, legal notices and matters relating to these Terms:</p>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-1.5 text-slate-700">
+              <div class="font-bold text-slate-900">AbroadZen</div>
+              <div><strong>Owned and operated by:</strong> Logiqall Technologies</div>
+              <div><strong>Website:</strong> <a href="https://www.abroadzen.com" class="text-brand font-bold hover:underline">https://www.abroadzen.com</a></div>
+              <div><strong>Email:</strong> [Insert official contact email]</div>
+              <div><strong>Registered Office:</strong> [Insert full registered office address]</div>
+              <div><strong>Customer Support:</strong> [Insert support email/contact number]</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Important User Notice Callout -->
+        <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-5 sm:p-6 flex gap-4 items-start">
+          <AlertCircle class="w-6 h-6 text-amber-600 shrink-0 mt-0.5" />
+          <div class="space-y-2.5 font-sans text-xs sm:text-sm text-amber-900 font-medium leading-relaxed">
+            <h3 class="text-sm sm:text-base font-extrabold text-amber-950 uppercase tracking-wide">
+              Important User Notice — Please Read Before Engaging Any Service Provider Through AbroadZen
+            </h3>
+            <p>AbroadZen is a marketplace designed to connect users with independent service providers. The presence of a provider on AbroadZen, including a verified or featured provider, does not constitute an unconditional guarantee or endorsement of that provider.</p>
+            <p>Even where AbroadZen or its appointed third-party agencies have conducted verification, users must independently verify the provider&apos;s credentials, legal status, professional qualifications, offers, contractual commitments, payment details and refund policies before proceeding.</p>
+            <p>Users are strongly advised to enter into written agreements, obtain proper invoices and receipts, and use appropriately authorised payment channels.</p>
+            <p>Unless specifically stated otherwise, third-party services are provided under independent contracts between users and providers. AbroadZen and Logiqall Technologies do not guarantee the performance, conduct or outcomes of independent third-party providers.</p>
+            <p class="font-bold text-amber-950">Your decision to engage a provider and make payment remains your responsibility.</p>
           </div>
         </div>
 
@@ -152,4 +858,3 @@ import { Shield, Scale, AlertCircle, FileText, CheckCircle } from 'lucide-react'
     </div>
   </div>
 </Layout>
-
