@@ -152,8 +152,11 @@ export function PostClassifiedAdForm({ onBack, onAdCreated, initialData, expertE
 
     // UI & Publishing States
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [isProcessingBanner, setIsProcessingBanner] = useState(false);
+    const [isBannerDragging, setIsBannerDragging] = useState(false);
     const [toastMessage, setToastMessage] = useState<string | null>(null);
     const fileInputRef = useRef<HTMLInputElement>(null);
+    const bannerInputRef = useRef<HTMLInputElement>(null);
 
     // Razorpay Checkout Modal States
     const [isRazorpayOpen, setIsRazorpayOpen] = useState(false);
@@ -165,7 +168,7 @@ export function PostClassifiedAdForm({ onBack, onAdCreated, initialData, expertE
     const [cardCvv, setCardCvv] = useState("");
     const [selectedBank, setSelectedBank] = useState("HDFC Bank");
     const [confirmedPaymentId, setConfirmedPaymentId] = useState("");
-    const [providerAgreed, setProviderAgreed] = useState(false);
+    const [providerAgreed, setProviderAgreed] = useState(Boolean(initialData?.terms_accepted));
     const [providerError, setProviderError] = useState("");
     const [providerShake, setProviderShake] = useState(false);
 
@@ -191,7 +194,7 @@ export function PostClassifiedAdForm({ onBack, onAdCreated, initialData, expertE
         setHashtags(hashtags.filter(t => t !== tagToRemove));
     };
 
-    // Auto-optimize large images on client canvas so high-res photos upload cleanly
+    // Auto-optimize large images on client canvas so high-res banners/photos upload & save reliably
     const compressImageFile = (file: File): Promise<string> => {
         return new Promise((resolve, reject) => {
             const reader = new FileReader();
@@ -199,13 +202,13 @@ export function PostClassifiedAdForm({ onBack, onAdCreated, initialData, expertE
             reader.onload = (ev) => {
                 const rawUrl = ev.target?.result as string;
                 if (!rawUrl) return reject(new Error("Empty image data"));
-                if (file.size <= 350 * 1024) {
+                if (file.size <= 250 * 1024 && rawUrl.length <= 350000) {
                     resolve(rawUrl);
                     return;
                 }
                 const img = new Image();
                 img.onload = () => {
-                    const maxDim = 1400;
+                    const maxDim = 1280;
                     let width = img.naturalWidth || img.width;
                     let height = img.naturalHeight || img.height;
                     if (width > maxDim || height > maxDim) {
@@ -222,7 +225,10 @@ export function PostClassifiedAdForm({ onBack, onAdCreated, initialData, expertE
                         return;
                     }
                     ctx.drawImage(img, 0, 0, width, height);
-                    const compressed = canvas.toDataURL("image/jpeg", 0.82);
+                    let compressed = canvas.toDataURL("image/jpeg", 0.80);
+                    if (compressed.length > 650000) {
+                        compressed = canvas.toDataURL("image/jpeg", 0.68);
+                    }
                     resolve(compressed.length < rawUrl.length ? compressed : rawUrl);
                 };
                 img.onerror = () => resolve(rawUrl);
@@ -232,43 +238,83 @@ export function PostClassifiedAdForm({ onBack, onAdCreated, initialData, expertE
         });
     };
 
-    // Handle Image Upload (accepts up to 15 MB per file, auto-compressed)
-    const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-        const files = e.target.files;
+    // Shared upload processor: when asPrimaryBanner=true, places the uploaded banner at index 0
+    const processSelectedFiles = async (files: FileList | File[] | null, asPrimaryBanner = false) => {
         if (!files || files.length === 0) return;
 
-        const remainingSlots = 5 - images.length;
-        if (remainingSlots <= 0) {
+        const fileArray = Array.from(files);
+        const remainingSlots = asPrimaryBanner ? 1 : Math.max(0, 5 - images.length);
+        if (!asPrimaryBanner && remainingSlots <= 0) {
             showToast("Maximum 5 images allowed");
             return;
         }
 
-        const filesToProcess = Array.from(files).slice(0, remainingSlots);
+        const filesToProcess = fileArray.slice(0, remainingSlots);
         const uploadedDataUrls: string[] = [];
+        if (asPrimaryBanner) setIsProcessingBanner(true);
 
-        for (const file of filesToProcess) {
-            if (!file.type.startsWith("image/")) {
-                showToast(`Skipped ${file.name}: please upload JPG, PNG or WebP images`);
-                continue;
+        try {
+            for (const file of filesToProcess) {
+                if (!file.type.startsWith("image/")) {
+                    showToast(`Skipped ${file.name}: please upload JPG, PNG or WebP images`);
+                    continue;
+                }
+                if (file.size > 15 * 1024 * 1024) {
+                    showToast(`File ${file.name} exceeds 15 MB limit`);
+                    continue;
+                }
+                try {
+                    const processed = await compressImageFile(file);
+                    uploadedDataUrls.push(processed);
+                } catch {
+                    showToast(`Could not process ${file.name}`);
+                }
             }
-            if (file.size > 15 * 1024 * 1024) {
-                showToast(`File ${file.name} exceeds 15 MB limit`);
-                continue;
+
+            if (uploadedDataUrls.length > 0) {
+                if (asPrimaryBanner) {
+                    const bannerImg = uploadedDataUrls[0];
+                    setImages((prev) => {
+                        const rest = prev.length > 0 ? prev.slice(1).filter((img) => img !== bannerImg) : [];
+                        return [bannerImg, ...rest].slice(0, 5);
+                    });
+                    showToast(
+                        isEditMode
+                            ? "Banner uploaded! Click 'Save Changes' to update live on Classifieds."
+                            : "Banner uploaded! Complete your ad & publish to go live on Classifieds."
+                    );
+                } else {
+                    setImages((prev) => [...prev, ...uploadedDataUrls].slice(0, 5));
+                    showToast(`${uploadedDataUrls.length} image(s) added!`);
+                }
             }
-            try {
-                const processed = await compressImageFile(file);
-                uploadedDataUrls.push(processed);
-            } catch {
-                showToast(`Could not process ${file.name}`);
-            }
+        } finally {
+            if (asPrimaryBanner) setIsProcessingBanner(false);
         }
+    };
 
-        if (uploadedDataUrls.length > 0) {
-            setImages((prev) => [...prev, ...uploadedDataUrls].slice(0, 5));
-        }
-
+    // Handle Image Upload in Section 4
+    const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+        await processSelectedFiles(e.target.files, false);
         if (fileInputRef.current) {
             fileInputRef.current.value = "";
+        }
+    };
+
+    // Handle Direct Banner Upload from Ad Preview Box
+    const handleBannerUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+        await processSelectedFiles(e.target.files, true);
+        if (bannerInputRef.current) {
+            bannerInputRef.current.value = "";
+        }
+    };
+
+    const handleBannerDrop = async (e: React.DragEvent<HTMLDivElement>) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setIsBannerDragging(false);
+        if (e.dataTransfer?.files?.length) {
+            await processSelectedFiles(e.dataTransfer.files, true);
         }
     };
 
@@ -323,6 +369,8 @@ export function PostClassifiedAdForm({ onBack, onAdCreated, initialData, expertE
             setProviderShake(false);
             requestAnimationFrame(() => setProviderShake(true));
             setTimeout(() => setProviderShake(false), 500);
+            showToast("Please accept the Terms & Commission checkbox below to save.");
+            document.getElementById("provider-consent-box")?.scrollIntoView({ behavior: "smooth", block: "center" });
             return;
         }
 
@@ -344,6 +392,8 @@ export function PostClassifiedAdForm({ onBack, onAdCreated, initialData, expertE
             setProviderShake(false);
             requestAnimationFrame(() => setProviderShake(true));
             setTimeout(() => setProviderShake(false), 500);
+            showToast("Please accept the Terms & Commission checkbox below to save.");
+            document.getElementById("provider-consent-box")?.scrollIntoView({ behavior: "smooth", block: "center" });
             return;
         }
         setRazorpayStep("processing");
@@ -462,18 +512,20 @@ export function PostClassifiedAdForm({ onBack, onAdCreated, initialData, expertE
                 status: data.ad?.status || "active",
             };
 
-            // Save or replace in localStorage deduplicated for instant reactivity across portals & dashboard
-            const prevIdToReplace = isEditMode ? String(initialData.id) : String(savedAd.id);
-            const existingAds = JSON.parse(localStorage.getItem("active_classified_ads") || "[]");
-            const filteredActive = Array.isArray(existingAds)
-                ? existingAds.filter((a: any) => String(a.id) !== prevIdToReplace && String(a.id) !== String(savedAd.id))
-                : [];
-            localStorage.setItem("active_classified_ads", JSON.stringify([savedAd, ...filteredActive]));
-            const existingExpertAds = JSON.parse(localStorage.getItem("expert_activeAds") || "[]");
-            const filteredExpert = Array.isArray(existingExpertAds)
-                ? existingExpertAds.filter((a: any) => String(a.id) !== prevIdToReplace && String(a.id) !== String(savedAd.id))
-                : [];
-            localStorage.setItem("expert_activeAds", JSON.stringify([savedAd, ...filteredExpert]));
+            // Save or replace in localStorage deduplicated for instant reactivity (never fail DB publish on quota limits)
+            try {
+                const prevIdToReplace = isEditMode ? String(initialData.id) : String(savedAd.id);
+                const existingAds = JSON.parse(localStorage.getItem("active_classified_ads") || "[]");
+                const filteredActive = Array.isArray(existingAds)
+                    ? existingAds.filter((a: any) => String(a.id) !== prevIdToReplace && String(a.id) !== String(savedAd.id))
+                    : [];
+                localStorage.setItem("active_classified_ads", JSON.stringify([savedAd, ...filteredActive].slice(0, 12)));
+                const existingExpertAds = JSON.parse(localStorage.getItem("expert_activeAds") || "[]");
+                const filteredExpert = Array.isArray(existingExpertAds)
+                    ? existingExpertAds.filter((a: any) => String(a.id) !== prevIdToReplace && String(a.id) !== String(savedAd.id))
+                    : [];
+                localStorage.setItem("expert_activeAds", JSON.stringify([savedAd, ...filteredExpert].slice(0, 12)));
+            } catch {}
 
             showToast(
                 isEditMode
@@ -1088,7 +1140,7 @@ export function PostClassifiedAdForm({ onBack, onAdCreated, initialData, expertE
                         </p>
 
                         {/* Mandatory Service Provider Commission & Escrow Agreement */}
-                        <div className={`p-3.5 rounded-2xl bg-slate-50 border transition-colors ${providerShake ? "input-error" : providerError ? "border-red-400" : "border-slate-200"}`}>
+                        <div id="provider-consent-box" className={`p-3.5 rounded-2xl bg-slate-50 border transition-colors ${providerShake ? "input-error" : providerError ? "border-red-400" : "border-slate-200"}`}>
                             <label className="flex items-start gap-2.5 cursor-pointer select-none">
                                 <input
                                     type="checkbox"
@@ -1184,24 +1236,68 @@ export function PostClassifiedAdForm({ onBack, onAdCreated, initialData, expertE
                             </span>
                         </div>
 
-                        {/* Banner Image with Title Overlay */}
-                        <div className="relative aspect-video w-full overflow-hidden bg-slate-900">
+                        {/* Banner Image with Direct Upload + Title Overlay */}
+                        <input
+                            type="file"
+                            ref={bannerInputRef}
+                            onChange={handleBannerUpload}
+                            accept="image/*"
+                            className="hidden"
+                        />
+                        <div
+                            onClick={() => bannerInputRef.current?.click()}
+                            onDragOver={(e) => { e.preventDefault(); e.stopPropagation(); setIsBannerDragging(true); }}
+                            onDragLeave={(e) => { e.preventDefault(); e.stopPropagation(); setIsBannerDragging(false); }}
+                            onDrop={handleBannerDrop}
+                            role="button"
+                            tabIndex={0}
+                            onKeyDown={(e) => {
+                                if (e.key === "Enter" || e.key === " ") {
+                                    e.preventDefault();
+                                    bannerInputRef.current?.click();
+                                }
+                            }}
+                            title={images.length > 0 ? "Click or drop image to change banner" : "Click or drop image to upload banner"}
+                            className={`relative aspect-video w-full overflow-hidden bg-slate-900 cursor-pointer group select-none ${
+                                isBannerDragging ? "ring-4 ring-teal-400/70" : ""
+                            }`}
+                        >
                             {images.length > 0 ? (
                                 <img
                                     src={images[0]}
                                     alt="Banner preview"
-                                    className="w-full h-full object-cover brightness-[0.75] contrast-[1.05]"
+                                    className="w-full h-full object-cover brightness-[0.80] contrast-[1.05] group-hover:scale-[1.02] transition-transform duration-300"
                                 />
                             ) : (
-                                <div className="w-full h-full bg-gradient-to-br from-slate-800 via-slate-900 to-indigo-950 flex flex-col items-center justify-center text-center p-6 text-slate-400">
-                                    <Upload className="w-8 h-8 text-slate-500 mb-2 opacity-60" />
-                                    <span className="text-xs font-bold text-slate-300">No Banner Uploaded</span>
-                                    <span className="text-[10px] text-slate-500 mt-0.5">Upload images above to feature here</span>
+                                <div className={`w-full h-full bg-gradient-to-br from-slate-800 via-slate-900 to-indigo-950 flex flex-col items-center justify-center text-center p-6 text-slate-300 transition-colors ${
+                                    isBannerDragging ? "from-teal-900 via-slate-900 to-indigo-900" : "group-hover:from-slate-800/90 group-hover:to-indigo-900"
+                                }`}>
+                                    <div className="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center mb-2.5 group-hover:scale-105 group-hover:bg-teal-500/20 group-hover:border-teal-400/50 transition-all">
+                                        {isProcessingBanner ? (
+                                            <RefreshCw className="w-6 h-6 text-teal-300 animate-spin" />
+                                        ) : (
+                                            <Upload className="w-6 h-6 text-teal-300" />
+                                        )}
+                                    </div>
+                                    <span className="text-xs sm:text-sm font-extrabold text-white">
+                                        {isProcessingBanner ? "Optimizing Banner..." : "Click to Upload Ad Banner"}
+                                    </span>
+                                    <span className="text-[11px] text-slate-400 mt-0.5">
+                                        Drag &amp; drop or browse JPG, PNG, WebP · Featured live on Classifieds
+                                    </span>
+                                    <span className="mt-2.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-teal-500 hover:bg-teal-400 text-white text-[11px] font-bold shadow-sm transition-colors">
+                                        <Upload className="w-3.5 h-3.5" /> Upload Banner
+                                    </span>
                                 </div>
+                            )}
+
+                            {/* Dark readability gradient when banner exists */}
+                            {images.length > 0 && (
+                                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-slate-950/20 pointer-events-none" />
                             )}
                             
                             {/* Premium / Free Badge */}
-                            <div className="absolute top-3 left-3">
+                            <div className="absolute top-3 left-3 z-10">
                                 <span className={`text-white text-[10px] font-black px-2.5 py-1 rounded-md shadow-xs uppercase tracking-wider backdrop-blur-xs ${
                                     classifiedType === "premium" ? "bg-indigo-600/90" : "bg-teal-600/90"
                                 }`}>
@@ -1209,8 +1305,35 @@ export function PostClassifiedAdForm({ onBack, onAdCreated, initialData, expertE
                                 </span>
                             </div>
 
+                            {/* Quick Change / Remove Banner Controls when image uploaded */}
+                            {images.length > 0 && (
+                                <div className="absolute top-3 right-3 z-20 flex items-center gap-1.5">
+                                    <button
+                                        type="button"
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            bannerInputRef.current?.click();
+                                        }}
+                                        className="inline-flex items-center gap-1 bg-white/95 hover:bg-white text-slate-900 text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-md transition-all cursor-pointer"
+                                    >
+                                        <Upload className="w-3 h-3 text-teal-600" /> {isProcessingBanner ? "Uploading..." : "Change Banner"}
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            handleRemoveImage(0);
+                                        }}
+                                        title="Remove banner"
+                                        className="w-6 h-6 rounded-full bg-slate-900/85 hover:bg-rose-600 text-white flex items-center justify-center shadow-md transition-colors cursor-pointer"
+                                    >
+                                        <X className="w-3.5 h-3.5" />
+                                    </button>
+                                </div>
+                            )}
+
                             {/* Banner Center/Bottom Titles */}
-                            <div className="absolute bottom-4 left-4 right-4 text-white">
+                            <div className="absolute bottom-4 left-4 right-28 text-white pointer-events-none z-10">
                                 <h3 className="text-xl font-black leading-tight drop-shadow-md line-clamp-1">
                                     {adTitle ? (adTitle.split("–")[0]?.trim() || adTitle) : "Your Ad Title"}
                                 </h3>
@@ -1220,7 +1343,7 @@ export function PostClassifiedAdForm({ onBack, onAdCreated, initialData, expertE
                             </div>
 
                             {/* Country Flag Pill */}
-                            <div className="absolute bottom-3 right-3">
+                            <div className="absolute bottom-3 right-3 pointer-events-none z-10">
                                 <span className="bg-white/95 backdrop-blur-xs text-slate-900 text-[11px] font-bold px-2.5 py-1 rounded-lg shadow-sm flex items-center gap-1.5 border border-white/60">
                                     <img 
                                         src={`https://flagcdn.com/w40/${selectedCountryObj.code.toLowerCase()}.png`} 
@@ -1234,6 +1357,23 @@ export function PostClassifiedAdForm({ onBack, onAdCreated, initialData, expertE
                                 </span>
                             </div>
                         </div>
+
+                        {images.length > 0 && (
+                            <div className="px-5 py-2 bg-teal-50/70 border-b border-teal-100 flex items-center justify-between gap-2 text-[11px] font-semibold text-teal-900">
+                                <span className="flex items-center gap-1.5">
+                                    <CheckCircle2 className="w-3.5 h-3.5 text-teal-600 shrink-0" />
+                                    Banner ready — save your ad to display live on Classifieds
+                                </span>
+                                <button
+                                    type="button"
+                                    onClick={handlePublishButtonClick}
+                                    disabled={isSubmitting}
+                                    className="px-3 py-1 rounded-full bg-[#430f7a] hover:bg-[#581db5] text-white text-[10px] font-extrabold transition-colors cursor-pointer shrink-0"
+                                >
+                                    {isSubmitting ? "Saving..." : (isEditMode && (wasAlreadyPremium || classifiedType === "free") ? "Save Live" : "Publish Now")}
+                                </button>
+                            </div>
+                        )}
 
                         {/* Content Area */}
                         <div className="p-5 space-y-4">

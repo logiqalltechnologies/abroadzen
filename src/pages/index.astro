@@ -4682,11 +4682,56 @@ const STATIC_CL=[
   {title:'Order Forex Online',sub:'Delivered Home with Zero Convenience Fee',extra:'',btnText:'Buy Now',btnType:'pill',theme:'dark',bgImg:'/images/offers/order_forex_online.jpg',overlay:'linear-gradient(180deg,rgba(20,24,33,0.88) 0%,rgba(20,24,33,0.45) 45%,rgba(20,24,33,0) 75%)',cat:'Forex',href:'/forex'},
   {title:'Dubai',sub:'Feel the Wonder, Live the Luxury.',extra:'Starting at ₹ 34 500.00',btnText:'View More',btnType:'pill',theme:'dark',bgImg:'/images/offers/dubai_special.jpg',overlay:'linear-gradient(180deg,rgba(10,22,50,0.9) 0%,rgba(10,22,50,0.5) 50%,rgba(10,22,50,0) 80%)',cat:'Tours',href:'/tours?destination=Dubai'}
 ];
-const hasLiveRisingAtAd = LIVE_ADS.some(a => String(a.sub || '').toLowerCase().includes('risingat') || String(a.title || '').toLowerCase().includes('cricket'));
-const CL = [
-  ...LIVE_ADS,
-  ...STATIC_CL.filter(s => !(hasLiveRisingAtAd && s.title === 'Greece Cricket Tour'))
-];
+const mapDbAdToCard = (row) => {
+  const titleLower = `${row.title || ''} ${row.description || ''}`.toLowerCase();
+  const catLower = (row.category || '').toLowerCase();
+  const mappedCat = catLower.includes('forex')
+    ? 'Forex'
+    : (catLower.includes('work') || catLower.includes('job') || catLower.includes('employment'))
+    ? 'Jobs'
+    : (catLower.includes('tour') || catLower.includes('tourist') || catLower.includes('travel') || titleLower.includes('tour') || titleLower.includes('cricket'))
+    ? 'Tours'
+    : 'Visas';
+  const fallbackImg = titleLower.includes('cricket')
+    ? '/images/greece-cricket-card.png'
+    : mappedCat === 'Jobs'
+    ? '/images/offers/skilled_jobs.jpg'
+    : mappedCat === 'Forex'
+    ? '/images/offers/buy_forex_rewards.jpg'
+    : mappedCat === 'Tours'
+    ? '/images/offers/escorted_tour.jpg'
+    : '/images/hero_luxury_relocation.jpg';
+  let firstArrayImg = '';
+  if (typeof row.images === 'string' && row.images.trim()) {
+    try {
+      const arr = JSON.parse(row.images);
+      if (Array.isArray(arr) && arr[0]) firstArrayImg = String(arr[0]).trim();
+    } catch {}
+  } else if (Array.isArray(row.images) && row.images[0]) {
+    firstArrayImg = String(row.images[0]).trim();
+  }
+  const customImg = (row.cover_photo && String(row.cover_photo).trim()) || firstArrayImg;
+  return {
+    title: row.title,
+    sub: `By ${row.company || 'Service Provider'}${row.country ? ` · ${row.country}` : ''}`,
+    extra: row.price && row.price !== 'FREE' ? row.price : '',
+    btnText: 'View More',
+    btnType: 'pill',
+    theme: 'dark',
+    bgImg: customImg || fallbackImg,
+    overlay: 'linear-gradient(180deg,rgba(10,22,50,0.92) 0%,rgba(10,22,50,0.52) 50%,rgba(10,22,50,0) 80%)',
+    cat: mappedCat,
+    href: `/classifieds/${row.id}`
+  };
+};
+const buildClassifiedList = (liveItems) => {
+  const hasLiveRisingAtAd = liveItems.some(a => String(a.sub || '').toLowerCase().includes('risingat') || String(a.title || '').toLowerCase().includes('cricket'));
+  return [
+    ...liveItems,
+    ...STATIC_CL.filter(s => !(hasLiveRisingAtAd && s.title === 'Greece Cricket Tour'))
+  ];
+};
+let CL = buildClassifiedList(LIVE_ADS);
 let cat='All';
 const cats=['All','Tours','Jobs','Visas','Forex'];
 const drawC=()=>{
@@ -4729,6 +4774,19 @@ const drawC=()=>{
   $$('#cf .chip').forEach(b=>b.onclick=()=>{cat=b.dataset.c;drawC()});
 };
 drawC();
+const syncLiveClassifieds = () => {
+  fetch(`/api/ads/list?t=${Date.now()}`, { cache: 'no-store' })
+    .then(r => r.json())
+    .then(data => {
+      if (data?.status === 'success' && Array.isArray(data.ads)) {
+        CL = buildClassifiedList(data.ads.slice(0, 20).map(mapDbAdToCard));
+        drawC();
+      }
+    })
+    .catch(() => {});
+};
+syncLiveClassifieds();
+window.addEventListener('pageshow', (e) => { if (e.persisted) syncLiveClassifieds(); });
 /* chat */
 const R={canada:{n:1284,o:96,m:[['Aman','Just got my ITA! Any tips for the next step?',2],['Priya Nair','Congrats! Start gathering police certificates now, they take longest.',1,'RCIC'],['me','Thanks! How long did your medicals take?'],['Neha','About 10 days. Book early.',4]]},
 uk:{n:972,o:61,m:[['Rohan','Anyone near Manchester? Looking for a flatshare.',6],['Daniel Whitfield','Check the classifieds, three verified rooms were posted today.',3,'OISC'],['me','Perfect, thank you!']]},
