@@ -2,7 +2,7 @@
 // src/pages/expert/[id].astro
 import Layout from '../../layouts/Layout.astro';
 import { ExpertProfileDetail } from '../../components/interactive/ExpertProfileDetail';
-import { dummyExperts, getExpertById } from '../../data/dummyExperts';
+import { getExpertById } from '../../data/dummyExperts';
 import { runMigrations, getReadPool } from '../../backend/db';
 import { computeRecommendationPercent } from '../../lib/recommendations';
 
@@ -12,37 +12,40 @@ const { id } = Astro.params;
 const expertIdStr = String(id || '').trim();
 
 let expert: any = null;
+let related: any[] = [];
 
-// 1. First check dummy experts
 const foundDummy = getExpertById(expertIdStr);
 if (foundDummy) {
   expert = foundDummy;
 }
 
-// 2. If not found in dummies, check database
+const pool = getReadPool();
+const cleanId = expertIdStr.replace(/^(?:db_|expert_)/i, '').trim();
+const numId = /^\d+$/.test(cleanId) ? parseInt(cleanId, 10) : NaN;
+
 if (!expert && expertIdStr) {
-  try {
-    await runMigrations();
-    const pool = getReadPool();
-    const cleanId = expertIdStr.replace(/^(?:db_|expert_)/i, '').trim();
-    const numId = /^\d+$/.test(cleanId) ? parseInt(cleanId, 10) : NaN;
-    
-    let dbRow: any = null;
+  const fetchExpertRow = async () => {
     if (!isNaN(numId)) {
       const res = await pool.query('SELECT * FROM experts WHERE id = $1 LIMIT 1', [numId]);
-      if (res.rows && res.rows.length > 0) {
-        dbRow = res.rows[0];
-      }
+      if (res.rows && res.rows.length > 0) return res.rows[0];
     }
+    const resName = await pool.query(
+      'SELECT * FROM experts WHERE LOWER(business_name) = LOWER($1) OR LOWER(full_name) = LOWER($1) OR LOWER(email) = LOWER($1) LIMIT 1',
+      [cleanId]
+    );
+    return resName.rows?.[0] || null;
+  };
 
-    if (!dbRow) {
-      // Try finding by business_name, full_name, or email
-      const resName = await pool.query(
-        'SELECT * FROM experts WHERE LOWER(business_name) = LOWER($1) OR LOWER(full_name) = LOWER($1) OR LOWER(email) = LOWER($1) LIMIT 1',
-        [cleanId]
-      );
-      if (resName.rows && resName.rows.length > 0) {
-        dbRow = resName.rows[0];
+  try {
+    let dbRow: any = null;
+    try {
+      dbRow = await fetchExpertRow();
+    } catch (firstErr: any) {
+      if (firstErr?.code === '42P01' || firstErr?.code === '42703') {
+        await runMigrations();
+        dbRow = await fetchExpertRow();
+      } else {
+        throw firstErr;
       }
     }
 
@@ -62,22 +65,53 @@ if (!expert && expertIdStr) {
 
       const tags = parseArray(dbRow.expertise_tags);
       const countries = parseArray(dbRow.countries_expertise);
+      const budgetRanges = parseArray(dbRow.budget_ranges);
+      const hasEmail = Boolean(dbRow.email);
 
-      // Fetch real reviews, bookings count, ads, and active campaigns for this expert
-      let realReviews: any[] = [];
-      let realClientsCount = 0;
-      let realClassifieds: any[] = [];
-      let realCampaigns: any[] = [];
-      try {
-        const revRes = await pool.query(
-          `SELECT id, expert_id, expert_name, seeker_name, rating, feedback, tags, is_verified_transaction, created_at 
-           FROM reviews 
-           WHERE expert_id = $1 
+      const [revSettled, bkSettled, adsSettled, jobsSettled, recSettled, relSettled] = await Promise.allSettled([
+        pool.query(
+          `SELECT id, expert_id, expert_name, seeker_name, rating, feedback, tags, is_verified_transaction, created_at
+           FROM reviews
+           WHERE expert_id = $1
            ORDER BY created_at DESC`,
           [dbRow.id]
-        );
-        if (revRes.rows) {
-          realReviews = revRes.rows.map(r => ({
+        ),
+        hasEmail
+          ? pool.query(`SELECT COUNT(*)::int AS cnt FROM bookings WHERE LOWER(expert_email) = LOWER($1)`, [dbRow.email])
+          : Promise.resolve({ rows: [{ cnt: 0 }] }),
+        hasEmail
+          ? pool.query(
+              `SELECT id, title, description, ad_type, category, price, country, cover_photo, contact_phone
+               FROM ads
+               WHERE LOWER(expert_email) = LOWER($1) AND (status IS NULL OR status != 'deleted')
+               ORDER BY id DESC LIMIT 12`,
+              [dbRow.email]
+            )
+          : Promise.resolve({ rows: [] }),
+        hasEmail
+          ? pool.query(
+              `SELECT id, offer_id, title, description, salary, country, category, employment_type, hero_img
+               FROM work_permit_jobs
+               WHERE LOWER(expert_email) = LOWER($1) AND status = 'active'
+               ORDER BY created_at DESC LIMIT 12`,
+              [dbRow.email]
+            )
+          : Promise.resolve({ rows: [] }),
+        pool.query(`SELECT COUNT(*)::int AS cnt FROM expert_recommendations WHERE expert_id = $1`, [dbRow.id]),
+        pool.query(
+          `SELECT id, business_name, full_name, advisor_type, city, country, is_verified, verification_status, profile_photo
+           FROM experts
+           WHERE id != $1
+             AND COALESCE(email, '') NOT ILIKE '%@testdomain.com'
+             AND COALESCE(email, '') NOT ILIKE '%@example.com'
+           ORDER BY is_verified DESC, created_at DESC
+           LIMIT 4`,
+          [dbRow.id]
+        )
+      ]);
+
+      const realReviews = revSettled.status === 'fulfilled' && revSettled.value.rows
+        ? revSettled.value.rows.map((r: any) => ({
             id: r.id,
             author: r.seeker_name || 'Verified Client',
             date: r.created_at ? new Date(r.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Recently',
@@ -85,81 +119,62 @@ if (!expert && expertIdStr) {
             type: r.tags || 'Visa Consultation',
             verified: Boolean(r.is_verified_transaction),
             comment: r.feedback || ''
-          }));
-        }
-      } catch (e) {
-        console.warn('[expert/[id].astro] Error fetching reviews:', e);
-      }
+          }))
+        : [];
 
-      if (dbRow.email) {
-        try {
-          const bkRes = await pool.query(
-            `SELECT COUNT(*)::int AS cnt FROM bookings WHERE LOWER(expert_email) = LOWER($1)`,
-            [dbRow.email]
-          );
-          realClientsCount = bkRes.rows?.[0]?.cnt || 0;
-        } catch {}
+      const realClientsCount = bkSettled.status === 'fulfilled' ? (bkSettled.value.rows?.[0]?.cnt || 0) : 0;
 
-        try {
-          const adsRes = await pool.query(
-            `SELECT * FROM ads WHERE LOWER(expert_email) = LOWER($1) AND (status IS NULL OR status != 'deleted') ORDER BY id DESC LIMIT 12`,
-            [dbRow.email]
-          );
-          if (adsRes.rows?.length) {
-            realClassifieds = adsRes.rows.map((ad: any) => ({
-              id: String(ad.id),
-              title: ad.title,
-              sub: ad.description || '',
-              badge: ad.ad_type === 'premium' ? '⚡ PREMIUM VERIFIED' : (ad.category || 'CLASSIFIED'),
-              badgeColor: ad.ad_type === 'premium' ? 'bg-[#581db5] text-white' : 'bg-[#430f7a] text-white',
-              price: ad.price || 'FREE',
-              priceSub: ad.country || 'Verified Listing',
-              tag1: ad.category || 'Classified',
-              tag2: ad.country || 'Global',
-              tag3: ad.ad_type === 'premium' ? 'Featured' : 'Direct',
-              image: ad.cover_photo || '',
-              href: `/classifieds/${ad.id}`,
-              whatsapp: ad.contact_phone || '',
-              isDirectByExpert: true,
-              popular: ad.ad_type === 'premium'
-            }));
-          }
-        } catch {}
+      const realClassifieds = adsSettled.status === 'fulfilled' && adsSettled.value.rows?.length
+        ? adsSettled.value.rows.map((ad: any) => ({
+            id: String(ad.id),
+            title: ad.title,
+            sub: ad.description || '',
+            badge: ad.ad_type === 'premium' ? '⚡ PREMIUM VERIFIED' : (ad.category || 'CLASSIFIED'),
+            badgeColor: ad.ad_type === 'premium' ? 'bg-[#581db5] text-white' : 'bg-[#430f7a] text-white',
+            price: ad.price || 'FREE',
+            priceSub: ad.country || 'Verified Listing',
+            tag1: ad.category || 'Classified',
+            tag2: ad.country || 'Global',
+            tag3: ad.ad_type === 'premium' ? 'Featured' : 'Direct',
+            image: ad.cover_photo || '',
+            href: `/classifieds/${ad.id}`,
+            whatsapp: ad.contact_phone || '',
+            isDirectByExpert: true,
+            popular: ad.ad_type === 'premium'
+          }))
+        : [];
 
-        try {
-          const jobsRes = await pool.query(
-            `SELECT * FROM work_permit_jobs WHERE LOWER(expert_email) = LOWER($1) AND status = 'active' ORDER BY created_at DESC LIMIT 12`,
-            [dbRow.email]
-          );
-          if (jobsRes.rows?.length) {
-            realCampaigns = jobsRes.rows.map((job: any) => ({
-              id: job.offer_id || `wp-${job.id}`,
-              title: job.title,
-              desc: job.description || `${job.country || ''} ${job.employment_type || 'Work Permit'} opportunity`.trim(),
-              price: job.salary || 'Contact Provider',
-              tag: job.country || job.category || 'Work Permit',
-              image: job.hero_img || '/images/job_construction_greece.png',
-              href: '/jobs'
-            }));
-          }
-        } catch {}
-      }
+      const realCampaigns = jobsSettled.status === 'fulfilled' && jobsSettled.value.rows?.length
+        ? jobsSettled.value.rows.map((job: any) => ({
+            id: job.offer_id || `wp-${job.id}`,
+            title: job.title,
+            desc: job.description || `${job.country || ''} ${job.employment_type || 'Work Permit'} opportunity`.trim(),
+            price: job.salary || 'Contact Provider',
+            tag: job.country || job.category || 'Work Permit',
+            image: job.hero_img || '/images/job_construction_greece.png',
+            href: '/jobs'
+          }))
+        : [];
 
+      const recommendCount = recSettled.status === 'fulfilled' ? (Number(recSettled.value.rows?.[0]?.cnt) || 0) : 0;
       const calcReviewsCount = realReviews.length;
       const calcAvgRating = calcReviewsCount > 0
-        ? Number((realReviews.reduce((acc, curr) => acc + (Number(curr.rating) || 5), 0) / calcReviewsCount).toFixed(1))
+        ? Number((realReviews.reduce((acc: number, curr: any) => acc + (Number(curr.rating) || 5), 0) / calcReviewsCount).toFixed(1))
         : 0;
-
-      let recommendCount = 0;
-      try {
-        const recRes = await pool.query(
-          `SELECT COUNT(*)::int AS cnt FROM expert_recommendations WHERE expert_id = $1`,
-          [dbRow.id]
-        );
-        recommendCount = Number(recRes.rows?.[0]?.cnt) || 0;
-      } catch {}
-      const lowRatingCount = realReviews.filter((r) => Number(r.rating) <= 2).length;
+      const lowRatingCount = realReviews.filter((r: any) => Number(r.rating) <= 2).length;
       const recommendationPercent = computeRecommendationPercent(recommendCount, lowRatingCount);
+
+      if (relSettled.status === 'fulfilled' && relSettled.value.rows?.length) {
+        related = relSettled.value.rows.map((row: any) => ({
+          id: `db_${row.id}`,
+          name: row.business_name || row.full_name || 'Verified Consultant',
+          role: row.advisor_type || 'Immigration Consultant',
+          city: row.city || '',
+          country: row.country || 'India',
+          isVerified: row.is_verified === true || row.verification_status === 'active',
+          image: (row.profile_photo && !String(row.profile_photo).includes('unsplash.com')) ? row.profile_photo : ''
+        }));
+      }
 
       expert = {
         id: `db_${dbRow.id}`,
@@ -177,6 +192,7 @@ if (!expert && expertIdStr) {
         govReg: dbRow.gov_registration_number || '',
         tags,
         countries,
+        budgetRanges,
         image: (dbRow.profile_photo && !dbRow.profile_photo.includes('unsplash.com')) ? dbRow.profile_photo : '',
         rating: calcAvgRating,
         reviews: calcReviewsCount,
@@ -188,8 +204,11 @@ if (!expert && expertIdStr) {
         services: realCampaigns,
         serviceCategory: dbRow.service_category || '',
         isVerified: dbRow.is_verified === true || dbRow.verification_status === 'active',
+        isPremium: Boolean(dbRow.is_premium) || String(dbRow.verification_tier || '').toLowerCase() === 'premium',
         experienceYears: dbRow.experience_years ? String(dbRow.experience_years) : '',
-        hourlyRate: dbRow.hourly_rate || 0,
+        consultationFee: dbRow.consultation_fee != null ? Number(dbRow.consultation_fee) : 0,
+        consultationCurrency: dbRow.consultation_currency || 'EUR',
+        hourlyRate: dbRow.consultation_fee != null ? Number(dbRow.consultation_fee) : (Number(dbRow.hourly_rate) || 0),
         languages: parseArray(dbRow.languages_spoken)
       };
     }
@@ -198,7 +217,6 @@ if (!expert && expertIdStr) {
   }
 }
 
-// 3. Fallback if still not found
 if (!expert) {
   expert = {
     id: expertIdStr || 'globalpath',
@@ -210,41 +228,43 @@ if (!expert) {
     bio: 'GlobalPath Immigration Services is a certified, results-driven immigration consultancy dedicated to facilitating seamless global mobility for individuals, students, and skilled professionals.',
     tags: ['Tourist Visa', 'Student Visa', 'Work Visa', 'Business Visa', 'Family/Dependent Visa', 'Visa Appeals'],
     countries: ['India', 'United Kingdom', 'Canada', 'Australia', 'Germany', 'United States', 'Poland'],
+    budgetRanges: [],
     rating: 0,
     reviews: 0,
     reviewsList: [],
     isVerified: true,
+    isPremium: false,
+    consultationFee: 0,
+    consultationCurrency: 'EUR',
     govReg: 'ICCRC-R123456',
     experienceYears: '8+ Years',
     languages: ['English', 'Hindi', 'Telugu']
   };
 }
 
-// Related verified providers from database
-let related: any[] = [];
-try {
-  const pool = getReadPool();
-  const relNumericId = String(expert.id || '').replace(/^db_/, '').trim();
-  const relRes = await pool.query(
-    `SELECT id, business_name, full_name, advisor_type, city, country, is_verified, verification_status, profile_photo
-     FROM experts
-     WHERE ($1 = '' OR CAST(id AS TEXT) != $1)
-       AND COALESCE(email, '') NOT ILIKE '%@testdomain.com'
-       AND COALESCE(email, '') NOT ILIKE '%@example.com'
-     ORDER BY is_verified DESC, created_at DESC
-     LIMIT 4`,
-    [/^\d+$/.test(relNumericId) ? relNumericId : '']
-  );
-  related = (relRes.rows || []).map((row: any) => ({
-    id: `db_${row.id}`,
-    name: row.business_name || row.full_name || 'Verified Consultant',
-    role: row.advisor_type || 'Immigration Consultant',
-    city: row.city || '',
-    country: row.country || 'India',
-    isVerified: row.is_verified === true || row.verification_status === 'active',
-    image: (row.profile_photo && !String(row.profile_photo).includes('unsplash.com')) ? row.profile_photo : ''
-  }));
-} catch {}
+if (related.length === 0) {
+  try {
+    const relRes = await pool.query(
+      `SELECT id, business_name, full_name, advisor_type, city, country, is_verified, verification_status, profile_photo
+       FROM experts
+       WHERE ($1 = '' OR CAST(id AS TEXT) != $1)
+         AND COALESCE(email, '') NOT ILIKE '%@testdomain.com'
+         AND COALESCE(email, '') NOT ILIKE '%@example.com'
+       ORDER BY is_verified DESC, created_at DESC
+       LIMIT 4`,
+      [/^\d+$/.test(cleanId) ? cleanId : '']
+    );
+    related = (relRes.rows || []).map((row: any) => ({
+      id: `db_${row.id}`,
+      name: row.business_name || row.full_name || 'Verified Consultant',
+      role: row.advisor_type || 'Immigration Consultant',
+      city: row.city || '',
+      country: row.country || 'India',
+      isVerified: row.is_verified === true || row.verification_status === 'active',
+      image: (row.profile_photo && !String(row.profile_photo).includes('unsplash.com')) ? row.profile_photo : ''
+    }));
+  } catch {}
+}
 ---
 
 <Layout 

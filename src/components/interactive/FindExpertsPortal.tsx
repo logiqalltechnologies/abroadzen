@@ -12,6 +12,7 @@ import { ReviewRatingModal } from "./ReviewRatingModal";
 import { DisputeReportModal } from "./DisputeReportModal";
 import { PaymentCheckoutModal } from "./PaymentCheckoutModal";
 import { dummyExperts } from "../../data/dummyExperts";
+import { getConsultationPricingBreakdown } from "../../lib/pricing";
 
 const categoryFilters = [
   { id: "All", label: "All Categories", icon: Sparkles },
@@ -61,6 +62,79 @@ export function isCountryMatched(expertCountries: any, targetCountry: string): b
   }
 
   return false;
+}
+
+const SPECIALITY_ALIASES: Record<string, string> = {
+  study: 'Study Visas',
+  work: 'Work Permits',
+  work_permit: 'Work Permits',
+  visit: 'Visitor & Tourist Visas',
+  pr: 'PR & Migration',
+  'pr / migration': 'PR & Migration',
+  'visa filing assistance': 'Visa Filing Assistance',
+  'jobs abroad': 'Jobs Abroad',
+  'immigration consultation': 'Immigration Consultation',
+};
+
+const PRESERVE_ACRONYMS = new Set(['PR', 'RCIC', 'MARA', 'LMIA', 'UAE', 'USA', 'UK', 'EU', 'SOP', 'OISC', 'DLI']);
+
+function formatSpecialityLabel(raw: string): string {
+  const cleaned = String(raw || '').trim();
+  if (!cleaned) return '';
+  const alias = SPECIALITY_ALIASES[cleaned.toLowerCase()];
+  if (alias) return alias;
+  if (cleaned === cleaned.toUpperCase() && cleaned.length > 2) {
+    return cleaned
+      .toLowerCase()
+      .split(/\s+/)
+      .map(w => (PRESERVE_ACRONYMS.has(w.toUpperCase()) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1)))
+      .join(' ');
+  }
+  return cleaned;
+}
+
+function parseListField(val: any): string[] {
+  if (!val) return [];
+  if (Array.isArray(val)) return val.map(x => String(x || '').trim()).filter(Boolean);
+  if (typeof val === 'string') {
+    const trimmed = val.trim();
+    if (!trimmed) return [];
+    try {
+      const parsed = JSON.parse(trimmed);
+      if (Array.isArray(parsed)) return parsed.map(x => String(x || '').trim()).filter(Boolean);
+    } catch {}
+    return trimmed
+      .replace(/^\{|\}$/g, '')
+      .split(',')
+      .map(x => x.replace(/^["'\s]+|["'\s]+$/g, '').trim())
+      .filter(Boolean);
+  }
+  return [];
+}
+
+function resolveExpertSpecialities(expert: any): string[] {
+  const candidates = [
+    ...parseListField(expert?.tags),
+    ...parseListField(expert?.specializations),
+    ...parseListField(expert?.expertise_tags),
+  ];
+  if (candidates.length === 0) {
+    candidates.push(...parseListField(expert?.service_category || expert?.serviceCategory));
+  }
+  if (candidates.length === 0) {
+    candidates.push('Visa Consultation', 'Immigration');
+  }
+  const seen = new Set<string>();
+  const result: string[] = [];
+  for (const item of candidates) {
+    const formatted = formatSpecialityLabel(item);
+    const key = formatted.toLowerCase();
+    if (formatted && !seen.has(key)) {
+      seen.add(key);
+      result.push(formatted);
+    }
+  }
+  return result;
 }
 
 export const QUERY_SYNONYM_MAP: Record<string, string[]> = {
@@ -444,7 +518,11 @@ export function FindExpertsPortal() {
                     isRemote: e.is_remote ?? true,
                     govReg: regNum,
                     image: img,
-                    hourly_rate: e.hourly_rate || '49.00',
+                    hourly_rate: e.hourly_rate || '0',
+                    consultationFee: e.consultationFee != null ? Number(e.consultationFee) : (Number(e.hourly_rate) || 0),
+                    consultationCurrency: e.consultationCurrency || 'EUR',
+                    budgetRanges: Array.isArray(e.budgetRanges) ? e.budgetRanges : [],
+                    isPremium: Boolean(e.isPremium),
                     service_category: e.service_category || (isTravelPlay ? 'work_permit' : (isSoul ? 'work_permit' : ''))
                 };
             });
@@ -1495,6 +1573,7 @@ export function FindExpertsPortal() {
                                 const destinationsText = Array.isArray(e.countries) && e.countries.length > 0
                                     ? e.countries.join(', ')
                                     : (e.countries || 'Worldwide');
+                                const specialitiesList = resolveExpertSpecialities(e);
 
                                 const escrowYes = e.escrowAccepted !== false && e.escrow_accepted !== false && e.escrow_protected !== false;
                                 const milestoneYes = e.milestonePayment !== false && e.milestone_payment !== false;
@@ -1552,6 +1631,13 @@ export function FindExpertsPortal() {
                                                         <Briefcase className="w-3.5 h-3.5 text-[#581db5] shrink-0" />
                                                         <span>Exp: <strong className="text-slate-900 font-semibold">{formattedExp}</strong></span>
                                                     </span>
+                                                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#430f7a] bg-[#f7f2fe] border border-[#dccaf7]/80 px-2.5 py-0.5 rounded-full">
+                                                        {getConsultationPricingBreakdown({
+                                                            consultationFee: e.consultationFee ?? e.hourlyRate ?? 0,
+                                                            consultationCurrency: e.consultationCurrency || 'EUR',
+                                                            expert: e
+                                                        }).totalSummaryLabel}
+                                                    </span>
                                                 </div>
 
                                                 {/* Trust Badges: Escrow & Milestone */}
@@ -1574,9 +1660,34 @@ export function FindExpertsPortal() {
                                                     </span>
                                                 </div>
 
-                                                {/* Destinations Box */}
-                                                <div className="text-xs sm:text-sm text-slate-600 bg-slate-50 border border-slate-200/70 px-3 py-2 rounded-lg inline-block max-w-full">
-                                                    <strong className="text-slate-800">Destinations:</strong> {destinationsText}
+                                                {/* Speciality & Destinations */}
+                                                <div className="space-y-2">
+                                                    {specialitiesList.length > 0 && (
+                                                        <div className="flex flex-wrap items-center gap-1.5">
+                                                            <span className="text-xs sm:text-sm font-bold text-slate-800 inline-flex items-center gap-1 mr-0.5">
+                                                                <Award className="w-3.5 h-3.5 text-[#581db5] shrink-0" />
+                                                                <span>Speciality:</span>
+                                                            </span>
+                                                            {specialitiesList.slice(0, 4).map((spec: string, sIdx: number) => (
+                                                                <span
+                                                                    key={sIdx}
+                                                                    className="inline-flex items-center text-xs font-semibold text-[#430f7a] bg-[#f7f2fe] border border-[#dccaf7]/90 px-2.5 py-0.5 rounded-full"
+                                                                >
+                                                                    {spec}
+                                                                </span>
+                                                            ))}
+                                                            {specialitiesList.length > 4 && (
+                                                                <span className="text-xs font-semibold text-[#675f80]">
+                                                                    +{specialitiesList.length - 4} more
+                                                                </span>
+                                                            )}
+                                                        </div>
+                                                    )}
+
+                                                    {/* Destinations Box */}
+                                                    <div className="text-xs sm:text-sm text-slate-600 bg-slate-50 border border-slate-200/70 px-3 py-2 rounded-lg inline-block max-w-full">
+                                                        <strong className="text-slate-800">Destinations:</strong> {destinationsText}
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
@@ -1678,6 +1789,10 @@ export function FindExpertsPortal() {
                 targetExpertName={quoteExpert?.name || quoteExpert?.business_name || ""}
                 targetExpertEmail={quoteExpert?.email || ""}
                 defaultCountry={quoteExpert?.countries?.[0] || "Canada"}
+                consultationFee={quoteExpert?.consultationFee ?? quoteExpert?.hourlyRate ?? 0}
+                consultationCurrency={quoteExpert?.consultationCurrency || "EUR"}
+                budgetRanges={Array.isArray(quoteExpert?.budgetRanges) ? quoteExpert.budgetRanges : []}
+                isPremiumConsultant={Boolean(quoteExpert?.isPremium)}
             />
 
             <ReviewRatingModal
@@ -1710,7 +1825,10 @@ export function FindExpertsPortal() {
                 expertId={paymentExpert?.id ? (typeof paymentExpert.id === 'number' ? paymentExpert.id : parseInt(String(paymentExpert.id).replace(/\D/g, '')) || 0) : 0}
                 expertName={paymentExpert?.name || paymentExpert?.business_name || "Advisor"}
                 expertEmail={paymentExpert?.email || ""}
-                hourlyRate={paymentExpert?.hourly_rate || 49.00}
+                hourlyRate={Number(paymentExpert?.consultationFee ?? paymentExpert?.hourly_rate) || 0}
+                consultationFee={paymentExpert?.consultationFee ?? paymentExpert?.hourly_rate ?? 0}
+                consultationCurrency={paymentExpert?.consultationCurrency || "EUR"}
+                isPremiumConsultant={Boolean(paymentExpert?.isPremium)}
                 visaCategory={paymentExpert?.role || "Work & PR Consultation"}
             />
 

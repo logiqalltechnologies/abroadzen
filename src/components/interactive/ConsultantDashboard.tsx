@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { CountryCodeSelect } from "../common/CountryCodeSelect";
 import { getCountryCodeByName } from "../../data/countries";
+import { SUPPORTED_CURRENCIES, formatConsultationPrice } from "../../lib/pricing";
 
 const ProviderVerificationModal = lazy(() => import("./ProviderVerificationModal").then(m => ({ default: m.ProviderVerificationModal })));
 const WorkPermitOrderForm = lazy(() => import("../dashboard/WorkPermitOrderForm").then(m => ({ default: m.WorkPermitOrderForm })));
@@ -155,6 +156,20 @@ export function ConsultantDashboard() {
                 if (authRes?.user?.email) {
                     fetchAndSyncExpertAds(authRes.user.email);
                     fetchAndSyncCampaigns(authRes.user.email, authRes?.user?.displayName || authRes?.user?.name);
+                    fetch(`/api/experts?q=${encodeURIComponent(authRes.user.email)}`)
+                        .then(r => r.json())
+                        .then(data => {
+                            const match = Array.isArray(data?.experts)
+                                ? data.experts.find((ex: any) => String(ex.email || "").toLowerCase() === String(authRes.user.email).toLowerCase())
+                                : null;
+                            if (match) {
+                                if (match.consultationFee != null) setConsultationFeeInput(String(match.consultationFee));
+                                if (match.consultationCurrency) setConsultationCurrency(String(match.consultationCurrency));
+                                if (Array.isArray(match.budgetRanges) && match.budgetRanges.length > 0) setBudgetRangesList(match.budgetRanges);
+                                if (match.isPremium) setIsPremiumConsultant(true);
+                            }
+                        })
+                        .catch(() => {});
                 }
             })
             .catch(() => {});
@@ -267,6 +282,49 @@ export function ConsultantDashboard() {
         { id: 1, name: "Initial Consultation (30 min)", price: "₹2,500", active: true },
         { id: 2, name: "Full Visa Application Support", price: "₹15,000", active: true },
     ]);
+    const [consultationFeeInput, setConsultationFeeInput] = useState<string>("0");
+    const [consultationCurrency, setConsultationCurrency] = useState<string>("EUR");
+    const [budgetRangesList, setBudgetRangesList] = useState<string[]>([
+        "Under €500",
+        "€500 - €1,500",
+        "€1,500 - €3,000",
+        "€3,000+"
+    ]);
+    const [newBudgetRangeInput, setNewBudgetRangeInput] = useState("");
+    const [isPremiumConsultant, setIsPremiumConsultant] = useState(false);
+    const [isSavingPricing, setIsSavingPricing] = useState(false);
+
+    const handleSaveConsultationPricing = async () => {
+        const targetEmail = (providerEmail || profile.email || localStorage.getItem("expert_email") || "").trim();
+        if (!targetEmail) {
+            triggerToast("Please complete your profile email first.");
+            return;
+        }
+        setIsSavingPricing(true);
+        const numericFee = Math.max(0, Number(consultationFeeInput) || 0);
+        try {
+            const res = await fetch("/api/expert/update-profile", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    email: targetEmail,
+                    business_name: profile.name || "Immigration Consultant",
+                    consultation_fee: numericFee,
+                    consultation_currency: consultationCurrency,
+                    budget_ranges: budgetRangesList
+                })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || data.status === "error") {
+                throw new Error(data.message || "Failed to update consultation rates.");
+            }
+            triggerToast("Consultation price & budget ranges saved live!");
+        } catch (err: any) {
+            triggerToast(err?.message || "Could not save rates right now.");
+        } finally {
+            setIsSavingPricing(false);
+        }
+    };
 
     // Modal States
     const [isPostingAd, setIsPostingAd] = useState(false);
@@ -2545,30 +2603,138 @@ export function ConsultantDashboard() {
 
                     {/* 5. TAB: MY SERVICES */}
                     {activeTab === "services" && (
-                        <div className={`${AZ_CARD} p-6 space-y-6`}>
-                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#f7f2fe] pb-4">
-                                <div>
-                                    <h2 className="text-xl font-extrabold text-[#1b1233] tracking-tight">Service Packages &amp; Escrow Rates</h2>
-                                    <p className="text-xs font-medium text-[#675f80]">Configure consultation prices and milestone services</p>
+                        <div className="space-y-5">
+                            <div className={`${AZ_CARD} p-6 space-y-6`}>
+                                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#f7f2fe] pb-4">
+                                    <div>
+                                        <h2 className="text-xl font-extrabold text-[#1b1233] tracking-tight">Consultation Pricing &amp; Budget Ranges</h2>
+                                        <p className="text-xs font-medium text-[#675f80]">Decide your consultation fee and client budget tiers shown on your public profile</p>
+                                    </div>
+                                    <button
+                                        type="button"
+                                        disabled={isSavingPricing}
+                                        onClick={handleSaveConsultationPricing}
+                                        className={`${AZ_BTN_PRIMARY} px-5 py-2.5 text-xs self-start sm:self-auto flex items-center gap-1.5`}
+                                    >
+                                        <Save className="w-3.5 h-3.5" />
+                                        <span>{isSavingPricing ? "Saving..." : "Save Rates Live"}</span>
+                                    </button>
                                 </div>
-                                <button onClick={() => triggerToast("Added new service package!")} className={`${AZ_BTN_PRIMARY} px-5 py-2.5 text-xs self-start sm:self-auto`}>
-                                    + Add New Package
-                                </button>
-                            </div>
 
-                            <div className="space-y-3">
-                                {servicesList.map(s => (
-                                    <div key={s.id} className="flex items-center justify-between p-4 bg-[#f7f2fe]/45 rounded-2xl border border-[#dccaf7]/70">
-                                        <div className="flex items-center gap-3">
-                                            <div className={`w-3 h-3 rounded-full ${s.active ? "bg-[#00b070]" : "bg-slate-300"}`} />
-                                            <span className="text-xs font-bold text-[#1b1233]">{s.name}</span>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                    {/* Consultation Fee */}
+                                    <div className="p-4 rounded-2xl bg-[#faf8ff] border border-[#dccaf7]/80 space-y-3">
+                                        <label className="block text-xs font-extrabold uppercase tracking-wider text-[#430f7a]">
+                                            Your 1-on-1 Consultation Fee
+                                        </label>
+                                        <div className="flex gap-2.5">
+                                            <select
+                                                value={consultationCurrency}
+                                                onChange={(e) => setConsultationCurrency(e.target.value)}
+                                                className="px-3 py-2.5 rounded-xl bg-white border border-[#dccaf7] text-xs font-bold text-[#1b1233] outline-none focus:border-[#581db5]"
+                                            >
+                                                {SUPPORTED_CURRENCIES.map(c => (
+                                                    <option key={c.code} value={c.code}>{c.label}</option>
+                                                ))}
+                                            </select>
+                                            <input
+                                                type="number"
+                                                min="0"
+                                                step="1"
+                                                value={consultationFeeInput}
+                                                onChange={(e) => setConsultationFeeInput(e.target.value)}
+                                                placeholder="e.g. 50"
+                                                className="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-white border border-[#dccaf7] text-sm font-extrabold text-[#1b1233] outline-none focus:border-[#581db5]"
+                                            />
                                         </div>
-                                        <div className="flex items-center gap-4">
-                                            <span className="font-black text-sm text-[#1b1233]">{s.price}</span>
-                                            <button onClick={() => triggerToast(`Editing ${s.name}...`)} className="text-xs text-[#581db5] font-bold hover:underline cursor-pointer">Edit</button>
+                                        <p className="text-[11px] text-[#675f80] font-medium leading-relaxed">
+                                            Client preview:{" "}
+                                            <strong className="text-[#430f7a]">
+                                                {Number(consultationFeeInput) > 0
+                                                    ? `${formatConsultationPrice(Number(consultationFeeInput), consultationCurrency)} + €2 booking fee`
+                                                    : "Free Consultation + €2 booking fee"}
+                                            </strong>{" "}
+                                            {isPremiumConsultant
+                                                ? "(€2 fee waived — you are a Premium Consultant)"
+                                                : "(€2 fee is free for Premium Members & Premium Consultants)"}
+                                        </p>
+                                    </div>
+
+                                    {/* Budget Ranges Decided by Consultant */}
+                                    <div className="p-4 rounded-2xl bg-[#faf8ff] border border-[#dccaf7]/80 space-y-3">
+                                        <label className="block text-xs font-extrabold uppercase tracking-wider text-[#430f7a]">
+                                            Client Budget Ranges (Quote Dropdown)
+                                        </label>
+                                        <div className="flex flex-wrap gap-1.5">
+                                            {budgetRangesList.map((range, idx) => (
+                                                <span key={idx} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#dccaf7] text-xs font-bold text-[#1b1233]">
+                                                    <span>{range}</span>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setBudgetRangesList(prev => prev.filter((_, i) => i !== idx))}
+                                                        className="text-slate-400 hover:text-rose-600 cursor-pointer"
+                                                        aria-label="Remove budget range"
+                                                    >
+                                                        <X className="w-3 h-3" />
+                                                    </button>
+                                                </span>
+                                            ))}
+                                        </div>
+                                        <div className="flex gap-2">
+                                            <input
+                                                type="text"
+                                                value={newBudgetRangeInput}
+                                                onChange={(e) => setNewBudgetRangeInput(e.target.value)}
+                                                onKeyDown={(e) => {
+                                                    if (e.key === "Enter") {
+                                                        e.preventDefault();
+                                                        if (newBudgetRangeInput.trim()) {
+                                                            setBudgetRangesList(prev => [...prev, newBudgetRangeInput.trim()]);
+                                                            setNewBudgetRangeInput("");
+                                                        }
+                                                    }
+                                                }}
+                                                placeholder="e.g. €500 - €1,500"
+                                                className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-[#dccaf7] text-xs font-semibold text-[#1b1233] outline-none focus:border-[#581db5]"
+                                            />
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    if (newBudgetRangeInput.trim()) {
+                                                        setBudgetRangesList(prev => [...prev, newBudgetRangeInput.trim()]);
+                                                        setNewBudgetRangeInput("");
+                                                    }
+                                                }}
+                                                className={`${AZ_BTN_OUTLINE} px-4 py-2 text-xs shrink-0`}
+                                            >
+                                                + Add
+                                            </button>
                                         </div>
                                     </div>
-                                ))}
+                                </div>
+                            </div>
+
+                            <div className={`${AZ_CARD} p-6 space-y-4`}>
+                                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#f7f2fe] pb-4">
+                                    <div>
+                                        <h3 className="text-lg font-extrabold text-[#1b1233] tracking-tight">Service Packages &amp; Escrow Rates</h3>
+                                        <p className="text-xs font-medium text-[#675f80]">Standard milestone service offerings on your profile</p>
+                                    </div>
+                                </div>
+
+                                <div className="space-y-3">
+                                    {servicesList.map(s => (
+                                        <div key={s.id} className="flex items-center justify-between p-4 bg-[#f7f2fe]/45 rounded-2xl border border-[#dccaf7]/70">
+                                            <div className="flex items-center gap-3">
+                                                <div className={`w-3 h-3 rounded-full ${s.active ? "bg-[#00b070]" : "bg-slate-300"}`} />
+                                                <span className="text-xs font-bold text-[#1b1233]">{s.name}</span>
+                                            </div>
+                                            <div className="flex items-center gap-4">
+                                                <span className="font-black text-sm text-[#1b1233]">{s.price}</span>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
                             </div>
                         </div>
                     )}

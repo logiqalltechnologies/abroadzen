@@ -13,6 +13,7 @@ import { DisputeReportModal } from './DisputeReportModal';
 import { PaymentCheckoutModal } from './PaymentCheckoutModal';
 import { getCountryCodeByName } from '../../data/countries';
 import { computeRecommendationPercent, getNumericExpertId } from '../../lib/recommendations';
+import { getConsultationPricingBreakdown } from '../../lib/pricing';
 
 export interface ExpertProfileDetailProps {
   expert: {
@@ -46,6 +47,10 @@ export interface ExpertProfileDetailProps {
     phone?: string;
     experienceYears?: string | number;
     hourlyRate?: number | string;
+    consultationFee?: number | string;
+    consultationCurrency?: string;
+    budgetRanges?: string[];
+    isPremium?: boolean;
     serviceCategory?: string;
     languages?: string[];
   };
@@ -1187,6 +1192,16 @@ export function ExpertProfileDetail({
                   <span className="font-bold text-[#1b1233] truncate max-w-[170px]">{displayLocation}</span>
                 </div>
                 <div className="flex items-center justify-between text-[#675f80]">
+                  <span className="font-medium">Consultation Fee</span>
+                  <span className="font-extrabold text-[#430f7a]">
+                    {getConsultationPricingBreakdown({
+                      consultationFee: expert.consultationFee ?? expert.hourlyRate ?? 0,
+                      consultationCurrency: expert.consultationCurrency || 'EUR',
+                      expert
+                    }).totalSummaryLabel}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between text-[#675f80]">
                   <span className="font-medium">Consultation</span>
                   <span className="font-bold text-[#1b1233]">Video &amp; In-Person</span>
                 </div>
@@ -1333,6 +1348,10 @@ export function ExpertProfileDetail({
         targetExpertName={displayName}
         targetExpertEmail={expert.email || ''}
         defaultCountry={expertCountries[0] || 'Canada'}
+        consultationFee={expert.consultationFee ?? expert.hourlyRate ?? 0}
+        consultationCurrency={expert.consultationCurrency || 'EUR'}
+        budgetRanges={Array.isArray(expert.budgetRanges) ? expert.budgetRanges : []}
+        isPremiumConsultant={Boolean(expert.isPremium)}
       />
 
       <ReviewRatingModal
@@ -1377,7 +1396,10 @@ export function ExpertProfileDetail({
         expertId={typeof expert.id === 'number' ? expert.id : parseInt(String(expert.id).replace(/\D/g, '')) || 0}
         expertName={displayName}
         expertEmail={expert.email || ''}
-        hourlyRate={typeof expert.hourlyRate === 'number' ? expert.hourlyRate : 49}
+        hourlyRate={Number(expert.consultationFee ?? expert.hourlyRate) || 0}
+        consultationFee={expert.consultationFee ?? expert.hourlyRate ?? 0}
+        consultationCurrency={expert.consultationCurrency || 'EUR'}
+        isPremiumConsultant={Boolean(expert.isPremium)}
         visaCategory={displayRole}
       />
     </div>

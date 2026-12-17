@@ -20,8 +20,10 @@ export const POST: APIRoute = async ({ request }) => {
       seekerName = '',
       seekerEmail = '',
       seekerPhone = '',
-      amount = 49.00,
-      currency = 'INR',
+      amount = 0,
+      currency = 'EUR',
+      platformFeeEur = 2,
+      consultationFee = 0,
       visaCategory = 'General Consultation',
       bookingDate = new Date().toISOString(),
       terms_accepted,
@@ -79,7 +81,7 @@ export const POST: APIRoute = async ({ request }) => {
           expertEmail || '',
           visaCategory,
           bookingDate,
-          `Consultation fee: ${amount} ${currency}`,
+          feeNote,
           isTermsAccepted,
           parsedAcceptedAt,
           resolvedCommissionRate
@@ -90,7 +92,8 @@ export const POST: APIRoute = async ({ request }) => {
 
     // 2. Generate unique server-side Order ID
     const orderId = `order_${Date.now()}_${crypto.randomBytes(4).toString('hex')}`;
-    const numAmount = parseFloat(amount) || 49.00;
+    const numAmount = Math.max(0, Number(amount) || 0);
+    const feeNote = `Consultation: ${consultationFee} ${currency} + Booking Fee: €${Number(platformFeeEur) || 0}`;
 
     // 3. Register payment order record in database
     await pool.query(

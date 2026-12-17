@@ -31,7 +31,10 @@ export const POST: APIRoute = async ({ request }) => {
       experience,
       experience_years,
       escrow_accepted,
-      milestone_payment
+      milestone_payment,
+      consultation_fee,
+      consultation_currency,
+      budget_ranges
     } = body;
 
     if (!email) {
@@ -60,6 +63,17 @@ export const POST: APIRoute = async ({ request }) => {
     const resolvedExperience = String(experience || experience_years || '').trim();
     const resolvedEscrowAccepted = escrow_accepted !== undefined ? !!escrow_accepted : true;
     const resolvedMilestonePayment = milestone_payment !== undefined ? !!milestone_payment : true;
+    const parsedConsultationFee = consultation_fee !== undefined && consultation_fee !== null && consultation_fee !== ''
+      ? Math.max(0, Number(consultation_fee) || 0)
+      : null;
+    const resolvedConsultationCurrency = consultation_currency
+      ? String(consultation_currency).trim().toUpperCase().slice(0, 10)
+      : null;
+    const resolvedBudgetRanges = budget_ranges !== undefined
+      ? (Array.isArray(budget_ranges)
+          ? JSON.stringify(budget_ranges.map((r: any) => String(r || '').trim()).filter(Boolean))
+          : String(budget_ranges || '').trim())
+      : null;
 
     // Check if expert exists, if not insert, else update
     const checkRes = await pool.query('SELECT id FROM experts WHERE LOWER(email) = LOWER($1)', [cleanEmail]);
@@ -121,9 +135,13 @@ export const POST: APIRoute = async ({ request }) => {
           escrow_protected = COALESCE($16, escrow_protected),
           escrow_accepted = COALESCE($16, escrow_accepted),
           milestone_payment = COALESCE($17, milestone_payment),
+          consultation_fee = COALESCE($18, consultation_fee),
+          hourly_rate = COALESCE($18, hourly_rate),
+          consultation_currency = COALESCE($19, consultation_currency),
+          budget_ranges = COALESCE($20, budget_ranges),
           is_verified = TRUE,
           verification_status = 'active'
-        WHERE LOWER(email) = LOWER($18)
+        WHERE LOWER(email) = LOWER($21)
         RETURNING *;
       `, [
         finalBusinessName,
@@ -143,6 +161,9 @@ export const POST: APIRoute = async ({ request }) => {
         resolvedExperience,
         escrow_accepted !== undefined ? !!escrow_accepted : null,
         milestone_payment !== undefined ? !!milestone_payment : null,
+        parsedConsultationFee,
+        resolvedConsultationCurrency,
+        resolvedBudgetRanges,
         cleanEmail
       ]);
       expertRow = updateRes.rows[0];

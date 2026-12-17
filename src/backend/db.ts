@@ -289,6 +289,10 @@ export async function runMigrations() {
   await p.query(`ALTER TABLE experts ADD COLUMN IF NOT EXISTS terms_accepted BOOLEAN DEFAULT FALSE;`);
   await p.query(`ALTER TABLE experts ADD COLUMN IF NOT EXISTS terms_accepted_at TIMESTAMP;`);
   await p.query(`ALTER TABLE experts ADD COLUMN IF NOT EXISTS commission_rate NUMERIC(5,2) DEFAULT 15.00;`);
+  await p.query(`ALTER TABLE experts ADD COLUMN IF NOT EXISTS consultation_fee NUMERIC(10,2) DEFAULT 0;`);
+  await p.query(`ALTER TABLE experts ADD COLUMN IF NOT EXISTS consultation_currency VARCHAR(10) DEFAULT 'EUR';`);
+  await p.query(`ALTER TABLE experts ADD COLUMN IF NOT EXISTS budget_ranges TEXT;`);
+  await p.query(`ALTER TABLE experts ADD COLUMN IF NOT EXISTS is_premium BOOLEAN DEFAULT FALSE;`);
   await p.query(`ALTER TABLE experts ADD COLUMN IF NOT EXISTS rating DECIMAL(2,1) DEFAULT 4.8;`);
   await p.query(`ALTER TABLE experts ADD COLUMN IF NOT EXISTS review_count INTEGER DEFAULT 12;`);
   await p.query(`ALTER TABLE experts ADD COLUMN IF NOT EXISTS referral_code VARCHAR(50);`);
