@@ -1224,19 +1224,26 @@ export function PostClassifiedAdForm({ onBack, onAdCreated, initialData, expertE
                 <div id="ad-live-preview" className="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
                     
                     {/* AD PREVIEW CARD */}
-                    <div className="bg-white/95 rounded-[24px] border border-[#dccaf7]/80 shadow-[0_18px_44px_-18px_rgba(67,15,122,0.18)] overflow-hidden transition-all">
+                    <div className="bg-white rounded-[24px] border border-[#dccaf7]/80 shadow-[0_18px_44px_-18px_rgba(67,15,122,0.18)] overflow-hidden transition-all">
                         
                         {/* Preview Top Header */}
-                        <div className="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-slate-50/60">
-                            <div className="flex items-center gap-2 text-xs font-black text-slate-900">
-                                <Eye className="w-4 h-4 text-teal-600" /> Ad Preview
+                        <div className="px-5 py-3.5 border-b border-[#f1eef9] flex items-center justify-between bg-[#faf8ff]">
+                            <div className="flex items-center gap-2 text-xs font-extrabold text-[#1b1233]">
+                                <span className="w-6 h-6 rounded-lg bg-[#e2f7ee] text-[#008f5a] flex items-center justify-center">
+                                    <Eye className="w-3.5 h-3.5" />
+                                </span>
+                                <span>Live Ad Preview</span>
                             </div>
-                            <span className="bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-black px-2.5 py-0.5 rounded-full flex items-center gap-1">
-                                <Crown className="w-3 h-3 text-indigo-600" /> {classifiedType === "premium" ? "Premium Ad (₹499)" : "Free Ad"}
+                            <span className={`text-[10px] font-extrabold px-2.5 py-1 rounded-full border flex items-center gap-1 ${
+                                classifiedType === "premium"
+                                    ? "bg-[#f7f2fe] text-[#430f7a] border-[#dccaf7]"
+                                    : "bg-[#e2f7ee]/70 text-[#008f5a] border-[#00b070]/25"
+                            }`}>
+                                <Crown className="w-3 h-3" /> {classifiedType === "premium" ? "Premium Ad (₹499)" : "Free Ad"}
                             </span>
                         </div>
 
-                        {/* Banner Image with Direct Upload + Title Overlay */}
+                        {/* Banner Image with Direct Upload + Clean Empty Dropzone */}
                         <input
                             type="file"
                             ref={bannerInputRef}
@@ -1244,69 +1251,42 @@ export function PostClassifiedAdForm({ onBack, onAdCreated, initialData, expertE
                             accept="image/*"
                             className="hidden"
                         />
-                        <div
-                            onClick={() => bannerInputRef.current?.click()}
-                            onDragOver={(e) => { e.preventDefault(); e.stopPropagation(); setIsBannerDragging(true); }}
-                            onDragLeave={(e) => { e.preventDefault(); e.stopPropagation(); setIsBannerDragging(false); }}
-                            onDrop={handleBannerDrop}
-                            role="button"
-                            tabIndex={0}
-                            onKeyDown={(e) => {
-                                if (e.key === "Enter" || e.key === " ") {
-                                    e.preventDefault();
-                                    bannerInputRef.current?.click();
-                                }
-                            }}
-                            title={images.length > 0 ? "Click or drop image to change banner" : "Click or drop image to upload banner"}
-                            className={`relative aspect-video w-full overflow-hidden bg-slate-900 cursor-pointer group select-none ${
-                                isBannerDragging ? "ring-4 ring-teal-400/70" : ""
-                            }`}
-                        >
-                            {images.length > 0 ? (
+                        {images.length > 0 ? (
+                            <div
+                                onClick={() => bannerInputRef.current?.click()}
+                                onDragOver={(e) => { e.preventDefault(); e.stopPropagation(); setIsBannerDragging(true); }}
+                                onDragLeave={(e) => { e.preventDefault(); e.stopPropagation(); setIsBannerDragging(false); }}
+                                onDrop={handleBannerDrop}
+                                role="button"
+                                tabIndex={0}
+                                onKeyDown={(e) => {
+                                    if (e.key === "Enter" || e.key === " ") {
+                                        e.preventDefault();
+                                        bannerInputRef.current?.click();
+                                    }
+                                }}
+                                title="Click or drop image to change banner"
+                                className={`relative aspect-video w-full overflow-hidden bg-[#1b1233] cursor-pointer group select-none ${
+                                    isBannerDragging ? "ring-4 ring-[#00b070]/60" : ""
+                                }`}
+                            >
                                 <img
                                     src={images[0]}
                                     alt="Banner preview"
-                                    className="w-full h-full object-cover brightness-[0.80] contrast-[1.05] group-hover:scale-[1.02] transition-transform duration-300"
+                                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                                 />
-                            ) : (
-                                <div className={`w-full h-full bg-gradient-to-br from-slate-800 via-slate-900 to-indigo-950 flex flex-col items-center justify-center text-center p-6 text-slate-300 transition-colors ${
-                                    isBannerDragging ? "from-teal-900 via-slate-900 to-indigo-900" : "group-hover:from-slate-800/90 group-hover:to-indigo-900"
-                                }`}>
-                                    <div className="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center mb-2.5 group-hover:scale-105 group-hover:bg-teal-500/20 group-hover:border-teal-400/50 transition-all">
-                                        {isProcessingBanner ? (
-                                            <RefreshCw className="w-6 h-6 text-teal-300 animate-spin" />
-                                        ) : (
-                                            <Upload className="w-6 h-6 text-teal-300" />
-                                        )}
-                                    </div>
-                                    <span className="text-xs sm:text-sm font-extrabold text-white">
-                                        {isProcessingBanner ? "Optimizing Banner..." : "Click to Upload Ad Banner"}
-                                    </span>
-                                    <span className="text-[11px] text-slate-400 mt-0.5">
-                                        Drag &amp; drop or browse JPG, PNG, WebP · Featured live on Classifieds
-                                    </span>
-                                    <span className="mt-2.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-teal-500 hover:bg-teal-400 text-white text-[11px] font-bold shadow-sm transition-colors">
-                                        <Upload className="w-3.5 h-3.5" /> Upload Banner
+                                <div className="absolute inset-0 bg-gradient-to-t from-[#1b1233]/90 via-[#1b1233]/25 to-black/20 pointer-events-none" />
+
+                                {/* Status Badge */}
+                                <div className="absolute top-3 left-3 z-10">
+                                    <span className={`text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow-sm uppercase tracking-wider backdrop-blur-xs ${
+                                        classifiedType === "premium" ? "bg-[#581db5]/90" : "bg-[#00b070]/90"
+                                    }`}>
+                                        {classifiedType === "premium" ? "Premium" : "Active"}
                                     </span>
                                 </div>
-                            )}
 
-                            {/* Dark readability gradient when banner exists */}
-                            {images.length > 0 && (
-                                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-slate-950/20 pointer-events-none" />
-                            )}
-                            
-                            {/* Premium / Free Badge */}
-                            <div className="absolute top-3 left-3 z-10">
-                                <span className={`text-white text-[10px] font-black px-2.5 py-1 rounded-md shadow-xs uppercase tracking-wider backdrop-blur-xs ${
-                                    classifiedType === "premium" ? "bg-indigo-600/90" : "bg-teal-600/90"
-                                }`}>
-                                    {classifiedType === "premium" ? "Premium" : "Active"}
-                                </span>
-                            </div>
-
-                            {/* Quick Change / Remove Banner Controls when image uploaded */}
-                            {images.length > 0 && (
+                                {/* Quick Change / Remove Banner Controls */}
                                 <div className="absolute top-3 right-3 z-20 flex items-center gap-1.5">
                                     <button
                                         type="button"
@@ -1314,9 +1294,9 @@ export function PostClassifiedAdForm({ onBack, onAdCreated, initialData, expertE
                                             e.stopPropagation();
                                             bannerInputRef.current?.click();
                                         }}
-                                        className="inline-flex items-center gap-1 bg-white/95 hover:bg-white text-slate-900 text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-md transition-all cursor-pointer"
+                                        className="inline-flex items-center gap-1 bg-white/95 hover:bg-white text-[#1b1233] text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-md transition-all cursor-pointer"
                                     >
-                                        <Upload className="w-3 h-3 text-teal-600" /> {isProcessingBanner ? "Uploading..." : "Change Banner"}
+                                        <Upload className="w-3 h-3 text-[#581db5]" /> {isProcessingBanner ? "Uploading..." : "Change Banner"}
                                     </button>
                                     <button
                                         type="button"
@@ -1325,50 +1305,90 @@ export function PostClassifiedAdForm({ onBack, onAdCreated, initialData, expertE
                                             handleRemoveImage(0);
                                         }}
                                         title="Remove banner"
-                                        className="w-6 h-6 rounded-full bg-slate-900/85 hover:bg-rose-600 text-white flex items-center justify-center shadow-md transition-colors cursor-pointer"
+                                        className="w-6 h-6 rounded-full bg-[#1b1233]/85 hover:bg-rose-600 text-white flex items-center justify-center shadow-md transition-colors cursor-pointer"
                                     >
                                         <X className="w-3.5 h-3.5" />
                                     </button>
                                 </div>
-                            )}
 
-                            {/* Banner Center/Bottom Titles */}
-                            <div className="absolute bottom-4 left-4 right-28 text-white pointer-events-none z-10">
-                                <h3 className="text-xl font-black leading-tight drop-shadow-md line-clamp-1">
-                                    {adTitle ? (adTitle.split("–")[0]?.trim() || adTitle) : "Your Ad Title"}
-                                </h3>
-                                <p className="text-xs text-slate-200 font-medium mt-0.5 drop-shadow line-clamp-1">
-                                    {adTitle ? (adTitle.split("–")[1]?.trim() || "Special Offer for Skilled Professionals") : "Headline or special offer details"}
-                                </p>
-                            </div>
+                                {/* Crisp White Overlay Text */}
+                                <div className="absolute bottom-3.5 left-4 right-28 pointer-events-none z-10">
+                                    <h3 style={{ color: "#ffffff" }} className="text-lg sm:text-xl font-black leading-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)] line-clamp-1">
+                                        {adTitle ? (adTitle.split("–")[0]?.trim() || adTitle) : "Your Ad Title"}
+                                    </h3>
+                                    <p style={{ color: "rgba(255,255,255,0.9)" }} className="text-xs font-semibold mt-0.5 drop-shadow line-clamp-1">
+                                        {adTitle ? (adTitle.split("–")[1]?.trim() || `${category} · ${destinationCountry}`) : `${category} · ${destinationCountry}`}
+                                    </p>
+                                </div>
 
-                            {/* Country Flag Pill */}
-                            <div className="absolute bottom-3 right-3 pointer-events-none z-10">
-                                <span className="bg-white/95 backdrop-blur-xs text-slate-900 text-[11px] font-bold px-2.5 py-1 rounded-lg shadow-sm flex items-center gap-1.5 border border-white/60">
-                                    <img 
-                                        src={`https://flagcdn.com/w40/${selectedCountryObj.code.toLowerCase()}.png`} 
-                                        alt={selectedCountryObj.name}
-                                        className="w-4 h-3 object-cover rounded-xs border border-slate-200"
-                                        onError={(e) => {
-                                            (e.currentTarget as HTMLElement).style.display = 'none';
-                                        }}
-                                    />
-                                    <span>{selectedCountryObj.name}</span>
-                                </span>
+                                {/* Country Flag Pill */}
+                                <div className="absolute bottom-3.5 right-3.5 pointer-events-none z-10">
+                                    <span className="bg-white/95 backdrop-blur-xs text-[#1b1233] text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1.5 border border-white/70">
+                                        <img 
+                                            src={`https://flagcdn.com/w40/${selectedCountryObj.code.toLowerCase()}.png`} 
+                                            alt={selectedCountryObj.name}
+                                            className="w-4 h-3 object-cover rounded-xs border border-slate-200"
+                                            onError={(e) => {
+                                                (e.currentTarget as HTMLElement).style.display = 'none';
+                                            }}
+                                        />
+                                        <span>{selectedCountryObj.name}</span>
+                                    </span>
+                                </div>
                             </div>
-                        </div>
+                        ) : (
+                            <div className="p-3.5 bg-[#faf8ff] border-b border-[#f1eef9]">
+                                <div
+                                    onClick={() => bannerInputRef.current?.click()}
+                                    onDragOver={(e) => { e.preventDefault(); e.stopPropagation(); setIsBannerDragging(true); }}
+                                    onDragLeave={(e) => { e.preventDefault(); e.stopPropagation(); setIsBannerDragging(false); }}
+                                    onDrop={handleBannerDrop}
+                                    role="button"
+                                    tabIndex={0}
+                                    onKeyDown={(e) => {
+                                        if (e.key === "Enter" || e.key === " ") {
+                                            e.preventDefault();
+                                            bannerInputRef.current?.click();
+                                        }
+                                    }}
+                                    title="Click or drop image to upload banner"
+                                    className={`relative aspect-video w-full rounded-2xl border-2 border-dashed transition-all cursor-pointer group select-none flex flex-col items-center justify-center text-center p-5 overflow-hidden ${
+                                        isBannerDragging
+                                            ? "border-[#00b070] bg-[#e2f7ee]/70 ring-4 ring-[#00b070]/15"
+                                            : "border-[#c4a6f0] hover:border-[#581db5] bg-gradient-to-br from-white via-[#f7f2fe]/75 to-[#f1fbf6]/80"
+                                    }`}
+                                >
+                                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#430f7a] to-[#581db5] text-white flex items-center justify-center mb-3 shadow-[0_8px_20px_-6px_rgba(88,29,181,0.45)] group-hover:scale-105 transition-transform">
+                                        {isProcessingBanner ? (
+                                            <RefreshCw className="w-5 h-5 animate-spin" />
+                                        ) : (
+                                            <Upload className="w-5 h-5" />
+                                        )}
+                                    </div>
+                                    <span className="text-sm font-extrabold text-[#1b1233]">
+                                        {isProcessingBanner ? "Optimizing Banner..." : "Upload Ad Banner"}
+                                    </span>
+                                    <span className="text-[11px] text-[#675f80] font-medium mt-1 max-w-[260px] leading-relaxed">
+                                        Drag &amp; drop or choose a JPG, PNG, WebP image (16:9 recommended) — goes live on Classifieds
+                                    </span>
+                                    <span className="mt-3 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#1b1233] group-hover:bg-[#430f7a] text-white text-[11px] font-bold shadow-sm transition-colors">
+                                        <Upload className="w-3.5 h-3.5 text-[#00c985]" /> Choose Banner Image
+                                    </span>
+                                </div>
+                            </div>
+                        )}
 
                         {images.length > 0 && (
-                            <div className="px-5 py-2 bg-teal-50/70 border-b border-teal-100 flex items-center justify-between gap-2 text-[11px] font-semibold text-teal-900">
+                            <div className="px-5 py-2.5 bg-[#f1fbf6] border-b border-[#00b070]/20 flex items-center justify-between gap-2 text-[11px] font-semibold text-[#064e3b]">
                                 <span className="flex items-center gap-1.5">
-                                    <CheckCircle2 className="w-3.5 h-3.5 text-teal-600 shrink-0" />
-                                    Banner ready — save your ad to display live on Classifieds
+                                    <CheckCircle2 className="w-3.5 h-3.5 text-[#00b070] shrink-0" />
+                                    Banner ready — save to display live on Classifieds
                                 </span>
                                 <button
                                     type="button"
                                     onClick={handlePublishButtonClick}
                                     disabled={isSubmitting}
-                                    className="px-3 py-1 rounded-full bg-[#430f7a] hover:bg-[#581db5] text-white text-[10px] font-extrabold transition-colors cursor-pointer shrink-0"
+                                    className="px-3.5 py-1 rounded-full bg-[#430f7a] hover:bg-[#581db5] text-white text-[10px] font-extrabold shadow-xs transition-colors cursor-pointer shrink-0"
                                 >
                                     {isSubmitting ? "Saving..." : (isEditMode && (wasAlreadyPremium || classifiedType === "free") ? "Save Live" : "Publish Now")}
                                 </button>
@@ -1379,21 +1399,27 @@ export function PostClassifiedAdForm({ onBack, onAdCreated, initialData, expertE
                         <div className="p-5 space-y-4">
                             
                             {/* Feature Pills */}
-                            <div className="flex flex-wrap gap-2 text-[11px] font-bold text-slate-600">
-                                <span className="inline-flex items-center gap-1.5 bg-slate-50 border border-slate-200/80 px-2.5 py-1 rounded-lg">
-                                    <CategoryIcon className="w-3.5 h-3.5 text-slate-500" /> {category}
+                            <div className="flex flex-wrap gap-2 text-[11px] font-bold text-[#4b4268]">
+                                <span className="inline-flex items-center gap-1.5 bg-[#faf8ff] border border-[#eee3fc] px-2.5 py-1 rounded-full">
+                                    <CategoryIcon className="w-3.5 h-3.5 text-[#581db5]" /> {category}
                                 </span>
-                                <span className="inline-flex items-center gap-1 bg-slate-50 border border-slate-200/80 px-2.5 py-1 rounded-lg">
-                                    <MapPin className="w-3.5 h-3.5 text-slate-400" /> {destinationCountry}
+                                <span className="inline-flex items-center gap-1.5 bg-[#faf8ff] border border-[#eee3fc] px-2.5 py-1 rounded-full">
+                                    <img
+                                        src={`https://flagcdn.com/w40/${selectedCountryObj.code.toLowerCase()}.png`}
+                                        alt={selectedCountryObj.name}
+                                        className="w-3.5 h-2.5 object-cover rounded-[2px] border border-slate-200"
+                                        onError={(e) => { (e.currentTarget as HTMLElement).style.display = 'none'; }}
+                                    />
+                                    <span>{destinationCountry}</span>
                                 </span>
-                                <span className="inline-flex items-center gap-1 bg-slate-50 border border-slate-200/80 px-2.5 py-1 rounded-lg">
-                                    <ShieldCheck className="w-3.5 h-3.5 text-teal-600" /> Verified Agency
+                                <span className="inline-flex items-center gap-1 bg-[#e2f7ee]/70 text-[#008f5a] border border-[#00b070]/25 px-2.5 py-1 rounded-full">
+                                    <ShieldCheck className="w-3.5 h-3.5 text-[#00b070]" /> Verified Agency
                                 </span>
                             </div>
 
                             {/* Main Title */}
                             <div>
-                                <h4 className="text-base font-black text-slate-900 leading-snug">
+                                <h4 className="text-[17px] font-extrabold text-[#1b1233] leading-snug tracking-tight">
                                     {adTitle || "Ad Title will appear here once entered"}
                                 </h4>
                             </div>
@@ -1433,20 +1459,20 @@ export function PostClassifiedAdForm({ onBack, onAdCreated, initialData, expertE
                             )}
 
                             {/* Card Footer Info & CTA */}
-                            <div className="border-t border-slate-100 pt-3.5 flex items-center justify-between gap-2">
-                                <div className="flex items-center gap-3 text-[11px] font-semibold text-slate-500">
+                            <div className="border-t border-[#f1eef9] pt-3.5 flex items-center justify-between gap-2">
+                                <div className="flex items-center gap-3 text-[11px] font-semibold text-[#675f80]">
                                     <span className="flex items-center gap-1">
-                                        <MapPin className="w-3.5 h-3.5 text-slate-400" /> {destinationCountry}
+                                        <MapPin className="w-3.5 h-3.5 text-[#9a6bdc]" /> {destinationCountry}
                                     </span>
                                     <span className="flex items-center gap-1">
-                                        <Calendar className="w-3.5 h-3.5 text-slate-400" /> {validTo ? `Valid till ${validTo}` : "Flexible validity"}
+                                        <Calendar className="w-3.5 h-3.5 text-[#9a6bdc]" /> {validTo ? `Valid till ${validTo}` : "Flexible validity"}
                                     </span>
                                 </div>
                                 <button 
                                     type="button"
-                                    className="bg-teal-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-xs flex items-center gap-1 cursor-default"
+                                    className="bg-[#1b1233] text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow-xs flex items-center gap-1 cursor-default"
                                 >
-                                    💬 Contact Provider
+                                    Contact Provider
                                 </button>
                             </div>
 
