@@ -104,7 +104,7 @@ export function PaymentPortal({ bookingId }: { bookingId: string }) {
 
                     <div>
                         <span className="text-xs font-black uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 inline-block mb-2">
-                            Payment Secured via Razorpay Escrow
+                            Payment Secured via Milestone Escrow
                         </span>
                         <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
                             Payment Successful! 🎉
@@ -155,7 +155,7 @@ export function PaymentPortal({ bookingId }: { bookingId: string }) {
 
                 <div>
                     <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-                        Razorpay Secure Checkout
+                        AbroadZen Secure Checkout
                     </h1>
                     <p className="text-xs sm:text-sm text-slate-500 font-medium mt-1">
                         Complete your payment to confirm your {country} visa filing.
@@ -333,7 +333,7 @@ export function PaymentPortal({ bookingId }: { bookingId: string }) {
                                     {isProcessing ? (
                                         <>
                                             <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                                            <span>Processing via Razorpay...</span>
+                                            <span>Processing Payment...</span>
                                         </>
                                     ) : (
                                         <>
@@ -350,7 +350,7 @@ export function PaymentPortal({ bookingId }: { bookingId: string }) {
                         <div className="flex justify-center gap-6 text-xs text-slate-400 font-bold">
                             <span className="flex items-center gap-1.5"><Shield className="w-3.5 h-3.5 text-emerald-600" /> 256-Bit SSL</span>
                             <span className="flex items-center gap-1.5"><Lock className="w-3.5 h-3.5 text-emerald-600" /> Escrow Protected</span>
-                            <span className="flex items-center gap-1.5"><CheckCircle className="w-3.5 h-3.5 text-emerald-600" /> Official Razorpay</span>
+                            <span className="flex items-center gap-1.5"><CheckCircle className="w-3.5 h-3.5 text-emerald-600" /> Verified Gateway</span>
                         </div>
                     </div>
 

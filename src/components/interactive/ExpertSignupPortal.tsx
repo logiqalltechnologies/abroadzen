@@ -10,18 +10,17 @@ import { useAuth, AuthProvider } from "../providers/auth-provider";
 import { CountryCodeSelect } from "../common/CountryCodeSelect";
 import { ALL_COUNTRY_DIAL_CODES } from "../../data/countryDialCodes";
 
-// ─── Available Services for Grid (Step 3) ─────────────────────────────────
+// ─── Available Specialities (Area of Expertise - Step 3) ───────────────────
 const AVAILABLE_SERVICES = [
-  { id: "work_permit", name: "Work Permit", icon: Briefcase },
-  { id: "visa_consultant", name: "Visa Consultant", icon: Shield },
-  { id: "immigration_consultant", name: "Immigration Consultant", icon: Building },
-  { id: "travel_agent", name: "Travel Agent", icon: Plane },
-  { id: "tour_operator", name: "Tour Operator", icon: Luggage },
+  { id: "study_visa", name: "Study Visa Experts", icon: GraduationCap },
+  { id: "work_permit", name: "Work Permits Experts", icon: Briefcase },
+  { id: "residency_investment", name: "Residency by Investment Experts", icon: Sparkles },
+  { id: "visa_appeals", name: "Visa Appeals Experts", icon: Shield },
+  { id: "pr_migration", name: "PR & Permanent Residency", icon: Building },
+  { id: "tourist_visa", name: "Tourist & Visitor Visas", icon: Plane },
+  { id: "business_investor", name: "Business & Investor Visas", icon: Tag },
+  { id: "family_sponsorship", name: "Family & Spouse Visas", icon: Luggage },
   { id: "travel_insurance", name: "Travel Insurance", icon: Umbrella },
-  { id: "accommodation", name: "Accommodation", icon: Hotel },
-  { id: "transport_car_rental", name: "Transport / Car Rental", icon: Car },
-  { id: "education_consultant", name: "Education Consultant", icon: GraduationCap },
-  { id: "other_services", name: "Other Services", icon: Sparkles },
 ];
 
 // ─── Available Top Countries ──────────────────────────────────────────────────
@@ -37,14 +36,18 @@ const POPULAR_LANGUAGES = [
   "French", "German", "Arabic", "Mandarin", "Bengali"
 ];
 
-// ─── Business Types ───────────────────────────────────────────────────────────
+// ─── Consultant / Business Types ──────────────────────────────────────────────
 const BUSINESS_TYPES = [
-  "Universities / Higher Education Institutions",
-  "Public Limited Company",
-  "Partnership Firm",
-  "Sole Proprietorship",
-  "Limited Liability Partnership (LLP)",
+  "Immigration Consultant",
+  "Visa Consultant",
+  "Immigration Lawyer / Appeal Specialist",
+  "Registered Consultancy",
+  "Education Consultant",
+  "Travel Agent / Tour Operator",
   "Individual / Freelance Consultant",
+  "Universities / Higher Education Institutions",
+  "Limited Liability Partnership (LLP)",
+  "Sole Proprietorship",
   "Other"
 ];
 
@@ -645,8 +648,8 @@ function ExpertSignupPortalContent() {
         terms_accepted: true,
         terms_accepted_at: new Date().toISOString(),
         commission_rate: 15.0,
-        service_category: selectedServices.includes("work_permit") ? "work_permit" : (selectedServices[0] || "work_permit"),
-        serviceCategory: selectedServices.includes("work_permit") ? "work_permit" : (selectedServices[0] || "work_permit"),
+        service_category: selectedServices.some(s => s.toLowerCase().includes("work")) ? "work_permit" : (selectedServices[0] || "work_permit"),
+        serviceCategory: selectedServices.some(s => s.toLowerCase().includes("work")) ? "work_permit" : (selectedServices[0] || "work_permit"),
         referral_code: referralCode.trim() || undefined,
         invite_code: referralCode.trim() || undefined,
       };
@@ -1448,7 +1451,7 @@ function ExpertSignupPortalContent() {
             <div className={`transition-all ${fieldErrors.selectedServices ? "p-3 rounded-2xl border-2 border-rose-400 bg-rose-50/20" : ""}`}>
               <div className="flex items-center justify-between mb-2.5">
                 <label className="block text-xs font-bold text-slate-800">
-                  I provide services as (Select all that apply) *
+                  Areas of Expertise / Specialities (Select all that apply) *
                 </label>
                 {fieldErrors.selectedServices && (
                   <span className="text-[11px] sm:text-xs text-rose-600 font-bold flex items-center gap-1 animate-fade-in">

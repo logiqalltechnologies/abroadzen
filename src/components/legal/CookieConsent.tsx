@@ -156,7 +156,7 @@ export function CookieConsent() {
                   <span>Essential &amp; Escrow Security</span>
                   <span className="az-cc-always">Always Active</span>
                 </div>
-                <p className="az-cc-pref-sub">Required for user sessions, CSRF safety, and Razorpay/Stripe escrow holds.</p>
+                <p className="az-cc-pref-sub">Required for user sessions, CSRF safety, and authorised payment partner holds.</p>
               </div>
               <div className="az-cc-toggle" style={{ background: '#10b981', justifyContent: 'flex-end', opacity: 0.9, cursor: 'not-allowed' }}>
                 <div className="az-cc-knob"></div>

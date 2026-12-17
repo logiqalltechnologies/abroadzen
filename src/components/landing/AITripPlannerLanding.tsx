@@ -5542,7 +5542,7 @@ return (
                   {isPaymentProcessing ? (
                     <>
                       <RefreshCw className="w-4 h-4 animate-spin" />
-                      <span>Opening Razorpay Gateway...</span>
+                      <span>Opening Secure Checkout...</span>
                     </>
                   ) : (
                     <>
@@ -5554,7 +5554,7 @@ return (
 
                 <div className="flex items-center justify-center gap-1.5 text-[10px] text-slate-500 font-medium">
                   <Lock className="w-3 h-3 text-slate-400" />
-                  <span>Secured by Razorpay • Instant Activation</span>
+                  <span>256-Bit SSL Secured • Instant Activation</span>
                 </div>
 
                 {/* Explicit Back / Exit CTA for mobile users */}
@@ -5623,7 +5623,7 @@ return (
                 </div>
                 {paymentTxId && (
                   <p className="text-[10px] text-slate-400 font-mono mt-3">
-                    Razorpay Ref: {paymentTxId}
+                    Payment Ref: {paymentTxId}
                   </p>
                 )}
               </div>

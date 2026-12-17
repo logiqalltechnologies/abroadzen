@@ -254,7 +254,7 @@ export const ConsularMockPrepCard: React.FC<Props> = ({
             <div className="space-y-1">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[10px] font-extrabold">
                 <ShieldCheck className="w-3.5 h-3.5" />
-                <span>Razorpay Secured 256-Bit SSL Checkout</span>
+                <span>Secured 256-Bit SSL Checkout</span>
               </div>
               <h3 className="text-xl font-black text-slate-900 pt-1">
                 Checkout: {activeCheckout.title}
@@ -402,7 +402,7 @@ export const ConsularMockPrepCard: React.FC<Props> = ({
             </div>
             <div className="space-y-1">
               <span className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">
-                Payment Verified via Razorpay
+                Payment Verified
               </span>
               <h3 className="text-xl font-black text-slate-900 pt-1">
                 {successModal.title} Booked!

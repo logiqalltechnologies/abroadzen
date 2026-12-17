@@ -502,7 +502,7 @@ export default function AdminPortal() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
               <div>
                 <h3 className="text-base font-black text-white font-sans">Self-Apply Visa Applications ({filteredApplications.length})</h3>
-                <p className="text-xs text-slate-400 font-medium font-sans">Review candidate visa filings and Razorpay payment statuses</p>
+                <p className="text-xs text-slate-400 font-medium font-sans">Review candidate visa filings and payment statuses</p>
               </div>
             </div>
 

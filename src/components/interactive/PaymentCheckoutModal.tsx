@@ -199,7 +199,7 @@ export function PaymentCheckoutModal({
                   Consultation Booking
                 </h2>
                 <span className="text-[10px] uppercase tracking-wider font-extrabold bg-[#e2f7ee] text-[#008f5a] border border-[#00b070]/25 px-2.5 py-0.5 rounded-full">
-                  Escrow Secured
+                  Pay &amp; Use Session
                 </span>
               </div>
               <p className="text-xs text-[#675f80] font-medium mt-0.5 truncate">
@@ -341,20 +341,20 @@ export function PaymentCheckoutModal({
                   />
                   <span className="text-xs text-[#4b4268] leading-relaxed font-medium">
                     I agree to the{" "}
-                    <a href="/terms#escrow" target="_blank" rel="noopener noreferrer" className="text-[#430f7a] font-bold underline hover:text-[#581db5]">
-                      Escrow Milestone Agreement
+                    <a href="/terms" target="_blank" rel="noopener noreferrer" className="text-[#430f7a] font-bold underline hover:text-[#581db5]">
+                      Terms &amp; Conditions
                     </a>{" "}
                     and{" "}
                     <a href="/refund-policy" target="_blank" rel="noopener noreferrer" className="text-[#430f7a] font-bold underline hover:text-[#581db5]">
                       Refund Policy
-                    </a>. I understand that funds are held securely in escrow and released to the consultant only after I confirm the agreed milestone is fulfilled.
+                    </a>. I understand that consultations are billed on a Pay &amp; Use basis, while separate service engagements use agreed milestone terms.
                   </span>
                 </label>
                 {escrowError && (
                   <p className="text-xs text-red-600 font-semibold mt-2 pl-6">{escrowError}</p>
                 )}
                 <p className="text-[11px] text-[#675f80] mt-2 pl-6 leading-relaxed">
-                  AbroadZen / Logiqall Technologies acts only as a technology facilitator. Refund responsibility for unmet milestones lies with the respective service provider as per the mutually agreed milestone terms.
+                  AbroadZen / Logiqall Technologies acts only as a technology facilitator connecting seekers with independent consultants. Consultations are Pay &amp; Use sessions; milestone escrow applies only to separate mutually agreed filing milestones.
                 </p>
               </div>
 

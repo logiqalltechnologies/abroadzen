@@ -11,10 +11,10 @@ interface EscrowBooking {
 }
 
 const steps = [
-    { num: 1, label: "You Pay", desc: "Pay securely via Razorpay. Funds are held safely.", icon: CreditCard },
-    { num: 2, label: "Session Delivered", desc: "Expert provides the consultation or service.", icon: User },
-    { num: 3, label: "You Confirm", desc: "Confirm that the session was satisfactory.", icon: CheckCircle },
-    { num: 4, label: "Expert Gets Paid", desc: "Funds are released to the expert's account.", icon: ArrowRight },
+    { num: 1, label: "Fund Milestone", desc: "Pay securely via our authorised payment partner into milestone escrow.", icon: CreditCard },
+    { num: 2, label: "Milestone Delivered", desc: "Consultant completes and submits the agreed service milestone.", icon: User },
+    { num: 3, label: "You Confirm", desc: "Confirm that the agreed milestone deliverable is complete.", icon: CheckCircle },
+    { num: 4, label: "Expert Gets Paid", desc: "Funds are released to the consultant's account.", icon: ArrowRight },
 ];
 
 const protections = [
@@ -66,10 +66,10 @@ export function EscrowPortal() {
             <section className="bg-gradient-to-br from-emerald-600 via-emerald-500 to-teal-500 text-white py-16 md:py-20 px-4">
                 <div className="max-w-5xl mx-auto text-center">
                     <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-1.5 rounded-full text-sm font-semibold mb-6">
-                        <Shield className="w-4 h-4" /> Escrow Protected Payments
+                        <Shield className="w-4 h-4" /> Milestone-Based Escrow Protection
                     </div>
-                    <h1 className="font-sans text-3xl md:text-5xl font-extrabold tracking-tight mb-4">Pay Safe, Get Service</h1>
-                    <p className="text-white/85 text-base md:text-lg max-w-2xl mx-auto">Your money is held securely until you confirm the service is complete. Zero extra charge.</p>
+                    <h1 className="font-sans text-3xl md:text-5xl font-extrabold tracking-tight mb-4">Pay Safe, Milestone by Milestone</h1>
+                    <p className="text-white/90 text-base md:text-lg max-w-2xl mx-auto">Agreed visa filing milestones are held securely until deliverable completion. Individual 1-on-1 consultations are Pay &amp; Use.</p>
                 </div>
             </section>
 
@@ -175,7 +175,7 @@ export function EscrowPortal() {
             {/* Legal */}
             <section className="bg-white border-t border-gray-200 py-8">
                 <div className="max-w-5xl mx-auto px-4 text-center">
-                    <p className="text-xs text-gray-400">0% extra charge for escrow protection. Funds held in Razorpay nodal account. DPDP compliant. All transactions are SSL encrypted.</p>
+                    <p className="text-xs text-gray-500">Milestone escrow protection applies to agreed service deliverables. Individual consultations are Pay &amp; Use and billed per booking. Protected via authorised payment partners. DPDP compliant. All transactions are SSL encrypted.</p>
                 </div>
             </section>
         </div>

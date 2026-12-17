@@ -13,6 +13,8 @@ import { DisputeReportModal } from "./DisputeReportModal";
 import { PaymentCheckoutModal } from "./PaymentCheckoutModal";
 import { dummyExperts } from "../../data/dummyExperts";
 import { getConsultationPricingBreakdown } from "../../lib/pricing";
+import { resolveExpertSpecialities } from "../../lib/specialities";
+import { CompareBar } from "../compare/CompareBar";
 
 const categoryFilters = [
   { id: "All", label: "All Categories", icon: Sparkles },
@@ -64,35 +66,6 @@ export function isCountryMatched(expertCountries: any, targetCountry: string): b
   return false;
 }
 
-const SPECIALITY_ALIASES: Record<string, string> = {
-  study: 'Study Visas',
-  work: 'Work Permits',
-  work_permit: 'Work Permits',
-  visit: 'Visitor & Tourist Visas',
-  pr: 'PR & Migration',
-  'pr / migration': 'PR & Migration',
-  'visa filing assistance': 'Visa Filing Assistance',
-  'jobs abroad': 'Jobs Abroad',
-  'immigration consultation': 'Immigration Consultation',
-};
-
-const PRESERVE_ACRONYMS = new Set(['PR', 'RCIC', 'MARA', 'LMIA', 'UAE', 'USA', 'UK', 'EU', 'SOP', 'OISC', 'DLI']);
-
-function formatSpecialityLabel(raw: string): string {
-  const cleaned = String(raw || '').trim();
-  if (!cleaned) return '';
-  const alias = SPECIALITY_ALIASES[cleaned.toLowerCase()];
-  if (alias) return alias;
-  if (cleaned === cleaned.toUpperCase() && cleaned.length > 2) {
-    return cleaned
-      .toLowerCase()
-      .split(/\s+/)
-      .map(w => (PRESERVE_ACRONYMS.has(w.toUpperCase()) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1)))
-      .join(' ');
-  }
-  return cleaned;
-}
-
 function parseListField(val: any): string[] {
   if (!val) return [];
   if (Array.isArray(val)) return val.map(x => String(x || '').trim()).filter(Boolean);
@@ -110,31 +83,6 @@ function parseListField(val: any): string[] {
       .filter(Boolean);
   }
   return [];
-}
-
-function resolveExpertSpecialities(expert: any): string[] {
-  const candidates = [
-    ...parseListField(expert?.tags),
-    ...parseListField(expert?.specializations),
-    ...parseListField(expert?.expertise_tags),
-  ];
-  if (candidates.length === 0) {
-    candidates.push(...parseListField(expert?.service_category || expert?.serviceCategory));
-  }
-  if (candidates.length === 0) {
-    candidates.push('Visa Consultation', 'Immigration');
-  }
-  const seen = new Set<string>();
-  const result: string[] = [];
-  for (const item of candidates) {
-    const formatted = formatSpecialityLabel(item);
-    const key = formatted.toLowerCase();
-    if (formatted && !seen.has(key)) {
-      seen.add(key);
-      result.push(formatted);
-    }
-  }
-  return result;
 }
 
 export const QUERY_SYNONYM_MAP: Record<string, string[]> = {
@@ -1404,6 +1352,13 @@ export function FindExpertsPortal() {
                                     <Loader2 className="w-3 h-3 animate-spin" /> Syncing live directory...
                                 </span>
                             )}
+                            <a
+                                href={comparedIds.length > 0 ? `/compare/experts?ids=${comparedIds.join(",")}` : "/compare-consultants"}
+                                className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#430f7a] bg-white hover:bg-[#f7f2fe] border border-[#dccaf7] hover:border-[#581db5] px-3 py-1 rounded-full shadow-2xs transition-all cursor-pointer"
+                            >
+                                <Scale className="w-3.5 h-3.5 text-[#581db5]" />
+                                <span>Compare Consultants{comparedIds.length > 0 ? ` (${comparedIds.length})` : ""}</span>
+                            </a>
                         </div>
 
                         <div className="flex flex-wrap items-center gap-2">
@@ -1877,6 +1832,8 @@ export function FindExpertsPortal() {
                     </div>
                 </div>
             )}
+            {/* Floating Compare Selected Consultants Tray */}
+            <CompareBar />
         </div>
     );
 }

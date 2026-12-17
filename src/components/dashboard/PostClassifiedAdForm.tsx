@@ -677,7 +677,7 @@ export function PostClassifiedAdForm({ onBack, onAdCreated, initialData, expertE
                                         </p>
                                         <div className="mt-2 text-sm font-black text-slate-900 flex items-center gap-1.5">
                                             <span>₹499</span>
-                                            <span className="text-[10px] text-indigo-600 font-bold bg-indigo-50 px-1.5 py-0.2 rounded border border-indigo-100">Via Razorpay</span>
+                                            <span className="text-[10px] text-indigo-600 font-bold bg-indigo-50 px-1.5 py-0.2 rounded border border-indigo-100">Secure Checkout</span>
                                         </div>
                                     </div>
                                 </div>
@@ -1538,12 +1538,12 @@ export function PostClassifiedAdForm({ onBack, onAdCreated, initialData, expertE
                                 </div>
                                 <div>
                                     <div className="flex items-center gap-1.5">
-                                        <span className="text-base font-black tracking-tight">Razorpay</span>
+                                        <span className="text-base font-black tracking-tight">AbroadZen Pay</span>
                                         <span className="text-[10px] bg-blue-500/30 text-blue-200 px-1.5 py-0.5 rounded font-bold uppercase tracking-widest">
                                             SECURE
                                         </span>
                                     </div>
-                                    <p className="text-[11px] text-slate-300">Trusted by 10M+ businesses across India</p>
+                                    <p className="text-[11px] text-slate-300">256-Bit Encrypted Verified Checkout</p>
                                 </div>
                             </div>
                             
@@ -1664,7 +1664,7 @@ export function PostClassifiedAdForm({ onBack, onAdCreated, initialData, expertE
                                             <div className="p-3 bg-white rounded-2xl shadow-sm border border-slate-200 mb-2">
                                                 <img 
                                                     src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=visahub@icici&pn=VisaHub%20Premium&am=499.00&cu=INR" 
-                                                    alt="Razorpay UPI QR"
+                                                    alt="Secure UPI QR"
                                                     className="w-32 h-32 object-contain"
                                                 />
                                             </div>
@@ -1743,7 +1743,7 @@ export function PostClassifiedAdForm({ onBack, onAdCreated, initialData, expertE
                                         </button>
                                         <div className="flex items-center justify-center gap-1.5 mt-2 text-[10px] text-slate-400 font-semibold">
                                             <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                                            <span>256-Bit SSL Encryption • Razorpay Certified Partner</span>
+                                            <span>256-Bit SSL Encryption • Authorised Payment Partner</span>
                                         </div>
                                     </div>
                                 </div>
@@ -1754,7 +1754,7 @@ export function PostClassifiedAdForm({ onBack, onAdCreated, initialData, expertE
                                 <div className="py-12 flex flex-col items-center justify-center text-center space-y-4">
                                     <div className="w-14 h-14 rounded-full border-4 border-blue-600 border-t-transparent animate-spin" />
                                     <div>
-                                        <h4 className="text-base font-black text-slate-900">Connecting to Razorpay Gateway...</h4>
+                                        <h4 className="text-base font-black text-slate-900">Processing Secure Payment...</h4>
                                         <p className="text-xs text-slate-500 mt-1">Please do not refresh or close this browser window.</p>
                                     </div>
                                 </div>

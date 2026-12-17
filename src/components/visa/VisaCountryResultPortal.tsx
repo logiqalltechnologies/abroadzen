@@ -11717,7 +11717,7 @@ export function VisaCountryResultPortal({
                 Applicant &amp; Travel Details
               </h3>
               <p className="text-xs text-slate-500 mt-1">
-                Enter your details to proceed to secure Razorpay checkout.
+                Enter your details to proceed to secure checkout.
               </p>
             </div>
 
@@ -11911,11 +11911,11 @@ export function VisaCountryResultPortal({
                 {isSubmittingModal ? (
                   <>
                     <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                    <span>Connecting to Razorpay Gateway...</span>
+                    <span>Connecting to Payment Gateway...</span>
                   </>
                 ) : (
                   <>
-                    <span>Proceed to Pay ₹{grandTotal.toLocaleString()} with Razorpay</span>
+                    <span>Proceed to Pay ₹{grandTotal.toLocaleString()} Securely</span>
                     <ArrowRight className="w-4 h-4 stroke-[3]" />
                   </>
                 )}

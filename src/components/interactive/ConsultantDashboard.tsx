@@ -8,6 +8,7 @@ import {
 import { CountryCodeSelect } from "../common/CountryCodeSelect";
 import { getCountryCodeByName } from "../../data/countries";
 import { SUPPORTED_CURRENCIES, formatConsultationPrice } from "../../lib/pricing";
+import { AREA_OF_EXPERTISE_OPTIONS, formatSpecialityLabel } from "../../lib/specialities";
 
 const ProviderVerificationModal = lazy(() => import("./ProviderVerificationModal").then(m => ({ default: m.ProviderVerificationModal })));
 const WorkPermitOrderForm = lazy(() => import("../dashboard/WorkPermitOrderForm").then(m => ({ default: m.WorkPermitOrderForm })));
@@ -3243,6 +3244,8 @@ export function ConsultantDashboard() {
                                         className="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-xs font-bold text-slate-900 outline-none focus:border-black"
                                         style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
                                     >
+                                        <option value="Immigration Consultant">Immigration Consultant</option>
+                                        <option value="Visa Consultant">Visa Consultant</option>
                                         <option value="Registered Consultant">Registered Consultant</option>
                                         <option value="Authorised immigration / visa appeal lawyer">Authorised immigration / visa appeal lawyer</option>
                                         <option value="Freelancer">Freelancer</option>
@@ -3378,31 +3381,26 @@ export function ConsultantDashboard() {
                                 </div>
                             </div>
 
-                            {/* Field of Expertise / Study Pills */}
+                            {/* Area of Expertise (Specialities) Pills */}
                             <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                                <label className="text-xs font-bold text-slate-900 block mb-1" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>Field of Expertise / Study *</label>
-                                <span className="text-[11px] text-slate-500 font-semibold block mb-2" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>Select one or more services:</span>
-                                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                                    {[
-                                        { id: "VISIT", label: "Visit Visa" },
-                                        { id: "WORK", label: "Work Permit" },
-                                        { id: "VISA APPEALS", label: "Visa Appeals" },
-                                        { id: "DIGITAL NOMAD", label: "Digital Nomad" },
-                                        { id: "PR / MIGRATION", label: "PR & Migration" },
-                                        { id: "STUDY", label: "Study Visa" },
-                                        { id: "BUSINESS / INVESTMENT", label: "Business / Investor" },
-                                        { id: "VISA FILING ASSISTANCE", label: "Visa Filing Assistance" }
-                                    ].map(service => {
-                                        const isChecked = formTagsArray.includes(service.id);
+                                <label className="text-xs font-bold text-slate-900 block mb-1" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>Area of Expertise (Specialities) *</label>
+                                <span className="text-[11px] text-slate-500 font-semibold block mb-2" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>Select your specialities (e.g. Study Visa Experts, Work Permits Experts, Residency by Investment Experts, Visa Appeals Experts):</span>
+                                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                                    {AREA_OF_EXPERTISE_OPTIONS.map(service => {
+                                        const isChecked = formTagsArray.some(
+                                            t => t === service.id || t === service.label || formatSpecialityLabel(t).toLowerCase() === service.label.toLowerCase()
+                                        );
                                         return (
                                             <button
                                                 key={service.id}
                                                 type="button"
                                                 onClick={() => {
                                                     if (isChecked) {
-                                                        setFormTagsArray(prev => prev.filter(t => t !== service.id));
+                                                        setFormTagsArray(prev => prev.filter(
+                                                            t => t !== service.id && t !== service.label && formatSpecialityLabel(t).toLowerCase() !== service.label.toLowerCase()
+                                                        ));
                                                     } else {
-                                                        setFormTagsArray(prev => [...prev, service.id]);
+                                                        setFormTagsArray(prev => [...prev, service.label]);
                                                         if (service.id === "WORK") {
                                                             setFormServiceCategory("work_permit");
                                                         }

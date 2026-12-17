@@ -14,6 +14,7 @@ import { PaymentCheckoutModal } from './PaymentCheckoutModal';
 import { getCountryCodeByName } from '../../data/countries';
 import { computeRecommendationPercent, getNumericExpertId } from '../../lib/recommendations';
 import { getConsultationPricingBreakdown } from '../../lib/pricing';
+import { resolveExpertSpecialities } from '../../lib/specialities';
 
 export interface ExpertProfileDetailProps {
   expert: {
@@ -79,7 +80,7 @@ export function ExpertProfileDetail({
 }: ExpertProfileDetailProps) {
   if (!expert) return null;
 
-  const [activeTab, setActiveTab] = useState<'about' | 'services' | 'countries' | 'reviews' | 'gallery' | 'contact'>('about');
+  const [activeTab, setActiveTab] = useState<'overview' | 'about' | 'services' | 'countries' | 'reviews' | 'gallery' | 'contact'>('overview');
   const [selectedReviewFilter, setSelectedReviewFilter] = useState<string>('All reviews');
   const [isBioExpanded, setIsBioExpanded] = useState(false);
   const [showAllCountries, setShowAllCountries] = useState(false);
@@ -209,9 +210,7 @@ export function ExpertProfileDetail({
   const realClientsCount = typeof expert.clientsCount === 'number' ? expert.clientsCount : 0;
   const experienceText = expert.experienceYears ? String(expert.experienceYears).trim() : 'Registered';
 
-  const expertTags = (expert.tags && expert.tags.length > 0)
-    ? expert.tags
-    : ['Visa Advisory', 'Documentation Review', 'Consultation'];
+  const expertTags = useMemo(() => resolveExpertSpecialities(expert), [expert]);
 
   const expertCountries = (expert.countries && expert.countries.length > 0 && expert.countries[0] !== 'Worldwide')
     ? expert.countries
@@ -378,7 +377,7 @@ export function ExpertProfileDetail({
       category: 'ESCROW PROTECTION',
       badge: '100% Protected',
       q: 'How does AbroadZen Milestone Escrow protect my payments?',
-      a: 'Consultation and milestone payments booked through AbroadZen remain protected in escrow until the agreed deliverable or stage confirmation is completed.'
+      a: 'Agreed visa filing and documentation milestones can be protected in escrow until deliverable completion is confirmed. One-off consultations are booked on a Pay & Use basis.'
     },
     {
       category: 'CONSULTATION FORMAT',
@@ -396,7 +395,7 @@ export function ExpertProfileDetail({
     }
   };
 
-  const scrollToSection = (tabKey: 'about' | 'services' | 'countries' | 'reviews' | 'gallery' | 'contact') => {
+  const scrollToSection = (tabKey: 'overview' | 'about' | 'services' | 'countries' | 'reviews' | 'gallery' | 'contact') => {
     setActiveTab(tabKey);
     const el = document.getElementById(`section-${tabKey}`);
     if (el) {
@@ -465,7 +464,7 @@ export function ExpertProfileDetail({
         </div>
 
         {/* HERO BANNER CARD (Scenic Skyline + Overlapping Circular Avatar + Inline Metrics) */}
-        <section className="relative rounded-[28px] border border-[#dccaf7]/90 shadow-[0_18px_46px_-18px_rgba(67,15,122,0.18)] overflow-hidden bg-[#f6f8ff]">
+        <section id="section-overview" className="scroll-mt-24 relative rounded-[28px] border border-[#dccaf7]/90 shadow-[0_18px_46px_-18px_rgba(67,15,122,0.18)] overflow-hidden bg-[#f6f8ff]">
           {/* Scenic Skyline Image Layer on Right + Crisp Frosted Fade on Left */}
           <img
             src="/images/hero_landmarks_skyline.jpg"
@@ -514,7 +513,7 @@ export function ExpertProfileDetail({
 
             {/* Center/Left Provider Identity & Metrics */}
             <div className="flex-1 min-w-0 max-w-3xl space-y-2.5">
-              <div className="flex items-center gap-2 flex-wrap">
+              <div className="flex items-center gap-2.5 flex-wrap">
                 <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-[#1b1233] tracking-[-0.025em] leading-tight">
                   {displayName}
                 </h1>
@@ -528,9 +527,13 @@ export function ExpertProfileDetail({
                 )}
               </div>
 
-              <p className="text-sm sm:text-[15px] font-semibold text-[#4b4268]">
-                {displayRole}
-              </p>
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 border border-[#dccaf7] text-xs font-extrabold text-[#430f7a] shadow-2xs">
+                  <Briefcase className="w-3.5 h-3.5 text-[#581db5] shrink-0" />
+                  <span>{displayRole}</span>
+                </span>
+                <span className="text-[11px] font-semibold text-[#675f80]">Consultant Type</span>
+              </div>
 
               {/* Star Rating & Traveller Recommend Button Row */}
               <div className="flex items-center justify-between gap-3 flex-wrap">
@@ -655,6 +658,7 @@ export function ExpertProfileDetail({
         <div className="sticky top-2 sm:top-3 z-30 bg-white/95 backdrop-blur-xl rounded-[20px] border border-[#dccaf7]/80 px-3 py-2.5 shadow-[0_12px_34px_-14px_rgba(67,15,122,0.16)] flex items-center justify-between gap-3">
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
             {[
+              { id: 'overview' as const, label: 'Overview', icon: Sparkles },
               { id: 'about' as const, label: 'About', icon: Building2 },
               { id: 'services' as const, label: 'Services', icon: Briefcase },
               { id: 'countries' as const, label: 'Countries', icon: Globe },
@@ -740,24 +744,26 @@ export function ExpertProfileDetail({
                   )}
                 </div>
 
-                {/* Clean Editorial Protection Visual Panel on Right (Zero Stock People Fake Faces) */}
+                {/* Highlighted AbroadZen Trust / 100% Milestone Escrow Panel */}
                 <div className="md:col-span-5">
-                  <div className="rounded-[20px] bg-gradient-to-br from-[#f7f2fe] via-white to-[#e2f7ee]/70 border border-[#dccaf7]/80 p-5 space-y-3.5">
+                  <div className="rounded-[20px] bg-gradient-to-br from-[#064e3b] via-[#047857] to-[#430f7a] text-white border-2 border-[#34d399]/60 p-5 space-y-3.5 shadow-[0_18px_38px_-14px_rgba(4,120,87,0.45)]">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#430f7a] bg-white px-2.5 py-1 rounded-full border border-[#dccaf7]">
+                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#d1fae5] bg-white/15 px-2.5 py-1 rounded-full border border-white/25 backdrop-blur-xs">
                         AbroadZen Trust
                       </span>
-                      <ShieldCheck className="w-5 h-5 text-[#008f5a]" />
+                      <div className="w-8 h-8 rounded-full bg-white/15 border border-white/25 flex items-center justify-center">
+                        <ShieldCheck className="w-4.5 h-4.5 text-[#6ee7b7]" />
+                      </div>
                     </div>
                     <div>
-                      <h3 className="text-sm font-extrabold text-[#1b1233]">100% Milestone Escrow</h3>
-                      <p className="text-[11px] text-[#675f80] font-medium mt-1 leading-relaxed">
-                        Payments made on AbroadZen are safeguarded in escrow and released only on completed stages.
+                      <h3 className="text-sm font-extrabold text-white tracking-tight">100% Milestone Escrow</h3>
+                      <p className="text-[11px] text-emerald-50/95 font-medium mt-1 leading-relaxed">
+                        Agreed service milestones are safeguarded in escrow and released only on completed stages. Individual consultations are Pay &amp; Use.
                       </p>
                     </div>
-                    <div className="pt-2 border-t border-[#dccaf7]/60 flex items-center justify-between text-[11px] font-bold text-[#1b1233]">
+                    <div className="pt-2.5 border-t border-white/20 flex items-center justify-between text-[11px] font-bold text-emerald-50">
                       <span>Languages</span>
-                      <span className="text-[#430f7a] truncate max-w-[160px]">{expertLanguages.join(', ')}</span>
+                      <span className="text-white truncate max-w-[160px]">{expertLanguages.join(', ')}</span>
                     </div>
                   </div>
                 </div>
@@ -768,9 +774,14 @@ export function ExpertProfileDetail({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Areas of Expertise */}
               <section className="bg-white rounded-[24px] border border-[#dccaf7]/80 p-6 shadow-[0_14px_38px_-18px_rgba(67,15,122,0.12)] space-y-4">
-                <div className="flex items-center gap-2">
-                  <Star className="w-4 h-4 text-amber-500 fill-amber-400 shrink-0" />
-                  <h3 className="text-base font-extrabold text-[#1b1233] tracking-tight">Areas of Expertise</h3>
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <Star className="w-4 h-4 text-amber-500 fill-amber-400 shrink-0" />
+                    <h3 className="text-base font-extrabold text-[#1b1233] tracking-tight">Areas of Expertise</h3>
+                  </div>
+                  <span className="text-[10.5px] font-extrabold uppercase tracking-wider text-[#430f7a] bg-[#f7f2fe] border border-[#dccaf7]/80 px-2.5 py-0.5 rounded-full">
+                    Specialities
+                  </span>
                 </div>
 
                 <div className="flex flex-wrap gap-2">
