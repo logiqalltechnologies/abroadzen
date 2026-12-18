@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from "react";
-import { ExpertComparison, type ComparedExpert } from "./ExpertComparison";
+import { ExpertComparison, type ComparedExpert, type DirectoryExpertOption } from "./ExpertComparison";
 import { Loader2, AlertCircle } from "lucide-react";
 
 export function ExpertComparisonContainer() {
   const [experts, setExperts] = useState<ComparedExpert[]>([]);
+  const [directoryExperts, setDirectoryExperts] = useState<DirectoryExpertOption[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -37,14 +38,12 @@ export function ExpertComparisonContainer() {
   useEffect(() => {
     let ids: string[] = [];
 
-    // 1. Check URL parameters first (?ids=1,2,3)
     if (typeof window !== "undefined") {
       const urlParams = new URLSearchParams(window.location.search);
       const urlIds = urlParams.get("ids");
       if (urlIds) {
         ids = urlIds.split(",").map(s => s.trim().replace(/^db_/i, "")).filter(Boolean);
       } else {
-        // 2. Check localStorage
         try {
           const stored = localStorage.getItem("compare_experts");
           if (stored) {
@@ -60,13 +59,30 @@ export function ExpertComparisonContainer() {
     }
 
     loadComparisonData(ids);
+
+    // Fetch real registered experts for "+ Add Expert" and Popular Comparisons (zero dummy data)
+    fetch("/api/experts")
+      .then(r => r.json())
+      .then(data => {
+        if ((data?.success || data?.status === "success") && Array.isArray(data.experts)) {
+          const mapped: DirectoryExpertOption[] = data.experts.map((row: any) => ({
+            id: String(row.id).replace(/^db_/i, ""),
+            name: row.businessName || row.business_name || row.fullName || row.full_name || row.name || "Registered Consultant",
+            role: row.role || row.advisor_type || "Immigration Consultant",
+            city: [row.city, row.country].filter(Boolean).join(", ") || "Global",
+            image: row.image && !String(row.image).includes("unsplash") ? row.image : "",
+            isVerified: Boolean(row.isVerified || row.is_verified),
+          }));
+          setDirectoryExperts(mapped);
+        }
+      })
+      .catch(() => {});
   }, []);
 
   const handleRemove = (removeId: string) => {
     const updated = experts.filter(e => e.id !== removeId);
     setExperts(updated);
 
-    // Sync localStorage
     try {
       const stored = localStorage.getItem("compare_experts");
       if (stored) {
@@ -79,7 +95,6 @@ export function ExpertComparisonContainer() {
       }
     } catch (e) {}
 
-    // Update URL without full reload
     if (typeof window !== "undefined") {
       const newIds = updated.map(e => e.id).join(",");
       const newUrl = newIds ? `/compare/experts?ids=${newIds}` : `/compare/experts`;
@@ -98,13 +113,11 @@ export function ExpertComparisonContainer() {
     const currentIds = experts.map(e => e.id);
     const updatedIds = [...currentIds, cleanId];
 
-    // Sync localStorage
     try {
       localStorage.setItem("compare_experts", JSON.stringify(updatedIds));
       window.dispatchEvent(new Event("compare_updated"));
     } catch (e) {}
 
-    // Update URL
     if (typeof window !== "undefined") {
       window.history.replaceState({}, "", `/compare/experts?ids=${updatedIds.join(",")}`);
     }
@@ -114,26 +127,38 @@ export function ExpertComparisonContainer() {
 
   if (loading) {
     return (
-      <div className="bg-white rounded-3xl border border-slate-200/80 p-16 text-center shadow-sm">
-        <Loader2 className="w-10 h-10 text-teal-600 animate-spin mx-auto mb-4" />
-        <h3 className="text-base font-semibold text-slate-800">
-          Loading comparison data from database...
+      <div className="bg-white/95 backdrop-blur-sm rounded-[28px] border border-[#dccaf7]/80 p-14 sm:p-20 text-center shadow-[0_20px_50px_-20px_rgba(67,15,122,0.16)]">
+        <div className="w-14 h-14 rounded-2xl bg-[#f7f2fe] border border-[#dccaf7] flex items-center justify-center mx-auto mb-4">
+          <Loader2 className="w-7 h-7 text-[#581db5] animate-spin" />
+        </div>
+        <h3 className="text-lg font-extrabold text-[#1b1233] tracking-tight">
+          Loading live comparison matrix...
         </h3>
-        <p className="text-xs text-slate-400 mt-1">Comparing verified metrics in real time</p>
+        <p className="text-xs sm:text-sm text-[#675f80] font-medium mt-1">
+          Fetching real consultant credentials, specialities, and consultation pricing
+        </p>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="bg-rose-50 border border-rose-200 rounded-3xl p-8 text-center text-rose-800">
-        <AlertCircle className="w-8 h-8 mx-auto mb-2 text-rose-600" />
-        <h3 className="font-bold">{error}</h3>
-        <p className="text-xs text-rose-600 mt-1">Please try again or select different experts.</p>
+      <div className="bg-white rounded-[28px] border border-rose-200 p-8 sm:p-12 text-center shadow-sm">
+        <div className="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-center mx-auto mb-3">
+          <AlertCircle className="w-6 h-6 text-rose-600" />
+        </div>
+        <h3 className="font-extrabold text-slate-900 text-base">{error}</h3>
+        <p className="text-xs text-slate-500 mt-1">Please refresh or select consultants again from Find Experts.</p>
       </div>
     );
   }
 
-  return <ExpertComparison experts={experts} onRemove={handleRemove} onAdd={handleAdd} />;
+  return (
+    <ExpertComparison
+      experts={experts}
+      directoryExperts={directoryExperts}
+      onRemove={handleRemove}
+      onAdd={handleAdd}
+    />
+  );
 }
-

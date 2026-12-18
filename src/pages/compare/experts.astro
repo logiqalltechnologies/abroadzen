@@ -7,15 +7,15 @@ export const prerender = false;
 ---
 
 <Layout 
-  title="Side-by-Side Expert Comparison — Abroad Zen"
-  description="Compare verified visa consultants, immigration lawyers, and agencies side-by-side. Compare licenses, success rates, and escrow protections."
+  title="Side-by-Side Expert Comparison — AbroadZen" 
+  description="Compare registered visa consultants and immigration specialists side-by-side — credentials, areas of expertise, consultation pricing, destinations covered, and milestone escrow protection."
 >
-  <div className="min-h-screen bg-slate-50/60 py-8 sm:py-12 flex flex-col items-center">
-    <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
-      {/* Interactive Container */}
-      <div className="w-full">
-        <ExpertComparisonContainer client:load />
-      </div>
+  <div
+    class="min-h-screen py-6 sm:py-10 font-sans selection:bg-purple-100 selection:text-purple-900"
+    style="background: radial-gradient(circle at 18% 10%, rgba(67, 15, 122, 0.05) 0%, transparent 45%), radial-gradient(circle at 82% 88%, rgba(0, 176, 112, 0.045) 0%, transparent 45%), #faf8fd;"
+  >
+    <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <ExpertComparisonContainer client:load />
     </div>
   </div>
 </Layout>

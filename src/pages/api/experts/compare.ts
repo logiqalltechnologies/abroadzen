@@ -1,7 +1,8 @@
 import type { APIRoute } from 'astro';
 import { runMigrations, getReadPool } from '../../../backend/db';
-
 import { dummyExperts } from '../../../data/dummyExperts';
+import { resolveExpertSpecialities } from '../../../lib/specialities';
+import { formatConsultationPrice } from '../../../lib/pricing';
 
 export const prerender = false;
 
@@ -22,6 +23,24 @@ function parseArray(val: any): string[] {
       .filter(Boolean);
   }
   return [];
+}
+
+function cleanLicenseLabel(rawLicense: any, rawType: any, govReg: any, isVerified: boolean) {
+  const candidates = [rawLicense, govReg].map(v => String(v || '').trim()).filter(Boolean);
+  const validReg = candidates.find(v => !/^unverified$/i.test(v) && !/^none$/i.test(v) && !/^n\/?a$/i.test(v));
+
+  let licenseType = String(rawType || '').trim();
+  if (!licenseType || /^unverified$/i.test(licenseType)) {
+    if (validReg?.toUpperCase().includes('RCIC')) licenseType = 'RCIC Registered';
+    else if (validReg?.toUpperCase().includes('MARA')) licenseType = 'MARA Registered';
+    else if (validReg?.toUpperCase().includes('OISC')) licenseType = 'OISC Regulated';
+    else licenseType = isVerified ? 'Verified Partner' : 'Registered Provider';
+  }
+
+  return {
+    license: validReg || 'On-File Verification',
+    licenseType,
+  };
 }
 
 export const GET: APIRoute = async ({ url }) => {
@@ -50,8 +69,6 @@ export const GET: APIRoute = async ({ url }) => {
       .map(s => parseInt(s, 10))
       .filter(n => !isNaN(n));
 
-    const dummyIds = rawIds.filter(s => isNaN(parseInt(s, 10)) || s.toLowerCase().startsWith('d'));
-
     let dbExperts: any[] = [];
     if (numericIds.length > 0) {
       await runMigrations();
@@ -65,6 +82,7 @@ export const GET: APIRoute = async ({ url }) => {
           e.full_name,
           e.email,
           e.advisor_type,
+          e.service_category,
           e.about_me,
           e.office_address,
           e.city,
@@ -74,7 +92,12 @@ export const GET: APIRoute = async ({ url }) => {
           e.license_no,
           e.license_type,
           e.experience_years,
+          e.consultation_fee,
+          e.consultation_currency,
           e.hourly_rate,
+          e.is_premium,
+          e.verification_tier,
+          e.verification_status,
           e.response_time_minutes,
           e.success_rate,
           e.specializations,
@@ -82,8 +105,6 @@ export const GET: APIRoute = async ({ url }) => {
           e.languages_spoken,
           e.location,
           e.escrow_protected,
-          e.rating,
-          e.review_count,
           e.profile_photo,
           e.expertise_tags,
           e.countries_expertise,
@@ -99,46 +120,62 @@ export const GET: APIRoute = async ({ url }) => {
       const result = await pool.query(query, numericIds);
 
       dbExperts = result.rows.map((row: any) => {
-        const dbRating = row.live_reviews_count > 0 ? Number(row.live_avg_rating) : (row.rating != null ? Number(row.rating) : 4.8);
-        const dbReviews = row.live_reviews_count > 0 ? Number(row.live_reviews_count) : (row.review_count != null ? Number(row.review_count) : 12);
+        const dbReviews = Number(row.live_reviews_count) || 0;
+        const dbRating = dbReviews > 0 ? Number(row.live_avg_rating) : 0;
+        const isVerified = row.is_verified === true || row.verification_status === 'active';
+        const isPremium = Boolean(row.is_premium) || String(row.verification_tier || '').toLowerCase() === 'premium';
 
-        let specializations = parseArray(row.specializations);
-        if (specializations.length === 0) specializations = parseArray(row.expertise_tags);
-        if (specializations.length === 0) specializations = ['Student Visa', 'PR', 'Work Permit'];
+        const specializations = resolveExpertSpecialities({
+          specializations: row.specializations,
+          expertise_tags: row.expertise_tags,
+          service_category: row.service_category,
+        });
 
         let languages = parseArray(row.languages);
         if (languages.length === 0) languages = parseArray(row.languages_spoken);
-        if (languages.length === 0) languages = ['English', 'Hindi'];
+        if (languages.length === 0) languages = ['English'];
 
-        const license = row.license_no || row.gov_registration_number || row.license_type || 'RCIC Verified';
-        const licenseType = row.license_type || (row.gov_registration_number?.includes('RCIC') ? 'RCIC' : row.gov_registration_number?.includes('MARA') ? 'MARA' : 'Bar Council');
-        const location = row.location || [row.city, row.country].filter(Boolean).join(', ') || 'Delhi, India';
-        const hourlyRate = 'Free Consultation';
+        const countries = parseArray(row.countries_expertise);
+        const { license, licenseType } = cleanLicenseLabel(
+          row.license_no,
+          row.license_type,
+          row.gov_registration_number,
+          isVerified
+        );
+
+        const location = row.location || [row.city, row.country].filter(Boolean).join(', ') || 'Remote / Worldwide';
+        const feeNum = row.consultation_fee != null ? Number(row.consultation_fee) : (Number(row.hourly_rate) || 0);
+        const currency = row.consultation_currency || 'EUR';
+        const hourlyRate = feeNum > 0
+          ? `${formatConsultationPrice(feeNum, currency)} (Pay & Use)`
+          : 'Free (Set by Consultant)';
 
         return {
           id: String(row.id),
-          name: row.full_name || row.business_name || (row.email ? row.email.split('@')[0] : 'Expert Consultant'),
+          name: row.business_name || row.full_name || (row.email ? row.email.split('@')[0] : 'Service Provider'),
           businessName: row.business_name || '',
           avatar: (row.profile_photo && !row.profile_photo.includes('unsplash.com')) ? row.profile_photo : '',
-          role: row.advisor_type || 'Immigration Specialist',
-          license: license,
-          licenseType: licenseType,
-          experienceYears: row.experience_years ? (String(row.experience_years).includes('year') ? row.experience_years : `${row.experience_years} Years`) : '8 Years',
+          role: row.advisor_type || 'Immigration Consultant',
+          license,
+          licenseType,
+          isVerified,
+          isPremium,
+          experienceYears: row.experience_years ? String(row.experience_years).trim() : 'Registered',
           rating: dbRating,
           reviewCount: dbReviews,
-          hourlyRate: hourlyRate,
-          responseTime: row.response_time_minutes ? (row.response_time_minutes <= 60 ? '< 1 hour' : `${Math.round(row.response_time_minutes / 60)} hours`) : '< 1 hour',
-          successRate: row.success_rate ? `${row.success_rate}%` : '95%',
-          specializations: specializations,
-          languages: languages,
-          location: location,
+          hourlyRate,
+          responseTime: row.response_time_minutes ? (row.response_time_minutes <= 60 ? '< 1 hour' : `${Math.round(row.response_time_minutes / 60)} hours`) : 'Fast Response',
+          successRate: row.success_rate ? `${row.success_rate}%` : 'Verified Process',
+          specializations,
+          countries,
+          languages,
+          location,
           escrowProtected: row.escrow_protected !== false,
-          profileUrl: `/expert/${row.id}`
+          profileUrl: `/expert/db_${row.id}`
         };
       });
     }
 
-    // Map any dummy IDs (e.g., d1, d2, d4)
     const dummyMapped = dummyExperts
       .filter(de => rawIds.includes(de.id.toLowerCase()))
       .map(de => ({
@@ -147,16 +184,19 @@ export const GET: APIRoute = async ({ url }) => {
         businessName: de.businessName || '',
         avatar: de.image || '',
         role: de.role,
-        license: de.govReg || 'RCIC-R54219',
+        license: de.govReg || 'Registered Provider',
         licenseType: de.govReg?.includes('ICCRC') ? 'RCIC' : de.govReg?.includes('OISC') ? 'OISC' : de.govReg?.includes('BAR') ? 'Bar Council' : 'Registered',
+        isVerified: true,
+        isPremium: false,
         experienceYears: String(de.experienceYears || '8+ Years'),
-        rating: Number(de.rating) || 4.8,
-        reviewCount: Number(de.reviews) || 120,
-        hourlyRate: 'Free Consultation',
+        rating: Number(de.rating) || 0,
+        reviewCount: Number(de.reviews) || 0,
+        hourlyRate: 'Pay & Use Consultation',
         responseTime: '< 1 hour',
-        successRate: '96%',
-        specializations: de.tags && de.tags.length > 0 ? de.tags : ['Student Visa', 'Work Permit', 'PR'],
-        languages: de.languages && de.languages.length > 0 ? de.languages : ['English', 'Hindi'],
+        successRate: 'Verified Process',
+        specializations: resolveExpertSpecialities({ tags: de.tags }),
+        countries: de.countries || [],
+        languages: de.languages && de.languages.length > 0 ? de.languages : ['English'],
         location: `${de.city}, India`,
         escrowProtected: true,
         profileUrl: `/expert/${de.id}`
@@ -164,7 +204,6 @@ export const GET: APIRoute = async ({ url }) => {
 
     const allFound = [...dbExperts, ...dummyMapped];
 
-    // Preserve the requested rawIds order
     const sortedExperts = rawIds
       .map(id => allFound.find(e => e.id.toLowerCase() === id.toLowerCase()))
       .filter(Boolean);
@@ -173,7 +212,6 @@ export const GET: APIRoute = async ({ url }) => {
       status: 200,
       headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }
     });
-
   } catch (err: any) {
     console.error('[API /api/experts/compare] Error:', err);
     return new Response(
