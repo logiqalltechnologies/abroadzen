@@ -2799,40 +2799,47 @@ section{padding:64px 0;position:relative}
   display: none;
 }
 .airbnb-home-card{
-  flex: 0 0 clamp(250px, 22vw, 300px);
-  width: clamp(250px, 22vw, 300px);
-  max-width: clamp(250px, 22vw, 300px);
+  position: relative;
+  flex: 0 0 clamp(228px, 20.5vw, 276px);
+  width: clamp(228px, 20.5vw, 276px);
+  max-width: clamp(228px, 20.5vw, 276px);
+  aspect-ratio: 4 / 4.25;
   min-width: 0;
   scroll-snap-align: start;
   text-decoration: none;
-  color: inherit;
-  display: flex;
-  flex-direction: column;
+  color: #ffffff;
+  display: block;
   cursor: pointer;
   box-sizing: border-box;
   border-radius: 22px;
-  padding: 8px 8px 6px;
-  background: #ffffff;
-  border: 1.5px solid transparent;
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.25s ease,
-              background-color 0.25s ease;
+  padding: 0;
+  overflow: hidden;
+  background: #1b1233;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 26px -12px rgba(27, 18, 51, 0.28);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 .airbnb-home-card:hover{
-  transform: translateY(-6px);
-  background: #ffffff;
-  border-color: rgba(67, 15, 122, 0.16);
-  box-shadow: 0 22px 44px -14px rgba(67, 15, 122, 0.22), 0 4px 12px rgba(0, 0, 0, 0.05);
+  transform: translateY(-5px);
+  box-shadow: 0 22px 44px -14px rgba(67, 15, 122, 0.36), 0 6px 16px rgba(0, 0, 0, 0.12);
 }
 .airbnb-home-card-img-wrap{
   position: relative;
   width: 100%;
-  aspect-ratio: 20 / 18;
-  border-radius: 16px;
+  height: 100%;
+  border-radius: 0;
   overflow: hidden;
-  background: #f1f5f9;
+  background: #1b1233;
+}
+.airbnb-home-card-img-wrap::after{
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(12, 10, 26, 0.04) 0%, rgba(12, 10, 26, 0.12) 45%, rgba(10, 8, 22, 0.62) 74%, rgba(8, 6, 18, 0.9) 100%);
+  pointer-events: none;
+  z-index: 1;
 }
 .airbnb-home-card-img{
   width: 100%;
@@ -2845,22 +2852,24 @@ section{padding:64px 0;position:relative}
   transform: scale(1.06);
 }
 .airbnb-home-card:hover .airbnb-home-card-title{
-  color: #430f7a;
+  color: #ffffff;
 }
 .airbnb-home-badge{
   position: absolute;
   top: 12px;
   left: 12px;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(8px);
-  padding: 5px 11px;
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 4px 10px;
   border-radius: 9999px;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 800;
-  color: #1b1233;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-  letter-spacing: -0.01em;
-  z-index: 2;
+  color: #ffffff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+  letter-spacing: 0.01em;
+  z-index: 3;
   white-space: nowrap;
 }
 .airbnb-home-heart{
@@ -3001,73 +3010,96 @@ section{padding:64px 0;position:relative}
   pointer-events: auto;
 }
 .airbnb-home-card-info{
-  padding: 8px 4px 2px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  padding: 16px 16px 15px;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
   min-width: 0;
   width: 100%;
+  box-sizing: border-box;
 }
 .airbnb-home-card-title-row{
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   min-width: 0;
   width: 100%;
 }
 .airbnb-home-card-flag{
-  width: 17px;
-  height: 12px;
-  border-radius: 2px;
+  width: 18px;
+  height: 13px;
+  border-radius: 3px;
   object-fit: cover;
   flex-shrink: 0;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.35);
 }
 .airbnb-home-card-title{
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 15px;
-  font-weight: 700;
-  color: #1b1233;
+  font-size: 16.5px;
+  font-weight: 800;
+  color: #ffffff;
   margin: 0;
-  line-height: 1.28;
-  white-space: nowrap;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 .airbnb-home-card-sub{
-  font-size: 13.5px;
-  color: #64748b;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.86);
   margin: 0;
-  line-height: 1.35;
+  line-height: 1.3;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
 }
 .airbnb-home-card-meta{
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
-  font-weight: 600;
-  color: #1b1233;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
   margin-top: 2px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
 }
 .airbnb-home-rating{
-  font-weight: 700;
-  color: #0f172a;
+  font-weight: 800;
+  color: #ffffff;
   display: inline-flex;
   align-items: center;
   gap: 3px;
 }
 .airbnb-home-rating-star{
-  color: #f59e0b;
-  font-size: 13px;
+  color: #fbbf24;
+  font-size: 12.5px;
 }
 @media (max-width: 768px){
   .airbnb-home-card{
-    flex: 0 0 220px;
-    width: 220px;
-    max-width: 220px;
+    flex: 0 0 212px;
+    width: 212px;
+    max-width: 212px;
+    aspect-ratio: 4 / 4.35;
+    border-radius: 18px;
+  }
+  .airbnb-home-card-info{
+    padding: 12px 13px 13px;
+  }
+  .airbnb-home-card-title{
+    font-size: 14.5px;
+  }
+  .airbnb-home-card-sub{
+    font-size: 11.5px;
   }
   .airbnb-cat-nav-btns{
     display: none;
@@ -5925,7 +5957,7 @@ function renderAirbnbCard(it) {
         ? `<span title="${f.name}" style="font-size:12px;line-height:1;">🌍</span>`
         : `<img src="https://flagcdn.com/w40/${f.code}.png" alt="${f.name}" title="${f.name}" style="width:15px;height:11px;border-radius:2px;object-fit:cover;box-shadow:0 1px 2px rgba(0,0,0,0.14);" loading="lazy"/>`
     ).join('');
-    const extraCount = it.expertFlags.length > 4 ? `<span style="font-size:10.5px;font-weight:700;color:#64748b;">+${it.expertFlags.length - 4}</span>` : '';
+    const extraCount = it.expertFlags.length > 4 ? `<span style="font-size:10.5px;font-weight:700;color:rgba(255,255,255,0.85);">+${it.expertFlags.length - 4}</span>` : '';
     ratingFlagsHtml = `<span style="display:inline-flex;align-items:center;gap:3px;margin-left:4px;flex-shrink:0;">${shownFlags}${extraCount}</span>`;
   }
   const ratingVal = it.rating === null ? null : (it.rating || '4.95');
@@ -5946,17 +5978,17 @@ function renderAirbnbCard(it) {
         <button type="button" class="airbnb-home-heart" aria-label="Save to wishlist" onclick="event.preventDefault();event.stopPropagation();this.classList.toggle('saved');">
           <svg viewBox="0 0 32 32"><path d="M16 28c7-4.73 14-10 14-17a6.98 6.98 0 0 0-7-7c-1.8 0-3.58.68-4.95 2.05L16 8.1l-2.05-2.05A6.98 6.98 0 0 0 9 4a6.98 6.98 0 0 0-7 7c0 7 7 12.27 14 17z"/></svg>
         </button>
-      </div>
-      <div class="airbnb-home-card-info">
-        <div class="airbnb-home-card-title-row">
-          ${it.flag ? `<img src="https://flagcdn.com/w40/${it.flag}.png" class="airbnb-home-card-flag" alt="" loading="lazy"/>` : ''}
-          <h3 class="airbnb-home-card-title">${it.title}</h3>
-        </div>
-        <p class="airbnb-home-card-sub">${it.sub}</p>
-        <div class="airbnb-home-card-meta">
-          ${metaLeftHtml}
-          ${metaLeftHtml && ratingVal ? `<span style="color:#94a3b8">·</span>` : ''}
-          ${ratingVal ? `<span class="airbnb-home-rating"><span class="airbnb-home-rating-star">★</span> ${ratingVal}${ratingFlagsHtml}</span>` : ''}
+        <div class="airbnb-home-card-info">
+          <div class="airbnb-home-card-title-row">
+            ${it.flag ? `<img src="https://flagcdn.com/w40/${it.flag}.png" class="airbnb-home-card-flag" alt="" loading="lazy"/>` : ''}
+            <h3 class="airbnb-home-card-title">${it.title}</h3>
+          </div>
+          <p class="airbnb-home-card-sub">${it.sub}</p>
+          <div class="airbnb-home-card-meta">
+            ${metaLeftHtml}
+            ${metaLeftHtml && ratingVal ? `<span style="color:rgba(255,255,255,0.65)">·</span>` : ''}
+            ${ratingVal ? `<span class="airbnb-home-rating"><span class="airbnb-home-rating-star">★</span> ${ratingVal}${ratingFlagsHtml}</span>` : ''}
+          </div>
         </div>
       </div>
     </a>
