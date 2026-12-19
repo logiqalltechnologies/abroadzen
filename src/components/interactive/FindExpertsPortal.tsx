@@ -409,7 +409,7 @@ export function FindExpertsPortal() {
                     try { parsedTags = JSON.parse(e.expertise_tags); } catch(err) { parsedTags = [e.expertise_tags]; }
                 }
                 if (isTravelPlay && (!parsedTags.length || parsedTags.includes('WORK') || !parsedTags.includes('Tourist Visa'))) {
-                    parsedTags = ['Work Permit', 'Tourist Visa', 'Visitor Visa', 'Schengen Tourist', 'LMIA / Sponsorship', 'Australia PR', 'Europe Mobility'];
+                    parsedTags = ['Work Permit', 'Tourist Visa', 'Visitor Visa', 'Schengen Tourist', 'LMIA / Work Permits', 'Australia PR', 'Europe Mobility'];
                 } else if (isRisingat) {
                     parsedTags = ['Sports Visa', 'Tourist Visa', 'Visitor Visa', 'Cricket Tour', 'Schengen Tourist', 'Athlete Permits', 'Global Mobility'];
                 } else if (isEasyVisa && (!parsedTags.length || !parsedTags.includes('Tourist Visa'))) {

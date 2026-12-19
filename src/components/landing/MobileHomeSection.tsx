@@ -476,7 +476,7 @@ export function MobileHomeSection() {
           {/* ── TAB 4: JOBS ABROAD CONTENT ── */}
           {activeCategory === 'jobs' && (
             <div className="p-4 text-center space-y-3 animate-fadeIn">
-              <p className="text-xs text-slate-600 font-medium">Browse verified job openings, employer sponsorships, and work visas.</p>
+              <p className="text-xs text-slate-600 font-medium">Browse verified job openings, work permit pathways, and employment visas.</p>
               <a
                 href="/classifieds?category=Jobs"
                 className="inline-flex items-center justify-center gap-2 w-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold py-2.5 rounded-xl shadow-xs"

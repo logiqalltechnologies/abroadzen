@@ -45,7 +45,7 @@ const successStories: SuccessStory[] = [
     visaType: 'NHS Health & Care Skilled Worker Visa',
     consultant: 'Priya Sharma (OISC Registered)',
     duration: '14 Days Priority',
-    review: 'Navigating CoS sponsorship and visa filing seemed daunting. The transparent milestone fees and verified legal check gave me 100% peace of mind.',
+    review: 'Navigating UK Skilled Worker documentation and visa filing seemed daunting. The transparent milestone fees and verified legal check gave me 100% peace of mind.',
     rating: 5,
     verifiedDate: 'Approved July 2026'
   },

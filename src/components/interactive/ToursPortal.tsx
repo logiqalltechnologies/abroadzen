@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { 
     Star, MapPin, Calendar, Users, CheckCircle, Sparkles, Trophy, 
     Ship, Music, Umbrella, Search, ArrowRight, ChevronDown
@@ -77,7 +77,8 @@ const getFlagByCode = (code: string) => {
         HU: "🇭🇺",
         CZ: "🇨🇿",
         NO: "🇳🇴",
-        GB: "🇬🇧"
+        GB: "🇬🇧",
+        RO: "🇷🇴"
     };
     return flags[code ? code.toUpperCase() : ""] || "🌎";
 };
@@ -237,7 +238,7 @@ const sportTours = [
     },
     { id: "s1", name: "FIFA World Cup 2026 — USA Package", sport: "football", country: "usa", month: "June 2025", price: 185000, originalPrice: 220000, rating: 4.9, reviews: 142, days: 11, nights: 10, image: "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=800&h=500&fit=crop", includes: ["Match tickets", "Hotel", "Visa included", "Transfers"], tags: ["Match tickets", "Hotel", "Visa included"], description: "Watch FIFA World Cup live! Includes match tickets, luxurious hotel stay, and complete USA tourist visa processing." },
     { id: "s2", name: "F1 Abu Dhabi Grand Prix Package", sport: "f1", country: "uae", month: "Dec 2025", price: 95000, originalPrice: 120000, rating: 4.8, reviews: 87, days: 5, nights: 4, image: "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=800&h=500&fit=crop", includes: ["Race tickets", "Paddock access", "5-star hotel"], tags: ["Race tickets", "Paddock access", "5-star hotel"], description: "Experience the thrilling F1 season finale in Abu Dhabi. Complete VIP paddock access and luxury stay with UAE visa." },
-    { id: "s3", name: "ICC Champions Trophy — South Africa", sport: "cricket", country: "australia", month: "July 2025", price: 72000, originalPrice: 90000, rating: 4.9, reviews: 204, days: 8, nights: 7, image: "/luxury_stadium.png", includes: ["3 match tickets", "Visa", "Transfers"], tags: ["3 match tickets", "Visa", "Transfers"], description: "Cheer for India live in South Africa. Includes prime tickets for high-profile matches, sightseeing, and tourist visa." },
+    { id: "s3", name: "Romania Cricket Tour", sport: "cricket", country: "romania", month: "July 2025", price: 72000, originalPrice: 90000, rating: 4.9, reviews: 204, days: 8, nights: 7, image: "/luxury_stadium.png", includes: ["3 T20 club matches", "Schengen / Romania visa", "Hotel & transfers"], tags: ["Cricket tour", "Visa included", "Transfers"], description: "Experience official T20 cricket matches in Bucharest, Romania. Includes prime fixture access against local leagues, comfortable hotel stays, city sightseeing, and complete visa assistance." },
     { id: "s4", name: "Paris 2026 Olympics Package", sport: "olympics", country: "uk", month: "July 2025", price: 210000, originalPrice: 250000, rating: 4.9, reviews: 56, days: 9, nights: 8, image: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=800&h=500&fit=crop", includes: ["Event tickets", "Visa included", "Luxury hotel"], tags: ["Event tickets", "Visa included", "Luxury hotel"], description: "Spectate the greatest sports event on earth in Paris. Includes opening ceremony access and fast-track Schengen visa." }
 ];
 
@@ -407,432 +408,296 @@ export function ToursPortal() {
         return b.reviews - a.reviews;
     });
 
+    const heroMeta = useMemo(() => {
+        if (activeTab === "sports") {
+            return {
+                eyebrow: "SPORTS & TOURNAMENT TRAVEL",
+                titlePre: "Live the Game.",
+                titleGrad: "Visas Sorted.",
+                sub: "Official cricket tours, football championships, and international motorsport travel with hotels, match access, and visa assistance handled end-to-end.",
+                stats: [
+                    { k: "COVERAGE", v: "Worldwide Events" },
+                    { k: "CATEGORY", v: "Sports Tours" },
+                    { k: "HANDLING", v: "Visas & Tickets" },
+                ],
+            };
+        }
+        if (activeTab === "cruises") {
+            return {
+                eyebrow: "OCEAN & RIVER VOYAGES",
+                titlePre: "Sail the World.",
+                titleGrad: "Ports Sorted.",
+                sub: "Mediterranean, Arabian Sea, Danube, and Norwegian fjord cruises with multi-port transit visas coordinated in one place.",
+                stats: [
+                    { k: "COVERAGE", v: "All Major Seas" },
+                    { k: "CATEGORY", v: "Ocean & River" },
+                    { k: "HANDLING", v: "Multi-Port Visas" },
+                ],
+            };
+        }
+        if (activeTab === "events") {
+            return {
+                eyebrow: "CONCERTS, FESTIVALS & SHOWS",
+                titlePre: "See the Show.",
+                titleGrad: "Visas Sorted.",
+                sub: "Global concerts, West End shows, and cultural festivals with verified stays and visitor visa filing support.",
+                stats: [
+                    { k: "COVERAGE", v: "Global Venues" },
+                    { k: "CATEGORY", v: "Live Events" },
+                    { k: "HANDLING", v: "Confirmed Stays" },
+                ],
+            };
+        }
+        return {
+            eyebrow: "CURATED HOLIDAYS & PACKAGES",
+            titlePre: "Dream Holidays.",
+            titleGrad: "Visas Sorted.",
+            sub: "Explore verified international holiday packages, luxury stays, and visa-included itineraries across 120+ destinations.",
+            stats: [
+                { k: "VALID", v: "120+ Countries" },
+                { k: "PURPOSE", v: "Tourism" },
+                { k: "STAYS", v: "4–5★ Hotels" },
+            ],
+        };
+    }, [activeTab]);
+
     return (
-        <div className="bg-white min-h-screen">
+        <div className="bg-white min-h-screen text-[#1b1233]" style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
             <Toast message={toastMsg} visible={isToastVisible} onClose={() => setIsToastVisible(false)} />
 
-            {/* Dynamic Hero Section */}
-            {activeTab === "holiday" && (
-                <div className="max-w-7xl mx-auto px-4 pt-8 pb-10">
-                    {/* Petronas Twilight Banner Container */}
-                    <div 
-                        className="relative w-full rounded-[40px] overflow-hidden flex flex-col items-center justify-center text-center px-6 py-20 min-h-[540px] md:min-h-[600px] shadow-2xl border border-white/10"
-                        style={{ background: '#0C1A2E' }}
-                    >
-                        {/* Background Image with Crisp Contrast & Clean Shading */}
-                        <div className="absolute inset-0 z-0">
-                            <img 
-                                src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=1600&fit=crop&q=85" 
-                                alt="Luxury Maldives Sunset Resort" 
-                                className="w-full h-full object-cover brightness-[0.8] contrast-[1.05]"
-                            />
-                            {/* Transparent overlay for text legibility without extra shading or color blocking */}
-                            <div 
-                                className="absolute inset-0 bg-black/35"
-                            />
-                        </div>
+            {/* Landing-Page Style Hero & Unified Search Card */}
+            <section className="relative overflow-hidden border-b border-[#eee3fc] bg-gradient-to-b from-[#faf7ff] via-[#fdfcff] to-white pt-10 sm:pt-14 pb-10 sm:pb-12">
+                <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[780px] h-[360px] rounded-full opacity-45 blur-3xl"
+                    style={{ background: "radial-gradient(circle, rgba(108,34,195,0.22) 0%, rgba(0,176,112,0.10) 60%, transparent 100%)" }}
+                />
 
-                        {/* Banner Content */}
-                        <div className="relative z-10 max-w-2xl mx-auto flex flex-col items-center">
-                            
-                            {/* Main Header */}
-                            <h1 className="font-plus-jakarta text-3xl md:text-4xl lg:text-5xl font-extrabold text-white leading-tight tracking-tight mb-2 drop-shadow-md">
-                                Dream Holidays. Visas Sorted.
-                            </h1>
-
-
-
-                            {/* 3-Column Metadata Row */}
-                            <div className="grid grid-cols-3 gap-8 md:gap-16 text-center mb-10 w-full max-w-lg">
-                                <div>
-                                    <span className="text-[9px] text-gray-300 font-bold uppercase tracking-wider block mb-1">VALID</span>
-                                    <span className="text-[11px] text-white font-extrabold tracking-wide uppercase block">120+ COUNTRIES</span>
-                                </div>
-                                <div>
-                                    <span className="text-[9px] text-gray-300 font-bold uppercase tracking-wider block mb-1">PURPOSE</span>
-                                    <span className="text-[11px] text-white font-extrabold tracking-wide uppercase block">TOURISM</span>
-                                </div>
-                                <div>
-                                    <span className="text-[9px] text-gray-300 font-bold uppercase tracking-wider block mb-1">STAYS</span>
-                                    <span className="text-[11px] text-white font-extrabold tracking-wide uppercase block">4-5★ HOTELS</span>
-                                </div>
-                            </div>
-
-                            {/* Pill CTA Button */}
-                            <button 
-                                onClick={() => {
-                                    const el = document.getElementById("search-filter-bar");
-                                    if (el) el.scrollIntoView({ behavior: 'smooth' });
-                                }}
-                                className="bg-white hover:bg-slate-100 text-slate-900 font-bold text-sm px-8 py-3.5 rounded-full transition-all duration-300 transform hover:scale-[1.02] shadow-xl tracking-wider active:scale-[0.98] select-none"
-                            >
-                                Start New Application
-                            </button>
-                        </div>
+                <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 text-center">
+                    <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#dccaf7] shadow-xs text-[11px] font-extrabold uppercase tracking-wider text-[#581db5] mb-4">
+                        <span className="w-2 h-2 rounded-full bg-[#00b070]" />
+                        <span>{heroMeta.eyebrow}</span>
                     </div>
 
-                    {/* Neat Search/Filter Sticky Bar Below Banner */}
-                    <div id="search-filter-bar" className="mt-8 bg-white rounded-2xl border border-slate-200 shadow-md p-4 max-w-4xl mx-auto flex flex-col md:flex-row gap-4 items-center">
-                        <div className="flex-1 w-full grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <CustomSelect 
-                                label="Destination" 
-                                value={holidayDest} 
-                                onChange={setHolidayDest} 
-                                options={[
-                                    { value: "All", label: "All Destinations" },
-                                    { value: "Bali", label: "Bali, Indonesia" },
-                                    { value: "Dubai", label: "Dubai, UAE" },
-                                    { value: "Europe", label: "Europe Tour" },
-                                    { value: "Thailand", label: "Thailand" },
-                                    { value: "Singapore", label: "Singapore" },
-                                    { value: "Maldives", label: "Maldives" }
-                                ]} 
-                            />
-                            <CustomSelect 
-                                label="Vacation Type" 
-                                value={holidayTag} 
-                                onChange={setHolidayTag} 
-                                options={[
-                                    { value: "All", label: "All Types" },
-                                    { value: "Beach", label: "Beach Getaway" },
-                                    { value: "Luxury", label: "Luxury Stay" },
-                                    { value: "Budget", label: "Budget Friendly" },
-                                    { value: "Family", label: "Family Holiday" }
-                                ]} 
-                            />
-                        </div>
-                        <button onClick={() => triggerToast("✈️ Searching holiday packages...")} className="w-full md:w-auto bg-[#00b070] hover:bg-[#009282] text-white font-extrabold px-8 py-3.5 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-md shadow-emerald-500/25 active:scale-95 self-end shrink-0 cursor-pointer">
-                            <Search className="w-4 h-4" /> Search Holidays
-                        </button>
+                    <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#1b1233] tracking-tight leading-[1.12] mb-3">
+                        {heroMeta.titlePre}{" "}
+                        <span className="bg-gradient-to-r from-[#430f7a] via-[#581db5] to-[#00b070] bg-clip-text text-transparent">
+                            {heroMeta.titleGrad}
+                        </span>
+                    </h1>
+
+                    <p className="text-sm sm:text-base text-[#675f80] font-medium max-w-2xl mx-auto leading-relaxed mb-6">
+                        {heroMeta.sub}
+                    </p>
+
+                    {/* 3 Clean Trust Metrics matching Landing Page */}
+                    <div className="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-6 mb-7 px-5 py-2.5 rounded-full bg-white/90 border border-[#eee3fc] shadow-xs text-xs">
+                        {heroMeta.stats.map((st, idx) => (
+                            <div key={idx} className="flex items-center gap-2">
+                                <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#675f80]">{st.k}:</span>
+                                <span className="font-extrabold text-[#430f7a]">{st.v}</span>
+                            </div>
+                        ))}
+                    </div>
+
+                    {/* Unified White Floating Search Card */}
+                    <div id="search-filter-bar" className="bg-white rounded-[24px] border border-[#dccaf7]/80 shadow-[0_24px_60px_-16px_rgba(67,15,122,0.16)] p-4 sm:p-5 max-w-4xl mx-auto text-left">
+                        {activeTab === "holiday" && (
+                            <div className="flex flex-col md:flex-row gap-3.5 items-stretch md:items-end">
+                                <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                    <CustomSelect
+                                        label="Destination"
+                                        value={holidayDest}
+                                        onChange={setHolidayDest}
+                                        options={[
+                                            { value: "All", label: "All Destinations" },
+                                            { value: "Bali", label: "Bali, Indonesia" },
+                                            { value: "Dubai", label: "Dubai, UAE" },
+                                            { value: "Europe", label: "Europe Tour" },
+                                            { value: "Thailand", label: "Thailand" },
+                                            { value: "Singapore", label: "Singapore" },
+                                            { value: "Maldives", label: "Maldives" }
+                                        ]}
+                                    />
+                                    <CustomSelect
+                                        label="Vacation Type"
+                                        value={holidayTag}
+                                        onChange={setHolidayTag}
+                                        options={[
+                                            { value: "All", label: "All Types" },
+                                            { value: "Beach", label: "Beach Getaway" },
+                                            { value: "Luxury", label: "Luxury Stay" },
+                                            { value: "Budget", label: "Budget Friendly" },
+                                            { value: "Family", label: "Family Holiday" }
+                                        ]}
+                                    />
+                                </div>
+                                <button
+                                    onClick={() => triggerToast("Showing matching holiday packages")}
+                                    className="w-full md:w-auto h-[38px] bg-gradient-to-r from-[#430f7a] via-[#581db5] to-[#6c22c3] hover:opacity-95 text-white font-extrabold px-6 rounded-xl text-xs flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer shrink-0"
+                                >
+                                    <Search className="w-3.5 h-3.5" /> Search Packages
+                                </button>
+                            </div>
+                        )}
+
+                        {activeTab === "sports" && (
+                            <div id="sports-filter-bar" className="flex flex-col md:flex-row gap-3.5 items-stretch md:items-end">
+                                <div className="flex-1 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                                    <CustomSelect
+                                        label="Sport Type"
+                                        value={sportType}
+                                        onChange={setSportType}
+                                        options={[
+                                            { value: "All Sports", label: "All Sports" },
+                                            { value: "⚽ Football / FIFA", label: "⚽ Football / FIFA" },
+                                            { value: "🏎️ Formula 1", label: "🏎️ Formula 1" },
+                                            { value: "🏏 Cricket", label: "🏏 Cricket Tours" },
+                                            { value: "🏊 Olympics", label: "🏊 Olympics" }
+                                        ]}
+                                    />
+                                    <CustomSelect
+                                        label="Country"
+                                        value={sportCountry}
+                                        onChange={setSportCountry}
+                                        options={[
+                                            { value: "Anywhere", label: "Anywhere" },
+                                            { value: "🇬🇷 Greece", label: "🇬🇷 Greece" },
+                                            { value: "🇷🇴 Romania", label: "🇷🇴 Romania" },
+                                            { value: "🇬🇧 UK", label: "🇬🇧 UK" },
+                                            { value: "🇦🇪 UAE", label: "🇦🇪 UAE" },
+                                            { value: "🇺🇸 USA", label: "🇺🇸 USA" }
+                                        ]}
+                                    />
+                                    <CustomSelect
+                                        label="Month"
+                                        value={sportMonth}
+                                        onChange={setSportMonth}
+                                        options={[
+                                            { value: "Any Month", label: "Any Month" },
+                                            { value: "Upcoming Autumn Batch", label: "Upcoming Autumn Batch" },
+                                            { value: "June 2025", label: "June 2025" },
+                                            { value: "July 2025", label: "July 2025" },
+                                            { value: "Dec 2025", label: "Dec 2025" }
+                                        ]}
+                                    />
+                                </div>
+                                <button
+                                    onClick={() => triggerToast("Showing matching sport tours")}
+                                    className="w-full md:w-auto h-[38px] bg-gradient-to-r from-[#430f7a] via-[#581db5] to-[#6c22c3] hover:opacity-95 text-white font-extrabold px-6 rounded-xl text-xs flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer shrink-0"
+                                >
+                                    <Search className="w-3.5 h-3.5" /> Search Sport Tours
+                                </button>
+                            </div>
+                        )}
+
+                        {activeTab === "cruises" && (
+                            <div id="cruise-filter-bar" className="flex flex-col md:flex-row gap-3.5 items-stretch md:items-end">
+                                <div className="flex-1 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                                    <CustomSelect
+                                        label="Cruise Type"
+                                        value={cruiseType}
+                                        onChange={setCruiseType}
+                                        options={[
+                                            { value: "All Types", label: "All Types" },
+                                            { value: "🌊 Ocean Cruise", label: "🌊 Ocean Cruise" },
+                                            { value: "🏞️ River Cruise", label: "🏞️ River Cruise" },
+                                            { value: "💎 Luxury Liner", label: "💎 Luxury Liner" }
+                                        ]}
+                                    />
+                                    <CustomSelect
+                                        label="Departure Port"
+                                        value={cruiseDepart}
+                                        onChange={setCruiseDepart}
+                                        options={[
+                                            { value: "Any Port", label: "Any Port" },
+                                            { value: "Mumbai, India", label: "Mumbai, India" },
+                                            { value: "Dubai, UAE", label: "Dubai, UAE" },
+                                            { value: "Singapore", label: "Singapore" }
+                                        ]}
+                                    />
+                                    <CustomSelect
+                                        label="Duration"
+                                        value={cruiseDur}
+                                        onChange={setCruiseDur}
+                                        options={[
+                                            { value: "Any Duration", label: "Any Duration" },
+                                            { value: "3–5 Nights", label: "3–5 Nights" },
+                                            { value: "6–9 Nights", label: "6–9 Nights" },
+                                            { value: "10–14 Nights", label: "10–14 Nights" }
+                                        ]}
+                                    />
+                                </div>
+                                <button
+                                    onClick={() => triggerToast("Showing matching cruises")}
+                                    className="w-full md:w-auto h-[38px] bg-gradient-to-r from-[#430f7a] via-[#581db5] to-[#6c22c3] hover:opacity-95 text-white font-extrabold px-6 rounded-xl text-xs flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer shrink-0"
+                                >
+                                    <Search className="w-3.5 h-3.5" /> Search Cruises
+                                </button>
+                            </div>
+                        )}
+
+                        {activeTab === "events" && (
+                            <div id="event-filter-bar" className="flex flex-col md:flex-row gap-3.5 items-stretch md:items-end">
+                                <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3.5">
+                                    <CustomSelect
+                                        label="Event Type"
+                                        value={eventType}
+                                        onChange={setEventType}
+                                        options={[
+                                            { value: "All Events", label: "All Events" },
+                                            { value: "🎵 Concerts", label: "🎵 Concerts" },
+                                            { value: "🎪 Festivals", label: "🎪 Festivals" },
+                                            { value: "🎭 Theatre", label: "🎭 Theatre" }
+                                        ]}
+                                    />
+                                    <CustomSelect
+                                        label="Country"
+                                        value={eventCountry}
+                                        onChange={setEventCountry}
+                                        options={[
+                                            { value: "Anywhere", label: "Anywhere" },
+                                            { value: "🇬🇧 UK", label: "🇬🇧 UK" },
+                                            { value: "🇺🇸 USA", label: "🇺🇸 USA" },
+                                            { value: "🇦🇪 UAE", label: "🇦🇪 UAE" }
+                                        ]}
+                                    />
+                                    <CustomSelect
+                                        label="Month"
+                                        value={eventMonth}
+                                        onChange={setEventMonth}
+                                        options={[
+                                            { value: "Any Month", label: "Any Month" },
+                                            { value: "Jun 2025", label: "Jun 2025" },
+                                            { value: "Jul 2025", label: "Jul 2025" }
+                                        ]}
+                                    />
+                                    <CustomSelect
+                                        label="Budget"
+                                        value={eventBudget}
+                                        onChange={setEventBudget}
+                                        options={[
+                                            { value: "Any Budget", label: "Any Budget" },
+                                            { value: "Under ₹30K", label: "Under ₹30K" },
+                                            { value: "₹30K–₹75K", label: "₹30K–₹75K" },
+                                            { value: "₹75K–₹1.5L", label: "₹75K–₹1.5L" }
+                                        ]}
+                                    />
+                                </div>
+                                <button
+                                    onClick={() => triggerToast("Showing matching events")}
+                                    className="w-full md:w-auto h-[38px] bg-gradient-to-r from-[#430f7a] via-[#581db5] to-[#6c22c3] hover:opacity-95 text-white font-extrabold px-6 rounded-xl text-xs flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer shrink-0"
+                                >
+                                    <Search className="w-3.5 h-3.5" /> Search Events
+                                </button>
+                            </div>
+                        )}
                     </div>
                 </div>
-            )}
-
-            {activeTab === "sports" && (
-                <div className="max-w-7xl mx-auto px-4 pt-8 pb-10">
-                    {/* Sport Tours Twilight Banner Container */}
-                    <div 
-                        className="relative w-full rounded-[40px] overflow-hidden flex flex-col items-center justify-center text-center px-6 py-20 min-h-[540px] md:min-h-[600px] shadow-2xl border border-white/10"
-                        style={{ background: '#0C1A2E' }}
-                    >
-                        {/* Background Image with Crisp Contrast & Clean Shading */}
-                        <div className="absolute inset-0 z-0">
-                            <img 
-                                src="/luxury_stadium.png" 
-                                alt="Luxury Stadium" 
-                                className="w-full h-full object-cover brightness-[0.8] contrast-[1.05]"
-                            />
-                            {/* Transparent overlay for text legibility without extra shading or color blocking */}
-                            <div 
-                                className="absolute inset-0 bg-black/35"
-                            />
-                        </div>
-
-                        {/* Banner Content */}
-                        <div className="relative z-10 max-w-2xl mx-auto flex flex-col items-center">
-                            
-                            {/* Main Header */}
-                            <h1 className="font-plus-jakarta text-3xl md:text-4xl lg:text-5xl font-extrabold text-white leading-tight tracking-tight mb-2 drop-shadow-md">
-                                Live the Game. Visas Sorted.
-                            </h1>
-
-
-
-                            {/* 3-Column Metadata Row */}
-                            <div className="grid grid-cols-3 gap-8 md:gap-16 text-center mb-10 w-full max-w-lg">
-                                <div>
-                                    <span className="text-[9px] text-gray-300 font-bold uppercase tracking-wider block mb-1">VALID</span>
-                                    <span className="text-[11px] text-white font-extrabold tracking-wide uppercase block">WORLDWIDE EVENTS</span>
-                                </div>
-                                <div>
-                                    <span className="text-[9px] text-gray-300 font-bold uppercase tracking-wider block mb-1">PURPOSE</span>
-                                    <span className="text-[11px] text-white font-extrabold tracking-wide uppercase block">SPORTS</span>
-                                </div>
-                                <div>
-                                    <span className="text-[9px] text-gray-300 font-bold uppercase tracking-wider block mb-1">TICKETS</span>
-                                    <span className="text-[11px] text-white font-extrabold tracking-wide uppercase block">100% VERIFIED</span>
-                                </div>
-                            </div>
-
-                            {/* Pill CTA Button */}
-                            <button 
-                                onClick={() => {
-                                    const el = document.getElementById("sports-filter-bar");
-                                    if (el) el.scrollIntoView({ behavior: 'smooth' });
-                                }}
-                                className="bg-white hover:bg-slate-100 text-slate-900 font-bold text-sm px-8 py-3.5 rounded-full transition-all duration-300 transform hover:scale-[1.02] shadow-xl tracking-wider active:scale-[0.98] select-none"
-                            >
-                                Start New Application
-                            </button>
-                        </div>
-                    </div>
-
-                    {/* Neat Search/Filter Sticky Bar Below Banner */}
-                    <div id="sports-filter-bar" className="mt-8 bg-white rounded-2xl border border-slate-200 shadow-md p-4 max-w-4xl mx-auto flex flex-col md:flex-row gap-4 items-center">
-                        <div className="flex-1 w-full grid grid-cols-1 sm:grid-cols-3 gap-4">
-                            <CustomSelect 
-                                label="Sport Type" 
-                                value={sportType} 
-                                onChange={setSportType} 
-                                options={[
-                                    { value: "All Sports", label: "All Sports" },
-                                    { value: "⚽ Football / FIFA", label: "⚽ Football / FIFA" },
-                                    { value: "🏎️ Formula 1", label: "🏎️ Formula 1" },
-                                    { value: "🏏 Cricket", label: "🏏 Cricket" },
-                                    { value: "🏊 Olympics", label: "🏊 Olympics" }
-                                ]} 
-                            />
-                            <CustomSelect 
-                                label="Country" 
-                                value={sportCountry} 
-                                onChange={setSportCountry} 
-                                options={[
-                                    { value: "Anywhere", label: "Anywhere" },
-                                    { value: "🇬🇷 Greece", label: "🇬🇷 Greece" },
-                                    { value: "🇬🇧 UK", label: "🇬🇧 UK" },
-                                    { value: "🇦🇪 UAE", label: "🇦🇪 UAE" },
-                                    { value: "🇺🇸 USA", label: "🇺🇸 USA" },
-                                    { value: "🇦🇺 Australia", label: "🇦🇺 Australia" }
-                                ]} 
-                            />
-                            <CustomSelect 
-                                label="Month" 
-                                value={sportMonth} 
-                                onChange={setSportMonth} 
-                                options={[
-                                    { value: "Any Month", label: "Any Month" },
-                                    { value: "Upcoming Autumn Batch", label: "Upcoming Autumn Batch" },
-                                    { value: "June 2025", label: "June 2025" },
-                                    { value: "July 2025", label: "July 2025" },
-                                    { value: "Dec 2025", label: "Dec 2025" }
-                                ]} 
-                            />
-                        </div>
-                        <button onClick={() => triggerToast("🏏 Searching sport tours...")} className="w-full md:w-auto bg-gradient-to-r from-[#370c63] to-[#130c3a] hover:from-[#4a1285] hover:to-[#1a104f] text-white font-extrabold px-8 py-3.5 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-[0_6px_16px_-4px_rgba(55,12,99,0.45)] active:scale-95 self-end shrink-0 cursor-pointer">
-                            <Search className="w-4 h-4" /> Search Sport Tours
-                        </button>
-                    </div>
-                </div>
-            )}
-
-            {activeTab === "cruises" && (
-                <div className="max-w-7xl mx-auto px-4 pt-8 pb-10">
-                    {/* Cruise Twilight Banner Container */}
-                    <div 
-                        className="relative w-full rounded-[40px] overflow-hidden flex flex-col items-center justify-center text-center px-6 py-20 min-h-[540px] md:min-h-[600px] shadow-2xl border border-white/10"
-                        style={{ background: '#0C1A2E' }}
-                    >
-                        {/* Background Image with Crisp Contrast & Clean Shading */}
-                        <div className="absolute inset-0 z-0">
-                            <img 
-                                src="https://images.unsplash.com/photo-1548574505-5e239809ee19?w=1600&auto=format&fit=crop&q=95" 
-                                alt="Luxury Cruise Liner" 
-                                className="w-full h-full object-cover brightness-[0.7] contrast-[1.1]"
-                            />
-                            {/* A soft transparent overlay for text readability without extra shading */}
-                            <div 
-                                className="absolute inset-0 bg-black/35"
-                            />
-                        </div>
-
-                        {/* Banner Content */}
-                        <div className="relative z-10 max-w-2xl mx-auto flex flex-col items-center">
-                            
-                            {/* Main Header */}
-                            <h1 className="font-plus-jakarta text-3xl md:text-4xl lg:text-5xl font-extrabold text-white leading-tight tracking-tight mb-2 drop-shadow-md">
-                                Sail the World. Ports & Visas Sorted.
-                            </h1>
-
-
-
-                            {/* 3-Column Metadata Row */}
-                            <div className="grid grid-cols-3 gap-8 md:gap-16 text-center mb-10 w-full max-w-lg">
-                                <div>
-                                    <span className="text-[9px] text-gray-300 font-bold uppercase tracking-wider block mb-1">VALID</span>
-                                    <span className="text-[11px] text-white font-extrabold tracking-wide uppercase block">ALL OCEANS</span>
-                                </div>
-                                <div>
-                                    <span className="text-[9px] text-gray-300 font-bold uppercase tracking-wider block mb-1">PURPOSE</span>
-                                    <span className="text-[11px] text-white font-extrabold tracking-wide uppercase block">CRUISES</span>
-                                </div>
-                                <div>
-                                    <span className="text-[9px] text-gray-300 font-bold uppercase tracking-wider block mb-1">VISAS</span>
-                                    <span className="text-[11px] text-white font-extrabold tracking-wide uppercase block">100% HANDLED</span>
-                                </div>
-                            </div>
-
-                            {/* Pill CTA Button */}
-                            <button 
-                                onClick={() => {
-                                    const el = document.getElementById("cruise-filter-bar");
-                                    if (el) el.scrollIntoView({ behavior: 'smooth' });
-                                }}
-                                className="bg-white hover:bg-slate-100 text-slate-900 font-bold text-sm px-8 py-3.5 rounded-full transition-all duration-300 transform hover:scale-[1.02] shadow-xl tracking-wider active:scale-[0.98] select-none"
-                            >
-                                Start New Application
-                            </button>
-                        </div>
-                    </div>
-
-                    {/* Neat Search/Filter Sticky Bar Below Banner */}
-                    <div id="cruise-filter-bar" className="mt-8 bg-white rounded-2xl border border-slate-200 shadow-md p-4 max-w-4xl mx-auto flex flex-col md:flex-row gap-4 items-center">
-                        <div className="flex-1 w-full grid grid-cols-1 sm:grid-cols-3 gap-4">
-                            <CustomSelect 
-                                label="Cruise Type" 
-                                value={cruiseType} 
-                                onChange={setCruiseType} 
-                                options={[
-                                    { value: "All Types", label: "All Types" },
-                                    { value: "🌊 Ocean Cruise", label: "🌊 Ocean Cruise" },
-                                    { value: "🏞️ River Cruise", label: "🏞️ River Cruise" },
-                                    { value: "💎 Luxury Liner", label: "💎 Luxury Liner" }
-                                ]} 
-                            />
-                            <CustomSelect 
-                                label="Departure Port" 
-                                value={cruiseDepart} 
-                                onChange={setCruiseDepart} 
-                                options={[
-                                    { value: "Any Port", label: "Any Port" },
-                                    { value: "Mumbai, India", label: "Mumbai, India" },
-                                    { value: "Dubai, UAE", label: "Dubai, UAE" },
-                                    { value: "Singapore", label: "Singapore" }
-                                ]} 
-                            />
-                            <CustomSelect 
-                                label="Duration" 
-                                value={cruiseDur} 
-                                onChange={setCruiseDur} 
-                                options={[
-                                    { value: "Any Duration", label: "Any Duration" },
-                                    { value: "3–5 Nights", label: "3–5 Nights" },
-                                    { value: "6–9 Nights", label: "6–9 Nights" },
-                                    { value: "10–14 Nights", label: "10–14 Nights" }
-                                ]} 
-                            />
-                        </div>
-                        <button onClick={() => triggerToast("🚢 Searching cruises...")} className="w-full md:w-auto bg-[#00b070] hover:bg-[#009282] text-white font-extrabold px-8 py-3.5 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-md shadow-emerald-500/25 active:scale-95 self-end shrink-0 cursor-pointer">
-                            <Search className="w-4 h-4" /> Search Cruises
-                        </button>
-                    </div>
-                </div>
-            )}
-
-            {activeTab === "events" && (
-                <div className="max-w-7xl mx-auto px-4 pt-8 pb-10">
-                    {/* Events Twilight Banner Container */}
-                    <div 
-                        className="relative w-full rounded-[40px] overflow-hidden flex flex-col items-center justify-center text-center px-6 py-20 min-h-[540px] md:min-h-[600px] shadow-2xl border border-white/10"
-                        style={{ background: '#0C1A2E' }}
-                    >
-                        {/* Background Image with Crisp Contrast & Clean Shading */}
-                        <div className="absolute inset-0 z-0">
-                            <img 
-                                src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=1600&auto=format&fit=crop&q=95" 
-                                alt="Music Concert" 
-                                className="w-full h-full object-cover brightness-[0.7] contrast-[1.1]"
-                            />
-                            {/* A soft transparent overlay for text readability without extra shading */}
-                            <div 
-                                className="absolute inset-0 bg-black/35"
-                            />
-                        </div>
-
-                        {/* Banner Content */}
-                        <div className="relative z-10 max-w-2xl mx-auto flex flex-col items-center">
-                            
-                            {/* Main Header */}
-                            <h1 className="font-plus-jakarta text-3xl md:text-4xl lg:text-5xl font-extrabold text-white leading-tight tracking-tight mb-2 drop-shadow-md">
-                                See the Show. Visas Sorted.
-                            </h1>
-
-
-
-                            {/* 3-Column Metadata Row */}
-                            <div className="grid grid-cols-3 gap-8 md:gap-16 text-center mb-10 w-full max-w-lg">
-                                <div>
-                                    <span className="text-[9px] text-gray-300 font-bold uppercase tracking-wider block mb-1">VALID</span>
-                                    <span className="text-[11px] text-white font-extrabold tracking-wide uppercase block">WORLDWIDE EVENTS</span>
-                                </div>
-                                <div>
-                                    <span className="text-[9px] text-gray-300 font-bold uppercase tracking-wider block mb-1">PURPOSE</span>
-                                    <span className="text-[11px] text-white font-extrabold tracking-wide uppercase block">ENTERTAINMENT</span>
-                                </div>
-                                <div>
-                                    <span className="text-[9px] text-gray-300 font-bold uppercase tracking-wider block mb-1">TICKETS</span>
-                                    <span className="text-[11px] text-white font-extrabold tracking-wide uppercase block">CONFIRMED</span>
-                                </div>
-                            </div>
-
-                            {/* Pill CTA Button */}
-                            <button 
-                                onClick={() => {
-                                    const el = document.getElementById("event-filter-bar");
-                                    if (el) el.scrollIntoView({ behavior: 'smooth' });
-                                }}
-                                className="bg-white hover:bg-slate-100 text-slate-900 font-bold text-sm px-8 py-3.5 rounded-full transition-all duration-300 transform hover:scale-[1.02] shadow-xl tracking-wider active:scale-[0.98] select-none"
-                            >
-                                Start New Application
-                            </button>
-                        </div>
-                    </div>
-
-                    {/* Neat Search/Filter Sticky Bar Below Banner */}
-                    <div id="event-filter-bar" className="mt-8 bg-white rounded-2xl border border-slate-200 shadow-md p-4 max-w-4xl mx-auto flex flex-col md:flex-row gap-4 items-center">
-                        <div className="flex-1 w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-                            <CustomSelect 
-                                label="Event Type" 
-                                value={eventType} 
-                                onChange={setEventType} 
-                                options={[
-                                    { value: "All Events", label: "All Events" },
-                                    { value: "🎵 Concerts", label: "🎵 Concerts" },
-                                    { value: "🎪 Festivals", label: "🎪 Festivals" },
-                                    { value: "🎭 Theatre", label: "🎭 Theatre" }
-                                ]} 
-                            />
-                            <CustomSelect 
-                                label="Country" 
-                                value={eventCountry} 
-                                onChange={setEventCountry} 
-                                options={[
-                                    { value: "Anywhere", label: "Anywhere" },
-                                    { value: "🇬🇧 UK", label: "🇬🇧 UK" },
-                                    { value: "🇺🇸 USA", label: "🇺🇸 USA" },
-                                    { value: "🇦🇪 UAE", label: "🇦🇪 UAE" }
-                                ]} 
-                            />
-                            <CustomSelect 
-                                label="Month" 
-                                value={eventMonth} 
-                                onChange={setEventMonth} 
-                                options={[
-                                    { value: "Any Month", label: "Any Month" },
-                                    { value: "Jun 2025", label: "Jun 2025" },
-                                    { value: "Jul 2025", label: "Jul 2025" }
-                                ]} 
-                            />
-                            <CustomSelect 
-                                label="Budget" 
-                                value={eventBudget} 
-                                onChange={setEventBudget} 
-                                options={[
-                                    { value: "Any Budget", label: "Any Budget" },
-                                    { value: "Under ₹30K", label: "Under ₹30K" },
-                                    { value: "₹30K–₹75K", label: "₹30K–₹75K" },
-                                    { value: "₹75K–₹1.5L", label: "₹75K–₹1.5L" }
-                                ]} 
-                            />
-                        </div>
-                        <button onClick={() => triggerToast("🎭 Searching events...")} className="w-full md:w-auto bg-[#00b070] hover:bg-[#009282] text-white font-extrabold px-8 py-3.5 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-md shadow-emerald-500/25 active:scale-95 self-end shrink-0 cursor-pointer">
-                            <Search className="w-4 h-4" /> Search Events
-                        </button>
-                    </div>
-                </div>
-            )}
+            </section>
 
             {/* Category Navigation Bar */}
-            <div className="bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-32 z-30 shadow-xs">
+            <div className="bg-white/95 backdrop-blur-md border-b border-[#eee3fc] sticky top-[68px] z-20 shadow-xs">
                 <div className="max-w-6xl mx-auto px-4 flex justify-between items-center overflow-x-auto h-14 scrollbar-none">
                     <div className="flex gap-2 shrink-0 py-2">
                         {/* Tab: Holiday */}
@@ -904,21 +769,21 @@ export function ToursPortal() {
 
                 {activeTab === "sports" && (
                     <div className="mb-6">
-                        <div className="text-xs font-semibold text-[#359FC2] tracking-normal mb-2">Browse by Sport</div>
+                        <div className="text-xs font-extrabold uppercase tracking-wider text-[#581db5] mb-2">Browse by Sport</div>
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                             {[
                                 { key: "all", label: "All Sports", emoji: "🏆" },
                                 { key: "football", label: "Football / FIFA", emoji: "⚽" },
                                 { key: "f1", label: "Formula 1", emoji: "🏎️" },
-                                { key: "cricket", label: "Cricket (Greece Tour)", emoji: "🏏" }
+                                { key: "cricket", label: "Cricket Tours", emoji: "🏏" }
                             ].map(item => (
                                 <div 
                                     key={item.key} 
                                     onClick={() => { setActiveSportFilter(item.key); triggerToast(`Showing ${item.label} packages`); }}
                                     className={`p-3 rounded-2xl border text-center cursor-pointer transition-all duration-300 ${
                                         activeSportFilter === item.key 
-                                            ? "border-[#430f7a] bg-[#FAF5FC] shadow-sm" 
-                                            : "border-slate-200 bg-white hover:border-slate-300"
+                                            ? "border-[#581db5] bg-[#FAF5FC] shadow-sm" 
+                                            : "border-[#eee3fc] bg-white hover:border-[#dccaf7]"
                                     }`}
                                 >
                                     <div className="text-2xl mb-1">{item.emoji}</div>
@@ -997,69 +862,63 @@ export function ToursPortal() {
                     </div>
                 </div>
 
-                {/* 1. Holiday Packages — Dark Cinematic Card */}
+                {/* 1. Holiday Packages — Landing Page White/Purple Cards */}
                 {activeTab === "holiday" && (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {sortedTours.map(tour => (
                             <div
                                 key={tour.id}
-                                className="group relative h-[450px] w-full rounded-[26px] overflow-hidden text-left bg-slate-900 border border-slate-200/90 hover:border-emerald-500/40 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1.5 cursor-pointer"
+                                className="group bg-white rounded-[24px] overflow-hidden text-left border border-[#dccaf7]/70 hover:border-[#581db5]/45 shadow-[0_12px_32px_-16px_rgba(67,15,122,0.12)] hover:shadow-[0_22px_45px_-16px_rgba(67,15,122,0.22)] transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col"
                                 onClick={() => handleBooking(tour)}
                             >
-                                {/* Background Image Container */}
-                                <div className="absolute inset-0 z-0">
+                                <div className="relative h-52 overflow-hidden bg-[#faf8fd]">
                                     <img
                                         src={tour.image}
                                         alt={tour.name}
-                                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                                         loading="lazy"
                                     />
-                                    {/* Dark gradient overlay */}
-                                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-transparent" />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-[#1b1233]/45 via-transparent to-transparent" />
+                                    {tour.badge && (
+                                        <span
+                                            className="absolute top-3.5 right-3.5 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full tracking-wide uppercase shadow-sm"
+                                            style={{ background: tour.badgeColor || "#581db5" }}
+                                        >
+                                            {tour.badge}
+                                        </span>
+                                    )}
+                                    <div className="absolute bottom-3 left-3.5 inline-flex items-center gap-2 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full shadow-xs border border-[#eee3fc]">
+                                        <img
+                                            src={`https://flagcdn.com/w80/${(tour.countryCode || "us").toLowerCase()}.png`}
+                                            alt=""
+                                            className="w-4 h-3 rounded-[2px] object-cover"
+                                        />
+                                        <span className="text-[11px] font-bold text-[#1b1233]">{tour.destination}</span>
+                                    </div>
                                 </div>
 
-                                {/* Top-right badge */}
-                                {tour.badge && (
-                                    <div
-                                        className="absolute top-4 right-4 text-white text-[9px] font-black px-2.5 py-1 rounded-full tracking-widest shadow-md uppercase"
-                                        style={{ background: tour.badgeColor || '#ef4444' }}
-                                    >
-                                        {tour.badge}
-                                    </div>
-                                )}
-
-                                {/* Content Container */}
-                                <div className="absolute inset-0 z-10 flex flex-col justify-end p-6">
-                                    
-                                    {/* Flag Badge Container - Circular center-aligned above text */}
-                                    <div className="flex justify-center mb-4">
-                                        <div className="w-11 h-11 bg-white/10 backdrop-blur-md rounded-full border border-white/20 flex items-center justify-center overflow-hidden shadow-xl transform transition-transform duration-300 group-hover:scale-110">
-                                            <img 
-                                                src={`https://flagcdn.com/w320/${(tour.countryCode || "us").toLowerCase()}.png`} 
-                                                alt="" 
-                                                className="w-full h-full object-cover scale-[1.3] transform" 
-                                            />
-                                        </div>
+                                <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                                    <div>
+                                        <h3 className="text-base sm:text-[17px] font-extrabold text-[#1b1233] tracking-tight group-hover:text-[#581db5] transition-colors">
+                                            {tour.name}
+                                        </h3>
+                                        <p className="text-xs text-[#675f80] font-medium mt-1 line-clamp-2 leading-relaxed">
+                                            {tour.tagline || tour.description}
+                                        </p>
                                     </div>
 
-                                    {/* Tour Title - Serif, uppercase, letter-spaced */}
-                                    <h3 className="font-plus-jakarta text-lg sm:text-[19px] font-extrabold text-white text-center tracking-tight mb-4 leading-snug drop-shadow-md group-hover:text-emerald-300 transition-colors">
-                                        {tour.name}
-                                    </h3>
-
-                                    {/* Info Table Grid */}
-                                    <div className="grid grid-cols-3 gap-2 text-center bg-black/40 backdrop-blur-md rounded-2xl py-2.5 px-2 border border-white/15">
+                                    <div className="grid grid-cols-3 gap-2 text-center bg-[#faf8fd] rounded-2xl py-2.5 px-2 border border-[#eee3fc]">
                                         <div>
-                                            <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">DURATION</span>
-                                            <span className="text-[12px] text-white font-extrabold tracking-wide">{tour.days}D/{tour.nights}N</span>
+                                            <span className="text-[10px] text-[#675f80] font-bold uppercase block">Duration</span>
+                                            <span className="text-xs text-[#1b1233] font-extrabold">{tour.days}D/{tour.nights}N</span>
                                         </div>
                                         <div>
-                                            <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">RATING</span>
-                                            <span className="text-[12px] text-amber-300 font-extrabold tracking-wide flex items-center justify-center gap-0.5">★ {tour.rating}</span>
+                                            <span className="text-[10px] text-[#675f80] font-bold uppercase block">Rating</span>
+                                            <span className="text-xs text-amber-600 font-extrabold">★ {tour.rating}</span>
                                         </div>
                                         <div>
-                                            <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">PRICE</span>
-                                            <span className="text-[13px] text-emerald-400 font-black tracking-wide">₹{tour.price.toLocaleString()}</span>
+                                            <span className="text-[10px] text-[#675f80] font-bold uppercase block">From</span>
+                                            <span className="text-xs text-[#008f5a] font-black">₹{tour.price.toLocaleString('en-IN')}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -1068,67 +927,61 @@ export function ToursPortal() {
                     </div>
                 )}
 
-                {/* 2. Sport Tours Layout — Dark Cinematic Card */}
+                {/* 2. Sport Tours — Landing Page White/Purple Cards */}
                 {activeTab === "sports" && (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {sortedTours.map(tour => {
-                            const countryMap: Record<string, string> = { greece: "gr", usa: "us", uae: "ae", australia: "au", uk: "gb" };
+                            const countryMap: Record<string, string> = { greece: "gr", romania: "ro", usa: "us", uae: "ae", australia: "au", uk: "gb" };
                             const code = countryMap[tour.country?.toLowerCase() || ""] || "us";
                             return (
                                 <div
                                     key={tour.id}
-                                    className="group relative h-[450px] w-full rounded-[26px] overflow-hidden text-left bg-slate-900 border border-slate-200/90 hover:border-emerald-500/40 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1.5 cursor-pointer"
+                                    className="group bg-white rounded-[24px] overflow-hidden text-left border border-[#dccaf7]/70 hover:border-[#581db5]/45 shadow-[0_12px_32px_-16px_rgba(67,15,122,0.12)] hover:shadow-[0_22px_45px_-16px_rgba(67,15,122,0.22)] transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col"
                                     onClick={() => handleBooking(tour)}
                                 >
-                                    {/* Background Image Container */}
-                                    <div className="absolute inset-0 z-0">
+                                    <div className="relative h-52 overflow-hidden bg-[#faf8fd]">
                                         <img
                                             src={tour.image}
                                             alt={tour.name}
-                                            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                                            className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                                             loading="lazy"
                                         />
-                                        {/* Dark gradient overlay */}
-                                        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-transparent" />
+                                        <div className="absolute inset-0 bg-gradient-to-t from-[#1b1233]/45 via-transparent to-transparent" />
+                                        <span className="absolute top-3.5 right-3.5 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full tracking-wide uppercase bg-[#00b070] shadow-sm">
+                                            {tour.sport?.toUpperCase() || "SPORTS"}
+                                        </span>
+                                        <div className="absolute bottom-3 left-3.5 inline-flex items-center gap-2 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full shadow-xs border border-[#eee3fc]">
+                                            <img
+                                                src={`https://flagcdn.com/w80/${code}.png`}
+                                                alt=""
+                                                className="w-4 h-3 rounded-[2px] object-cover"
+                                            />
+                                            <span className="text-[11px] font-bold text-[#1b1233] capitalize">{tour.country}</span>
+                                        </div>
                                     </div>
 
-                                    {/* Top-right badge */}
-                                    <div className="absolute top-4 right-4 text-white text-[9px] font-black px-2.5 py-1 rounded-full tracking-widest shadow-md uppercase bg-emerald-600">
-                                        {tour.sport?.toUpperCase() || "SPORTS"}
-                                    </div>
-
-                                    {/* Content Container */}
-                                    <div className="absolute inset-0 z-10 flex flex-col justify-end p-6">
-                                        
-                                        {/* Flag Badge Container - Circular center-aligned above text */}
-                                        <div className="flex justify-center mb-4">
-                                            <div className="w-11 h-11 bg-white/10 backdrop-blur-md rounded-full border border-white/20 flex items-center justify-center overflow-hidden shadow-xl transform transition-transform duration-300 group-hover:scale-110">
-                                                <img 
-                                                    src={`https://flagcdn.com/w320/${code}.png`} 
-                                                    alt="" 
-                                                    className="w-full h-full object-cover scale-[1.3] transform" 
-                                                />
-                                            </div>
+                                    <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                                        <div>
+                                            <h3 className="text-base sm:text-[17px] font-extrabold text-[#1b1233] tracking-tight group-hover:text-[#581db5] transition-colors">
+                                                {tour.name}
+                                            </h3>
+                                            <p className="text-xs text-[#675f80] font-medium mt-1 line-clamp-2 leading-relaxed">
+                                                {tour.description}
+                                            </p>
                                         </div>
 
-                                        {/* Tour Title - Serif, uppercase, letter-spaced */}
-                                        <h3 className="font-plus-jakarta text-lg sm:text-[19px] font-extrabold text-white text-center tracking-tight mb-4 leading-snug drop-shadow-md group-hover:text-emerald-300 transition-colors">
-                                            {tour.name}
-                                        </h3>
-
-                                        {/* Info Table Grid */}
-                                        <div className="grid grid-cols-3 gap-2 text-center bg-black/40 backdrop-blur-md rounded-2xl py-2.5 px-2 border border-white/15">
+                                        <div className="grid grid-cols-3 gap-2 text-center bg-[#faf8fd] rounded-2xl py-2.5 px-2 border border-[#eee3fc]">
                                             <div>
-                                                <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">EVENT</span>
-                                                <span className="text-[12px] text-white font-extrabold tracking-wide uppercase truncate block">{tour.sport || "Sports"}</span>
+                                                <span className="text-[10px] text-[#675f80] font-bold uppercase block">Event</span>
+                                                <span className="text-xs text-[#1b1233] font-extrabold uppercase truncate block">{tour.sport || "Sports"}</span>
                                             </div>
                                             <div>
-                                                <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">RATING</span>
-                                                <span className="text-[12px] text-amber-300 font-extrabold tracking-wide flex items-center justify-center gap-0.5">★ {tour.rating}</span>
+                                                <span className="text-[10px] text-[#675f80] font-bold uppercase block">Rating</span>
+                                                <span className="text-xs text-amber-600 font-extrabold">★ {tour.rating}</span>
                                             </div>
                                             <div>
-                                                <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">PRICE</span>
-                                                <span className="text-[13px] text-emerald-400 font-black tracking-wide">₹{tour.price.toLocaleString()}</span>
+                                                <span className="text-[10px] text-[#675f80] font-bold uppercase block">From</span>
+                                                <span className="text-xs text-[#008f5a] font-black">₹{tour.price.toLocaleString('en-IN')}</span>
                                             </div>
                                         </div>
                                     </div>
@@ -1138,68 +991,62 @@ export function ToursPortal() {
                     </div>
                 )}
 
-                {/* 3. Cruises Layout — Dark Cinematic Card */}
+                {/* 3. Cruises — Landing Page White/Purple Cards */}
                 {activeTab === "cruises" && (
                     <div>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
                             {sortedTours.map(tour => {
                                 const countryMap: Record<string, string> = { c1: "es", c2: "ae", c3: "at", c4: "no" };
                                 const code = countryMap[tour.id] || "us";
                                 return (
                                     <div
                                         key={tour.id}
-                                        className="group relative h-[450px] w-full rounded-[26px] overflow-hidden text-left bg-slate-900 border border-slate-200/90 hover:border-emerald-500/40 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1.5 cursor-pointer"
+                                        className="group bg-white rounded-[24px] overflow-hidden text-left border border-[#dccaf7]/70 hover:border-[#581db5]/45 shadow-[0_12px_32px_-16px_rgba(67,15,122,0.12)] hover:shadow-[0_22px_45px_-16px_rgba(67,15,122,0.22)] transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col"
                                         onClick={() => handleBooking(tour)}
                                     >
-                                        {/* Background Image Container */}
-                                        <div className="absolute inset-0 z-0">
+                                        <div className="relative h-52 overflow-hidden bg-[#faf8fd]">
                                             <img
                                                 src={tour.image}
                                                 alt={tour.name}
-                                                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                                                className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                                                 loading="lazy"
                                             />
-                                            {/* Dark gradient overlay */}
-                                            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-transparent" />
+                                            <div className="absolute inset-0 bg-gradient-to-t from-[#1b1233]/45 via-transparent to-transparent" />
+                                            <span className="absolute top-3.5 right-3.5 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full tracking-wide uppercase bg-[#581db5] shadow-sm">
+                                                CRUISE
+                                            </span>
+                                            <div className="absolute bottom-3 left-3.5 inline-flex items-center gap-2 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full shadow-xs border border-[#eee3fc]">
+                                                <img
+                                                    src={`https://flagcdn.com/w80/${code}.png`}
+                                                    alt=""
+                                                    className="w-4 h-3 rounded-[2px] object-cover"
+                                                />
+                                                <span className="text-[11px] font-bold text-[#1b1233]">{tour.route}</span>
+                                            </div>
                                         </div>
 
-                                        {/* Top-right badge */}
-                                        <div className="absolute top-4 right-4 text-white text-[9px] font-black px-2.5 py-1 rounded-full tracking-widest shadow-md uppercase bg-sky-600">
-                                            CRUISE
-                                        </div>
-
-                                        {/* Content Container */}
-                                        <div className="absolute inset-0 z-10 flex flex-col justify-end p-6">
-                                            
-                                            {/* Flag Badge Container - Circular center-aligned above text */}
-                                            <div className="flex justify-center mb-4">
-                                                <div className="w-11 h-11 bg-white/10 backdrop-blur-md rounded-full border border-white/20 flex items-center justify-center overflow-hidden shadow-xl transform transition-transform duration-300 group-hover:scale-110">
-                                                    <img 
-                                                        src={`https://flagcdn.com/w320/${code}.png`} 
-                                                        alt="" 
-                                                        className="w-full h-full object-cover scale-[1.3] transform" 
-                                                    />
-                                                </div>
+                                        <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                                            <div>
+                                                <h3 className="text-base sm:text-[17px] font-extrabold text-[#1b1233] tracking-tight group-hover:text-[#581db5] transition-colors">
+                                                    {tour.name}
+                                                </h3>
+                                                <p className="text-xs text-[#675f80] font-medium mt-1 line-clamp-2 leading-relaxed">
+                                                    {tour.description}
+                                                </p>
                                             </div>
 
-                                            {/* Tour Title - Serif, uppercase, letter-spaced */}
-                                            <h3 className="font-plus-jakarta text-lg sm:text-[19px] font-extrabold text-white text-center tracking-tight mb-4 leading-snug drop-shadow-md group-hover:text-emerald-300 transition-colors">
-                                                {tour.name}
-                                            </h3>
-
-                                            {/* Info Table Grid */}
-                                            <div className="grid grid-cols-3 gap-2 text-center bg-black/40 backdrop-blur-md rounded-2xl py-2.5 px-2 border border-white/15">
+                                            <div className="grid grid-cols-3 gap-2 text-center bg-[#faf8fd] rounded-2xl py-2.5 px-2 border border-[#eee3fc]">
                                                 <div>
-                                                    <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">ROUTE</span>
-                                                    <span className="text-[12px] text-white font-extrabold tracking-wide uppercase truncate block">{tour.duration}</span>
+                                                    <span className="text-[10px] text-[#675f80] font-bold uppercase block">Duration</span>
+                                                    <span className="text-xs text-[#1b1233] font-extrabold truncate block">{tour.duration}</span>
                                                 </div>
                                                 <div>
-                                                    <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">RATING</span>
-                                                    <span className="text-[12px] text-amber-300 font-extrabold tracking-wide flex items-center justify-center gap-0.5">★ {tour.rating}</span>
+                                                    <span className="text-[10px] text-[#675f80] font-bold uppercase block">Rating</span>
+                                                    <span className="text-xs text-amber-600 font-extrabold">★ {tour.rating}</span>
                                                 </div>
                                                 <div>
-                                                    <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">PRICE</span>
-                                                    <span className="text-[13px] text-emerald-400 font-black tracking-wide">₹{tour.price.toLocaleString()}</span>
+                                                    <span className="text-[10px] text-[#675f80] font-bold uppercase block">From</span>
+                                                    <span className="text-xs text-[#008f5a] font-black">₹{tour.price.toLocaleString('en-IN')}</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -1209,81 +1056,75 @@ export function ToursPortal() {
                         </div>
 
                         {/* Multi-Port Visa Banner */}
-                        <div className="bg-slate-50 border border-slate-150 rounded-3xl p-5 flex gap-4 items-start shadow-sm">
+                        <div className="bg-[#faf8fd] border border-[#dccaf7]/80 rounded-3xl p-5 flex gap-4 items-start shadow-xs">
                             <div className="text-3xl shrink-0">🛂</div>
                             <div>
-                                <h4 className="font-sans font-bold text-navy text-xs sm:text-sm mb-1">Multi-Port Visa — We Handle It All</h4>
-                                <p className="text-[11px] sm:text-xs text-gray-500 leading-relaxed font-medium">
-                                    Multi-country cruises require separate transit visas for each port country. Abroad Zen's expert travel coordinators submit and secure all required port visas for you in a single unified booking.
+                                <h4 className="font-bold text-[#1b1233] text-xs sm:text-sm mb-1">Multi-Port Visa — We Handle It All</h4>
+                                <p className="text-[11px] sm:text-xs text-[#675f80] leading-relaxed font-medium">
+                                    Multi-country cruises require separate transit visas for each port country. Abroad Zen&apos;s expert travel coordinators submit and secure all required port visas for you in a single unified booking.
                                 </p>
                             </div>
                         </div>
                     </div>
                 )}
 
-                {/* 4. Entertainment Events Layout — Dark Cinematic Card */}
+                {/* 4. Entertainment Events — Landing Page White/Purple Cards */}
                 {activeTab === "events" && (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {sortedTours.map(tour => {
                             const countryMap: Record<string, string> = { uk: "gb", usa: "us" };
                             const code = countryMap[tour.country?.toLowerCase() || ""] || "us";
                             return (
                                 <div
                                     key={tour.id}
-                                    className="group relative h-[450px] w-full rounded-[26px] overflow-hidden text-left bg-slate-900 border border-slate-200/90 hover:border-emerald-500/40 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1.5 cursor-pointer"
+                                    className="group bg-white rounded-[24px] overflow-hidden text-left border border-[#dccaf7]/70 hover:border-[#581db5]/45 shadow-[0_12px_32px_-16px_rgba(67,15,122,0.12)] hover:shadow-[0_22px_45px_-16px_rgba(67,15,122,0.22)] transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col"
                                     onClick={() => handleBooking(tour)}
                                 >
-                                    {/* Background Image Container */}
-                                    <div className="absolute inset-0 z-0">
+                                    <div className="relative h-52 overflow-hidden bg-[#faf8fd]">
                                         <img
                                             src={tour.image}
                                             alt={tour.name}
-                                            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                                            className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                                             loading="lazy"
                                         />
-                                        {/* Dark gradient overlay */}
-                                        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-transparent" />
+                                        <div className="absolute inset-0 bg-gradient-to-t from-[#1b1233]/45 via-transparent to-transparent" />
+                                        {tour.badge && (
+                                            <span className="absolute top-3.5 right-3.5 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full tracking-wide uppercase bg-[#581db5] shadow-sm">
+                                                {tour.badge}
+                                            </span>
+                                        )}
+                                        <div className="absolute bottom-3 left-3.5 inline-flex items-center gap-2 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full shadow-xs border border-[#eee3fc]">
+                                            <img
+                                                src={`https://flagcdn.com/w80/${code}.png`}
+                                                alt=""
+                                                className="w-4 h-3 rounded-[2px] object-cover"
+                                            />
+                                            <span className="text-[11px] font-bold text-[#1b1233]">{tour.venue}</span>
+                                        </div>
                                     </div>
 
-                                    {/* Top-right badge */}
-                                    {tour.badge && (
-                                        <div className="absolute top-4 right-4 text-white text-[9px] font-black px-2.5 py-1 rounded-full tracking-widest shadow-md uppercase bg-purple-600">
-                                            {tour.badge}
-                                        </div>
-                                    )}
-
-                                    {/* Content Container */}
-                                    <div className="absolute inset-0 z-10 flex flex-col justify-end p-6">
-                                        
-                                        {/* Flag Badge Container - Circular center-aligned above text */}
-                                        <div className="flex justify-center mb-4">
-                                            <div className="w-11 h-11 bg-white/10 backdrop-blur-md rounded-full border border-white/20 flex items-center justify-center overflow-hidden shadow-xl transform transition-transform duration-300 group-hover:scale-110">
-                                                <img 
-                                                    src={`https://flagcdn.com/w320/${code}.png`} 
-                                                    alt="" 
-                                                    className="w-full h-full object-cover scale-[1.3] transform" 
-                                                />
-                                            </div>
+                                    <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                                        <div>
+                                            <h3 className="text-base sm:text-[17px] font-extrabold text-[#1b1233] tracking-tight group-hover:text-[#581db5] transition-colors">
+                                                {tour.name}
+                                            </h3>
+                                            <p className="text-xs text-[#675f80] font-medium mt-1 line-clamp-2 leading-relaxed">
+                                                {tour.description}
+                                            </p>
                                         </div>
 
-                                        {/* Tour Title - Serif, uppercase, letter-spaced */}
-                                        <h3 className="font-plus-jakarta text-lg sm:text-[19px] font-extrabold text-white text-center tracking-tight mb-4 leading-snug drop-shadow-md group-hover:text-emerald-300 transition-colors">
-                                            {tour.name}
-                                        </h3>
-
-                                        {/* Info Table Grid */}
-                                        <div className="grid grid-cols-3 gap-2 text-center bg-black/40 backdrop-blur-md rounded-2xl py-2.5 px-2 border border-white/15">
+                                        <div className="grid grid-cols-3 gap-2 text-center bg-[#faf8fd] rounded-2xl py-2.5 px-2 border border-[#eee3fc]">
                                             <div>
-                                                <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">DATE</span>
-                                                <span className="text-[12px] text-white font-extrabold tracking-wide uppercase">{tour.date} {tour.monthName}</span>
+                                                <span className="text-[10px] text-[#675f80] font-bold uppercase block">Date</span>
+                                                <span className="text-xs text-[#1b1233] font-extrabold">{tour.date} {tour.monthName}</span>
                                             </div>
                                             <div>
-                                                <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">RATING</span>
-                                                <span className="text-[12px] text-amber-300 font-extrabold tracking-wide flex items-center justify-center gap-0.5">★ {tour.rating}</span>
+                                                <span className="text-[10px] text-[#675f80] font-bold uppercase block">Rating</span>
+                                                <span className="text-xs text-amber-600 font-extrabold">★ {tour.rating}</span>
                                             </div>
                                             <div>
-                                                <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">PRICE</span>
-                                                <span className="text-[13px] text-emerald-400 font-black tracking-wide">₹{tour.price.toLocaleString()}</span>
+                                                <span className="text-[10px] text-[#675f80] font-bold uppercase block">From</span>
+                                                <span className="text-xs text-[#008f5a] font-black">₹{tour.price.toLocaleString('en-IN')}</span>
                                             </div>
                                         </div>
                                     </div>
@@ -1337,7 +1178,7 @@ export function ToursPortal() {
                             <div className="grid grid-cols-2 gap-3 bg-[#faf8fd] p-4 rounded-2xl border border-[rgba(67,15,122,0.10)]">
                                 <div>
                                     <span className="text-[9px] sm:text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-0.5">Package Price</span>
-                                    <span className="font-sans font-black text-base sm:text-lg text-[#0c1a2e]">₹{selectedTour.price?.toLocaleString()}</span>
+                                    <span className="font-sans font-black text-base sm:text-lg text-[#0c1a2e]">₹{selectedTour.price?.toLocaleString('en-IN')}</span>
                                     <span className="text-[10px] text-slate-400 font-bold block">All Inclusive Cost</span>
                                 </div>
                                 {selectedTour.registrationFee && (

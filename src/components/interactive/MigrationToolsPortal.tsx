@@ -101,8 +101,8 @@ export function MigrationToolsPortal() {
             return { eligible: false, desc: "Australian skilled migration requires age under 45 and formal skills assessment." };
         }
         if (eligCountry === "UK") {
-            if (eligJobOffer && eligLang !== "None") return { eligible: true, desc: "You meet the 70-point Skilled Worker requirement (Sponsorship needed)." };
-            return { eligible: false, desc: "You must have a job offer from an approved sponsor to qualify for UK Skilled Worker." };
+            if (eligJobOffer && eligLang !== "None") return { eligible: true, desc: "You meet the 70-point Skilled Worker requirement (Licensed employer offer needed)." };
+            return { eligible: false, desc: "You must have an eligible job offer to qualify for UK Skilled Worker." };
         }
         // US
         if (eligEdu === "PhD" || eligEdu === "Master's" || eligJobOffer) {
@@ -241,7 +241,7 @@ export function MigrationToolsPortal() {
         }
         return [
             "Employer Job Offer Letter & Contract",
-            "LMIA/COS Sponsorship Documentation",
+            "LMIA/Work Permit Documentation",
             "Valid Work Experience References",
             "Passport & Identity Documents",
             "IELTS Score Certificate"
@@ -596,7 +596,7 @@ export function MigrationToolsPortal() {
                             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
                                 <div className="lg:col-span-7 space-y-6">
                                     <p className="text-sm font-bold text-slate-650 leading-relaxed mb-4">
-                                        The UK Skilled Worker visa operates on a 70-point modular system. Points are awarded based on sponsorship, job skill level, language capability, and minimum salary thresholds.
+                                        The UK Skilled Worker visa operates on a 70-point modular system. Points are awarded based on an approved job offer, job skill level, language capability, and minimum salary thresholds.
                                     </p>
                                     <div className="space-y-3">
                                         <div className="flex justify-between items-center p-3.5 bg-slate-50 rounded-xl border border-slate-100">

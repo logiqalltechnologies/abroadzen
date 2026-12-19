@@ -820,12 +820,6 @@ export function JobsPortal() {
               {/* Banner Content */}
               <div className="relative z-10 max-w-2xl mx-auto flex flex-col items-center">
 
-                  {/* Active listings pill */}
-                  <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-5 py-2 text-xs font-bold text-white/90 mb-6 backdrop-blur-sm shadow-sm">
-                    <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
-                    Verified Pilot Cohort · Work Visa Included · Escrow Protected
-                  </div>
-
                   {/* Main Header */}
                   <h1 className="font-plus-jakarta text-3xl md:text-4xl lg:text-5xl font-extrabold text-white leading-tight tracking-tight mb-3 drop-shadow-md">
                       Find Your Dream Overseas Job.

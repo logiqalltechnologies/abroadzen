@@ -184,7 +184,7 @@ export function ExpertProfilePortal({ expert }: ExpertProfilePortalProps) {
                                 <Award className="w-5 h-5 text-red-500" /> About & Bio
                             </h2>
                             <p className="text-slate-600 text-sm leading-relaxed mb-4">
-                                {currentExpert.about_me || "Dynamic, results-driven professional specializing in immigration policies and student visa advisories. Over a decade of consulting record assisting families, employees, and students successfully transition into new international jurisdictions. Proven success in handling complex visa scenarios, visa appeal filings, study permits, and employer sponsorships."}
+                                {currentExpert.about_me || "Dynamic, results-driven professional specializing in immigration policies and student visa advisories. Over a decade of consulting record assisting families, employees, and students successfully transition into new international jurisdictions. Proven success in handling complex visa scenarios, visa appeal filings, study permits, and work permit applications."}
                             </p>
                             <div className="grid grid-cols-2 gap-4 mt-6">
                                 <div className="border border-slate-100 p-4 rounded-xl">

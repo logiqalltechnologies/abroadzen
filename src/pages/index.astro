@@ -1749,80 +1749,16 @@ section{padding:64px 0;position:relative}
   text-decoration:none;
 }
 
-/* NEW DIRECTORY HERO SECTION (Centered High-Craft AbroadZen Theme) */
+/* NEW DIRECTORY HERO SECTION (Clean Pure White Landing Page Theme) */
 .az-hero-section{
   position:relative;
-  background:radial-gradient(ellipse 80% 70% at 15% 15%,rgba(226,247,238,0.88) 0%,transparent 55%),radial-gradient(ellipse 75% 75% at 88% 12%,rgba(238,227,252,0.92) 0%,transparent 55%),linear-gradient(180deg,#fdfcff 0%,#f7f3fe 68%,#ffffff 100%);
+  background:#ffffff;
   overflow:visible;
   padding:94px 0 34px;
-  border-bottom:1px solid rgba(67,15,122,0.08);
+  border-bottom:1px solid rgba(67,15,122,0.06);
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
   text-rendering:optimizeLegibility;
-}
-.az-hero-bg-wrap{
-  position:absolute;
-  inset:0;
-  overflow:hidden;
-  pointer-events:none;
-  z-index:1;
-}
-.az-hero-dot-grid{
-  position:absolute;
-  inset:0;
-  background-image:radial-gradient(rgba(88,29,181,0.13) 1.15px,transparent 1.15px);
-  background-size:24px 24px;
-  -webkit-mask-image:radial-gradient(ellipse 72% 65% at 50% 42%,rgba(0,0,0,0.08) 10%,rgba(0,0,0,0.85) 75%,rgba(0,0,0,0.2) 100%);
-  mask-image:radial-gradient(ellipse 72% 65% at 50% 42%,rgba(0,0,0,0.08) 10%,rgba(0,0,0,0.85) 75%,rgba(0,0,0,0.2) 100%);
-}
-.az-hero-landmarks-backdrop{
-  position:absolute;
-  left:0;
-  right:0;
-  bottom:0;
-  height:74%;
-  width:100%;
-  object-fit:cover;
-  object-position:center bottom;
-  opacity:0.17;
-  filter:saturate(0.85) contrast(1.06);
-  -webkit-mask-image:radial-gradient(ellipse 88% 82% at 50% 45%,rgba(0,0,0,0.22) 22%,rgba(0,0,0,0.92) 72%,transparent 100%);
-  mask-image:radial-gradient(ellipse 88% 82% at 50% 45%,rgba(0,0,0,0.22) 22%,rgba(0,0,0,0.92) 72%,transparent 100%);
-}
-.az-hero-arcs-svg{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  opacity:0.75;
-}
-.az-hero-ring{
-  position:absolute;
-  border-radius:50%;
-  border:24px solid rgba(107,52,179,0.05);
-  pointer-events:none;
-}
-.az-hero-ring-1{
-  width:500px;
-  height:500px;
-  top:-140px;
-  right:-110px;
-}
-.az-hero-ring-2{
-  width:320px;
-  height:320px;
-  top:-40px;
-  right:-25px;
-  border-width:20px;
-  border-color:rgba(0,176,112,0.055);
-}
-.az-hero-ring-3{
-  width:360px;
-  height:360px;
-  bottom:-140px;
-  left:-110px;
-  border-width:20px;
-  border-color:rgba(88,29,181,0.04);
 }
 .az-hero-inner{
   position:relative;
@@ -1919,96 +1855,104 @@ section{padding:64px 0;position:relative}
   max-width:700px;
 }
 
-/* Directory White Floating Search Card */
-.az-dir-card{
+/* Tabbed Floating Search Card (Classic Working 4-Tab Design) */
+.az-hero-search-wrap{
   width:100%;
-  max-width:1080px;
-  background:#ffffff;
-  border-radius:22px;
-  padding:20px 22px 16px;
-  border:1px solid rgba(67,15,122,0.12);
-  box-shadow:0 28px 70px -18px rgba(67,15,122,0.18),0 8px 24px -6px rgba(15,23,42,0.06),inset 0 1px 0 rgba(255,255,255,0.95);
+  max-width:780px;
   position:relative;
   z-index:20;
-  box-sizing:border-box;
+  text-align:left;
+  margin-top:4px;
 }
-.az-dir-card-head{
-  display:flex;
+.az-hero-tabs{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:6px;
+  width:100%;
+  align-items:stretch;
+  background:transparent;
+}
+.az-hero-tab{
+  display:inline-flex;
   align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  margin-bottom:14px;
-  flex-wrap:wrap;
-}
-.az-dir-card-title{
-  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
-  font-size:18px;
-  font-weight:800;
-  color:#131b2e;
-  margin:0;
-  letter-spacing:-0.02em;
-}
-.az-dir-card-hint{
-  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
-  font-size:12px;
-  font-weight:500;
-  color:#64748b;
-  margin:0;
-}
-.az-dir-pills{
-  display:flex;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-bottom:18px;
-}
-.az-dir-pill{
-  padding:7px 14px;
-  border-radius:10px;
+  justify-content:center;
+  gap:7px;
+  padding:9px 14px;
   border:1px solid #e2e8f0;
-  background:#f8fafc;
-  color:#334155;
+  border-bottom:none;
+  border-radius:12px 12px 0 0;
+  background:rgba(255,255,255,0.94);
+  color:#1b1233;
   font-family:'Plus Jakarta Sans',system-ui,sans-serif;
-  font-size:12.5px;
-  font-weight:600;
+  font-size:13px;
+  font-weight:700;
   cursor:pointer;
   white-space:nowrap;
-  transition:all .16s ease;
+  transition:background-color .16s ease,color .16s ease,border-color .16s ease;
 }
-.az-dir-pill:hover:not(.active){
+.az-hero-tab:hover:not(.active){
   background:#f7f2fe;
-  border-color:#dccaf7;
   color:#430f7a;
+  border-color:#dccaf7;
 }
-.az-dir-pill.active{
-  background:#f5effe;
-  border-color:#c4b5fd;
-  color:#581db5;
-  font-weight:700;
-  box-shadow:0 2px 8px rgba(88,29,181,0.08);
+.az-hero-tab.active{
+  background:linear-gradient(135deg,#6b34b3 0%,#430f7a 100%);
+  color:#ffffff;
+  border-color:transparent;
+  position:relative;
+  z-index:2;
 }
-.az-dir-form-row{
+.az-hero-card{
+  background:#ffffff;
+  border-radius:16px;
+  padding:16px 20px 14px;
+  box-shadow:0 24px 60px -12px rgba(67,15,122,0.16),0 0 0 1px rgba(67,15,122,0.08);
+  position:relative;
+  overflow:visible;
+}
+.az-hero-search-wrap[data-active-tab="visas"] .az-hero-card{
+  border-top-left-radius:0;
+}
+.az-hero-search-wrap[data-active-tab="community"] .az-hero-card{
+  border-top-right-radius:0;
+}
+.az-hero-panel{
+  display:none;
+}
+.az-hero-panel.active{
+  display:block;
+}
+.az-hero-eyebrow{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:10.5px;
+  font-weight:800;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:#64748b;
+  margin:0 0 10px;
+}
+.az-hero-fields-grid{
   display:grid;
-  grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1fr) minmax(0,0.9fr) auto;
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:12px;
-  align-items:end;
+  margin-bottom:12px;
 }
 .az-hero-field{
   position:relative;
   display:flex;
   flex-direction:column;
-  gap:6px;
+  gap:5px;
   min-width:0;
 }
 .az-hero-field.c-drop.open{
   z-index:260;
 }
 .az-hero-field .pill-drop-menu{
-  min-width:270px;
-  max-width:340px;
+  min-width:280px;
+  max-width:350px;
   max-height:360px;
-  padding:10px 8px;
-  border-radius:18px;
+  padding:12px 10px 10px;
+  border-radius:20px;
   border:1px solid #eee3fc;
   box-shadow:0 20px 50px -12px rgba(67,15,122,0.22),0 2px 10px rgba(67,15,122,0.06);
 }
@@ -2018,7 +1962,7 @@ section{padding:64px 0;position:relative}
   color:#675f80;
 }
 .az-hero-field .pill-drop-menu .c-drop-search-wrap{
-  top:-10px;
+  top:-12px;
   padding:2px 4px 8px;
   margin-bottom:4px;
 }
@@ -2033,13 +1977,13 @@ section{padding:64px 0;position:relative}
   border-radius:12px;
 }
 .az-hero-field .pill-icon-tile{
-  width:30px;
-  height:30px;
-  border-radius:8px;
-  font-size:14px;
+  width:32px;
+  height:32px;
+  border-radius:9px;
+  font-size:15px;
 }
 .az-hero-field .pill-item-title{
-  font-size:13px;
+  font-size:13.5px;
   font-weight:700;
   color:#1b1233;
 }
@@ -2048,18 +1992,15 @@ section{padding:64px 0;position:relative}
 }
 .az-field-label{
   font-family:'Plus Jakarta Sans',system-ui,sans-serif;
-  font-size:10.5px;
-  font-weight:800;
-  letter-spacing:0.06em;
-  text-transform:uppercase;
-  color:#64748b;
+  font-size:12px;
+  font-weight:700;
+  color:#1b1233;
   line-height:1.2;
 }
-.az-field-box,
-.az-dir-input{
+.az-field-box{
   width:100%;
-  height:46px;
-  padding:0 13px;
+  height:42px;
+  padding:0 12px;
   border-radius:11px;
   border:1px solid #cbd5e1;
   background:#ffffff;
@@ -2071,45 +2012,11 @@ section{padding:64px 0;position:relative}
   transition:border-color .15s ease,box-shadow .15s ease;
   text-align:left;
   font-family:'Plus Jakarta Sans',system-ui,sans-serif;
-  font-size:13.5px;
-  font-weight:600;
-  color:#1b1233;
-  outline:none;
-}
-.az-dir-input{
-  cursor:text;
-}
-.az-dir-input::placeholder{
-  color:#94a3b8;
-  font-weight:500;
 }
 .az-field-box:hover,
-.az-hero-field.c-drop.open .az-field-box,
-.az-dir-input:hover,
-.az-dir-input:focus{
+.az-hero-field.c-drop.open .az-field-box{
   border-color:#6b34b3;
   box-shadow:0 0 0 3px rgba(88,29,181,0.1);
-}
-.az-field-prefix{
-  width:15px;
-  height:15px;
-  color:#581db5;
-  opacity:0.78;
-  flex-shrink:0;
-}
-.az-dir-input-wrap{
-  position:relative;
-  width:100%;
-  display:flex;
-  align-items:center;
-}
-.az-dir-input-wrap .az-field-prefix{
-  position:absolute;
-  left:12px;
-  pointer-events:none;
-}
-.az-dir-input-wrap .az-dir-input{
-  padding-left:34px;
 }
 .az-field-val{
   flex:1;
@@ -2125,8 +2032,8 @@ section{padding:64px 0;position:relative}
   white-space:nowrap;
 }
 .az-field-val .pill-placeholder{
-  color:#334155;
-  font-weight:600;
+  color:#64748b;
+  font-weight:500;
 }
 .az-field-val .flag-icon{
   width:18px;
@@ -2135,78 +2042,143 @@ section{padding:64px 0;position:relative}
   object-fit:cover;
   flex-shrink:0;
 }
-.az-dir-submit-btn{
-  height:46px;
-  padding:0 22px;
-  border-radius:11px;
-  border:none;
-  background:linear-gradient(135deg,#6b34b3 0%,#430f7a 100%);
-  color:#ffffff;
+.az-hero-expert-box{
+  background:#f8fafc;
+  border:1px solid #e2e8f0;
+  border-radius:14px;
+  padding:14px 16px;
+  margin-bottom:14px;
+}
+.az-hero-expert-box[hidden]{
+  display:none;
+}
+.az-expert-box-title{
   font-family:'Plus Jakarta Sans',system-ui,sans-serif;
-  font-size:13.5px;
+  font-size:13px;
   font-weight:700;
-  display:inline-flex;
+  color:#1b1233;
+  margin:0 0 3px;
+}
+.az-expert-box-sub{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:12px;
+  font-weight:500;
+  color:#64748b;
+  margin:0 0 10px;
+}
+.az-expert-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px 12px;
+}
+@media(max-width:680px){
+  .az-expert-grid{
+    grid-template-columns:1fr;
+  }
+}
+.az-expert-opt{
+  display:flex;
   align-items:center;
-  justify-content:center;
-  gap:7px;
+  gap:10px;
+  padding:9px 12px;
+  border-radius:10px;
+  border:1px solid #e2e8f0;
+  background:#ffffff;
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:12.5px;
+  font-weight:500;
+  color:#1b1233;
   cursor:pointer;
-  white-space:nowrap;
-  box-shadow:0 8px 22px -4px rgba(88,29,181,0.42);
-  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;
+  transition:border-color .15s ease,background-color .15s ease,color .15s ease;
+  user-select:none;
 }
-.az-dir-submit-btn:hover{
-  transform:translateY(-1px);
-  box-shadow:0 12px 26px -4px rgba(88,29,181,0.52);
-  filter:brightness(1.06);
+.az-expert-opt:hover{
+  border-color:#c4b5fd;
+  background:#faf5ff;
 }
-.az-dir-card-foot{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  margin-top:12px;
-  flex-wrap:wrap;
+.az-expert-opt.checked{
+  border-color:#581db5;
+  background:#f7f2fe;
+  color:#430f7a;
+  font-weight:600;
 }
-.az-hero-helper{
+.az-expert-opt input[type="checkbox"]{
+  width:15px;
+  height:15px;
+  accent-color:#581db5;
+  cursor:pointer;
+  flex-shrink:0;
   margin:0;
-  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
-  font-size:11.5px;
-  font-weight:500;
-  color:#64748b;
-  line-height:1.4;
 }
-.az-dir-disclaimer{
-  margin:0;
-  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
-  font-size:11.5px;
-  font-weight:500;
-  color:#64748b;
-  line-height:1.4;
-}
-
-/* 3 Checkmarks Below Card */
-.az-dir-checks{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:10px 26px;
-  margin-top:13px;
-}
-.az-dir-check-item{
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
+.az-hero-validation{
+  display:none;
+  margin:0 0 10px;
+  padding:9px 12px;
+  border-radius:10px;
+  background:#fef2f2;
+  border:1px solid #fecaca;
+  color:#b91c1c;
   font-family:'Plus Jakarta Sans',system-ui,sans-serif;
   font-size:12.5px;
   font-weight:600;
-  color:#475569;
 }
-.az-dir-check-item svg{
-  width:15px;
-  height:15px;
-  color:#00b070;
+.az-hero-validation.show{
+  display:block;
+}
+.az-hero-cta-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.az-hero-cta-btn{
+  flex:1;
+  height:44px;
+  border-radius:11px;
+  border:none;
+  background:linear-gradient(90deg,#430f7a 0%,#581db5 50%,#6c22c3 100%);
+  color:#ffffff;
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:14px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  cursor:pointer;
+  box-shadow:0 10px 26px -4px rgba(88,29,181,0.38);
+  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;
+}
+.az-hero-cta-btn:hover{
+  transform:translateY(-1px);
+  box-shadow:0 14px 30px -4px rgba(91,33,182,0.48);
+  filter:brightness(1.06);
+}
+.az-hero-clear-btn{
+  height:44px;
+  padding:0 18px;
+  border-radius:11px;
+  border:1px solid #e2e8f0;
+  background:#ffffff;
+  color:#5b21b6;
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
   flex-shrink:0;
+  transition:background-color .15s ease,border-color .15s ease;
+}
+.az-hero-clear-btn:hover{
+  background:#f7f2fe;
+  border-color:#dccaf7;
+}
+.az-hero-helper{
+  margin:9px 0 0;
+  text-align:center;
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:11.5px;
+  font-weight:500;
+  color:#64748b;
+  line-height:1.4;
 }
 
 /* 6 Quick-Action Service Cards Row */
@@ -2300,18 +2272,31 @@ section{padding:64px 0;position:relative}
 }
 
 @media(max-width:1060px){
-  .az-dir-form-row{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
-  .az-dir-submit-btn{
-    grid-column:1 / -1;
-    width:100%;
-  }
   .az-dir-quick-grid{
     grid-template-columns:repeat(3,minmax(0,1fr));
   }
 }
 @media(max-width:920px){
+  .az-hero-fields-grid{
+    grid-template-columns:1fr;
+    gap:10px;
+  }
+  .az-hero-tabs{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:4px;
+    width:100%;
+  }
+  .az-hero-tab{
+    justify-content:center;
+    padding:10px 10px;
+    font-size:12px;
+    border-radius:10px;
+  }
+  .az-hero-search-wrap[data-active-tab] .az-hero-card{
+    border-radius:16px;
+    padding:15px;
+  }
   .az-hero-field .pill-drop-menu{
     min-width:100% !important;
     max-width:100% !important;
@@ -2354,20 +2339,12 @@ section{padding:64px 0;position:relative}
   .az-hero-eyebrow-top{font-size:9.5px;letter-spacing:0.08em;padding:5px 11px;margin:0 0 10px;max-width:calc(100vw - 24px)}
   .az-hero-h1{font-size:clamp(26px,7.4vw,34px);line-height:1.12;margin:0 0 8px}
   .az-hero-sub{font-size:13px;line-height:1.48;margin:0 auto 14px}
-  .az-dir-card{padding:15px 13px 14px;border-radius:18px}
-  .az-dir-card-head{margin-bottom:10px;gap:4px}
-  .az-dir-card-title{font-size:15.5px}
-  .az-dir-card-hint{font-size:11.5px;line-height:1.35}
-  .az-dir-pills{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:7px;margin-bottom:12px;padding-bottom:2px}
-  .az-dir-pills::-webkit-scrollbar{display:none}
-  .az-dir-pill{flex-shrink:0;padding:6px 12px;font-size:12px}
-  .az-dir-form-row{grid-template-columns:1fr;gap:10px}
-  .az-field-box{height:43px;font-size:13px}
-  .az-dir-input,.c-drop-search{height:43px;font-size:16px !important}
-  .az-dir-submit-btn{height:45px;font-size:14px}
-  .az-dir-card-foot{margin-top:10px;gap:4px}
-  .az-hero-helper,.az-dir-disclaimer{font-size:11px}
-  .az-dir-checks{margin-top:12px;gap:6px 12px;font-size:11px}
+  .az-hero-card{padding:14px 12px 13px;border-radius:16px}
+  .az-field-box{height:42px;font-size:13px}
+  .c-drop-search{height:42px;font-size:16px !important}
+  .az-hero-cta-btn{height:44px;font-size:13.5px}
+  .az-hero-clear-btn{height:44px;padding:0 14px;font-size:12.5px}
+  .az-hero-helper{font-size:11px}
   .az-hero-field .pill-drop-menu{max-height:250px}
   .az-dir-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
   .az-dir-quick-card{min-height:108px;padding:14px 12px 12px;gap:12px;border-radius:15px}
@@ -3029,6 +3006,7 @@ section{padding:64px 0;position:relative}
   gap: 7px;
   min-width: 0;
   width: 100%;
+  margin-bottom: 1px;
 }
 .airbnb-home-card-flag{
   width: 18px;
@@ -3040,17 +3018,18 @@ section{padding:64px 0;position:relative}
 }
 .airbnb-home-card-title{
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 16.5px;
+  font-size: 14.5px;
   font-weight: 800;
   color: #ffffff;
   margin: 0;
-  line-height: 1.22;
+  line-height: 1.25;
   letter-spacing: -0.015em;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+  white-space: nowrap;
   overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1;
 }
 .airbnb-home-card-sub{
   font-size: 12.5px;
@@ -3096,7 +3075,7 @@ section{padding:64px 0;position:relative}
     padding: 12px 13px 13px;
   }
   .airbnb-home-card-title{
-    font-size: 14.5px;
+    font-size: 13.5px;
   }
   .airbnb-home-card-sub{
     font-size: 11.5px;
@@ -3253,9 +3232,15 @@ section{padding:64px 0;position:relative}
 .clh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:16px}.clh .sh{margin:0}.cls .sh .eyebrow{margin-bottom:8px;padding:5px 12px;font-size:11.5px}.cls .sh h2{font-size:33px;line-height:1.14;letter-spacing:-0.025em;margin-bottom:5px}.cls .sh p{font-size:14.5px;margin:0}
 .cf{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}.chip{padding:8px 17px;border-radius:99px;font-weight:700;font-size:13px;background:#fff;border:1.5px solid var(--l2);color:#4b4268;transition:.25s;display:inline-flex;gap:7px;align-items:center}.chip:hover{border-color:var(--p3)}.chip.on{background:var(--p);color:#fff;border-color:var(--p)}.chip small{font-weight:700;font-size:11px;opacity:.7}
 .clg{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-@media(max-width:1200px){.clg{grid-template-columns:repeat(3,1fr);gap:14px}}
-@media(max-width:980px){.clg{grid-template-columns:repeat(2,1fr);gap:13px}}
-@media(max-width:640px){.clg{grid-template-columns:1fr;gap:13px}}
+.cl-viewmore-card{grid-column:span var(--cl-span-lg, 1);min-height:224px;height:auto;border-radius:18px;background:linear-gradient(135deg,#faf7ff 0%,#eef3ff 55%,#f4f0ff 100%);border:1.5px dashed rgba(88,29,181,0.28);padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:10px;text-decoration:none;cursor:pointer;transition:all .28s ease;box-shadow:0 10px 24px -14px rgba(67,15,122,0.12);box-sizing:border-box}
+.cl-viewmore-card:hover{transform:translateY(-3px);border-color:#581db5;box-shadow:0 18px 34px -14px rgba(67,15,122,0.22);background:linear-gradient(135deg,#f5eeff 0%,#e9efff 100%)}
+.cl-viewmore-eyebrow{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#fff;border:1px solid #dccaf7;font-size:10.5px;font-weight:800;color:#581db5;letter-spacing:0.04em;text-transform:uppercase}
+.cl-viewmore-title{font-family:Sora,sans-serif;font-size:17px;font-weight:800;color:#1b1233;margin:10px 0 4px;letter-spacing:-0.02em}
+.cl-viewmore-sub{font-size:12.5px;color:#675f80;font-weight:500;margin:0;line-height:1.45;max-width:420px}
+.cl-viewmore-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border-radius:999px;background:linear-gradient(135deg,#430f7a,#581db5);color:#fff;font-size:12px;font-weight:700;box-shadow:0 8px 18px -6px rgba(88,29,181,0.42)}
+@media(max-width:1200px){.clg{grid-template-columns:repeat(3,1fr);gap:14px}.cl-viewmore-card{grid-column:span var(--cl-span-md, 1)}}
+@media(max-width:980px){.clg{grid-template-columns:repeat(2,1fr);gap:13px}.cl-viewmore-card{grid-column:span var(--cl-span-sm, 1)}}
+@media(max-width:640px){.clg{grid-template-columns:1fr;gap:13px}.cl-viewmore-card{grid-column:span 1;height:auto;min-height:175px}}
 .cl-card{position:relative;min-height:212px;height:224px;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:16px 15px;border:1.5px solid rgba(67,15,122,.12);box-shadow:0 12px 24px -12px rgba(67,15,122,.12),0 2px 6px rgba(0,0,0,.02);transition:all .35s cubic-bezier(0.16,1,0.3,1);text-decoration:none;cursor:pointer;animation:in .5s both}
 .cl-card:hover{transform:translateY(-4px);border-color:rgba(67,15,122,.28);box-shadow:0 18px 36px -12px rgba(67,15,122,.22)}
 .cl-card .bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(0.16,1,0.3,1);z-index:1}
@@ -3274,11 +3259,11 @@ section{padding:64px 0;position:relative}
 .cmg h2{font-size:46px;line-height:1.1;font-weight:800;margin-bottom:18px}.cmg .l{color:var(--mut);font-size:17.5px;margin-bottom:28px}
 .cms{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:28px}.cms div{padding:16px;border-radius:18px;background:var(--l1);border:1px solid var(--l2)}.cms b{font-family:Sora;font-size:26px;font-weight:800;display:block;line-height:1.1}.cms span{font-size:12.5px;color:var(--mut);font-weight:600}
 .tp{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:30px}.tp span{font-size:13px;font-weight:700;padding:7px 14px;border-radius:99px;background:#fff;border:1px solid var(--l3);color:var(--p)}.tp span:nth-child(3n){border-color:rgba(0,176,112,.5);color:var(--g2)}
-.app{border-radius:28px;background:#fff;border:1px solid var(--line);box-shadow:0 60px 100px -50px rgba(67,15,122,.6);overflow:hidden;display:grid;grid-template-columns:196px 1fr 168px;height:600px}
+.app{border-radius:28px;background:#fff;border:1px solid var(--line);box-shadow:0 60px 100px -50px rgba(67,15,122,.6);overflow:hidden;display:grid;grid-template-columns:264px 1fr 168px;height:600px}
 .sd{background:var(--l1);padding:18px 14px;border-right:1px solid var(--l2);display:flex;flex-direction:column;gap:4px}.sd h6{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:800;padding:6px 10px}
-.ch{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;font-weight:700;font-size:14px;color:#4b4268;text-align:left;transition:.2s}.ch:hover{background:var(--l2)}.ch.on{background:#fff;color:var(--p);box-shadow:0 8px 16px -10px rgba(67,15,122,.6)}.ch em{margin-left:auto;font-style:normal;font-size:11px;font-weight:800;background:var(--g);color:#fff;border-radius:99px;padding:2px 8px}.ch .h{color:var(--g2);font-weight:800}
-.mn{display:flex;flex-direction:column;min-width:0}.mh{display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--l2)}.mh>div:nth-child(2){flex:1;min-width:0}.mh b{font-family:Sora;font-size:16px;white-space:nowrap}.mh small{white-space:nowrap;display:block;font-size:12px;color:var(--mut);font-weight:600}
-.mh .live2{margin-left:auto;font-size:12px;font-weight:800;color:var(--g2);display:flex;gap:7px;align-items:center;background:var(--gl);padding:5px 12px;border-radius:99px}
+.ch{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;font-weight:700;font-size:13px;line-height:1.25;color:#4b4268;text-align:left;transition:.2s}.ch:hover{background:var(--l2)}.ch.on{background:#fff;color:var(--p);box-shadow:0 8px 16px -10px rgba(67,15,122,.6)}.ch em{margin-left:auto;font-style:normal;font-size:11px;font-weight:800;background:var(--g);color:#fff;border-radius:99px;padding:2px 8px;flex-shrink:0}.ch .h{color:var(--g2);font-weight:800;flex-shrink:0}
+.mn{display:flex;flex-direction:column;min-width:0}.mh{display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--l2);min-width:0}.mh>div:nth-child(2){flex:1;min-width:0;overflow:hidden}.mh b{font-family:Sora;font-size:clamp(13.5px,1.4vw,16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.mh small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;font-size:12px;color:var(--mut);font-weight:600}
+.mh .live2{margin-left:auto;flex-shrink:0;white-space:nowrap;font-size:12px;font-weight:800;color:var(--g2);display:flex;gap:7px;align-items:center;background:var(--gl);padding:5px 12px;border-radius:99px}
 .ms{flex:1;padding:20px 22px;display:flex;flex-direction:column;gap:15px;overflow:hidden;background:linear-gradient(180deg,#fff,var(--l1) 200%)}
 .m{display:flex;gap:11px;animation:in .4s both;max-width:92%}.m.me{align-self:flex-end;flex-direction:row-reverse}
 .m .b{padding:11px 15px;border-radius:18px;border-top-left-radius:6px;background:var(--l2);font-size:14px;line-height:1.5}.m.me .b{background:linear-gradient(135deg,var(--g3),var(--g));color:#fff;border-radius:18px;border-top-right-radius:6px}
@@ -3343,9 +3328,9 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
   .exp-head .btn{max-width:none;width:100%}
 }
 /* responsive */
-@media(max-width:1180px){.wrap{padding:0 28px}.hero h1{font-size:56px}.cg{grid-template-columns:repeat(2,1fr)}.clg{grid-template-columns:repeat(3,1fr)}.stp{grid-template-columns:repeat(3,1fr)}.stp:before{display:none}.app{grid-template-columns:200px 1fr}.rt2{display:none}.rvg{grid-template-columns:1fr 1fr}.ag{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1180px){.wrap{padding:0 28px}.hero h1{font-size:56px}.cg{grid-template-columns:repeat(2,1fr)}.stp{grid-template-columns:repeat(3,1fr)}.stp:before{display:none}.app{grid-template-columns:220px 1fr}.rt2{display:none}.rvg{grid-template-columns:1fr 1fr}.ag{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:1020px){section{padding:84px 0}.links,.nr .lg,.nr .btn{display:none}.burger{display:flex}.hg,.cmg,.fq,.esc,.ctb{grid-template-columns:1fr}.hv{height:auto;max-width:640px;margin:20px auto 0;width:100%;overflow:hidden}.hv .map{position:relative;left:0;top:0;width:100%;max-width:100%}.sg{grid-template-columns:repeat(3,1fr);gap:18px 0}.sg div:nth-child(3){border:0}.dg{grid-template-columns:repeat(2,1fr)}.bn{grid-template-columns:repeat(2,1fr)}.b1,.b2,.b6,.b7{grid-column:span 2}.b1{grid-row:auto}.sfm{grid-template-columns:1fr 1fr}.sfm .btn{grid-column:span 2;padding:16px}.res{grid-template-columns:1fr}.fg{grid-template-columns:1fr 1fr}.sh h2,.cmg h2,.fq h2,.ctb h2{font-size:38px}.ctc{transform:none}.clh{flex-direction:column;align-items:flex-start}}
-@media(max-width:768px){.wrap{padding:0 16px !important;max-width:100% !important;width:100% !important;box-sizing:border-box !important}section{padding:54px 0 !important;overflow-x:clip !important;width:100% !important;max-width:100vw !important}.tb .hide,.tb .mid{display:none !important}.tb .wrap{justify-content:center}.tb .r{gap:16px}.nav{height:68px}.nav img{height:36px}.hero{padding:24px 0 90px;overflow-x:clip}.hero h1{font-size:clamp(30px,8vw,38px);line-height:1.12}.hero .lead{font-size:15px;line-height:1.5;margin-bottom:24px}.hb{flex-direction:column;width:100%;gap:12px;margin-bottom:24px}.hb .btn{width:100%;justify-content:center}.chips{grid-template-columns:1fr;gap:10px}.live{font-size:12px;padding:6px 12px;max-width:100%}.hv{height:auto;display:flex;flex-direction:column;gap:16px;margin-top:10px;overflow:hidden;width:100%}.hv .map{position:relative;left:0;top:0;width:100%}.hv .glass{position:relative;inset:auto;width:100%!important;animation:none}.stamp{display:none}.sh h2,.cmg h2,.fq h2,.ctb h2,.esc h3{font-size:clamp(24px,7vw,30px) !important;line-height:1.15;word-break:break-word}.sh p{font-size:15px;line-height:1.5;word-break:break-word}.sg{grid-template-columns:1fr 1fr;padding:22px 8px}.sg div{border:0!important}.sg b{font-size:30px}.dg,.bn,.stp,.cg,.clg,.rvg,.ag,.fg,.cms{grid-template-columns:1fr}.b1,.b2,.b6,.b7{grid-column:auto !important;width:100% !important}.tour{flex-wrap:wrap;gap:8px}.es3{flex-wrap:wrap;gap:6px}.es3 div{flex:1 1 64px;padding:10px 6px}.vz{grid-template-columns:1fr}.tabs{gap:6px;overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{white-space:nowrap;flex-shrink:0;padding:8px 16px;font-size:13px}.sfm{grid-template-columns:1fr !important;gap:10px;padding:10px;border-radius:18px;width:100% !important;max-width:100% !important;box-sizing:border-box !important}.sfm .fld{width:100% !important;max-width:100% !important;box-sizing:border-box !important;min-width:0 !important}.sfm .btn{grid-column:auto;width:100%;padding:14px;border-radius:14px}.sbox{padding:16px 12px !important;border-radius:20px;width:100% !important;max-width:100% !important;box-sizing:border-box !important}.qs-card{padding:20px 14px !important;border-radius:22px;width:100% !important;max-width:100% !important;box-sizing:border-box !important;overflow:hidden !important}.qs-title-wrap{min-width:0 !important;flex:1 1 100% !important}.qs-sub{word-break:break-word !important;font-size:12.5px !important;line-height:1.45 !important}.qs-tabs{gap:6px;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none}.qs-tabs::-webkit-scrollbar{display:none}.qs-tab{white-space:nowrap;flex-shrink:0;padding:8px 14px;font-size:12.5px}.qs-grid{grid-template-columns:1fr !important;gap:12px !important;width:100% !important;max-width:100% !important}.qs-col{width:100% !important;max-width:100% !important;min-width:0 !important}.qs-input-box,.qs-drop-box{height:48px;border-radius:14px;width:100% !important;max-width:100% !important;box-sizing:border-box !important}.qs-btn-search{width:100%;min-width:unset;height:48px;border-radius:99px}.qs-action-row{flex-direction:column;gap:12px}.qs-adv-link{position:static}.esc{padding:24px 16px !important;border-radius:24px !important;margin-top:36px !important;gap:28px !important;width:100% !important;max-width:100% !important;box-sizing:border-box !important;overflow:hidden !important}.esc:before{display:none !important}.esc h3{font-size:clamp(22px,6vw,28px) !important;line-height:1.2 !important;word-break:break-word !important}.esc p{font-size:14px !important;line-height:1.5 !important;word-break:break-word !important}.eck div{font-size:13.5px !important;word-break:break-word !important}.ev{max-width:100% !important;width:100% !important;min-width:0 !important}.ev .top{flex-wrap:wrap !important;gap:8px !important}.ev .tot{font-size:24px !important}.ecalc{padding:14px 16px !important}.ecalc label{flex-wrap:wrap !important;gap:6px !important}.ebar{flex-direction:column;gap:6px;min-height:unset}.ebar div{width:100%;flex:unset;padding:10px;font-size:12px;border-radius:12px}.emil{grid-template-columns:1fr;gap:8px}.app{grid-template-columns:1fr;height:auto;max-width:100% !important;overflow:hidden !important}.sd{flex-direction:row;overflow:auto;border:0;padding:12px;align-items:center}.sd h6,.sd>.ch{display:none}#chs{flex-direction:row!important}.ch{white-space:nowrap}.ms{min-height:340px;max-width:100% !important}.cin{padding:10px 12px !important}#cin-input{min-width:0 !important}.cpt-scroll-box{width:100% !important;max-width:100% !important;overflow-x:auto !important;-webkit-overflow-scrolling:touch !important;padding-bottom:10px !important}.cpt{font-size:13px;min-width:500px !important}.cpt>div{padding:14px 10px;font-size:12.5px}.cpt .hd{font-size:13px}.cpt .ok,.cpt .no{width:22px;height:22px;font-size:12px}.cpt .tv{gap:6px}.cpt .tx small{display:none}.cpt-swipe-hint{display:block !important}.ctb{padding:32px 18px;border-radius:24px;overflow:hidden !important}.ctb .btn{width:100%;justify-content:center}.clb{flex-direction:column;align-items:flex-start}.cls{padding:16px 0 36px !important}.clh .btn{width:100%;max-width:none;justify-content:center;margin-top:10px}.stp .sc2 p{min-height:0}.sc2.on{transform:none}.qa button{font-size:15px;padding:18px}.fg{grid-template-columns:1fr;gap:28px}.fb{flex-direction:column;align-items:flex-start;gap:16px}.fb .tr{flex-direction:column;align-items:flex-start;gap:8px}.pin{display:none}#ecosystem{padding:44px 0!important;margin-top:16px!important}#ecosystem h2{font-size:clamp(22px,6.5vw,28px)!important;line-height:1.2!important}#ecosystem p{font-size:14px!important}}
+@media(max-width:768px){.wrap{padding:0 16px !important;max-width:100% !important;width:100% !important;box-sizing:border-box !important}section{padding:54px 0 !important;overflow-x:clip !important;width:100% !important;max-width:100vw !important}.tb .hide,.tb .mid{display:none !important}.tb .wrap{justify-content:center}.tb .r{gap:16px}.nav{height:68px}.nav img{height:36px}.hero{padding:24px 0 90px;overflow-x:clip}.hero h1{font-size:clamp(30px,8vw,38px);line-height:1.12}.hero .lead{font-size:15px;line-height:1.5;margin-bottom:24px}.hb{flex-direction:column;width:100%;gap:12px;margin-bottom:24px}.hb .btn{width:100%;justify-content:center}.chips{grid-template-columns:1fr;gap:10px}.live{font-size:12px;padding:6px 12px;max-width:100%}.hv{height:auto;display:flex;flex-direction:column;gap:16px;margin-top:10px;overflow:hidden;width:100%}.hv .map{position:relative;left:0;top:0;width:100%}.hv .glass{position:relative;inset:auto;width:100%!important;animation:none}.stamp{display:none}.sh h2,.cmg h2,.fq h2,.ctb h2,.esc h3{font-size:clamp(24px,7vw,30px) !important;line-height:1.15;word-break:break-word}.sh p{font-size:15px;line-height:1.5;word-break:break-word}.sg{grid-template-columns:1fr 1fr;padding:22px 8px}.sg div{border:0!important}.sg b{font-size:30px}.dg,.bn,.stp,.cg,.rvg,.ag,.fg,.cms{grid-template-columns:1fr}.mh{padding:12px 14px;gap:8px}.mh .avs{display:none}.b1,.b2,.b6,.b7{grid-column:auto !important;width:100% !important}.tour{flex-wrap:wrap;gap:8px}.es3{flex-wrap:wrap;gap:6px}.es3 div{flex:1 1 64px;padding:10px 6px}.vz{grid-template-columns:1fr}.tabs{gap:6px;overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{white-space:nowrap;flex-shrink:0;padding:8px 16px;font-size:13px}.sfm{grid-template-columns:1fr !important;gap:10px;padding:10px;border-radius:18px;width:100% !important;max-width:100% !important;box-sizing:border-box !important}.sfm .fld{width:100% !important;max-width:100% !important;box-sizing:border-box !important;min-width:0 !important}.sfm .btn{grid-column:auto;width:100%;padding:14px;border-radius:14px}.sbox{padding:16px 12px !important;border-radius:20px;width:100% !important;max-width:100% !important;box-sizing:border-box !important}.qs-card{padding:20px 14px !important;border-radius:22px;width:100% !important;max-width:100% !important;box-sizing:border-box !important;overflow:hidden !important}.qs-title-wrap{min-width:0 !important;flex:1 1 100% !important}.qs-sub{word-break:break-word !important;font-size:12.5px !important;line-height:1.45 !important}.qs-tabs{gap:6px;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none}.qs-tabs::-webkit-scrollbar{display:none}.qs-tab{white-space:nowrap;flex-shrink:0;padding:8px 14px;font-size:12.5px}.qs-grid{grid-template-columns:1fr !important;gap:12px !important;width:100% !important;max-width:100% !important}.qs-col{width:100% !important;max-width:100% !important;min-width:0 !important}.qs-input-box,.qs-drop-box{height:48px;border-radius:14px;width:100% !important;max-width:100% !important;box-sizing:border-box !important}.qs-btn-search{width:100%;min-width:unset;height:48px;border-radius:99px}.qs-action-row{flex-direction:column;gap:12px}.qs-adv-link{position:static}.esc{padding:24px 16px !important;border-radius:24px !important;margin-top:36px !important;gap:28px !important;width:100% !important;max-width:100% !important;box-sizing:border-box !important;overflow:hidden !important}.esc:before{display:none !important}.esc h3{font-size:clamp(22px,6vw,28px) !important;line-height:1.2 !important;word-break:break-word !important}.esc p{font-size:14px !important;line-height:1.5 !important;word-break:break-word !important}.eck div{font-size:13.5px !important;word-break:break-word !important}.ev{max-width:100% !important;width:100% !important;min-width:0 !important}.ev .top{flex-wrap:wrap !important;gap:8px !important}.ev .tot{font-size:24px !important}.ecalc{padding:14px 16px !important}.ecalc label{flex-wrap:wrap !important;gap:6px !important}.ebar{flex-direction:column;gap:6px;min-height:unset}.ebar div{width:100%;flex:unset;padding:10px;font-size:12px;border-radius:12px}.emil{grid-template-columns:1fr;gap:8px}.app{grid-template-columns:1fr;height:auto;max-width:100% !important;overflow:hidden !important}.sd{flex-direction:row;overflow:auto;border:0;padding:12px;align-items:center}.sd h6,.sd>.ch{display:none}#chs{flex-direction:row!important}.ch{white-space:nowrap}.ms{min-height:340px;max-width:100% !important}.cin{padding:10px 12px !important}#cin-input{min-width:0 !important}.cpt-scroll-box{width:100% !important;max-width:100% !important;overflow-x:auto !important;-webkit-overflow-scrolling:touch !important;padding-bottom:10px !important}.cpt{font-size:13px;min-width:500px !important}.cpt>div{padding:14px 10px;font-size:12.5px}.cpt .hd{font-size:13px}.cpt .ok,.cpt .no{width:22px;height:22px;font-size:12px}.cpt .tv{gap:6px}.cpt .tx small{display:none}.cpt-swipe-hint{display:block !important}.ctb{padding:32px 18px;border-radius:24px;overflow:hidden !important}.ctb .btn{width:100%;justify-content:center}.clb{flex-direction:column;align-items:flex-start}.cls{padding:16px 0 36px !important}.clh .btn{width:100%;max-width:none;justify-content:center;margin-top:10px}.stp .sc2 p{min-height:0}.sc2.on{transform:none}.qa button{font-size:15px;padding:18px}.fg{grid-template-columns:1fr;gap:28px}.fb{flex-direction:column;align-items:flex-start;gap:16px}.fb .tr{flex-direction:column;align-items:flex-start;gap:8px}.pin{display:none}#ecosystem{padding:44px 0!important;margin-top:16px!important}#ecosystem h2{font-size:clamp(22px,6.5vw,28px)!important;line-height:1.2!important}#ecosystem p{font-size:14px!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:768px){
   section#hero-milestones.az-hero-section{padding:92px 0 30px !important}
@@ -3568,25 +3553,8 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
 </header>
 
 <main>
-<!-- NEW DIRECTORY HERO SECTION -->
+<!-- HERO SECTION -->
 <section class="az-hero-section" id="hero-milestones">
-  <div class="az-hero-bg-wrap" aria-hidden="true">
-    <div class="az-hero-dot-grid"></div>
-    <img src="/images/hero_landmarks_skyline.jpg" alt="" class="az-hero-landmarks-backdrop" loading="eager" />
-    <svg class="az-hero-arcs-svg" viewBox="0 0 1440 620" preserveAspectRatio="none" fill="none">
-      <path d="M-40 310 C 210 110, 420 120, 560 240" stroke="rgba(0,176,112,0.22)" stroke-width="1.6" stroke-dasharray="6 7" />
-      <path d="M880 230 C 1050 90, 1260 110, 1480 290" stroke="rgba(88,29,181,0.22)" stroke-width="1.6" stroke-dasharray="6 7" />
-      <path d="M60 520 C 360 400, 1080 400, 1380 520" stroke="rgba(88,29,181,0.12)" stroke-width="1.2" stroke-dasharray="4 6" />
-      <circle cx="145" cy="195" r="5" fill="#00b070" fill-opacity="0.35" />
-      <circle cx="145" cy="195" r="12" stroke="rgba(0,176,112,0.25)" stroke-width="1.5" />
-      <circle cx="1295" cy="180" r="5" fill="#581db5" fill-opacity="0.35" />
-      <circle cx="1295" cy="180" r="12" stroke="rgba(88,29,181,0.25)" stroke-width="1.5" />
-    </svg>
-    <div class="az-hero-ring az-hero-ring-1"></div>
-    <div class="az-hero-ring az-hero-ring-2"></div>
-    <div class="az-hero-ring az-hero-ring-3"></div>
-  </div>
-
   <div class="az-hero-inner">
     <p class="az-hero-eyebrow-top">
       <span class="az-hero-eyebrow-dot" aria-hidden="true"></span>
@@ -3604,169 +3572,490 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
       Search visa consultants, immigration lawyers, licensed migration agents and specialist service providers. Explore services, compare profiles and connect with professionals for your next immigration step.
     </p>
 
-    <!-- Floating Directory Search Card -->
-    <div class="az-dir-card" id="az-hero-search-wrap" data-active-cat="Student Visa">
-      <div class="az-dir-card-head">
-        <h2 class="az-dir-card-title">Search visa &amp; immigration services</h2>
-        <p class="az-dir-card-hint">Tell us what you need. We&apos;ll help you find the right type of specialist.</p>
-      </div>
-
-      <!-- 7 Visa Category Pills -->
-      <div class="az-dir-pills" role="tablist" aria-label="Visa &amp; Immigration Categories">
-        <button type="button" class="az-dir-pill active" data-dir-cat="Student Visa" data-dir-key="student" data-dir-word="permanent residency" data-dir-helper="Search student visa providers by specialist type and destination." role="tab" aria-selected="true">Student visa</button>
-        <button type="button" class="az-dir-pill" data-dir-cat="Work Permit" data-dir-key="work" data-dir-word="work visas &amp; permits" data-dir-helper="Search work visa &amp; permit consultants by specialist type and destination." role="tab" aria-selected="false">Work visa &amp; permits</button>
-        <button type="button" class="az-dir-pill" data-dir-cat="Visit" data-dir-word="visitor visas" data-dir-key="visitor" data-dir-helper="Search tourist &amp; visitor visa advisors by specialist type and destination." role="tab" aria-selected="false">Visitor visa</button>
-        <button type="button" class="az-dir-pill" data-dir-cat="PR" data-dir-key="pr" data-dir-word="permanent residency" data-dir-helper="Search permanent residency &amp; migration agents by specialist type and destination." role="tab" aria-selected="false">Permanent residency</button>
-        <button type="button" class="az-dir-pill" data-dir-cat="PR" data-dir-key="family" data-dir-word="family &amp; spouse visas" data-dir-helper="Search family &amp; spouse sponsorship experts by specialist type and destination." role="tab" aria-selected="false">Family &amp; spouse</button>
-        <button type="button" class="az-dir-pill" data-dir-cat="Visit" data-dir-key="business" data-dir-word="business &amp; investor visas" data-dir-helper="Search business &amp; investor immigration advisors by specialist type and destination." role="tab" aria-selected="false">Business &amp; investor</button>
-        <button type="button" class="az-dir-pill" data-dir-cat="Visa Appeals" data-dir-key="appeal" data-dir-word="visa refusal appeals" data-dir-helper="Search immigration lawyers &amp; refusal appeal specialists by destination." role="tab" aria-selected="false">Visa appeal</button>
-      </div>
-
-      <!-- 4-Column Search Bar + Submit Button -->
-      <div class="az-dir-form-row">
-        <!-- 1. I NEED A -->
-        <div class="az-hero-field c-drop" id="pill-specialist-drop">
-          <label class="az-field-label">I NEED A</label>
-          <button type="button" class="az-field-box c-drop-trigger" id="pill-specialist-btn">
-            <svg class="az-field-prefix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>
-            <span class="az-field-val" id="pill-specialist-val-text" data-placeholder="Select specialist"><span class="pill-placeholder">Select specialist</span></span>
-            <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
-          </button>
-          <input type="hidden" id="specialist-val" value="" />
-          <div class="pill-drop-menu" id="pill-specialist-menu">
-            <div class="pill-menu-eyebrow">Choose specialist type</div>
-            <div class="c-drop-opt" data-v="">
-              <div class="pill-text-block"><div class="pill-item-title">All Specialists</div></div>
-              <svg class="i chk"><use href="#check"/></svg>
-            </div>
-            {[
-              'Education Consultant / Agency',
-              'Licensed Immigration Consultant (RCIC / MARA / OISC)',
-              'Immigration Lawyer / Attorney',
-              'Work Permit & Recruitment Specialist',
-              'University & Scholarship Advisor',
-              'Visa Refusal & Appeal Lawyer',
-              'Document & Attestation Expert'
-            ].map((sp) => (
-              <div class="c-drop-opt" data-v={sp}>
-                <div class="pill-text-block"><div class="pill-item-title">{sp}</div></div>
-                <svg class="i chk"><use href="#check"/></svg>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <!-- 2. DESTINATION COUNTRY -->
-        <div class="az-hero-field c-drop" id="pill-dest-drop">
-          <label class="az-field-label">DESTINATION COUNTRY</label>
-          <button type="button" class="az-field-box c-drop-trigger" id="pill-dest-btn">
-            <svg class="az-field-prefix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
-            <span class="az-field-val" id="pill-dest-val-text" data-placeholder="Select country"><span class="pill-placeholder">Select country</span></span>
-            <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
-          </button>
-          <input type="hidden" id="dest-val" name="destination" value="" />
-          <div class="pill-drop-menu" id="pill-dest-menu">
-            <div class="pill-menu-eyebrow">Select destination country</div>
-            <div class="c-drop-search-wrap">
-              <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
-            </div>
-            <div class="c-drop-opt" data-v="">
-              <div class="pill-icon-tile" style="background:#f7f2fe;color:#6b34b3;border:1px solid #eee3fc;">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/></svg>
-              </div>
-              <div class="pill-text-block"><div class="pill-item-title">All Countries</div></div>
-              <svg class="i chk"><use href="#check"/></svg>
-            </div>
-            {DEST_COUNTRIES_LIST.map((c) => (
-              <div class="c-drop-opt" data-v={c.name} data-f={c.code}>
-                <div class="pill-icon-tile">
-                  <img src={`https://flagcdn.com/w40/${c.code}.png`} class="flag-icon" alt={c.name} loading="lazy" />
-                </div>
-                <div class="pill-text-block"><div class="pill-item-title">{c.name}</div></div>
-                <svg class="i chk"><use href="#check"/></svg>
-              </div>
-            ))}
-            <div class="c-drop-opt" data-v="Other">
-              <div class="pill-icon-tile" style="background:#f7f2fe;color:#6b34b3;border:1px solid #eee3fc;">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/></svg>
-              </div>
-              <div class="pill-text-block"><div class="pill-item-title">Other</div></div>
-              <svg class="i chk"><use href="#check"/></svg>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3. SERVICE REQUIRED -->
-        <div class="az-hero-field c-drop" id="pill-req-drop">
-          <label class="az-field-label">SERVICE REQUIRED</label>
-          <button type="button" class="az-field-box c-drop-trigger" id="pill-req-btn">
-            <svg class="az-field-prefix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
-            <span class="az-field-val" id="pill-req-val-text" data-placeholder="Select requirement"><span class="pill-placeholder">Select requirement</span></span>
-            <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
-          </button>
-          <input type="hidden" id="req-val" name="purpose" value="" />
-          <div class="pill-drop-menu" id="pill-req-menu" style="left:auto;right:0;">
-            <div class="pill-menu-eyebrow">What service do you need?</div>
-            <div class="c-drop-opt" data-v="">
-              <div class="pill-text-block"><div class="pill-item-title">All Requirements</div></div>
-              <svg class="i chk"><use href="#check"/></svg>
-            </div>
-            {[
-              'Complete Visa Application & Filing',
-              'Eligibility & Points Assessment',
-              'University Admissions & Study Permit',
-              'SOP / Letter of Explanation Writing',
-              'LMIA / Employer Work Sponsorship',
-              'Express Entry / PR Documentation',
-              'Visa Refusal Appeal & Re-filing',
-              'Escrow-Protected Consultation'
-            ].map((req) => (
-              <div class="c-drop-opt" data-v={req}>
-                <div class="pill-text-block"><div class="pill-item-title">{req}</div></div>
-                <svg class="i chk"><use href="#check"/></svg>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <!-- 4. YOUR LOCATION -->
-        <div class="az-hero-field">
-          <label class="az-field-label" for="hero-loc-input">YOUR LOCATION</label>
-          <div class="az-dir-input-wrap">
-            <svg class="az-field-prefix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-            <input type="text" id="hero-loc-input" class="az-dir-input" placeholder="City or country" autocomplete="off" />
-          </div>
-        </div>
-
-        <!-- 5. CTA BUTTON -->
-        <button type="button" id="go" class="az-dir-submit-btn">
-          <span>Find experts</span>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    <!-- Floating Tabbed Search Card (Latest Working 4-Tab Search) -->
+    <div class="az-hero-search-wrap animate-fade-in-up delay-300" id="az-hero-search-wrap" data-active-tab="visas">
+      <!-- 4 Top Tabs -->
+      <div class="az-hero-tabs" role="tablist" aria-label="Service Categories">
+        <button type="button" class="az-hero-tab active" data-hero-tab="visas" data-tab="experts" role="tab" aria-selected="true">
+          <span>Visa &amp; Immigration</span>
+        </button>
+        <button type="button" class="az-hero-tab" data-hero-tab="compare" data-tab="experts" role="tab" aria-selected="false">
+          <span>Compare Consultants</span>
+        </button>
+        <button type="button" class="az-hero-tab" data-hero-tab="services" data-tab="jobs" role="tab" aria-selected="false">
+          <span>Travel Services</span>
+        </button>
+        <button type="button" class="az-hero-tab" data-hero-tab="community" data-tab="experts" role="tab" aria-selected="false">
+          <span>Communities</span>
         </button>
       </div>
 
-      <div id="az-hero-validation" class="az-hero-validation" role="alert"></div>
+      <!-- White Interactive Card -->
+      <div class="az-hero-card">
+        <div class="az-hero-eyebrow" id="az-hero-eyebrow">YOUR JOURNEY · 1 OF 5</div>
 
-      <div class="az-dir-card-foot">
-        <p class="az-hero-helper" id="az-hero-helper">Search student visa providers by specialist type and destination.</p>
-        <p class="az-dir-disclaimer">AbroadZen helps you discover providers; visa decisions remain with authorities.</p>
+        <!-- TAB 1: Visa & Immigration (4 fields in 2x2 grid) -->
+        <div class="az-hero-panel active" data-hero-panel="visas">
+          <div class="az-hero-fields-grid">
+            <!-- Field 1: Where are you applying from? -->
+            <div class="az-hero-field c-drop" id="pill-from-drop">
+              <label class="az-field-label">Where are you applying from?</label>
+              <button type="button" class="az-field-box c-drop-trigger" id="pill-from-btn">
+                <span class="az-field-val" id="pill-from-val-text" data-placeholder="Choose your country"><span class="pill-placeholder">Choose your country</span></span>
+                <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
+              </button>
+              <input type="hidden" id="from-val" value="" />
+              <div class="pill-drop-menu" id="pill-from-menu">
+                <div class="pill-menu-eyebrow">Where are you applying from?</div>
+                <div class="c-drop-search-wrap">
+                  <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
+                </div>
+                {ALL_COUNTRIES.map((c) => (
+                  <div class="c-drop-opt" data-v={c.name} data-f={c.code}>
+                    <div class="pill-icon-tile">
+                      <img src={`https://flagcdn.com/w40/${c.code}.png`} class="flag-icon" alt={c.name} loading="lazy" />
+                    </div>
+                    <div class="pill-text-block">
+                      <div class="pill-item-title">{c.name}</div>
+                    </div>
+                    <svg class="i chk"><use href="#check"/></svg>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <!-- Field 2: Which country do you want to go to? -->
+            <div class="az-hero-field c-drop" id="pill-dest-drop">
+              <label class="az-field-label">Which country do you want to go to?</label>
+              <button type="button" class="az-field-box c-drop-trigger" id="pill-dest-btn">
+                <span class="az-field-val" id="pill-dest-val-text" data-placeholder="Choose destination country"><span class="pill-placeholder">Choose destination country</span></span>
+                <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
+              </button>
+              <input type="hidden" id="dest-val" name="destination" value="" />
+              <div class="pill-drop-menu" id="pill-dest-menu" style="left:auto;right:0;">
+                <div class="pill-menu-eyebrow">Which country do you want to go to?</div>
+                <div class="c-drop-search-wrap">
+                  <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
+                </div>
+                {DEST_COUNTRIES_LIST.map((c) => (
+                  <div class="c-drop-opt" data-v={c.name} data-f={c.code}>
+                    <div class="pill-icon-tile">
+                      <img src={`https://flagcdn.com/w40/${c.code}.png`} class="flag-icon" alt={c.name} loading="lazy" />
+                    </div>
+                    <div class="pill-text-block">
+                      <div class="pill-item-title">{c.name}</div>
+                    </div>
+                    <svg class="i chk"><use href="#check"/></svg>
+                  </div>
+                ))}
+                <div class="c-drop-opt" data-v="Other">
+                  <div class="pill-icon-tile" style="background:#f7f2fe;color:#6b34b3;border:1px solid #eee3fc;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+                  </div>
+                  <div class="pill-text-block">
+                    <div class="pill-item-title">Other</div>
+                  </div>
+                  <svg class="i chk"><use href="#check"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Field 3: What is your purpose of travel? -->
+            <div class="az-hero-field c-drop" id="pill-service-drop">
+              <label class="az-field-label">What is your purpose of travel?</label>
+              <button type="button" class="az-field-box c-drop-trigger" id="pill-service-btn">
+                <span class="az-field-val" id="pill-service-val-text" data-placeholder="Choose your purpose"><span class="pill-placeholder">Choose your purpose</span></span>
+                <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
+              </button>
+              <input type="hidden" id="q" name="purpose" value="" />
+              <div class="pill-drop-menu" id="pill-service-menu">
+                <div class="pill-menu-eyebrow">What is your purpose of travel?</div>
+                <div class="c-drop-opt" data-v="Visit / Tourism" data-tab="tours">
+                  <div class="pill-icon-tile" style="background:#e2f7ee;color:#008f5a;border:1px solid #bbf7d0;">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                  </div>
+                  <div class="pill-text-block"><div class="pill-item-title">Visit / Tourism</div></div>
+                  <svg class="i chk"><use href="#check"/></svg>
+                </div>
+                <div class="c-drop-opt" data-v="Study abroad" data-tab="universities">
+                  <div class="pill-icon-tile" style="background:#f7f2fe;color:#6b34b3;border:1px solid #eee3fc;">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                  </div>
+                  <div class="pill-text-block"><div class="pill-item-title">Study abroad</div></div>
+                  <svg class="i chk"><use href="#check"/></svg>
+                </div>
+                <div class="c-drop-opt" data-v="Work abroad" data-tab="visas">
+                  <div class="pill-icon-tile" style="background:#eee3fc;color:#430f7a;border:1px solid #dccaf7;">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                  </div>
+                  <div class="pill-text-block"><div class="pill-item-title">Work abroad</div></div>
+                  <svg class="i chk"><use href="#check"/></svg>
+                </div>
+                <div class="c-drop-opt" data-v="Permanent residence / Migration" data-tab="visas">
+                  <div class="pill-icon-tile" style="background:#f7f2fe;color:#430f7a;border:1px solid #dccaf7;">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                  </div>
+                  <div class="pill-text-block"><div class="pill-item-title">Permanent residence / Migration</div></div>
+                  <svg class="i chk"><use href="#check"/></svg>
+                </div>
+                <div class="c-drop-opt" data-v="Join family" data-tab="visas">
+                  <div class="pill-icon-tile" style="background:#eee3fc;color:#430f7a;border:1px solid #dccaf7;">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  </div>
+                  <div class="pill-text-block"><div class="pill-item-title">Join family</div></div>
+                  <svg class="i chk"><use href="#check"/></svg>
+                </div>
+                <div class="c-drop-opt" data-v="Business / Investor" data-tab="visas">
+                  <div class="pill-icon-tile" style="background:#f7f2fe;color:#6b34b3;border:1px solid #eee3fc;">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+                  </div>
+                  <div class="pill-text-block"><div class="pill-item-title">Business / Investor</div></div>
+                  <svg class="i chk"><use href="#check"/></svg>
+                </div>
+                <div class="c-drop-opt" data-v="Other / Not sure" data-tab="visas">
+                  <div class="pill-icon-tile" style="background:#f1f5f9;color:#475569;border:1px solid #e2e8f0;">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  </div>
+                  <div class="pill-text-block"><div class="pill-item-title">Other / Not sure</div></div>
+                  <svg class="i chk"><use href="#check"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Field 4: What is your current situation? -->
+            <div class="az-hero-field c-drop" id="pill-situation-drop">
+              <label class="az-field-label">What is your current situation?</label>
+              <button type="button" class="az-field-box c-drop-trigger" id="pill-situation-btn">
+                <span class="az-field-val" id="pill-situation-val-text" data-placeholder="Choose your situation"><span class="pill-placeholder">Choose your situation</span></span>
+                <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
+              </button>
+              <input type="hidden" id="situation-val" name="situation" value="" />
+              <div class="pill-drop-menu" id="pill-situation-menu" style="left:auto;right:0;">
+                <div class="pill-menu-eyebrow">What is your current situation?</div>
+                {[
+                  'First-time application',
+                  'Already applied / waiting for a decision',
+                  'Visa refused',
+                  'Renewal / extension',
+                  'Appeal / reconsideration',
+                  'Not sure'
+                ].map((s) => (
+                  <div class="c-drop-opt" data-v={s}>
+                    <div class="pill-text-block"><div class="pill-item-title">{s}</div></div>
+                    <svg class="i chk"><use href="#check"/></svg>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Multi-Select Expert Checkboxes -->
+          <div id="az-expert-box" class="az-hero-expert-box" hidden>
+            <p class="az-expert-box-title">What type of expert or organisation do you need?</p>
+            <p class="az-expert-box-sub">Choose one or more. The options are based on your travel purpose.</p>
+            <div id="az-expert-grid" class="az-expert-grid"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Compare Consultants -->
+        <div class="az-hero-panel" data-hero-panel="compare">
+          <div class="az-hero-fields-grid">
+            <div class="az-hero-field c-drop" id="pill-cmp-dest-drop">
+              <label class="az-field-label">Target destination country</label>
+              <button type="button" class="az-field-box c-drop-trigger" id="pill-cmp-dest-btn">
+                <span class="az-field-val" id="pill-cmp-dest-val-text" data-placeholder="Choose country"><span class="pill-placeholder">Choose country</span></span>
+                <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
+              </button>
+              <input type="hidden" id="cmp-dest-val" value="" />
+              <div class="pill-drop-menu" id="pill-cmp-dest-menu">
+                <div class="pill-menu-eyebrow">Target destination country</div>
+                <div class="c-drop-search-wrap">
+                  <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
+                </div>
+                {DEST_COUNTRIES_LIST.map((d) => (
+                  <div class="c-drop-opt" data-v={d.name} data-f={d.code}>
+                    <div class="pill-icon-tile">
+                      <img src={`https://flagcdn.com/w40/${d.code}.png`} class="flag-icon" alt={d.name} loading="lazy" />
+                    </div>
+                    <div class="pill-text-block"><div class="pill-item-title">{d.name}</div></div>
+                    <svg class="i chk"><use href="#check"/></svg>
+                  </div>
+                ))}
+                <div class="c-drop-opt" data-v="Other">
+                  <div class="pill-text-block"><div class="pill-item-title">Other</div></div>
+                  <svg class="i chk"><use href="#check"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="az-hero-field c-drop" id="pill-cmp-visa-drop">
+              <label class="az-field-label">Visa / service category</label>
+              <button type="button" class="az-field-box c-drop-trigger" id="pill-cmp-visa-btn">
+                <span class="az-field-val" id="pill-cmp-visa-val-text" data-placeholder="Choose visa category"><span class="pill-placeholder">Choose visa category</span></span>
+                <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
+              </button>
+              <input type="hidden" id="cmp-visa-val" value="" />
+              <div class="pill-drop-menu" id="pill-cmp-visa-menu" style="left:auto;right:0;">
+                <div class="pill-menu-eyebrow">Visa / service category</div>
+                {[
+                  'Student Visa',
+                  'Work Permit & Jobs',
+                  'PR & Residency',
+                  'Tourist & Visitor Visa',
+                  'Business / Investor Visa',
+                  'Visa Appeals & Refusal'
+                ].map((v) => (
+                  <div class="c-drop-opt" data-v={v}>
+                    <div class="pill-text-block"><div class="pill-item-title">{v}</div></div>
+                    <svg class="i chk"><use href="#check"/></svg>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div class="az-hero-field c-drop" id="pill-cmp-sort-drop">
+              <label class="az-field-label">What matters most to you?</label>
+              <button type="button" class="az-field-box c-drop-trigger" id="pill-cmp-sort-btn">
+                <span class="az-field-val" id="pill-cmp-sort-val-text" data-placeholder="Choose priority"><span class="pill-placeholder">Choose priority</span></span>
+                <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
+              </button>
+              <input type="hidden" id="cmp-sort-val" value="" />
+              <div class="pill-drop-menu" id="pill-cmp-sort-menu">
+                <div class="pill-menu-eyebrow">Compare priority</div>
+                {[
+                  'Highest Rating',
+                  'Lowest Consultation Fee',
+                  'Most Years of Experience',
+                  'Highest Visa Success Rate'
+                ].map((s) => (
+                  <div class="c-drop-opt" data-v={s}>
+                    <div class="pill-text-block"><div class="pill-item-title">{s}</div></div>
+                    <svg class="i chk"><use href="#check"/></svg>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div class="az-hero-field c-drop" id="pill-cmp-mode-drop">
+              <label class="az-field-label">Consultation preference</label>
+              <button type="button" class="az-field-box c-drop-trigger" id="pill-cmp-mode-btn">
+                <span class="az-field-val" id="pill-cmp-mode-val-text" data-placeholder="Choose mode"><span class="pill-placeholder">Choose mode</span></span>
+                <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
+              </button>
+              <input type="hidden" id="cmp-mode-val" value="" />
+              <div class="pill-drop-menu" id="pill-cmp-mode-menu" style="left:auto;right:0;">
+                <div class="pill-menu-eyebrow">Consultation preference</div>
+                {[
+                  'End-to-End Escrow Support',
+                  'Online / Video Consultation',
+                  'In-Person Office Visit',
+                  'Fast Document Review'
+                ].map((m) => (
+                  <div class="c-drop-opt" data-v={m}>
+                    <div class="pill-text-block"><div class="pill-item-title">{m}</div></div>
+                    <svg class="i chk"><use href="#check"/></svg>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Travel Services -->
+        <div class="az-hero-panel" data-hero-panel="services">
+          <div class="az-hero-fields-grid">
+            <div class="az-hero-field c-drop" id="pill-svc-country-drop">
+              <label class="az-field-label">Where do you need the service?</label>
+              <button type="button" class="az-field-box c-drop-trigger" id="pill-svc-country-btn">
+                <span class="az-field-val" id="pill-svc-country-val-text" data-placeholder="Choose country"><span class="pill-placeholder">Choose country</span></span>
+                <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
+              </button>
+              <input type="hidden" id="svc-country-val" value="" />
+              <div class="pill-drop-menu" id="pill-svc-country-menu">
+                <div class="pill-menu-eyebrow">Where do you need the service?</div>
+                <div class="c-drop-search-wrap">
+                  <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
+                </div>
+                {ALL_COUNTRIES.map((c) => (
+                  <div class="c-drop-opt" data-v={c.name} data-f={c.code}>
+                    <div class="pill-icon-tile">
+                      <img src={`https://flagcdn.com/w40/${c.code}.png`} class="flag-icon" alt={c.name} loading="lazy" />
+                    </div>
+                    <div class="pill-text-block"><div class="pill-item-title">{c.name}</div></div>
+                    <svg class="i chk"><use href="#check"/></svg>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div class="az-hero-field c-drop" id="pill-svc-type-drop">
+              <label class="az-field-label">Which service do you need?</label>
+              <button type="button" class="az-field-box c-drop-trigger" id="pill-svc-type-btn">
+                <span class="az-field-val" id="pill-svc-type-val-text" data-placeholder="Choose service"><span class="pill-placeholder">Choose service</span></span>
+                <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
+              </button>
+              <input type="hidden" id="svc-type-val" value="" />
+              <div class="pill-drop-menu" id="pill-svc-type-menu" style="left:auto;right:0;">
+                <div class="pill-menu-eyebrow">Which service do you need?</div>
+                {[
+                  'Travel insurance',
+                  'Foreign exchange / Forex',
+                  'International SIM card',
+                  'Flight booking',
+                  'Hotel booking',
+                  'Airport transfer',
+                  'Document translation & attestation',
+                  'Education loan',
+                  'University admissions',
+                  'Escrow milestone protection',
+                  'Other'
+                ].map((s) => (
+                  <div class="c-drop-opt" data-v={s}>
+                    <div class="pill-text-block"><div class="pill-item-title">{s}</div></div>
+                    <svg class="i chk"><use href="#check"/></svg>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div class="az-hero-field c-drop" id="pill-svc-timing-drop">
+              <label class="az-field-label">When do you need it?</label>
+              <button type="button" class="az-field-box c-drop-trigger" id="pill-svc-timing-btn">
+                <span class="az-field-val" id="pill-svc-timing-val-text" data-placeholder="Choose timing"><span class="pill-placeholder">Choose timing</span></span>
+                <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
+              </button>
+              <input type="hidden" id="svc-timing-val" value="" />
+              <div class="pill-drop-menu" id="pill-svc-timing-menu">
+                <div class="pill-menu-eyebrow">When do you need it?</div>
+                {[
+                  'As soon as possible',
+                  'Within 7 days',
+                  'Within 1 Month',
+                  '1 – 3 Months',
+                  'Just Exploring'
+                ].map((t) => (
+                  <div class="c-drop-opt" data-v={t}>
+                    <div class="pill-text-block"><div class="pill-item-title">{t}</div></div>
+                    <svg class="i chk"><use href="#check"/></svg>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: Communities -->
+        <div class="az-hero-panel" data-hero-panel="community">
+          <div class="az-hero-fields-grid">
+            <div class="az-hero-field c-drop" id="pill-comm-country-drop">
+              <label class="az-field-label">Which country are you in?</label>
+              <button type="button" class="az-field-box c-drop-trigger" id="pill-comm-country-btn">
+                <span class="az-field-val" id="pill-comm-country-val-text" data-placeholder="Choose current country"><span class="pill-placeholder">Choose current country</span></span>
+                <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
+              </button>
+              <input type="hidden" id="comm-country-val" value="" />
+              <div class="pill-drop-menu" id="pill-comm-country-menu">
+                <div class="pill-menu-eyebrow">Which country are you in?</div>
+                <div class="c-drop-search-wrap">
+                  <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
+                </div>
+                {ALL_COUNTRIES.map((c) => (
+                  <div class="c-drop-opt" data-v={c.name} data-f={c.code}>
+                    <div class="pill-icon-tile">
+                      <img src={`https://flagcdn.com/w40/${c.code}.png`} class="flag-icon" alt={c.name} loading="lazy" />
+                    </div>
+                    <div class="pill-text-block"><div class="pill-item-title">{c.name}</div></div>
+                    <svg class="i chk"><use href="#check"/></svg>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div class="az-hero-field c-drop" id="pill-comm-origin-drop">
+              <label class="az-field-label">Which country are you originally from?</label>
+              <button type="button" class="az-field-box c-drop-trigger" id="pill-comm-origin-btn">
+                <span class="az-field-val" id="pill-comm-origin-val-text" data-placeholder="Choose home country"><span class="pill-placeholder">Choose home country</span></span>
+                <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
+              </button>
+              <input type="hidden" id="comm-origin-val" value="" />
+              <div class="pill-drop-menu" id="pill-comm-origin-menu" style="left:auto;right:0;">
+                <div class="pill-menu-eyebrow">Which country are you originally from?</div>
+                <div class="c-drop-search-wrap">
+                  <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
+                </div>
+                {ALL_COUNTRIES.map((c) => (
+                  <div class="c-drop-opt" data-v={c.name} data-f={c.code}>
+                    <div class="pill-icon-tile">
+                      <img src={`https://flagcdn.com/w40/${c.code}.png`} class="flag-icon" alt={c.name} loading="lazy" />
+                    </div>
+                    <div class="pill-text-block"><div class="pill-item-title">{c.name}</div></div>
+                    <svg class="i chk"><use href="#check"/></svg>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div class="az-hero-field c-drop" id="pill-comm-topic-drop">
+              <label class="az-field-label">What would you like to connect about?</label>
+              <button type="button" class="az-field-box c-drop-trigger" id="pill-comm-topic-btn">
+                <span class="az-field-val" id="pill-comm-topic-val-text" data-placeholder="Choose topic"><span class="pill-placeholder">Choose topic</span></span>
+                <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
+              </button>
+              <input type="hidden" id="comm-topic-val" value="" />
+              <div class="pill-drop-menu" id="pill-comm-topic-menu">
+                <div class="pill-menu-eyebrow">What would you like to connect about?</div>
+                {[
+                  'Visa Help & Filing Tips',
+                  'Study Abroad & Universities',
+                  'Work Permits & Careers',
+                  'Housing & Accommodation',
+                  'Banking, Forex & Setup',
+                  'PR & Express Entry',
+                  'First Week & Settling In'
+                ].map((t) => (
+                  <div class="c-drop-opt" data-v={t}>
+                    <div class="pill-text-block"><div class="pill-item-title">{t}</div></div>
+                    <svg class="i chk"><use href="#check"/></svg>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div class="az-hero-field c-drop" id="pill-comm-group-drop">
+              <label class="az-field-label">Who would you like to meet?</label>
+              <button type="button" class="az-field-box c-drop-trigger" id="pill-comm-group-btn">
+                <span class="az-field-val" id="pill-comm-group-val-text" data-placeholder="Choose group"><span class="pill-placeholder">Choose group</span></span>
+                <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
+              </button>
+              <input type="hidden" id="comm-group-val" value="" />
+              <div class="pill-drop-menu" id="pill-comm-group-menu" style="left:auto;right:0;">
+                <div class="pill-menu-eyebrow">Who would you like to meet?</div>
+                {[
+                  'Students & Applicants',
+                  'Working Professionals',
+                  'Expats & Relocators',
+                  'Licensed Experts & Mentors',
+                  'Travelers & Families'
+                ].map((g) => (
+                  <div class="c-drop-opt" data-v={g}>
+                    <div class="pill-text-block"><div class="pill-item-title">{g}</div></div>
+                    <svg class="i chk"><use href="#check"/></svg>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="az-hero-validation" class="az-hero-validation" role="alert"></div>
+        <div class="az-hero-cta-row">
+          <button type="button" id="go" class="az-hero-cta-btn">
+            <span id="az-hero-cta-label">Find matching experts</span>
+          </button>
+          <button type="button" id="az-hero-clear-btn" class="az-hero-clear-btn">Clear</button>
+        </div>
+        <p class="az-hero-helper" id="az-hero-helper">Select the expert types that you want to contact. You can choose more than one.</p>
       </div>
-    </div>
-
-    <!-- 3 Checkmarks Strip -->
-    <div class="az-dir-checks">
-      <span class="az-dir-check-item">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-        <span>Multiple specialist categories</span>
-      </span>
-      <span class="az-dir-check-item">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-        <span>Compare provider information</span>
-      </span>
-      <span class="az-dir-check-item">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-        <span>Connect with service providers</span>
-      </span>
     </div>
 
     <!-- 6 Quick-Action Category Cards -->
@@ -3893,7 +4182,7 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
 <div class="tp"><span>#expressentry</span><span>#studentvisa</span><span>#housing</span><span>#ielts</span><span>#firstjob</span><span>#schengen</span><span>#banking</span></div>
 <a class="btn g" href="/community">Join the community <svg class="i ar"><use href="#arrow"/></svg></a></div>
 <div class="app rv"><div class="sd"><h6>Rooms</h6><div id="chs" style="display:flex;flex-direction:column;gap:4px"></div><h6 style="margin-top:14px">Topics</h6><div class="ch"><span class="h">#</span>visa-help<em style="background:var(--p3)">3</em></div><div class="ch"><span class="h">#</span>jobs-board</div></div>
-<div class="mn"><div class="mh"><div class="avs" id="mha"></div><div><b id="chn"># canada</b><small id="chm">1,284 members · 96 online</small></div><span class="live2"><span class="pulse"></span>Live</span></div><div class="ms" id="ms"></div><div class="ty" id="ty"><i></i><i></i><i></i></div><form id="cin-form" class="cin" onsubmit="return false;"><input id="cin-input" type="text" placeholder="Ask a question or share a tip..." style="flex:1;background:var(--l1);border:1.5px solid transparent;border-radius:99px;padding:11px 18px;font-size:13.5px;color:var(--ink);outline:none;transition:border-color .2s;"><button type="submit" id="cin-btn" aria-label="Send message" style="cursor:pointer;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg, #430f7a, #581db5, #6c22c3);color:#fff;display:grid;place-items:center;font-size:17px;border:none;box-shadow:0 4px 12px rgba(88,29,181,.35);"><svg class="i"><use href="#send"/></svg></button></form></div>
+<div class="mn"><div class="mh"><div class="avs" id="mha"></div><div><b id="chn"># Indians in Canada</b><small id="chm">1,284 members · 96 online</small></div><span class="live2"><span class="pulse"></span>Live</span></div><div class="ms" id="ms"></div><div class="ty" id="ty"><i></i><i></i><i></i></div><form id="cin-form" class="cin" onsubmit="return false;"><input id="cin-input" type="text" placeholder="Ask a question or share a tip..." style="flex:1;background:var(--l1);border:1.5px solid transparent;border-radius:99px;padding:11px 18px;font-size:13.5px;color:var(--ink);outline:none;transition:border-color .2s;"><button type="submit" id="cin-btn" aria-label="Send message" style="cursor:pointer;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg, #430f7a, #581db5, #6c22c3);color:#fff;display:grid;place-items:center;font-size:17px;border:none;box-shadow:0 4px 12px rgba(88,29,181,.35);"><svg class="i"><use href="#send"/></svg></button></form></div>
 <div class="rt2"><h6>Online now</h6><div id="mbs"></div></div></div></div></section>
 
 <!-- CHECK YOUR VISA READINESS SECTION (Below Cards) -->
@@ -3989,177 +4278,6 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
   <div class="mqs" style="padding:10px 0 26px;overflow:hidden;"><div class="mq" id="mq1"></div><div class="mq r" id="mq2"></div></div>
 </section>
 
-<!-- SEARCH / DISCOVERY -->
-<section class="srch" id="search" data-animate-on-scroll style="padding-top:40px;">
-  <div class="wrap">
-    <!-- Quick Search Card (Below Easy Search) -->
-    <div class="qs-card rv">
-      <!-- Quick Search Header -->
-      <div class="qs-header">
-        <div class="qs-title-wrap">
-          <div class="qs-icon-box">
-            <svg class="i"><use href="#search"/></svg>
-          </div>
-          <div>
-            <div class="qs-heading-row">
-              <h3>Quick Search</h3>
-              <span class="qs-badge-live">
-                <span class="pulse-dot"></span>
-                LIVE
-              </span>
-            </div>
-            <p class="qs-sub">Find verified visa consultants, global universities, overseas jobs & travel services</p>
-          </div>
-        </div>
-        <div class="qs-trust">
-          <span><i class="dot"></i>Verified Experts</span>
-          <span><i class="dot"></i>Global Coverage</span>
-          <span><i class="dot"></i>Instant Match</span>
-        </div>
-      </div>
-
-      <!-- Top Category Tabs Bar -->
-      <div class="qs-tabs" id="qs-tabs">
-        <button type="button" class="qs-tab on" data-tab="all">
-          <svg class="i"><use href="#grid"/></svg>
-          <span>All Services</span>
-        </button>
-        <button type="button" class="qs-tab" data-tab="consultant">
-          <svg class="i"><use href="#user-check"/></svg>
-          <span>Consultant</span>
-        </button>
-        <button type="button" class="qs-tab" data-tab="universities">
-          <svg class="i"><use href="#cap"/></svg>
-          <span>Universities</span>
-        </button>
-        <button type="button" class="qs-tab" data-tab="jobs">
-          <svg class="i"><use href="#brief"/></svg>
-          <span>Jobs Abroad</span>
-        </button>
-        <button type="button" class="qs-tab" data-tab="insurance">
-          <svg class="i"><use href="#shield"/></svg>
-          <span>Insurance</span>
-        </button>
-        <button type="button" class="qs-tab" data-tab="lawyers">
-          <svg class="i"><use href="#scale"/></svg>
-          <span>Lawyers</span>
-        </button>
-        <button type="button" class="qs-tab" data-tab="more">
-          <svg class="i"><use href="#sliders"/></svg>
-          <span>More</span>
-        </button>
-      </div>
-
-      <!-- 4 Search Input Fields Row -->
-      <div class="qs-grid">
-        <!-- Col 1: What are you looking for? -->
-        <div class="qs-col">
-          <label class="qs-lbl">What are you looking for?</label>
-          <div class="qs-input-box">
-            <svg class="i qs-fld-icon"><use href="#search"/></svg>
-            <input type="text" id="qs-query" placeholder="e.g., Canada student visa consultant" autocomplete="off" />
-          </div>
-        </div>
-
-        <!-- Col 2: Destination Country -->
-        <div class="qs-col relative">
-          <label class="qs-lbl">Destination Country</label>
-          <div class="qs-drop-box c-drop" id="qs-dest-drop">
-            <button type="button" class="qs-drop-trigger" id="qs-dest-btn">
-              <span class="qs-drop-val" id="qs-dest-val-text">
-                <svg class="i qs-fld-icon"><use href="#globe"/></svg>
-                <span>Select Country</span>
-              </span>
-              <svg class="i chv"><use href="#chevron-down"/></svg>
-            </button>
-            <input type="hidden" id="qs-dest-val" value="All Countries" />
-            <div class="c-drop-menu qs-menu" id="qs-dest-menu">
-              <div class="c-drop-search-wrap">
-                <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
-              </div>
-              <div class="c-drop-opt on" data-v="All Countries">
-                <svg class="i" style="width:16px;height:16px;color:var(--g)"><use href="#globe"/></svg> All Countries <svg class="i chk"><use href="#check"/></svg>
-              </div>
-              {ALL_COUNTRIES.map((c) => (
-                <div class="c-drop-opt" data-v={c.name} data-f={c.code}>
-                  <img src={`https://flagcdn.com/w40/${c.code}.png`} class="flag-icon" alt={c.name} loading="lazy" />
-                  <span>{c.name}</span>
-                  <svg class="i chk"><use href="#check"/></svg>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <!-- Col 3: Your Location v -->
-        <div class="qs-col">
-          <label class="qs-lbl">Your Location</label>
-          <div class="qs-input-box">
-            <svg class="i qs-fld-icon"><use href="#map"/></svg>
-            <input type="text" id="qs-location" placeholder="State / City (e.g. Delhi, Hyderabad)" autocomplete="off" />
-            <button type="button" class="qs-locate-btn" id="qs-detect-location" title="Detect my current location">
-              <svg class="i"><use href="#crosshair"/></svg>
-            </button>
-          </div>
-        </div>
-
-        <!-- Col 4: Visa Category (Optional) -->
-        <div class="qs-col relative">
-          <label class="qs-lbl">Visa Category <span style="font-weight:500;color:var(--mut)">(Optional)</span></label>
-          <div class="qs-drop-box c-drop" id="qs-cat-drop">
-            <button type="button" class="qs-drop-trigger" id="qs-cat-btn">
-              <span class="qs-drop-val" id="qs-cat-val-text">
-                <svg class="i qs-fld-icon"><use href="#file"/></svg>
-                <span>Select Category</span>
-              </span>
-              <svg class="i chv"><use href="#chevron-down"/></svg>
-            </button>
-            <input type="hidden" id="qs-cat-val" value="All Categories" />
-            <div class="c-drop-menu qs-menu" id="qs-cat-menu">
-              <div class="c-drop-opt on" data-v="All Categories">
-                <svg class="i" style="width:16px;height:16px;color:var(--g)"><use href="#grid"/></svg> All Categories <svg class="i chk"><use href="#check"/></svg>
-              </div>
-              <div class="c-drop-opt" data-v="Student Visa" data-icon="🎓">
-                <span class="flag-icon" style="font-size:15px">🎓</span> Student Visa <svg class="i chk"><use href="#check"/></svg>
-              </div>
-              <div class="c-drop-opt" data-v="Work Visa" data-icon="💼">
-                <span class="flag-icon" style="font-size:15px">💼</span> Work Visa <svg class="i chk"><use href="#check"/></svg>
-              </div>
-              <div class="c-drop-opt" data-v="Permanent Residence" data-icon="📑">
-                <span class="flag-icon" style="font-size:15px">📑</span> Permanent Residence (PR) <svg class="i chk"><use href="#check"/></svg>
-              </div>
-              <div class="c-drop-opt" data-v="Tourist Visa" data-icon="✈️">
-                <span class="flag-icon" style="font-size:15px">✈️</span> Tourist / Visitor Visa <svg class="i chk"><use href="#check"/></svg>
-              </div>
-              <div class="c-drop-opt" data-v="Business Visa" data-icon="🏢">
-                <span class="flag-icon" style="font-size:15px">🏢</span> Business & Investor <svg class="i chk"><use href="#check"/></svg>
-              </div>
-              <div class="c-drop-opt" data-v="Work Permit" data-icon="🛠️">
-                <span class="flag-icon" style="font-size:15px">🛠️</span> Work Permit <svg class="i chk"><use href="#check"/></svg>
-              </div>
-              <div class="c-drop-opt" data-v="Legal Help & Appeals" data-icon="⚖️">
-                <span class="flag-icon" style="font-size:15px">⚖️</span> Legal & Appeals <svg class="i chk"><use href="#check"/></svg>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Action Row: Centered Search Button + Advanced Search -->
-      <div class="qs-action-row">
-        <button type="button" class="btn qs-btn-search" id="qs-search-btn" style="background: linear-gradient(135deg, #430f7a, #581db5, #6c22c3) !important; box-shadow: 0 14px 28px -8px rgba(88, 29, 181, .55) !important;">
-          <svg class="i"><use href="#search"/></svg>
-          <span>Search</span>
-        </button>
-        <a href="/find-experts" class="qs-adv-link">
-          <svg class="i"><use href="#sliders"/></svg>
-          <span>Advanced Search</span>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- HOW -->
 <section class="how" id="how" data-animate-on-scroll><div class="wrap"><div class="sh c rv"><span class="eyebrow">How Abroad Zen works</span><h2>Five simple steps from <span class="grad">idea to arrival</span></h2><p>No jargon, no guesswork. Here is exactly what happens after you sign up.</p></div>
 <div class="stp" id="stp"></div>
@@ -4174,7 +4292,7 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
 <section class="svc" id="services" data-animate-on-scroll><div class="wrap"><div class="sh c rv"><span class="eyebrow">Everything in one place</span><h2>One platform for your <span class="grad">whole move</span></h2><p>From the first visa check to your first week in a new city, Abroad Zen keeps experts, payments and updates together.</p></div>
 <div class="bn">
 <div class="bi b1 rv"><div class="ic"><svg class="i"><use href="#file"/></svg></div><h3>Visas &amp; permanent residency</h3><p>Work, study, family and PR routes handled by licensed consultants. Track every document and deadline live.</p>
-<div class="tour" style="flex-wrap:wrap;margin-top:22px"><span><svg class="i"><use href="#check"/></svg>Express Entry</span><span><svg class="i"><use href="#check"/></svg>Skilled worker</span><span><svg class="i"><use href="#check"/></svg>Student visa</span><span><svg class="i"><use href="#check"/></svg>Family sponsorship</span></div>
+<div class="tour" style="flex-wrap:wrap;margin-top:22px"><span><svg class="i"><use href="#check"/></svg>Express Entry</span><span><svg class="i"><use href="#check"/></svg>Skilled worker</span><span><svg class="i"><use href="#check"/></svg>Student visa</span><span><svg class="i"><use href="#check"/></svg>Family &amp; spouse visas</span></div>
 <div class="vz"><div class="doc"><div class="ln"><i>&#10003;</i>Passport &amp; ID<em>Verified</em></div><div class="ln"><i>&#10003;</i>Police certificate<em>Verified</em></div><div class="ln w"><i>&#8226;</i>Medical exam<em>Pending</em></div><div class="ln w"><i>&#8226;</i>Proof of funds<em>Upload</em></div></div>
 <div><div style="font-size:13px;font-weight:800;color:var(--p)">Application progress</div><div class="pbar"><i></i></div><div style="font-size:12.5px;color:var(--mut);font-weight:600;margin-bottom:16px">72% complete · next: medical exam</div><a class="lk" href="/find-experts" style="margin:0">Explore visa routes <svg class="i"><use href="#arrow"/></svg></a></div></div></div>
 <div class="bi b2 rv"><div class="ic"><svg class="i"><use href="#lock"/></svg></div><h3>Milestone escrow payments</h3><p>Your money is held safely and released in agreed steps only when each milestone is confirmed.</p><div class="es3"><div style="--w:2">Docs<b>20%</b></div><div style="--w:3">Filing<b>30%</b></div><div style="--w:4">Embassy<b>40%</b></div><div style="--w:1">Approval<b>10%</b></div></div><p style="margin-top:10px;font-size:11px;color:rgba(255,255,255,0.78);font-style:italic;line-height:1.4">*(All milestone and payment percentages shall be decided and mutually agreed upon between the consultant and applicant before starting the process)</p></div>
@@ -4257,7 +4375,7 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
 <div class="so"><a href="https://facebook.com/abroadzen" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg class="i"><use href="#fb"/></svg></a><a href="https://twitter.com/abroadzen" target="_blank" rel="noopener noreferrer" aria-label="X"><svg class="i"><use href="#tw"/></svg></a><a href="https://instagram.com/abroadzen" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="i"><use href="#ig"/></svg></a><a href="https://linkedin.com/company/abroadzen" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="i"><use href="#li"/></svg></a><a href="https://youtube.com/@abroadzen" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg class="i"><use href="#yt"/></svg></a></div></div>
 <div><h5>Services</h5><ul><li><a href="/find-experts">Visas &amp; PR</a></li><li><a href="/find-experts?category=student">Study abroad</a></li><li><a href="/jobs">Jobs abroad</a></li><li><a href="/tours">Tours &amp; packages</a></li><li><a href="/community">Community chat</a></li></ul></div>
 <div><h5>Explore</h5><ul><li><a href="/find-experts">Find consultants</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/community">Community chat</a></li><li><a href="#destinations">Destinations</a></li><li><a href="/visa-guide">Blog &amp; guides</a></li></ul></div>
-<div><h5>Company</h5><ul><li><a href="/channel-partner">Become a consultant</a></li><li><a href="/add-business">Add Your Business</a></li><li><a href="/biz/claim">Claim Your Business</a></li><li><a href="/escrow">Escrow Protection</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/refund-policy">Refund Policy</a></li><li><a href="/support">Contact &amp; Support</a></li></ul></div>
+<div><h5>Company</h5><ul><li><a href="/channel-partner">Become a consultant</a></li><li><a href="/add-business">Add Your Business</a></li><li><a href="/biz/claim">Claim Your Business</a></li><li><a href="/escrow">Escrow Protection</a></li><li><a href="/privacy">Privacy Policy</a></li><li><button type="button" onclick="window.dispatchEvent(new CustomEvent('open-cookie-settings'))" style="background:none;border:0;padding:0;font:inherit;font-size:14.5px;font-weight:500;color:#4b4268;cursor:pointer;">Cookie Preferences</button></li><li><a href="/refund-policy">Refund Policy</a></li><li><a href="/support">Contact &amp; Support</a></li></ul></div>
 <div><h5>Get the app</h5><div class="apps" style="flex-direction:column"><a href="/find-experts" aria-label="Open AbroadZen Web Portal on iOS Safari"><div class="app-inner"><svg class="i f"><use href="#apple"/></svg><span><small>Download on the</small><b>App Store</b></span></div><div class="app-hover-label"><span style="width:7px;height:7px;border-radius:50%;background:#00b070;display:inline-block"></span><span>Web App Live</span></div></a><a href="/ai-tools" aria-label="Open AbroadZen Web Portal on Android"><div class="app-inner"><svg class="i f"><use href="#play"/></svg><span><small>Get it on</small><b>Google Play</b></span></div><div class="app-hover-label"><span style="width:7px;height:7px;border-radius:50%;background:#00b070;display:inline-block"></span><span>Web App Live</span></div></a></div></div></div>
 <div class="fb"><span>© 2026 Abroad Zen. All rights reserved. <a href="/terms" style="text-decoration:underline">Terms</a> · <a href="/privacy" style="text-decoration:underline">Privacy</a> · <a href="/refund-policy" style="text-decoration:underline">Refund Policy</a> · <a href="/escrow" style="text-decoration:underline">Escrow policy</a></span><div class="tr"><span><svg class="i"><use href="#lock"/></svg>Escrow secured</span><span><svg class="i"><use href="#shield"/></svg>Licence verified</span></div></div></div></footer>
 
@@ -4765,10 +4883,23 @@ const buildClassifiedList = (liveItems) => {
 };
 let CL = buildClassifiedList(LIVE_ADS);
 let cat='All';
+let showAllClassifieds = false;
 const cats=['All','Tours','Jobs','Visas','Forex'];
 const drawC=()=>{
   $('#cf').innerHTML=cats.map(c=>`<button class="chip ${c==cat?'on':''}" data-c="${c}">${c}<small>${c=='All'?CL.length:CL.filter(x=>x.cat==c).length}</small></button>`).join('');
-  $('#clg').innerHTML=CL.filter(x=>cat=='All'||x.cat==cat).map((x,i)=>`
+  const filteredCL = CL.filter(x=>cat=='All'||x.cat==cat);
+  const maxVisible = showAllClassifieds ? filteredCL.length : 8;
+  const shown = filteredCL.slice(0, maxVisible);
+  const hasMore = filteredCL.length > shown.length;
+  const count = shown.length;
+  const rem5 = count % 5;
+  const rem3 = count % 3;
+  const rem2 = count % 2;
+  const spanLg = rem5 === 0 ? 5 : 5 - rem5;
+  const spanMd = rem3 === 0 ? 3 : 3 - rem3;
+  const spanSm = rem2 === 0 ? 2 : 2 - rem2;
+
+  const cardsHtml = shown.map((x,i)=>`
     <article class="cl-card" style="animation-delay:${i*.06}s;" onclick="if(event.target.closest('.cl-share-btn')){event.preventDefault();return false;}window.location.href='${x.href}'">
       <button type="button" class="cl-share-btn" aria-label="Share offer" title="Share offer" onclick="event.preventDefault();event.stopPropagation();window.shareItem('${x.title.replace(/'/g, "\\'")}', '${x.href}');">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -4803,7 +4934,37 @@ const drawC=()=>{
       `}
     </article>
   `).join('');
-  $$('#cf .chip').forEach(b=>b.onclick=()=>{cat=b.dataset.c;drawC()});
+
+  const viewMoreCard = hasMore ? `
+    <button type="button" id="cl-expand-more-btn" class="cl-viewmore-card" style="--cl-span-lg:${spanLg};--cl-span-md:${spanMd};--cl-span-sm:${spanSm};text-align:left;">
+      <div style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:10px;">
+        <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;background:rgba(88,29,181,0.1);color:#581db5;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;">+${filteredCL.length - shown.length} More Offers</span>
+        <span class="cl-btn-circle" style="background:#581db5;color:#fff;width:34px;height:34px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></span>
+      </div>
+      <div>
+        <h4 style="font-size:19px;font-weight:800;color:#1b1233;margin:0 0 6px;">View More Classifieds</h4>
+        <p style="font-size:13px;color:#4b4268;margin:0;line-height:1.45;">Discover ${filteredCL.length - shown.length} more verified tours, job pathways, and consultant offers.</p>
+      </div>
+      <span class="cl-btn-pill" style="background:#581db5;color:#fff;">View More <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+    </button>
+  ` : `
+    <a href="/find-experts" class="cl-viewmore-card" style="--cl-span-lg:${spanLg};--cl-span-md:${spanMd};--cl-span-sm:${spanSm};">
+      <div style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:10px;">
+        <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;background:rgba(88,29,181,0.1);color:#581db5;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;">AbroadZen Marketplace</span>
+        <span class="cl-btn-circle" style="background:#581db5;color:#fff;width:34px;height:34px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></span>
+      </div>
+      <div>
+        <h4 style="font-size:19px;font-weight:800;color:#1b1233;margin:0 0 6px;">Explore All Verified Offers &amp; Experts</h4>
+        <p style="font-size:13px;color:#4b4268;margin:0;line-height:1.45;">Browse verified immigration specialists, curated holiday tours, overseas jobs &amp; forex deals.</p>
+      </div>
+      <span class="cl-btn-pill" style="background:#581db5;color:#fff;">View More <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></span>
+    </a>
+  `;
+
+  $('#clg').innerHTML = cardsHtml + viewMoreCard;
+  const expandBtn = $('#cl-expand-more-btn');
+  if (expandBtn) expandBtn.onclick = () => { showAllClassifieds = true; drawC(); };
+  $$('#cf .chip').forEach(b=>b.onclick=()=>{cat=b.dataset.c;showAllClassifieds=false;drawC()});
 };
 drawC();
 const syncLiveClassifieds = () => {
@@ -4820,15 +4981,17 @@ const syncLiveClassifieds = () => {
 syncLiveClassifieds();
 window.addEventListener('pageshow', (e) => { if (e.persisted) syncLiveClassifieds(); });
 /* chat */
-const R={canada:{n:1284,o:96,m:[['Aman','Just got my ITA! Any tips for the next step?',2],['Priya Nair','Congrats! Start gathering police certificates now, they take longest.',1,'RCIC'],['me','Thanks! How long did your medicals take?'],['Neha','About 10 days. Book early.',4]]},
-uk:{n:972,o:61,m:[['Rohan','Anyone near Manchester? Looking for a flatshare.',6],['Daniel Whitfield','Check the classifieds, three verified rooms were posted today.',3,'OISC'],['me','Perfect, thank you!']]},
-australia:{n:803,o:44,m:[['Sara','Is a skills assessment needed before 189?',5],['Mei Anderson','Yes. Start it first, it can take 8-12 weeks.',5,'MARA'],['me','Great, starting today.']]},
-uae:{n:645,o:52,m:[['Karan','Golden Visa process still around 2 weeks?',0],['Amira Haddad','Yes, with complete documents. Escrow milestone 2 releases at filing.',7,'Counsel']]},
-students:{n:2310,o:187,m:[['Ananya','Which IELTS score do UK universities want?',4],['Liam','Usually 6.5 overall. Check your course page.',2],['me','Thanks both!']]}};
-let room='canada',mt=[];
-const drawRooms=()=>{$('#chs').innerHTML=Object.keys(R).map(k=>`<button class="ch ${k==room?'on':''}" data-r="${k}"><span class="h">#</span>${k}<em>${k==room?'live':R[k].o}</em></button>`).join('');$$('.ch[data-r]').forEach(b=>b.onclick=()=>{room=b.dataset.r;playChat()})};
+const R={
+  indians_canada:{label:'Indians in Canada',n:1284,o:96,m:[['Aman','Just got my ITA! Any tips for the next step?',2],['Priya Nair','Congrats! Start gathering police certificates now, they take longest.',1,'RCIC'],['me','Thanks! How long did your medicals take?'],['Neha','About 10 days. Book early.',4]]},
+  chinese_uk:{label:'Chinese in UK',n:972,o:61,m:[['Wei Lin','Anyone near Manchester? Looking for a verified flatshare.',6],['Daniel Whitfield','Check the classifieds, three verified rooms were posted today.',3,'IAA'],['me','Perfect, thank you!']]},
+  american_thailand:{label:'American Expats in Thailand',n:803,o:44,m:[['Mark','Anyone renewing their DTV or Non-O extension in Bangkok this month?',5],['Suda K.','Yes, TM.30 receipt + bank statement worked smoothly at Chaengwattana.',5,'Advisor'],['me','Great, starting mine next week.']]},
+  uae:{label:'Expats in UAE',n:645,o:52,m:[['Karan','Golden Visa process still around 2 weeks?',0],['Amira Haddad','Yes, with complete documents. Verified milestones release cleanly at filing.',7,'Counsel']]},
+  students:{label:'Global Students',n:2310,o:187,m:[['Ananya','Which IELTS score do UK universities want?',4],['Liam','Usually 6.5 overall. Check your course page.',2],['me','Thanks both!']]}
+};
+let room='indians_canada',mt=[];
+const drawRooms=()=>{$('#chs').innerHTML=Object.keys(R).map(k=>`<button class="ch ${k==room?'on':''}" data-r="${k}"><span class="h">#</span><span>${R[k].label}</span><em>${k==room?'live':R[k].o}</em></button>`).join('');$$('.ch[data-r]').forEach(b=>b.onclick=()=>{room=b.dataset.r;playChat()})};
 const msg=(m,i)=>{const me=m[0]=='me';return`<div class="m ${me?'me':''}">${av(me?0:m[2],34)}<div class="b"><small>${me?'You':m[0]}${m[3]?`<span class="bdg">${m[3]}</span>`:''}</small>${m[1]}</div></div>`};
-function playChat(){mt.forEach(clearTimeout);mt=[];drawRooms();const r=R[room];$('#chn').textContent='# '+room;$('#chm').textContent=r.n.toLocaleString('en-US')+' members · '+r.o+' online';$('#ms').innerHTML='';$('#mbs').innerHTML=['Priya N.','Aman K.','Neha S.','Sara L.','Rohan P.'].map((n,i)=>`<div class="mb">${av(i+1,30)}<i></i>${n}</div>`).join('');
+function playChat(){mt.forEach(clearTimeout);mt=[];drawRooms();const r=R[room];$('#chn').textContent='# '+r.label;$('#chm').textContent=r.n.toLocaleString('en-US')+' members · '+r.o+' online';$('#ms').innerHTML='';$('#mbs').innerHTML=['Priya N.','Aman K.','Neha S.','Sara L.','Rohan P.'].map((n,i)=>`<div class="mb">${av(i+1,30)}<i></i>${n}</div>`).join('');
 if(ST){$('#ms').innerHTML=r.m.map(msg).join('');return}
 r.m.forEach((m,i)=>{mt.push(setTimeout(()=>{$('#ty').style.visibility='visible'},i*1900));mt.push(setTimeout(()=>{$('#ty').style.visibility='hidden';$('#ms').insertAdjacentHTML('beforeend',msg(m,i))},i*1900+1200))});mt.push(setTimeout(playChat,r.m.length*1900+3500))}
 playChat();
@@ -4961,7 +5124,7 @@ const SHOWCASE_DATA = {
         img: '/images/greece-cricket-card.png'
       },
       {
-        title: 'ARJUN MEHTA',
+        title: 'Arjun Mehta',
         flag: 'ca',
         sub: 'Canada PR & Study · Hyderabad',
         badge: '👑 TOP RATED RCIC',
@@ -5039,7 +5202,7 @@ const SHOWCASE_DATA = {
     viewAllText: 'Show all experts (150+)',
     items: [
       {
-        title: 'ARJUN MEHTA',
+        title: 'Arjun Mehta',
         flag: 'ca',
         sub: 'Canada PR & Study · Hyderabad',
         badge: '🛡️ ICCRC-R123456',
@@ -5053,7 +5216,7 @@ const SHOWCASE_DATA = {
         img: '/experts/arjun_mehta.jpg'
       },
       {
-        title: 'PRIYA SHARMA',
+        title: 'Priya Sharma',
         flag: 'gb',
         sub: 'UK & Australia Specialist · Mumbai',
         badge: '🛡️ OISC-L2-00234',
@@ -5067,7 +5230,7 @@ const SHOWCASE_DATA = {
         img: '/experts/priya_sharma.jpg'
       },
       {
-        title: 'KARTHIK REDDY',
+        title: 'Karthik Reddy',
         flag: 'us',
         sub: 'US Immigration Attorney · Bangalore',
         badge: '🛡️ BAR-CA-78912',
@@ -5081,7 +5244,7 @@ const SHOWCASE_DATA = {
         img: '/experts/karthik_reddy.jpg'
       },
       {
-        title: 'DEEPA NAIR',
+        title: 'Deepa Nair',
         flag: 'ca',
         sub: 'PR & Citizenship · Chennai',
         badge: '🛡️ ICCRC-R987654',
@@ -5095,7 +5258,7 @@ const SHOWCASE_DATA = {
         img: '/experts/deepa_nair.jpg'
       },
       {
-        title: 'RAHUL KAPOOR',
+        title: 'Rahul Kapoor',
         flag: 'de',
         sub: 'Germany Blue Card · Pune',
         badge: '🛡️ BAMF-2023-4512',
@@ -5109,7 +5272,7 @@ const SHOWCASE_DATA = {
         img: '/experts/rahul_kapoor.jpg'
       },
       {
-        title: 'SNEHA JOSHI',
+        title: 'Sneha Joshi',
         flag: 'au',
         sub: 'NZ & Australia Skilled · Nagpur',
         badge: '🛡️ IAA-0023456',
@@ -5123,7 +5286,7 @@ const SHOWCASE_DATA = {
         img: '/experts/sneha_joshi.jpg'
       },
       {
-        title: 'AMIR KHAN',
+        title: 'Amir Khan',
         flag: 'gb',
         sub: 'Immigration Lawyer & Appeals · Hyd',
         badge: '🛡️ BAR-HYD-3344',
@@ -5137,7 +5300,7 @@ const SHOWCASE_DATA = {
         img: '/experts/amir_khan.jpg'
       },
       {
-        title: 'NISHA AGARWAL',
+        title: 'Nisha Agarwal',
         flag: 'ca',
         sub: 'Student Visa Counsellor · Delhi',
         badge: '🛡️ STUDY COUNSEL',
@@ -5899,8 +6062,18 @@ if (showcaseDbExperts.length > 0 && SHOWCASE_DATA.experts) {
     if (expertFlags.length === 0 && flag) {
       expertFlags.push({ code: flag, name: c.badge || 'Expert' });
     }
+    const rawName = (c.name || '').trim().replace(/\s+/g, ' ');
+    const displayName = rawName
+      ? rawName
+          .split(' ')
+          .map((w) => {
+            if (/^(LLC|LLP|UK|USA|UAE|PR)$/i.test(w)) return w.toUpperCase();
+            return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+          })
+          .join(' ')
+      : '';
     return {
-      title: (c.name || '').toUpperCase(),
+      title: displayName,
       flag,
       expertFlags,
       sub: c.role || 'Immigration Consultant',
@@ -6458,9 +6631,77 @@ if (mobSheetSearchBtn) {
   mobSheetSearchBtn.addEventListener('click', executeMobileSearchAction);
 }
 
-// Directory Hero 7-Pill Category Switching & Helpers
-let activeDirCategory = 'Student Visa';
-let userPickedDirCat = false;
+// Hero 4-Tab Switching & Header Interactions
+let activeHeroTab = 'visas';
+const heroTabCtaLabels = {
+  visas: 'Find matching experts',
+  compare: 'Compare consultants',
+  services: 'Find travel services',
+  community: 'Explore communities'
+};
+const heroTabEyebrows = {
+  visas: 'YOUR JOURNEY · 1 OF 5',
+  compare: 'SIDE-BY-SIDE COMPARISON',
+  services: 'YOUR SEARCH · A FEW DETAILS',
+  community: 'EXPATS ZONE & COMMUNITIES'
+};
+const heroTabHelpers = {
+  visas: 'Select the expert types that you want to contact. You can choose more than one.',
+  compare: 'Pick your target country, visa category and priority to compare consultants side by side.',
+  services: 'Pick the country, service and timing that match your move.',
+  community: 'Connect with verified expats, peers and country communities.'
+};
+
+const PURPOSE_EXPERT_OPTIONS = {
+  'Visit / Tourism': [
+    'Visa consultant',
+    'Travel agent / Tour operator',
+    'Travel insurance provider',
+    'Immigration lawyer (refusal or complex case)'
+  ],
+  'Study abroad': [
+    'University / College',
+    'Education consultant / Study abroad agency',
+    'Scholarship advisor',
+    'Student loan / Bank loan specialist',
+    'Student visa consultant',
+    'Credential evaluation service',
+    'Student accommodation provider'
+  ],
+  'Work abroad': [
+    'Overseas recruitment agency',
+    'Employer / Hiring company',
+    'Work permit / Immigration consultant',
+    'Immigration lawyer',
+    'Credential evaluation service',
+    'Relocation provider'
+  ],
+  'Permanent residence / Migration': [
+    'Licensed immigration consultant',
+    'Immigration lawyer',
+    'Skills assessment / Credential evaluation agency',
+    'Language test / Coaching provider',
+    'Settlement / Relocation service'
+  ],
+  'Join family': [
+    'Family immigration consultant',
+    'Immigration lawyer',
+    'Document translation / Attestation service'
+  ],
+  'Business / Investor': [
+    'Business immigration consultant',
+    'Immigration lawyer',
+    'Business setup / Incorporation specialist',
+    'Investment / Financial advisor',
+    'Banking / Forex provider'
+  ],
+  'Other / Not sure': [
+    'General immigration consultant',
+    'Immigration lawyer',
+    'Education consultant',
+    'Travel advisor'
+  ]
+};
 
 function hideHeroValidation() {
   const valBox = document.getElementById('az-hero-validation');
@@ -6478,29 +6719,84 @@ function showHeroValidation(msg) {
   }
 }
 
-$$('.az-dir-pill').forEach(pill => {
-  pill.addEventListener('click', () => {
-    hideHeroValidation();
-    userPickedDirCat = true;
-    activeDirCategory = pill.dataset.dirCat || 'Student Visa';
-    const wrapEl = document.getElementById('az-hero-search-wrap');
-    if (wrapEl) wrapEl.setAttribute('data-active-cat', activeDirCategory);
-    $$('.az-dir-pill').forEach(p => {
-      const on = p === pill;
-      p.classList.toggle('active', on);
-      p.setAttribute('aria-selected', on ? 'true' : 'false');
+function renderDynamicExpertOptions(purpose) {
+  const box = document.getElementById('az-expert-box');
+  const grid = document.getElementById('az-expert-grid');
+  if (!box || !grid) return;
+
+  const opts = PURPOSE_EXPERT_OPTIONS[purpose];
+  if (!opts || opts.length === 0) {
+    grid.innerHTML = '';
+    box.setAttribute('hidden', '');
+    return;
+  }
+
+  grid.innerHTML = opts.map((label) => `
+    <label class="az-expert-opt">
+      <input type="checkbox" name="hero-expert-type" value="${label.replace(/"/g, '&quot;')}" />
+      <span>${label}</span>
+    </label>
+  `).join('');
+
+  grid.querySelectorAll('.az-expert-opt input[type="checkbox"]').forEach((cb) => {
+    cb.addEventListener('change', () => {
+      const parentLabel = cb.closest('.az-expert-opt');
+      if (parentLabel) parentLabel.classList.toggle('checked', cb.checked);
+      hideHeroValidation();
     });
-    const rotatingWordEl = document.getElementById('rotatingWord');
-    if (rotatingWordEl && pill.dataset.dirWord) {
-      rotatingWordEl.style.animation = 'none';
-      void rotatingWordEl.offsetWidth;
-      rotatingWordEl.textContent = pill.dataset.dirWord;
-      rotatingWordEl.style.animation = 'wordIn 0.5s ease both';
-    }
+  });
+
+  box.removeAttribute('hidden');
+}
+
+$$('.az-hero-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const heroKey = btn.dataset.heroTab || 'visas';
+    activeHeroTab = heroKey;
+    hideHeroValidation();
+    const wrapEl = document.getElementById('az-hero-search-wrap');
+    if (wrapEl) wrapEl.setAttribute('data-active-tab', heroKey);
+    $$('.az-hero-tab').forEach(b => {
+      const isMatch = b === btn;
+      b.classList.toggle('active', isMatch);
+      b.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+    });
+    $$('.az-hero-panel').forEach(panel => {
+      panel.classList.toggle('active', panel.dataset.heroPanel === heroKey);
+    });
+    const eyEl = document.getElementById('az-hero-eyebrow');
+    if (eyEl && heroTabEyebrows[heroKey]) eyEl.textContent = heroTabEyebrows[heroKey];
+    const ctaLbl = document.getElementById('az-hero-cta-label');
+    if (ctaLbl && heroTabCtaLabels[heroKey]) ctaLbl.textContent = heroTabCtaLabels[heroKey];
     const helperEl = document.getElementById('az-hero-helper');
-    if (helperEl && pill.dataset.dirHelper) helperEl.textContent = pill.dataset.dirHelper;
+    if (helperEl && heroTabHelpers[heroKey]) helperEl.textContent = heroTabHelpers[heroKey];
+    const showTab = btn.dataset.tab;
+    if (showTab && typeof renderShowcase === 'function') {
+      activeAirbnbTab = showTab;
+      renderShowcase(showTab, '');
+    }
   });
 });
+
+// Clear button resets all fields inside the currently active hero tab panel
+const heroClearBtn = document.getElementById('az-hero-clear-btn');
+if (heroClearBtn) {
+  heroClearBtn.addEventListener('click', () => {
+    hideHeroValidation();
+    const activePanel = document.querySelector(`.az-hero-panel[data-hero-panel="${activeHeroTab}"]`);
+    if (!activePanel) return;
+    activePanel.querySelectorAll('input[type="hidden"]').forEach(inp => { inp.value = ''; });
+    activePanel.querySelectorAll('input[type="date"]').forEach(inp => { inp.value = ''; });
+    activePanel.querySelectorAll('.c-drop-opt.on').forEach(opt => opt.classList.remove('on'));
+    activePanel.querySelectorAll('.az-field-val').forEach(span => {
+      const ph = span.getAttribute('data-placeholder') || 'Choose';
+      span.innerHTML = `<span class="pill-placeholder">${ph}</span>`;
+    });
+    if (activeHeroTab === 'visas') {
+      renderDynamicExpertOptions('');
+    }
+  });
+}
 
 // Hero H1 Dynamic Word Rotation (every 2.4s)
 const heroWords = [
@@ -6567,44 +6863,120 @@ if (azHeaderSearchBtn) {
   });
 }
 
-// Directory Search Submit Button -> /find-experts
+// Search submit button — routes per active hero tab
 const goBtn = $('#go');
 if (goBtn) {
   goBtn.onclick = () => {
-    const specialistVal = ($('#specialist-val') && $('#specialist-val').value.trim()) || '';
-    const destValRaw = ($('#dest-val') && $('#dest-val').value.trim()) || '';
-    const destVal = (destValRaw && destValRaw !== 'Select Country' && destValRaw !== 'Select country' && destValRaw !== 'All Countries') ? destValRaw : '';
-    const reqVal = ($('#req-val') && $('#req-val').value.trim()) || '';
-    const locVal = ($('#hero-loc-input') && $('#hero-loc-input').value.trim()) || '';
+    if (activeHeroTab === 'compare') {
+      const cmpDest = ($('#cmp-dest-val') && $('#cmp-dest-val').value.trim()) || '';
+      const cmpVisa = ($('#cmp-visa-val') && $('#cmp-visa-val').value.trim()) || '';
+      const cmpSort = ($('#cmp-sort-val') && $('#cmp-sort-val').value.trim()) || '';
+      const cmpMode = ($('#cmp-mode-val') && $('#cmp-mode-val').value.trim()) || '';
+      const cParams = new URLSearchParams();
+      if (cmpDest) cParams.set('destination', cmpDest);
+      if (cmpVisa) cParams.set('visa', cmpVisa);
+      if (cmpSort) cParams.set('sort', cmpSort);
+      if (cmpMode) cParams.set('mode', cmpMode);
+      window.location.href = '/compare-consultants' + (cParams.toString() ? '?' + cParams.toString() : '');
+      return;
+    }
 
+    if (activeHeroTab === 'services') {
+      const svcCountry = ($('#svc-country-val') && $('#svc-country-val').value.trim()) || '';
+      const svcType = ($('#svc-type-val') && $('#svc-type-val').value.trim()) || '';
+      const svcTiming = ($('#svc-timing-val') && $('#svc-timing-val').value.trim()) || '';
+      const svcLower = svcType.toLowerCase();
+      const sParams = new URLSearchParams();
+      if (svcCountry) sParams.set('country', svcCountry);
+      if (svcType) sParams.set('service', svcType);
+      if (svcTiming) sParams.set('timing', svcTiming);
+      const qs = sParams.toString() ? '?' + sParams.toString() : '';
+      if (svcLower.includes('forex')) {
+        window.location.href = '/forex' + qs;
+      } else if (svcLower.includes('university')) {
+        window.location.href = '/universities' + qs;
+      } else if (svcLower.includes('escrow')) {
+        window.location.href = '/escrow' + qs;
+      } else if (svcLower.includes('visa documentation') || svcLower.includes('attestation')) {
+        window.location.href = '/visa-documentation' + qs;
+      } else if (svcLower.includes('flight')) {
+        window.location.href = '/tours' + qs;
+      } else {
+        window.location.href = '/find-experts' + qs;
+      }
+      return;
+    }
+
+    if (activeHeroTab === 'community') {
+      const commCountry = ($('#comm-country-val') && $('#comm-country-val').value.trim()) || '';
+      const commOrigin = ($('#comm-origin-val') && $('#comm-origin-val').value.trim()) || '';
+      const commTopic = ($('#comm-topic-val') && $('#comm-topic-val').value.trim()) || '';
+      const commGroup = ($('#comm-group-val') && $('#comm-group-val').value.trim()) || '';
+      const cParams = new URLSearchParams();
+      if (commCountry) cParams.set('country', commCountry);
+      if (commOrigin) cParams.set('origin', commOrigin);
+      if (commTopic) cParams.set('topic', commTopic);
+      if (commGroup) cParams.set('group', commGroup);
+      window.location.href = '/community' + (cParams.toString() ? '?' + cParams.toString() : '');
+      return;
+    }
+
+    const purposeVal = ($('#q') ? $('#q').value.trim() : '');
+    const destValRaw = ($('#dest-val') && $('#dest-val').value.trim()) || '';
+    const destVal = (destValRaw && destValRaw !== 'Select Country' && destValRaw !== 'Choose a country' && destValRaw !== 'Choose destination country' && destValRaw !== 'All Countries') ? destValRaw : '';
+    const fromVal = ($('#from-val') && $('#from-val').value.trim()) || '';
+    const situationVal = ($('#situation-val') && $('#situation-val').value.trim()) || '';
+    const checkedExperts = Array.from(document.querySelectorAll('#az-expert-grid input[name="hero-expert-type"]:checked')).map((el) => el.value.trim()).filter(Boolean);
+
+    if (!destVal && !purposeVal && !situationVal && checkedExperts.length === 0) {
+      showHeroValidation('Please select at least your destination country or travel purpose to find matching experts.');
+      return;
+    }
     hideHeroValidation();
 
     const params = new URLSearchParams();
+    const pLower = purposeVal.toLowerCase();
+    const sLower = situationVal.toLowerCase();
+    const eJoinedLower = checkedExperts.join(' ').toLowerCase();
+
     let resolvedCategory = '';
-    const rLow = reqVal.toLowerCase();
-    const sLow = specialistVal.toLowerCase();
-    if (rLow.includes('refusal') || rLow.includes('appeal') || sLow.includes('appeal')) resolvedCategory = 'Visa Appeals';
-    else if (rLow.includes('pr') || rLow.includes('express entry')) resolvedCategory = 'PR';
-    else if (rLow.includes('work') || rLow.includes('lmia') || sLow.includes('work permit')) resolvedCategory = 'Work Permit';
-    else if (rLow.includes('study') || rLow.includes('university') || sLow.includes('education') || sLow.includes('university')) resolvedCategory = 'Student Visa';
-    else if (userPickedDirCat && activeDirCategory) resolvedCategory = activeDirCategory;
+    if (pLower.includes('study')) {
+      resolvedCategory = 'Student Visa';
+    } else if (pLower.includes('work')) {
+      resolvedCategory = 'Work Permit';
+    } else if (pLower.includes('permanent') || pLower.includes('migration') || pLower.includes('family')) {
+      resolvedCategory = 'PR';
+    } else if (pLower.includes('visit') || pLower.includes('tourism') || pLower.includes('business')) {
+      resolvedCategory = 'Visit';
+    }
+
+    if (sLower.includes('refused') || sLower.includes('appeal') || sLower.includes('reconsideration')) {
+      resolvedCategory = 'Visa Appeals';
+    } else if (!resolvedCategory && checkedExperts.length > 0) {
+      if (eJoinedLower.includes('university') || eJoinedLower.includes('education') || eJoinedLower.includes('scholarship') || eJoinedLower.includes('student')) resolvedCategory = 'Student Visa';
+      else if (eJoinedLower.includes('recruitment') || eJoinedLower.includes('hiring') || eJoinedLower.includes('work permit')) resolvedCategory = 'Work Permit';
+      else if (eJoinedLower.includes('travel') || eJoinedLower.includes('insurance')) resolvedCategory = 'Visit';
+    }
 
     if (resolvedCategory) params.set('category', resolvedCategory);
-    if (specialistVal) params.set('expertType', specialistVal);
-    if (reqVal) params.set('purpose', reqVal);
+    if (purposeVal) params.set('purpose', purposeVal);
+    if (checkedExperts.length > 0) params.set('expertType', checkedExperts.join(', '));
+    if (situationVal) params.set('situation', situationVal);
     if (destVal) {
       if (destVal !== 'Other') params.set('country', destVal);
       params.set('destination', destVal);
     }
-    if (locVal) params.set('city', locVal);
+    if (fromVal) {
+      params.set('from', fromVal);
+    }
 
     window.location.href = '/find-experts' + (params.toString() ? '?' + params.toString() : '');
   };
 }
 
-const heroLocInp = $('#hero-loc-input');
-if (heroLocInp) {
-  heroLocInp.addEventListener('keydown', (e) => {
+const mainQ = $('#q');
+if (mainQ) {
+  mainQ.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
       e.preventDefault();
       if (goBtn) goBtn.click();
@@ -6612,17 +6984,68 @@ if (heroLocInp) {
   });
 }
 
-// Directory Hero Custom Dropdowns
-initCustomDropdown('#pill-specialist-drop', '#specialist-val', '#pill-specialist-val-text');
+// Header & Tabbed Hero custom dropdowns
+initCustomDropdown('#pill-service-drop', '#q', '#pill-service-val-text');
 initCustomDropdown('#pill-dest-drop', '#dest-val', '#pill-dest-val-text');
-initCustomDropdown('#pill-req-drop', '#req-val', '#pill-req-val-text');
+initCustomDropdown('#pill-from-drop', '#from-val', '#pill-from-val-text');
+initCustomDropdown('#pill-situation-drop', '#situation-val', '#pill-situation-val-text');
+initCustomDropdown('#pill-cmp-dest-drop', '#cmp-dest-val', '#pill-cmp-dest-val-text');
+initCustomDropdown('#pill-cmp-visa-drop', '#cmp-visa-val', '#pill-cmp-visa-val-text');
+initCustomDropdown('#pill-cmp-sort-drop', '#cmp-sort-val', '#pill-cmp-sort-val-text');
+initCustomDropdown('#pill-cmp-mode-drop', '#cmp-mode-val', '#pill-cmp-mode-val-text');
+initCustomDropdown('#pill-svc-country-drop', '#svc-country-val', '#pill-svc-country-val-text');
+initCustomDropdown('#pill-svc-type-drop', '#svc-type-val', '#pill-svc-type-val-text');
+initCustomDropdown('#pill-svc-timing-drop', '#svc-timing-val', '#pill-svc-timing-val-text');
+initCustomDropdown('#pill-comm-country-drop', '#comm-country-val', '#pill-comm-country-val-text');
+initCustomDropdown('#pill-comm-origin-drop', '#comm-origin-val', '#pill-comm-origin-val-text');
+initCustomDropdown('#pill-comm-topic-drop', '#comm-topic-val', '#pill-comm-topic-val-text');
+initCustomDropdown('#pill-comm-group-drop', '#comm-group-val', '#pill-comm-group-val-text');
+
+const pillServiceDrop = $('#pill-service-drop');
+if (pillServiceDrop) {
+  pillServiceDrop.querySelectorAll('.c-drop-opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const v = opt.dataset.v || '';
+      hideHeroValidation();
+      renderDynamicExpertOptions(v);
+      const tab = opt.dataset.tab;
+      if (tab && tab !== activeAirbnbTab) {
+        const catBtn = document.querySelector(`.airbnb-cat-tab[data-tab="${tab}"]`);
+        if (catBtn) {
+          catBtn.click();
+          if (v) renderShowcase(tab, v);
+          return;
+        }
+      }
+      renderShowcase(activeAirbnbTab, v);
+    });
+  });
+
+  const servSearchInp = pillServiceDrop.querySelector('.c-drop-search');
+  if (servSearchInp) {
+    servSearchInp.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const customVal = servSearchInp.value.trim();
+        const qEl = $('#q');
+        if (qEl) qEl.value = customVal;
+        const textSpan = $('#pill-service-val-text');
+        if (textSpan) {
+          textSpan.innerHTML = customVal ? `<span>${customVal}</span>` : `<span class="pill-placeholder">Select Service</span>`;
+        }
+        pillServiceDrop.classList.remove('open');
+        renderShowcase(activeAirbnbTab, customVal);
+      }
+    });
+  }
+}
 
 const pillDestDrop = $('#pill-dest-drop');
 if (pillDestDrop) {
   pillDestDrop.querySelectorAll('.c-drop-opt').forEach(opt => {
     opt.addEventListener('click', () => {
       const v = opt.dataset.v || '';
-      if (typeof renderShowcase === 'function') renderShowcase(activeAirbnbTab, v);
+      renderShowcase(activeAirbnbTab, v);
     });
   });
 }
@@ -6740,10 +7163,6 @@ if (easyGoBtn) {
   };
 }
 
-// Quick search dropdowns
-initCustomDropdown('#qs-dest-drop', '#qs-dest-val', '#qs-dest-val-text');
-initCustomDropdown('#qs-cat-drop', '#qs-cat-val', '#qs-cat-val-text');
-
 document.addEventListener('click', (e) => {
   if (!e.target.closest('.c-drop')) {
     $$('.c-drop').forEach(d => d.classList.remove('open'));
@@ -6752,178 +7171,20 @@ document.addEventListener('click', (e) => {
   }
 });
 
-// Quick Search Tabs & Placeholders
-let activeQsTab = 'all';
-const qsPlaceholders = {
-  all: 'e.g., Canada student visa consultant',
-  consultant: 'e.g., Regulated MARA & RCIC immigration consultant',
-  universities: 'e.g., University of Toronto, UCL, Oxford admissions',
-  jobs: 'e.g., Software engineer, Registered nurse work permit',
-  insurance: 'e.g., Schengen travel medical insurance',
-  lawyers: 'e.g., Immigration appeals, judicial review counsel',
-  more: 'Search visa services, universities, jobs or forex...'
-};
-
-$$('.qs-tab').forEach(btn => {
-  btn.onclick = () => {
-    $$('.qs-tab').forEach(b => b.classList.remove('on'));
-    btn.classList.add('on');
-    activeQsTab = btn.dataset.tab;
-    const qInp = $('#qs-query');
-    if (qInp && qsPlaceholders[activeQsTab]) {
-      qInp.placeholder = qsPlaceholders[activeQsTab];
-    }
-    // Contextual auto-select in category dropdown
-    if (activeQsTab === 'universities') {
-      const opt = $(`#qs-cat-menu .c-drop-opt[data-v="Student Visa"]`);
-      if (opt) opt.click();
-    } else if (activeQsTab === 'jobs') {
-      const opt = $(`#qs-cat-menu .c-drop-opt[data-v="Work Visa"]`);
-      if (opt) opt.click();
-    } else if (activeQsTab === 'lawyers') {
-      const opt = $(`#qs-cat-menu .c-drop-opt[data-v="Legal Help & Appeals"]`);
-      if (opt) opt.click();
-    } else if (activeQsTab === 'consultant' || activeQsTab === 'all') {
-      const opt = $(`#qs-cat-menu .c-drop-opt[data-v="All Categories"]`);
-      if (opt) opt.click();
-    }
-  };
-});
-
-// Location Auto-Detect
-const locBtn = $('#qs-detect-location');
-if (locBtn) {
-  locBtn.onclick = () => {
-    if (navigator.geolocation) {
-      locBtn.style.opacity = '0.5';
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          locBtn.style.opacity = '1';
-          const locInp = $('#qs-location');
-          if (locInp) locInp.value = 'Current Location';
-        },
-        () => {
-          locBtn.style.opacity = '1';
-          const locInp = $('#qs-location');
-          if (locInp) locInp.value = 'Delhi';
-        },
-        { timeout: 5000 }
-      );
-    } else {
-      const locInp = $('#qs-location');
-      if (locInp) locInp.value = 'Delhi';
-    }
-  };
-}
-
-// Quick Search Submit Logic
-const executeQsSearch = () => {
-  const query = ($('#qs-query') ? $('#qs-query').value.trim() : '');
-  const destination = ($('#qs-dest-val') ? $('#qs-dest-val').value : 'All Countries');
-  const locationVal = ($('#qs-location') ? $('#qs-location').value.trim() : '');
-  const category = ($('#qs-cat-val') ? $('#qs-cat-val').value : 'All Categories');
-
-  // 1. JOBS: Redirect to /jobs
-  if (activeQsTab === 'jobs' || category === 'Work Visa' || category === 'Work Permit') {
-    const params = new URLSearchParams();
-    if (query) {
-      params.set('q', query);
-      params.set('search', query);
-    }
-    if (destination && destination !== 'All Countries') {
-      params.set('country', destination);
-      params.set('destination', destination);
-    }
-    if (locationVal) {
-      params.set('location', locationVal);
-    }
-    window.location.href = '/jobs' + (params.toString() ? '?' + params.toString() : '');
-    return;
-  }
-
-  // 2. UNIVERSITIES: Redirect to /universities
-  if (activeQsTab === 'universities' || category === 'Student Visa') {
-    const params = new URLSearchParams();
-    if (query) {
-      params.set('q', query);
-      params.set('search', query);
-    }
-    if (destination && destination !== 'All Countries') {
-      params.set('country', destination);
-      params.set('destination', destination);
-    }
-    if (locationVal) {
-      params.set('location', locationVal);
-    }
-    window.location.href = '/universities' + (params.toString() ? '?' + params.toString() : '');
-    return;
-  }
-
-  // 3. INSURANCE: Redirect to insurance experts & services
-  if (activeQsTab === 'insurance') {
-    window.location.href = '/find-experts?q=Insurance';
-    return;
-  }
-
-  // 4. CONSULTANT / ALL SERVICES / LAWYERS: Redirect to /find-experts
-  const params = new URLSearchParams();
-  if (query) {
-    params.set('q', query);
-    params.set('search', query);
-  }
-  if (destination && destination !== 'All Countries') {
-    params.set('destination', destination);
-    params.set('country', destination);
-  }
-  if (locationVal) {
-    params.set('location', locationVal);
-    params.set('city', locationVal);
-  }
-  if (activeQsTab === 'lawyers') {
-    params.set('category', 'Visa Appeals');
-    params.set('service', 'Immigration Lawyer');
-  } else if (category && category !== 'All Categories') {
-    params.set('category', category);
-  }
-
-  window.location.href = '/find-experts' + (params.toString() ? '?' + params.toString() : '');
-};
-
-const qsBtn = $('#qs-search-btn');
-if (qsBtn) qsBtn.onclick = executeQsSearch;
-
-['#qs-query', '#qs-location'].forEach(id => {
-  const el = $(id);
-  if (el) {
-    el.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        executeQsSearch();
-      }
-    });
-  }
-});
-
-// Marquee chip click handler
+// Marquee chip click handler -> direct search route
 document.addEventListener('click', (e) => {
   const mc = e.target.closest('.mc');
   if (mc && mc.dataset.visa) {
     e.preventDefault();
     const vVal = mc.dataset.visa;
-    const catOpt = $(`#qs-cat-menu .c-drop-opt[data-v*="${vVal}"]`);
-    if (catOpt) {
-      catOpt.click();
-    } else {
-      const q = $('#qs-query');
-      if (q) q.value = vVal;
+    const dVal = mc.dataset.dest || '';
+    const params = new URLSearchParams();
+    if (vVal) params.set('q', vVal);
+    if (dVal) {
+      params.set('country', dVal);
+      params.set('destination', dVal);
     }
-    if (mc.dataset.dest) {
-      const dVal = mc.dataset.dest;
-      const destOpt = $(`#qs-dest-menu .c-drop-opt[data-v*="${dVal}"]`);
-      if (destOpt) destOpt.click();
-    }
-    const searchSection = document.getElementById('search');
-    if (searchSection) searchSection.scrollIntoView({ behavior: 'smooth' });
+    window.location.href = '/find-experts' + (params.toString() ? '?' + params.toString() : '');
   }
 });
 

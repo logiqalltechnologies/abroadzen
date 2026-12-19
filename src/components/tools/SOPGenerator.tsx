@@ -19,7 +19,7 @@ const SOP_COUNTRY_OPTIONS: SelectOption[] = [
 const SOP_PURPOSE_OPTIONS: SelectOption[] = [
   { value: "Student Visa / Study Permit", label: "Student Visa / Study Permit", subtitle: "Academic justification & return career path" },
   { value: "Tourist / Visitor Visa", label: "Tourist / Visitor Visa", subtitle: "Temporary leisure & travel itinerary details" },
-  { value: "Work Permit / Skilled Employment", label: "Work Permit / Skilled Employment", subtitle: "Employer sponsorship & specialized expertise" },
+  { value: "Work Permit / Skilled Employment", label: "Work Permit / Skilled Employment", subtitle: "Employment offer & specialized expertise" },
   { value: "Business Visitor Visa", label: "Business Visitor Visa", subtitle: "Corporate meetings, trade deals, and conferences" },
   { value: "Conference / Seminar Visa", label: "Conference / Event Visa", subtitle: "Academic presentation or corporate summit" }
 ];

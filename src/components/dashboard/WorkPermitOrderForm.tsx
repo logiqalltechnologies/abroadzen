@@ -522,13 +522,13 @@ export function WorkPermitOrderForm({ isEmbedded = false, onCancel }: { isEmbedd
           heroImg: bannerImage,
           tags: [
             'Verified Contract',
-            'Work Permit Sponsored',
+            'Work Permit Verified',
             benefits.accommodation ? 'Accommodation Provided' : null,
             benefits.meals ? 'Meals Included' : null,
             benefits.healthInsurance ? 'Health Insurance' : null,
             employmentType || 'Full-Time'
           ].filter(Boolean),
-          desc: additionalNotes || `Official work permit recruitment for ${jobTitle} in ${jobLocation || 'Europe'}. Verified employment contract, official work permit sponsorship, and full visa guidance included. Candidate processing cost: USD ${totalCost.toLocaleString()}.`,
+          desc: additionalNotes || `Official work permit recruitment for ${jobTitle} in ${jobLocation || 'Europe'}. Verified employment contract, official work permit filing support, and full visa guidance included. Candidate processing cost: USD ${totalCost.toLocaleString()}.`,
           processSteps: processSteps,
           benefits: benefits,
           totalCost: `${salaryCurrency} ${totalCost.toLocaleString()}`,
@@ -1012,7 +1012,7 @@ export function WorkPermitOrderForm({ isEmbedded = false, onCancel }: { isEmbedd
                     type="text"
                     value={otherBenefitText}
                     onChange={(e) => setOtherBenefitText(e.target.value)}
-                    placeholder="Enter other benefits (e.g. Annual flight tickets, gym membership, visa sponsorship for family)"
+                    placeholder="Enter other benefits (e.g. Annual flight tickets, gym membership, family dependent visa support)"
                     className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
                   />
                 </div>
@@ -1663,7 +1663,7 @@ export function WorkPermitOrderForm({ isEmbedded = false, onCancel }: { isEmbedd
                     <span className="font-bold text-slate-900 block group-hover:text-emerald-600 transition-colors">
                       I legally declare that this Work Permit & Job Offer is 100% genuine and authentic *
                     </span>
-                    I guarantee that the employer sponsorship, stated process milestones, and refund policies declared in this offer will be strictly honored.
+                    I guarantee that the work permit terms, stated process milestones, and refund policies declared in this offer will be strictly honored.
                   </div>
                 </label>
               </div>

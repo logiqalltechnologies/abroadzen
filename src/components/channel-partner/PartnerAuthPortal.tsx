@@ -118,7 +118,7 @@ const SPECIALIZATION_OPTIONS = [
   'PR & Permanent Residency',
   'Tourist & Visitor Visa',
   'Business & Investor Visa',
-  'Family & Spouse Sponsorship'
+  'Family & Spouse Visas'
 ];
 
 // ─── CUSTOM HOMEPAGE-INSPIRED DROPDOWN WITH FREE TYPING SEARCH FALLBACK ───

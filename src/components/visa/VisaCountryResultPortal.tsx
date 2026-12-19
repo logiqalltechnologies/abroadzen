@@ -2860,10 +2860,10 @@ function getDestinationJobs(country: string): SponsoringJobItem[] {
         salary: '£68,000 – £82,000 / yr',
         domain: 'Tech / IT / Software / AI',
         type: 'Full-time Permanent',
-        visaType: 'Skilled Worker Visa (CoS Sponsoring)',
+        visaType: 'Skilled Worker Visa Route',
         experience: '3 - 6 Years',
-        desc: 'Lead modern cloud microservices & AI pipeline development. Official A-rated UKVI sponsor providing Certificate of Sponsorship (CoS).',
-        sponsorshipBadge: 'Visa Sponsorship Confirmed'
+        desc: 'Lead modern cloud microservices & AI pipeline development. Official licensed UK employer pathway.',
+        sponsorshipBadge: 'Work Permit Support'
       },
       {
         id: 'uk-job-2',
@@ -2919,8 +2919,8 @@ function getDestinationJobs(country: string): SponsoringJobItem[] {
         type: 'Full-time',
         visaType: 'National Type D Medical Work Visa',
         experience: '2+ Years',
-        desc: 'Clinical patient management and diagnostic treatment. Fast-track residency sponsorship under national shortage occupations list.',
-        sponsorshipBadge: 'National Visa Sponsored'
+        desc: 'Clinical patient management and diagnostic treatment. Fast-track work permit pathway under national shortage occupations list.',
+        sponsorshipBadge: 'National Work Permit'
       }
     ];
   }
@@ -2937,8 +2937,8 @@ function getDestinationJobs(country: string): SponsoringJobItem[] {
       type: 'Full-time Permanent',
       visaType: `${country} Employment Entry Permit`,
       experience: '3+ Years',
-      desc: `Full-stack engineering & enterprise application development with complete expatriate visa sponsorship and relocation support.`,
-      sponsorshipBadge: 'Visa Sponsorship Confirmed'
+      desc: `Full-stack engineering & enterprise application development with complete work permit documentation and relocation support.`,
+      sponsorshipBadge: 'Work Permit Eligible'
     },
     {
       id: 'gen-job-2',
@@ -2950,7 +2950,7 @@ function getDestinationJobs(country: string): SponsoringJobItem[] {
       type: 'Full-time',
       visaType: `${country} Work Resident Visa`,
       experience: '4+ Years',
-      desc: `Corporate financial planning, cross-border trade accounting, and financial reporting. Full residency visa sponsorship provided.`,
+      desc: `Corporate financial planning, cross-border trade accounting, and financial reporting. Full work permit filing guidance provided.`,
       sponsorshipBadge: 'Work Permit Provided'
     }
   ];
@@ -5188,8 +5188,8 @@ export function VisaCountryResultPortal({
           { title: 'Biometrics & Security Mandates', desc: getStudentOtherRequirements(countryName).map(o => `${o.category}: ${o.details}`).join('; ') || 'VAC Biometrics and medical clearance.' }
         ] : isWork ? [
           { title: 'Passport Validity Requirement', desc: 'Valid for at least 6 months beyond intended employment period with minimum 2 blank pages.' },
-          { title: 'Financial Solvency Benchmark', desc: getWorkFinancialProofs(countryName).map(f => `${f.type}: ${f.minimum_balance_or_amount || f.notes}`).join('; ') || 'Verified employer sponsorship and maintenance funds.' },
-          { title: 'Employer Sponsorship & Role Eligibility', desc: 'Valid Certificate of Sponsorship/LMIA/Petition and professional qualifications.' },
+          { title: 'Financial Solvency Benchmark', desc: getWorkFinancialProofs(countryName).map(f => `${f.type}: ${f.minimum_balance_or_amount || f.notes}`).join('; ') || 'Verified employment contract and maintenance funds.' },
+          { title: 'Work Permit & Role Eligibility', desc: 'Valid LMIA/CoS/Petition or work permit approval and professional qualifications.' },
           { title: 'Biometrics & Security Mandates', desc: getWorkRequirements(countryName).map(o => `${o.category}: ${o.details}`).join('; ') || 'Biometrics, police clearance, and immigration compliance.' }
         ] : isBusiness ? [
           { title: 'Passport Validity Requirement', desc: 'Valid for at least 6 months beyond intended stay with minimum 2 blank pages.' },
@@ -6222,13 +6222,13 @@ export function VisaCountryResultPortal({
         filledCount++;
         if (workOffer.includes('Confirmed') || workOffer.includes('Approved')) {
           offerScore = 30;
-          recommendations.push(`✓ Official employer sponsorship petition (CoS/LMIA) attached for ${countryName}.`);
+          recommendations.push(`✓ Official work permit petition (CoS/LMIA) attached for ${countryName}.`);
         } else if (workOffer.includes('Interviewing')) {
           offerScore = 15;
-          recommendations.push('Request formal sponsorship certificate once final employment interview is cleared.');
+          recommendations.push('Request formal employment offer & work permit documentation once final interview is cleared.');
         } else {
           offerScore = 6;
-          redFlags.push(`Consular work visas require an approved employer sponsorship petition from ${countryName}.`);
+          redFlags.push(`Consular work visas require an approved work permit petition from ${countryName}.`);
         }
       }
 
@@ -6269,7 +6269,7 @@ export function VisaCountryResultPortal({
 
       categoryPillars = [
         { name: 'Passport & Identity', score: passportScore, max: 25, value: passportFile ? `${remainingMonths} Mos Valid` : passportValidityRange || 'Select Validity' },
-        { name: 'Employer Sponsorship (CoS/LMIA)', score: offerScore, max: 30, value: workOffer || 'Select Offer' },
+        { name: 'Work Permit Petition (CoS/LMIA)', score: offerScore, max: 30, value: workOffer || 'Select Offer' },
         { name: 'Work Experience', score: expScore, max: 15, value: workExp || 'Select Experience' },
         { name: 'Skill Assessment (ECA)', score: assessScore, max: 15, value: workAssess || 'Select Assessment' }
       ];
@@ -8788,12 +8788,12 @@ export function VisaCountryResultPortal({
                           <div className="w-8 h-8 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0 shadow-2xs">
                             <Briefcase className="w-4 h-4" />
                           </div>
-                          <h3 className="text-[15px] sm:text-[16px] font-semibold text-slate-900">Employer Sponsorship &amp; Qualifications</h3>
+                          <h3 className="text-[15px] sm:text-[16px] font-semibold text-slate-900">Work Permit Approval &amp; Qualifications</h3>
                         </div>
                         <ul className="space-y-2.5">
                           <li className="flex items-start gap-2 text-[14px] sm:text-[15px] text-slate-700 font-normal leading-relaxed">
                             <span className="text-slate-400 select-none">•</span>
-                            <span><strong className="font-semibold text-slate-900">Valid Job Sponsorship:</strong> Formal petition, Certificate of Sponsorship (CoS), LMIA approval, or registered employment contract from an authorized entity.</span>
+                            <span><strong className="font-semibold text-slate-900">Valid Work Permit Authorization:</strong> Formal petition, LMIA approval, CoS reference, or registered employment contract from an authorized entity.</span>
                           </li>
                           <li className="flex items-start gap-2 text-[14px] sm:text-[15px] text-slate-700 font-normal leading-relaxed">
                             <span className="text-slate-400 select-none">•</span>
@@ -11335,7 +11335,7 @@ export function VisaCountryResultPortal({
                       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                         {[
                           { id: 'points_audit', name: 'Points & Eligibility Legal Audit', price: 2999, desc: 'Detailed legal evaluation of salary threshold, SOC code & CoS.' },
-                          { id: 'contract_review', name: 'Employment Contract Review', price: 3499, desc: 'Solicitor review of employment clauses & visa sponsorship rights.' },
+                          { id: 'contract_review', name: 'Employment Contract Review', price: 3499, desc: 'Solicitor review of employment clauses & work permit compliance rights.' },
                           { id: 'relocation_banking', name: 'Relocation & National Insurance', price: 2499, desc: 'Pre-landing social security setup, tax code & bank account opening.' },
                           { id: 'vfs_biometrics', name: 'VFS Biometrics Concierge', price: 1500, desc: 'Priority appointment scheduling & biometric passport fast-track.' }
                         ].map((addon) => {

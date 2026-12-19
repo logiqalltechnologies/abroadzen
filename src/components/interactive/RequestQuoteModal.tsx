@@ -299,7 +299,7 @@ export function RequestQuoteModal({
                   className="w-full px-3.5 py-2.5 bg-[#faf8ff] border border-[#dccaf7] rounded-xl text-xs font-bold text-[#1b1233] focus:outline-none focus:border-[#581db5] focus:bg-white transition-colors"
                 >
                   <option value="" disabled>Select Visa Category</option>
-                  {["Work Permit / Employment", "Student Visa / Admissions", "PR & Immigration Pathways", "Tourist / Visitor Visa", "Business & Investor Visa", "Family Sponsorship"].map((v) => (
+                  {["Work Permit / Employment", "Student Visa / Admissions", "PR & Immigration Pathways", "Tourist / Visitor Visa", "Business & Investor Visa", "Family & Spouse Visas"].map((v) => (
                     <option key={v} value={v}>{v}</option>
                   ))}
                 </select>

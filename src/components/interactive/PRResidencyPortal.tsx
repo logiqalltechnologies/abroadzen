@@ -185,10 +185,10 @@ const prPathways: PRPathway[] = [
     includes: [
       "100% Business & Asset Ownership",
       "Zero Personal Income Tax",
-      "No Sponsor Needed (Self-Sponsored)",
+      "Direct PR Pathway (Self-Petition)",
       "Stay Abroad >6 Months Freely",
       "Emirates ID & Medical Concierge",
-      "3-Generation Family Sponsorship"
+      "3-Generation Family Residency"
     ]
   },
   {
@@ -343,7 +343,7 @@ const prPathways: PRPathway[] = [
   },
   {
     id: "ca-family-spousal",
-    name: "Canada & UK Family Sponsorship PR",
+    name: "Canada & UK Family & Spouse PR",
     country: "Canada",
     countryCode: "ca",
     tabGroup: "settlement",

@@ -24,7 +24,7 @@ export const CANADA_VACANCIES_2026: CanadaJobVacancy[] = [
     salaryMax: 4880,
     category: "IT & Admin",
     location: "Toronto, ON & Ottawa, ON",
-    lmiaStatus: "LMIA Sponsorship Approved",
+    lmiaStatus: "LMIA Work Permit Pathway",
     experienceRequired: "1+ Year in Computer Operations / Data Systems",
     description: "Responsible for managing and maintaining mainframe/workstation setups, executing scheduled data backups, logging batch processing, and supporting system audits in a corporate office environment."
   },
@@ -38,7 +38,7 @@ export const CANADA_VACANCIES_2026: CanadaJobVacancy[] = [
     salaryMax: 4980,
     category: "Engineering & Skilled Trades",
     location: "Calgary, AB & Edmonton, AB",
-    lmiaStatus: "LMIA Sponsorship Approved",
+    lmiaStatus: "LMIA Work Permit Pathway",
     experienceRequired: "Degree/Diploma + 2+ Years Site Experience",
     description: "Overseeing commercial and infrastructure project construction, site layout verification, coordinating subcontractors, monitoring building code compliance, and drafting weekly progress reports."
   },
@@ -66,7 +66,7 @@ export const CANADA_VACANCIES_2026: CanadaJobVacancy[] = [
     salaryMax: 4270,
     category: "Engineering & Skilled Trades",
     location: "Mississauga, ON & Brampton, ON",
-    lmiaStatus: "LMIA Sponsorship Approved",
+    lmiaStatus: "LMIA Work Permit Pathway",
     experienceRequired: "HVAC Certification / 2+ Years Experience",
     description: "Installation, preventative maintenance, and diagnostics of residential and commercial HVAC units, troubleshooting cooling systems, pressure testing, and replacing compressors in accordance with environmental regulations."
   },
@@ -80,7 +80,7 @@ export const CANADA_VACANCIES_2026: CanadaJobVacancy[] = [
     salaryMax: 4320,
     category: "General & Operations",
     location: "Toronto, ON & Hamilton, ON",
-    lmiaStatus: "LMIA Sponsorship Approved",
+    lmiaStatus: "LMIA Work Permit Pathway",
     experienceRequired: "Valid Driving License (Min 2 Years Experience)",
     description: "Safe transport of goods, materials, and corporate personnel across provincial routes. Performing pre-trip vehicle inspections, maintaining logbooks, adhering to highway safety guidelines, and assisting with loading."
   },
@@ -94,7 +94,7 @@ export const CANADA_VACANCIES_2026: CanadaJobVacancy[] = [
     salaryMax: 4180,
     category: "Hospitality & Food",
     location: "Montreal, QC & Quebec City, QC",
-    lmiaStatus: "LMIA Sponsorship Approved",
+    lmiaStatus: "LMIA Work Permit Pathway",
     experienceRequired: "2+ Years in Commercial Kitchen or Hotel",
     description: "Designing recipes, preparing hot and cold dishes for star-rated restaurant operations, managing kitchen inventory, ensuring portion control, and upholding strict HACCP food preparation and sanitation standards."
   },
@@ -122,7 +122,7 @@ export const CANADA_VACANCIES_2026: CanadaJobVacancy[] = [
     salaryMax: 5420,
     category: "General & Operations",
     location: "Toronto, ON & Calgary, AB",
-    lmiaStatus: "LMIA Sponsorship Approved",
+    lmiaStatus: "LMIA Work Permit Pathway",
     experienceRequired: "3+ Years Supervisory or Team Lead Experience",
     description: "Managing daily floor operations, shift allocation, workforce productivity metrics, resolving inter-departmental bottlenecks, enforcing workplace safety protocols, and conducting employee onboarding reviews."
   },
@@ -136,7 +136,7 @@ export const CANADA_VACANCIES_2026: CanadaJobVacancy[] = [
     salaryMax: 4540,
     category: "IT & Admin",
     location: "Ottawa, ON & Waterloo, ON",
-    lmiaStatus: "LMIA Sponsorship Approved",
+    lmiaStatus: "LMIA Work Permit Pathway",
     experienceRequired: "1+ Year Tech / Systems Support Experience",
     description: "IT support desk operations, database record maintenance, managing computer network connectivity, installing enterprise software suites, and maintaining security access controls across corporate workstations."
   },
@@ -164,7 +164,7 @@ export const CANADA_VACANCIES_2026: CanadaJobVacancy[] = [
     salaryMax: 4280,
     category: "Hospitality & Food",
     location: "Toronto, ON & Niagara Falls, ON",
-    lmiaStatus: "LMIA Sponsorship Approved",
+    lmiaStatus: "LMIA Work Permit Pathway",
     experienceRequired: "Degree/Diploma in Hospitality + 2+ Years Exp",
     description: "Leading front-office and housekeeping teams, driving guest booking revenue, supervising concierge services, handling guest inquiries and escalations, and maintaining international hotel brand standards."
   },
@@ -178,7 +178,7 @@ export const CANADA_VACANCIES_2026: CanadaJobVacancy[] = [
     salaryMax: 3620,
     category: "Engineering & Skilled Trades",
     location: "Edmonton, AB & Red Deer, AB",
-    lmiaStatus: "LMIA Sponsorship Approved",
+    lmiaStatus: "LMIA Work Permit Pathway",
     experienceRequired: "Plumbing Vocational Trade / 2+ Years Exp",
     description: "Installing and repairing water supply lines, commercial drainage systems, heating pipe connections, and bathroom/kitchen fixtures while complying strictly with Canadian uniform plumbing codes."
   },
@@ -192,7 +192,7 @@ export const CANADA_VACANCIES_2026: CanadaJobVacancy[] = [
     salaryMax: 4280,
     category: "Engineering & Skilled Trades",
     location: "Vancouver, BC & Kelowna, BC",
-    lmiaStatus: "LMIA Sponsorship Approved",
+    lmiaStatus: "LMIA Work Permit Pathway",
     experienceRequired: "Woodwork / Carpentry Trade + 2+ Years Exp",
     description: "Constructing structural timber frameworks, installing architectural doors, windows, drywall, and customized cabinetry, reading architectural blueprints, and utilizing modern power tools with precision."
   },
@@ -206,7 +206,7 @@ export const CANADA_VACANCIES_2026: CanadaJobVacancy[] = [
     salaryMax: 3980,
     category: "Engineering & Skilled Trades",
     location: "Calgary, AB & Regina, SK",
-    lmiaStatus: "LMIA Sponsorship Approved",
+    lmiaStatus: "LMIA Work Permit Pathway",
     experienceRequired: "Masonry / Tiling Experience (Min 1 Year)",
     description: "Surface preparation, leveling concrete beds, cutting ceramic, marble, and porcelain tiles to exact dimensions, applying mortars and water-resistant grouts across residential and commercial buildings."
   },
@@ -234,7 +234,7 @@ export const CANADA_VACANCIES_2026: CanadaJobVacancy[] = [
     salaryMax: 4340,
     category: "Engineering & Skilled Trades",
     location: "Vancouver, BC & Surrey, BC",
-    lmiaStatus: "LMIA Sponsorship Approved",
+    lmiaStatus: "LMIA Work Permit Pathway",
     experienceRequired: "Electrical Trade / Diploma + 2+ Years Exp",
     description: "Laying electrical conduits, pulling wiring harnesses, installing breakers and transformers, testing continuity with multimeters, and ensuring compliance with the Canadian Electrical Code (CEC)."
   },
@@ -262,7 +262,7 @@ export const CANADA_VACANCIES_2026: CanadaJobVacancy[] = [
     salaryMax: 5480,
     category: "IT & Admin",
     location: "Toronto, ON & Mississauga, ON",
-    lmiaStatus: "LMIA Sponsorship Approved",
+    lmiaStatus: "LMIA Work Permit Pathway",
     experienceRequired: "B.Com / Accounting Degree + 2+ Years Exp",
     description: "Preparing general ledgers, accounts payable and receivable reconciliation, processing Canadian payroll taxes (CPP/EI), and aiding certified CPA partners with quarterly financial audits and tax filings."
   },
@@ -276,7 +276,7 @@ export const CANADA_VACANCIES_2026: CanadaJobVacancy[] = [
     salaryMax: 4320,
     category: "General & Operations",
     location: "Calgary, AB & Edmonton, AB",
-    lmiaStatus: "LMIA Sponsorship Approved",
+    lmiaStatus: "LMIA Work Permit Pathway",
     experienceRequired: "1+ Year Warehouse / Stockroom Experience",
     description: "Receiving inbound shipments, inspecting invoices against received purchase orders, labeling bins using barcode scanners, coordinating FIFO inventory dispersion, and performing monthly stock takes."
   }

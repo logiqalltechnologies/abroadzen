@@ -357,7 +357,7 @@ export function InternationalJobDriveShowcase() {
                   <div className="flex items-center justify-between pt-1">
                     <span className="text-[10px] font-bold text-slate-600 flex items-center gap-1">
                       <CheckCircle2 className="w-3 h-3 text-emerald-600" />
-                      LMIA Sponsorship
+                      Work Permit Filing
                     </span>
                     <button
                       type="button"

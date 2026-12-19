@@ -444,7 +444,7 @@ export function VisaMatchWidget() {
                     <div className="space-y-2 pt-1 text-left">
                       {[
                         { title: "Study Visa", sub: "University & College admissions", icon: "🎓" },
-                        { title: "Work Permit", sub: "Employment sponsorship & LMIA", icon: "💼" },
+                        { title: "Work Permit", sub: "Work permits & LMIA guidance", icon: "💼" },
                         { title: "Tourist / Visitor", sub: "Holiday, family visits & business trips", icon: "🏖️" },
                         { title: "Permanent Residency (PR)", sub: "Express Entry & PNP programs", icon: "🍁" },
                         { title: "Business / Investor", sub: "Startups & global trade migration", icon: "🏢" }

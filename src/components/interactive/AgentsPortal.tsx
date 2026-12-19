@@ -642,7 +642,7 @@ export function AgentsPortal() {
                 {[
                   { emoji:"🧑‍💼", label:"8 Expert Profiles waiting",  desc:"Consultants, lawyers and IELTS trainers — KYC and licence verification needed", earn:"₹1,200 potential", section:"verify-experts" as Section },
                   { emoji:"📦",   label:"12 Tour Packages waiting",   desc:"Holiday packages, cruise listings and sport tour packages — accuracy and fraud check", earn:"₹960 potential", section:"verify-packages" as Section },
-                  { emoji:"💼",   label:"5 Job Listings waiting",     desc:"Overseas job postings — verify employer, visa sponsorship claims and salary accuracy", earn:"₹250 potential", section:"verify-jobs" as Section },
+                  { emoji:"💼",   label:"5 Job Listings waiting",     desc:"Overseas job postings — verify employer, work permit eligibility and salary accuracy", earn:"₹250 potential", section:"verify-jobs" as Section },
                   { emoji:"🎭",   label:"3 Event Listings waiting",   desc:"Exhibitions and university fairs — verify dates, venue, organiser details", earn:"₹300 potential", section:"verify-events" as Section },
                 ].map(item => (
                   <div key={item.label} onClick={() => setSection(item.section)}

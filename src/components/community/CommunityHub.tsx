@@ -101,6 +101,19 @@ const AustraliaRoundel = () => (
   </svg>
 );
 
+const ThailandRoundel = () => (
+  <svg viewBox="0 0 100 100" className="w-full h-full">
+    <clipPath id="thailand-clip"><circle cx="50" cy="50" r="50" /></clipPath>
+    <g clipPath="url(#thailand-clip)">
+      <rect x="0" y="0" width="100" height="16.7" fill="#A51931" />
+      <rect x="0" y="16.7" width="100" height="16.7" fill="#F4F5F8" />
+      <rect x="0" y="33.4" width="100" height="33.2" fill="#2D2A4A" />
+      <rect x="0" y="66.6" width="100" height="16.7" fill="#F4F5F8" />
+      <rect x="0" y="83.3" width="100" height="16.7" fill="#A51931" />
+    </g>
+  </svg>
+);
+
 const UAERoundel = () => (
   <svg viewBox="0 0 100 100" className="w-full h-full">
     <clipPath id="uae-clip"><circle cx="50" cy="50" r="50" /></clipPath>
@@ -215,18 +228,18 @@ export default function CommunityHub() {
   const [rooms, setRooms] = useState<ChatRoom[]>([
     {
       id: 'canada',
-      title: 'Canada - PR & Life',
+      title: 'Indians in Canada',
       type: 'group',
       countryCode: 'CA',
       flagComponent: <CanadaRoundel />,
       iconType: 'flag',
       memberCount: 'Active Hub',
       activeStatus: 'Live Chat',
-      lastMessageSnippet: 'Official Canada immigration & expat room',
+      lastMessageSnippet: 'Express Entry, PNP & Indian expat community',
       lastMessageTime: '',
       unreadCount: 0,
       bannerImage: '/images/univ_toronto_night.png',
-      description: 'Official community hub for Canada PR, Express Entry, work permits, study visas, housing, and provincial nominee programs.',
+      description: 'Official community hub for Indians in Canada: Express Entry PR, work permits, study visas, housing, and provincial nominee programs.',
       isJoined: true,
       totalMembersCountText: 'Group Members',
       memberAvatars: [],
@@ -253,19 +266,38 @@ export default function CommunityHub() {
     },
     {
       id: 'uk',
-      title: 'UK Expats & Skilled Workers',
+      title: 'Chinese in UK',
       type: 'group',
       countryCode: 'GB',
       flagComponent: <UKRoundel />,
       iconType: 'flag',
       memberCount: 'Active Hub',
       activeStatus: 'Live Chat',
-      lastMessageSnippet: 'UK Skilled Worker & Graduate routes',
+      lastMessageSnippet: 'UK Skilled Worker, Graduate routes & London life',
       lastMessageTime: '',
       unreadCount: 0,
       bannerImage: '/images/univ_ucl_night.png',
-      description: 'UK Skilled Worker visas, Graduate visa routes, NHS sponsorships, housing in London, Manchester, and career discussions.',
-      isJoined: false,
+      description: 'Community hub for Chinese students and professionals in the UK: Skilled Worker visas, Graduate routes, NHS work permits, London & Manchester housing.',
+      isJoined: true,
+      totalMembersCountText: 'Group Members',
+      memberAvatars: [],
+      members: []
+    },
+    {
+      id: 'thailand',
+      title: 'American Expats in Thailand',
+      type: 'group',
+      countryCode: 'TH',
+      flagComponent: <ThailandRoundel />,
+      iconType: 'flag',
+      memberCount: 'Active Hub',
+      activeStatus: 'Live Chat',
+      lastMessageSnippet: 'DTV, retirement & Bangkok/Chiang Mai living',
+      lastMessageTime: '',
+      unreadCount: 0,
+      bannerImage: '/images/hero_landmarks_skyline.jpg',
+      description: 'Connect with American expats in Thailand discussing DTV digital nomad visas, Non-O extensions, banking, TM.30, and city life across Bangkok, Chiang Mai, and Phuket.',
+      isJoined: true,
       totalMembersCountText: 'Group Members',
       memberAvatars: [],
       members: []

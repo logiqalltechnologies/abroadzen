@@ -161,7 +161,7 @@ const checklistCountryOptions = [
 const travelPurposeOptions = [
   { value: 'study', label: 'Study Visa', icon: '🎓', desc: 'Universities, Colleges & Student Visas' },
   { value: 'visit', label: 'Tourist / Visit', icon: '🏝️', desc: 'Short-stay, Holidays & Family' },
-  { value: 'work', label: 'Work Permit', icon: '💼', desc: 'Job Sponsorship, LMIA & Work Visas' },
+  { value: 'work', label: 'Work Permit', icon: '💼', desc: 'Work Permits, LMIA & Employment Visas' },
   { value: 'pr', label: 'PR & Migration', icon: '🏡', desc: 'Express Entry, PNP & Direct PR' },
   { value: 'business', label: 'Business Visa', icon: '💼', desc: 'Startups, Entrepreneur & Investor' },
   { value: 'transit', label: 'Transit Visa', icon: '✈️', desc: 'Airport transit & Stopover Visas' },
@@ -1101,11 +1101,11 @@ const getAIVisaVerdict = (passport: string, destination: string, purpose: string
 
     return {
       type: 'visa_required',
-      badge: 'Sponsored Work Visa Required',
+      badge: 'Work Visa Required',
       badgeColor: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40',
-      headline: `Sponsored Work Visa & Employment Permit Required for ${destination}`,
-      summary: `Based on your ${passport || 'Indian'} passport, you cannot work on a visitor visa. You require an approved employer sponsorship and legal work permit to enter ${destination}.`,
-      actionMsg: `Here is your ideal employment pathway, employer sponsorship guidelines, and visa filing roadmap:`,
+      headline: `Work Visa & Employment Permit Required for ${destination}`,
+      summary: `Based on your ${passport || 'Indian'} passport, you cannot work on a visitor visa. You require an eligible employment offer and legal work permit to enter ${destination}.`,
+      actionMsg: `Here is your ideal employment pathway, work permit guidelines, and visa filing roadmap:`,
       processingTime: workTime,
       fundsRequired: 'Employer Job Offer + Relocation Fund',
       visaType: workVisaName,

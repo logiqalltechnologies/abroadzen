@@ -64,8 +64,8 @@ export const dummyExperts: PlatformExpert[] = [
   },
   {
     id: "d6", name: "Deepa Nair", role: "PR & Citizenship Consultant",
-    city: "Chennai", bio: "Certified RCIC with expertise in Canadian citizenship, sponsorship, and Refugee protection cases. 18 years of experience, 99% approval rate.",
-    tags: ["Canadian PR", "Citizenship", "Family Sponsorship", "Refugee", "Super Visa"],
+    city: "Chennai", bio: "Certified RCIC with expertise in Canadian citizenship, family visas, and Refugee protection cases. 18 years of experience, 99% approval rate.",
+    tags: ["Canadian PR", "Citizenship", "Family & Spouse Visas", "Refugee", "Super Visa"],
     countries: ["Canada"], rating: 4.9, reviews: 389, isVerified: true, isRemote: true, govReg: "ICCRC-R987654",
     image: "/experts/deepa_nair.jpg", experienceYears: "18+ Years", languages: ["English", "Tamil", "Hindi"]
   },

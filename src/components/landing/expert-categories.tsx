@@ -62,7 +62,7 @@ export function ExpertCategories() {
         </svg>
       ),
       title: 'Work Visa Specialists',
-      description: 'Work permits, sponsorships and employment visas.',
+      description: 'Work permits, labour approvals and employment visas.',
       count: '5,980 Specialists',
       href: '/find-experts?category=work'
     },

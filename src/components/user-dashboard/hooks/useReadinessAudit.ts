@@ -272,7 +272,7 @@ export function useReadinessAudit({
     return destChecklist && destChecklist.length > 0 ? destChecklist : [
       { key: 'passport', title: 'Valid Passport (Bio-data Front & Back)', hint: 'Min. 6 months validity & blank pages', icon: '📘', mandatory: true, description: 'Clear color scan of passport bio-data page.' },
       { key: 'financials', title: 'Financial Solvency Proof & Bank Statements', hint: '6 months stamped bank statements or loan sanction', icon: '💰', mandatory: true, description: 'Official bank statements showing adequate liquid funds.' },
-      { key: 'purpose_doc', title: readinessPurpose === 'study' ? 'Institutional Offer Letter / CAS / I-20' : readinessPurpose === 'work' ? 'Employer Job Offer & Sponsorship (CoS/LMIA)' : 'Return Flight Ticket & Hotel Reservation', hint: 'Official travel or acceptance proof', icon: '📄', mandatory: true, description: 'Key institutional or travel confirmation document.' },
+      { key: 'purpose_doc', title: readinessPurpose === 'study' ? 'Institutional Offer Letter / CAS / I-20' : readinessPurpose === 'work' ? 'Employer Job Offer & Work Permit (CoS/LMIA)' : 'Return Flight Ticket & Hotel Reservation', hint: 'Official travel or acceptance proof', icon: '📄', mandatory: true, description: 'Key institutional or travel confirmation document.' },
       { key: 'identity_proof', title: 'National Identity Proof / Aadhaar / Voter ID', hint: 'Government issued identity proof', icon: '🪪', mandatory: true, description: 'National identity card or government document.' },
       { key: 'tax_employment', title: readinessPurpose === 'study' ? 'Academic Marksheets & Language Scorecard' : readinessPurpose === 'work' ? 'Professional Experience & Skill Assessment' : 'Employer Leave NOC & 2-Year ITR', hint: 'Income / Academic qualification record', icon: '📑', mandatory: false, description: 'Supporting tax, employment, or academic paperwork.' },
       { key: 'travel_insurance', title: 'Travel Medical Insurance Policy', hint: 'Medical emergency coverage compliant with embassy specs', icon: '🛡️', mandatory: false, description: 'Comprehensive overseas travel and health insurance.' }
@@ -389,13 +389,13 @@ export function useReadinessAudit({
         filledCount++;
         if (workOffer.includes('Confirmed') || workOffer.includes('Approved')) {
           offerScore = 30;
-          recommendations.push(`✓ Official employer sponsorship petition (CoS/LMIA) attached for ${targetCountry}.`);
+          recommendations.push(`✓ Official work permit petition (CoS/LMIA) attached for ${targetCountry}.`);
         } else if (workOffer.includes('Interviewing')) {
           offerScore = 15;
-          recommendations.push('Request formal sponsorship certificate once final employment interview is cleared.');
+          recommendations.push('Request formal work permit documentation once final employment interview is cleared.');
         } else {
           offerScore = 6;
-          redFlags.push(`Consular work visas require an approved employer sponsorship petition from ${targetCountry}.`);
+          redFlags.push(`Consular work visas require an approved work permit petition from ${targetCountry}.`);
         }
       }
 
@@ -426,7 +426,7 @@ export function useReadinessAudit({
       categoryScoreRaw = offerScore + expScore + assessScore;
       categoryPillars = [
         { name: 'Passport & Identity', score: passportScore, max: 25, value: hasVerifiedPassport ? 'Verified in Vault' : (readinessPassportValidity || 'Not Selected') },
-        { name: 'Employer Sponsorship (CoS/LMIA)', score: offerScore, max: 30, value: workOffer || 'Not Selected' },
+        { name: 'Work Permit Petition (CoS/LMIA)', score: offerScore, max: 30, value: workOffer || 'Not Selected' },
         { name: 'Work Experience', score: expScore, max: 15, value: workExp || 'Not Selected' },
         { name: 'Skill Assessment (ECA)', score: assessScore, max: 15, value: workAssess || 'Not Selected' }
       ];

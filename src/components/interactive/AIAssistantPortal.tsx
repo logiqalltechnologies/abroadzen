@@ -49,7 +49,7 @@ export function AIAssistantPortal() {
                     sender: "bot",
                     text: "Great choice! Canada has several popular immigration and study routes. What is your primary purpose for going to Canada?",
                     type: "choices",
-                    choices: ["🎓 Higher Education (Study Permit)", "💼 Overseas Employment (Express Entry)", "👨‍👩‍👧 Family Sponsorship"]
+                    choices: ["🎓 Higher Education (Study Permit)", "💼 Overseas Employment (Express Entry)", "👨‍👩‍👧 Family & Spouse Visas"]
                 };
             } else if (normText.includes("education") || normText.includes("study")) {
                 botMsg = {
