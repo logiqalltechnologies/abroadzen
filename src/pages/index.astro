@@ -1855,66 +1855,86 @@ section{padding:64px 0;position:relative}
   max-width:720px;
 }
 
-/* Tabbed Floating Search Card (Classic Working 4-Tab Design) */
+/* Tabbed Floating Pill Search Card (Matched to Modern Pill Search Design) */
 .az-hero-search-wrap{
   width:100%;
-  max-width:960px;
+  max-width:1170px;
   position:relative;
   z-index:20;
   text-align:left;
-  margin-top:2px;
+  margin-top:4px;
+}
+.az-hero-card{
+  background:#ffffff;
+  border-radius:26px;
+  padding:18px 20px 15px;
+  border:1px solid #ede8f9;
+  box-shadow:0 24px 60px -18px rgba(79,32,168,0.14),0 4px 18px rgba(20,16,40,0.04);
+  position:relative;
+  overflow:visible;
+}
+.az-hero-tabs-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:14px;
+  flex-wrap:wrap;
 }
 .az-hero-tabs{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:5px;
-  width:100%;
-  align-items:stretch;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
   background:transparent;
 }
 .az-hero-tab{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:6px;
-  padding:7.5px 12px;
-  border:1px solid #e2e8f0;
-  border-bottom:none;
-  border-radius:10px 10px 0 0;
-  background:rgba(255,255,255,0.94);
-  color:#1b1233;
+  gap:7px;
+  padding:9px 17px;
+  border:1px solid transparent;
+  border-radius:9999px;
+  background:#f3effc;
+  color:#463f63;
   font-family:'Plus Jakarta Sans',system-ui,sans-serif;
-  font-size:12.5px;
+  font-size:13px;
   font-weight:700;
   cursor:pointer;
   white-space:nowrap;
-  transition:background-color .16s ease,color .16s ease,border-color .16s ease;
+  transition:background-color .16s ease,color .16s ease,box-shadow .16s ease,transform .16s ease;
+}
+.az-hero-tab svg{
+  width:15px;
+  height:15px;
+  flex-shrink:0;
+  opacity:0.88;
 }
 .az-hero-tab:hover:not(.active){
-  background:#f7f2fe;
-  color:#430f7a;
-  border-color:#dccaf7;
+  background:#eae3fb;
+  color:#3b1685;
 }
 .az-hero-tab.active{
-  background:linear-gradient(135deg,#6b34b3 0%,#430f7a 100%);
+  background:linear-gradient(135deg,#6226cc 0%,#44169c 100%);
   color:#ffffff;
-  border-color:transparent;
-  position:relative;
-  z-index:2;
+  box-shadow:0 8px 20px -4px rgba(84,31,184,0.42);
 }
-.az-hero-card{
-  background:#ffffff;
-  border-radius:14px;
-  padding:13px 16px 12px;
-  box-shadow:0 24px 60px -12px rgba(67,15,122,0.16),0 0 0 1px rgba(67,15,122,0.08);
-  position:relative;
-  overflow:visible;
+.az-hero-tab.active svg{
+  opacity:1;
 }
-.az-hero-search-wrap[data-active-tab="visas"] .az-hero-card{
-  border-top-left-radius:0;
+.az-hero-bar-shell{
+  background:#faf9fd;
+  border:1px solid #f0ecf8;
+  border-radius:20px;
+  padding:8px;
+  display:flex;
+  align-items:stretch;
+  gap:8px;
 }
-.az-hero-search-wrap[data-active-tab="community"] .az-hero-card{
-  border-top-right-radius:0;
+.az-hero-panels-wrap{
+  flex:1;
+  min-width:0;
 }
 .az-hero-panel{
   display:none;
@@ -1922,34 +1942,44 @@ section{padding:64px 0;position:relative}
 .az-hero-panel.active{
   display:block;
 }
+.az-hero-tabs-right{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-left:auto;
+}
 .az-hero-eyebrow{
   font-family:'Plus Jakarta Sans',system-ui,sans-serif;
   font-size:10px;
   font-weight:800;
-  letter-spacing:0.08em;
+  letter-spacing:0.07em;
   text-transform:uppercase;
-  color:#64748b;
-  margin:0 0 7px;
+  color:#716b88;
+  margin:0;
+  white-space:nowrap;
 }
 .az-hero-fields-grid{
   display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:9px;
-  margin-bottom:10px;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+  margin-bottom:0;
+}
+.az-hero-fields-grid--3{
+  grid-template-columns:repeat(3,minmax(0,1fr));
 }
 .az-hero-field{
   position:relative;
   display:flex;
   flex-direction:column;
-  gap:4px;
   min-width:0;
 }
 .az-hero-field.c-drop.open{
   z-index:260;
 }
 .az-hero-field .pill-drop-menu{
-  min-width:280px;
-  max-width:350px;
+  top:calc(100% + 10px);
+  min-width:270px;
+  max-width:340px;
   max-height:360px;
   padding:12px 10px 10px;
   border-radius:20px;
@@ -1990,50 +2020,80 @@ section{padding:64px 0;position:relative}
 .az-hero-field .pill-item-sub{
   display:none;
 }
-.az-field-label{
-  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
-  font-size:11.5px;
-  font-weight:700;
-  color:#1b1233;
-  line-height:1.2;
-}
 .az-field-box{
   width:100%;
-  height:38px;
-  padding:0 11px;
-  border-radius:9px;
-  border:1px solid #cbd5e1;
+  height:100%;
+  min-height:60px;
+  padding:9px 11px;
+  border-radius:15px;
+  border:1px solid #ebe7f5;
   background:#ffffff;
   display:flex;
   align-items:center;
-  gap:8px;
+  gap:9px;
   cursor:pointer;
   box-sizing:border-box;
-  transition:border-color .15s ease,box-shadow .15s ease;
+  transition:border-color .15s ease,box-shadow .15s ease,background-color .15s ease;
   text-align:left;
   font-family:'Plus Jakarta Sans',system-ui,sans-serif;
 }
 .az-field-box:hover,
 .az-hero-field.c-drop.open .az-field-box{
-  border-color:#6b34b3;
-  box-shadow:0 0 0 3px rgba(88,29,181,0.1);
+  border-color:#8b5cf6;
+  box-shadow:0 0 0 3px rgba(101,69,188,0.12);
+}
+.az-field-ico{
+  width:18px;
+  height:18px;
+  color:#059669;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.az-field-ico svg{
+  width:17px;
+  height:17px;
+}
+.az-field-meta{
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.az-field-label{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:9.5px;
+  font-weight:800;
+  letter-spacing:0.04em;
+  text-transform:uppercase;
+  color:#716b88;
+  line-height:1.2;
+  white-space:normal;
+}
+.az-field-val-row{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  min-width:0;
 }
 .az-field-val{
   flex:1;
   min-width:0;
   display:flex;
   align-items:center;
-  gap:7px;
-  font-size:13px;
-  font-weight:600;
-  color:#1b1233;
+  gap:6px;
+  font-size:12.5px;
+  font-weight:700;
+  color:#141028;
   overflow:hidden;
   text-overflow:ellipsis;
   white-space:nowrap;
 }
 .az-field-val .pill-placeholder{
-  color:#64748b;
-  font-weight:500;
+  color:#3f3959;
+  font-weight:600;
 }
 .az-field-val .flag-icon{
   width:18px;
@@ -2042,12 +2102,27 @@ section{padding:64px 0;position:relative}
   object-fit:cover;
   flex-shrink:0;
 }
+.az-field-box .pill-drop-chv{
+  width:14px;
+  height:14px;
+  color:#6b6582;
+  flex-shrink:0;
+  transition:transform .18s ease;
+}
+.az-hero-field.c-drop.open .az-field-box .pill-drop-chv{
+  transform:rotate(180deg);
+  color:#5e24c6;
+}
+.az-hero-search-wrap:not([data-active-tab="visas"]) #az-expert-box{
+  display:none !important;
+}
 .az-hero-expert-box{
-  background:#f8fafc;
-  border:1px solid #e2e8f0;
-  border-radius:14px;
+  background:#faf9fd;
+  border:1px solid #ece7f7;
+  border-radius:16px;
   padding:14px 16px;
-  margin-bottom:14px;
+  margin-top:12px;
+  margin-bottom:0;
 }
 .az-hero-expert-box[hidden]{
   display:none;
@@ -2081,8 +2156,8 @@ section{padding:64px 0;position:relative}
   align-items:center;
   gap:10px;
   padding:9px 12px;
-  border-radius:10px;
-  border:1px solid #e2e8f0;
+  border-radius:12px;
+  border:1px solid #e7e2f4;
   background:#ffffff;
   font-family:'Plus Jakarta Sans',system-ui,sans-serif;
   font-size:12.5px;
@@ -2097,24 +2172,24 @@ section{padding:64px 0;position:relative}
   background:#faf5ff;
 }
 .az-expert-opt.checked{
-  border-color:#581db5;
-  background:#f7f2fe;
-  color:#430f7a;
+  border-color:#5f27c7;
+  background:#f4effe;
+  color:#44169c;
   font-weight:600;
 }
 .az-expert-opt input[type="checkbox"]{
   width:15px;
   height:15px;
-  accent-color:#581db5;
+  accent-color:#5f27c7;
   cursor:pointer;
   flex-shrink:0;
   margin:0;
 }
 .az-hero-validation{
   display:none;
-  margin:0 0 10px;
+  margin:10px 0 0;
   padding:9px 12px;
-  border-radius:10px;
+  border-radius:12px;
   background:#fef2f2;
   border:1px solid #fecaca;
   color:#b91c1c;
@@ -2125,59 +2200,65 @@ section{padding:64px 0;position:relative}
 .az-hero-validation.show{
   display:block;
 }
-.az-hero-cta-row{
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
 .az-hero-cta-btn{
-  flex:1;
-  height:40px;
-  border-radius:10px;
+  flex:0 0 auto;
+  min-height:60px;
+  padding:0 20px;
+  border-radius:15px;
   border:none;
-  background:linear-gradient(90deg,#430f7a 0%,#581db5 50%,#6c22c3 100%);
+  background:linear-gradient(135deg,#6226cc 0%,#44169c 100%);
   color:#ffffff;
   font-family:'Plus Jakarta Sans',system-ui,sans-serif;
-  font-size:13.5px;
+  font-size:13px;
   font-weight:700;
-  display:flex;
+  display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:8px;
+  gap:7px;
   cursor:pointer;
-  box-shadow:0 10px 26px -4px rgba(88,29,181,0.38);
+  white-space:nowrap;
+  box-shadow:0 10px 24px -6px rgba(84,31,184,0.48);
   transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;
+}
+.az-hero-cta-btn svg{
+  width:16px;
+  height:16px;
+  flex-shrink:0;
 }
 .az-hero-cta-btn:hover{
   transform:translateY(-1px);
-  box-shadow:0 14px 30px -4px rgba(91,33,182,0.48);
+  box-shadow:0 14px 28px -6px rgba(84,31,184,0.56);
   filter:brightness(1.06);
 }
+.az-hero-cta-btn:active{
+  transform:scale(0.98);
+}
 .az-hero-clear-btn{
-  height:40px;
-  padding:0 16px;
-  border-radius:10px;
-  border:1px solid #e2e8f0;
-  background:#ffffff;
-  color:#5b21b6;
+  height:32px;
+  padding:0 13px;
+  border-radius:9999px;
+  border:1px solid #e7e1f5;
+  background:transparent;
+  color:#645d7f;
   font-family:'Plus Jakarta Sans',system-ui,sans-serif;
-  font-size:12.5px;
-  font-weight:700;
+  font-size:12px;
+  font-weight:600;
   cursor:pointer;
   flex-shrink:0;
-  transition:background-color .15s ease,border-color .15s ease;
+  transition:background-color .15s ease,border-color .15s ease,color .15s ease;
 }
 .az-hero-clear-btn:hover{
-  background:#f7f2fe;
-  border-color:#dccaf7;
+  background:#f4effe;
+  border-color:#d6c8f7;
+  color:#44169c;
 }
 .az-hero-helper{
-  margin:9px 0 0;
+  margin:10px 4px 0;
   text-align:center;
   font-family:'Plus Jakarta Sans',system-ui,sans-serif;
   font-size:11.5px;
   font-weight:500;
-  color:#64748b;
+  color:#6d6784;
   line-height:1.4;
 }
 
@@ -2276,26 +2357,65 @@ section{padding:64px 0;position:relative}
     grid-template-columns:repeat(3,minmax(0,1fr));
   }
 }
-@media(max-width:920px){
-  .az-hero-fields-grid{
-    grid-template-columns:1fr;
-    gap:10px;
+@media(max-width:1120px){
+  .az-hero-bar-shell{
+    flex-direction:column;
+  }
+  .az-hero-fields-grid,
+  .az-hero-fields-grid--3{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .az-hero-cta-btn{
+    width:100%;
+    min-height:48px;
+  }
+}
+@media(max-width:640px){
+  .az-hero-card{
+    border-radius:20px;
+    padding:14px 12px 13px;
+  }
+  .az-hero-tabs-row{
+    margin-bottom:11px;
+    gap:6px;
   }
   .az-hero-tabs{
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:4px;
+    gap:6px;
     width:100%;
   }
   .az-hero-tab{
-    justify-content:center;
-    padding:10px 10px;
-    font-size:12px;
-    border-radius:10px;
+    padding:7.5px 12px;
+    font-size:11.5px;
+    gap:5px;
   }
-  .az-hero-search-wrap[data-active-tab] .az-hero-card{
+  .az-hero-tabs-right{
+    width:100%;
+    justify-content:space-between;
+    margin-left:0;
+  }
+  .az-hero-clear-btn{
+    height:28px;
+    padding:0 11px;
+    font-size:11px;
+  }
+  .az-hero-bar-shell{
+    padding:6px;
     border-radius:16px;
-    padding:15px;
+    gap:6px;
+  }
+  .az-hero-fields-grid,
+  .az-hero-fields-grid--3{
+    grid-template-columns:1fr;
+    gap:6px;
+  }
+  .az-field-box{
+    min-height:50px;
+    padding:7px 11px;
+    border-radius:13px;
+  }
+  .az-hero-cta-btn{
+    border-radius:13px;
+    min-height:46px;
   }
   .az-hero-field .pill-drop-menu{
     min-width:100% !important;
@@ -2339,11 +2459,16 @@ section{padding:64px 0;position:relative}
   .az-hero-eyebrow-top{font-size:9.5px;letter-spacing:0.08em;padding:5px 11px;margin:0 0 10px;max-width:calc(100vw - 24px)}
   .az-hero-h1{font-size:clamp(26px,7.4vw,34px);line-height:1.12;margin:0 0 8px}
   .az-hero-sub{font-size:13px;line-height:1.48;margin:0 auto 14px}
-  .az-hero-card{padding:14px 12px 13px;border-radius:16px}
-  .az-field-box{height:42px;font-size:13px}
+  .az-hero-card{padding:14px 12px 13px;border-radius:20px}
+  .az-field-box{height:auto;min-height:54px;font-size:13px}
   .c-drop-search{height:42px;font-size:16px !important}
-  .az-hero-cta-btn{height:44px;font-size:13.5px}
-  .az-hero-clear-btn{height:44px;padding:0 14px;font-size:12.5px}
+  .az-hero-cta-btn{height:auto;min-height:46px;font-size:13.5px}
+  .az-hero-tabs-right{
+    width:100%;
+    justify-content:space-between;
+    margin-left:0;
+  }
+  .az-hero-clear-btn{height:30px;padding:0 12px;font-size:11.5px}
   .az-hero-helper{font-size:11px}
   .az-hero-field .pill-drop-menu{max-height:250px}
   .az-dir-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
@@ -3572,488 +3697,604 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
       Compare verified visa consultants, immigration lawyers, and migration agents.
     </p>
 
-    <!-- Floating Tabbed Search Card (Latest Working 4-Tab Search) -->
+    <!-- Floating Pill Search Card (Modern Pill Tabs + Inline Search Bar) -->
     <div class="az-hero-search-wrap animate-fade-in-up delay-300" id="az-hero-search-wrap" data-active-tab="visas">
-      <!-- 4 Top Tabs -->
-      <div class="az-hero-tabs" role="tablist" aria-label="Service Categories">
-        <button type="button" class="az-hero-tab active" data-hero-tab="visas" data-tab="experts" role="tab" aria-selected="true">
-          <span>Visa &amp; Immigration</span>
-        </button>
-        <button type="button" class="az-hero-tab" data-hero-tab="compare" data-tab="experts" role="tab" aria-selected="false">
-          <span>Compare Consultants</span>
-        </button>
-        <button type="button" class="az-hero-tab" data-hero-tab="services" data-tab="jobs" role="tab" aria-selected="false">
-          <span>Travel Services</span>
-        </button>
-        <button type="button" class="az-hero-tab" data-hero-tab="community" data-tab="experts" role="tab" aria-selected="false">
-          <span>Communities</span>
-        </button>
-      </div>
-
-      <!-- White Interactive Card -->
       <div class="az-hero-card">
-        <div class="az-hero-eyebrow" id="az-hero-eyebrow">YOUR JOURNEY · 1 OF 5</div>
-
-        <!-- TAB 1: Visa & Immigration (4 fields in 2x2 grid) -->
-        <div class="az-hero-panel active" data-hero-panel="visas">
-          <div class="az-hero-fields-grid">
-            <!-- Field 1: Where are you applying from? -->
-            <div class="az-hero-field c-drop" id="pill-from-drop">
-              <label class="az-field-label">Where are you applying from?</label>
-              <button type="button" class="az-field-box c-drop-trigger" id="pill-from-btn">
-                <span class="az-field-val" id="pill-from-val-text" data-placeholder="Choose your country"><span class="pill-placeholder">Choose your country</span></span>
-                <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
-              </button>
-              <input type="hidden" id="from-val" value="" />
-              <div class="pill-drop-menu" id="pill-from-menu">
-                <div class="pill-menu-eyebrow">Where are you applying from?</div>
-                <div class="c-drop-search-wrap">
-                  <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
-                </div>
-                {ALL_COUNTRIES.map((c) => (
-                  <div class="c-drop-opt" data-v={c.name} data-f={c.code}>
-                    <div class="pill-icon-tile">
-                      <img src={`https://flagcdn.com/w40/${c.code}.png`} class="flag-icon" alt={c.name} loading="lazy" />
-                    </div>
-                    <div class="pill-text-block">
-                      <div class="pill-item-title">{c.name}</div>
-                    </div>
-                    <svg class="i chk"><use href="#check"/></svg>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <!-- Field 2: Which country do you want to go to? -->
-            <div class="az-hero-field c-drop" id="pill-dest-drop">
-              <label class="az-field-label">Which country do you want to go to?</label>
-              <button type="button" class="az-field-box c-drop-trigger" id="pill-dest-btn">
-                <span class="az-field-val" id="pill-dest-val-text" data-placeholder="Choose destination country"><span class="pill-placeholder">Choose destination country</span></span>
-                <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
-              </button>
-              <input type="hidden" id="dest-val" name="destination" value="" />
-              <div class="pill-drop-menu" id="pill-dest-menu" style="left:auto;right:0;">
-                <div class="pill-menu-eyebrow">Which country do you want to go to?</div>
-                <div class="c-drop-search-wrap">
-                  <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
-                </div>
-                {DEST_COUNTRIES_LIST.map((c) => (
-                  <div class="c-drop-opt" data-v={c.name} data-f={c.code}>
-                    <div class="pill-icon-tile">
-                      <img src={`https://flagcdn.com/w40/${c.code}.png`} class="flag-icon" alt={c.name} loading="lazy" />
-                    </div>
-                    <div class="pill-text-block">
-                      <div class="pill-item-title">{c.name}</div>
-                    </div>
-                    <svg class="i chk"><use href="#check"/></svg>
-                  </div>
-                ))}
-                <div class="c-drop-opt" data-v="Other">
-                  <div class="pill-icon-tile" style="background:#f7f2fe;color:#6b34b3;border:1px solid #eee3fc;">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-                  </div>
-                  <div class="pill-text-block">
-                    <div class="pill-item-title">Other</div>
-                  </div>
-                  <svg class="i chk"><use href="#check"/></svg>
-                </div>
-              </div>
-            </div>
-
-            <!-- Field 3: What is your purpose of travel? -->
-            <div class="az-hero-field c-drop" id="pill-service-drop">
-              <label class="az-field-label">What is your purpose of travel?</label>
-              <button type="button" class="az-field-box c-drop-trigger" id="pill-service-btn">
-                <span class="az-field-val" id="pill-service-val-text" data-placeholder="Choose your purpose"><span class="pill-placeholder">Choose your purpose</span></span>
-                <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
-              </button>
-              <input type="hidden" id="q" name="purpose" value="" />
-              <div class="pill-drop-menu" id="pill-service-menu">
-                <div class="pill-menu-eyebrow">What is your purpose of travel?</div>
-                <div class="c-drop-opt" data-v="Visit / Tourism" data-tab="tours">
-                  <div class="pill-icon-tile" style="background:#e2f7ee;color:#008f5a;border:1px solid #bbf7d0;">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-                  </div>
-                  <div class="pill-text-block"><div class="pill-item-title">Visit / Tourism</div></div>
-                  <svg class="i chk"><use href="#check"/></svg>
-                </div>
-                <div class="c-drop-opt" data-v="Study abroad" data-tab="universities">
-                  <div class="pill-icon-tile" style="background:#f7f2fe;color:#6b34b3;border:1px solid #eee3fc;">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-                  </div>
-                  <div class="pill-text-block"><div class="pill-item-title">Study abroad</div></div>
-                  <svg class="i chk"><use href="#check"/></svg>
-                </div>
-                <div class="c-drop-opt" data-v="Work abroad" data-tab="visas">
-                  <div class="pill-icon-tile" style="background:#eee3fc;color:#430f7a;border:1px solid #dccaf7;">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-                  </div>
-                  <div class="pill-text-block"><div class="pill-item-title">Work abroad</div></div>
-                  <svg class="i chk"><use href="#check"/></svg>
-                </div>
-                <div class="c-drop-opt" data-v="Permanent residence / Migration" data-tab="visas">
-                  <div class="pill-icon-tile" style="background:#f7f2fe;color:#430f7a;border:1px solid #dccaf7;">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                  </div>
-                  <div class="pill-text-block"><div class="pill-item-title">Permanent residence / Migration</div></div>
-                  <svg class="i chk"><use href="#check"/></svg>
-                </div>
-                <div class="c-drop-opt" data-v="Join family" data-tab="visas">
-                  <div class="pill-icon-tile" style="background:#eee3fc;color:#430f7a;border:1px solid #dccaf7;">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                  </div>
-                  <div class="pill-text-block"><div class="pill-item-title">Join family</div></div>
-                  <svg class="i chk"><use href="#check"/></svg>
-                </div>
-                <div class="c-drop-opt" data-v="Business / Investor" data-tab="visas">
-                  <div class="pill-icon-tile" style="background:#f7f2fe;color:#6b34b3;border:1px solid #eee3fc;">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
-                  </div>
-                  <div class="pill-text-block"><div class="pill-item-title">Business / Investor</div></div>
-                  <svg class="i chk"><use href="#check"/></svg>
-                </div>
-                <div class="c-drop-opt" data-v="Other / Not sure" data-tab="visas">
-                  <div class="pill-icon-tile" style="background:#f1f5f9;color:#475569;border:1px solid #e2e8f0;">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                  </div>
-                  <div class="pill-text-block"><div class="pill-item-title">Other / Not sure</div></div>
-                  <svg class="i chk"><use href="#check"/></svg>
-                </div>
-              </div>
-            </div>
-
-            <!-- Field 4: What is your current situation? -->
-            <div class="az-hero-field c-drop" id="pill-situation-drop">
-              <label class="az-field-label">What is your current situation?</label>
-              <button type="button" class="az-field-box c-drop-trigger" id="pill-situation-btn">
-                <span class="az-field-val" id="pill-situation-val-text" data-placeholder="Choose your situation"><span class="pill-placeholder">Choose your situation</span></span>
-                <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
-              </button>
-              <input type="hidden" id="situation-val" name="situation" value="" />
-              <div class="pill-drop-menu" id="pill-situation-menu" style="left:auto;right:0;">
-                <div class="pill-menu-eyebrow">What is your current situation?</div>
-                {[
-                  'First-time application',
-                  'Already applied / waiting for a decision',
-                  'Visa refused',
-                  'Renewal / extension',
-                  'Appeal / reconsideration',
-                  'Not sure'
-                ].map((s) => (
-                  <div class="c-drop-opt" data-v={s}>
-                    <div class="pill-text-block"><div class="pill-item-title">{s}</div></div>
-                    <svg class="i chk"><use href="#check"/></svg>
-                  </div>
-                ))}
-              </div>
-            </div>
+        <!-- Pill Tabs Row -->
+        <div class="az-hero-tabs-row">
+          <div class="az-hero-tabs" role="tablist" aria-label="Service Categories">
+            <button type="button" class="az-hero-tab active" data-hero-tab="visas" data-tab="experts" role="tab" aria-selected="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+              <span>Visa &amp; Immigration</span>
+            </button>
+            <button type="button" class="az-hero-tab" data-hero-tab="compare" data-tab="experts" role="tab" aria-selected="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+              <span>Compare Consultants</span>
+            </button>
+            <button type="button" class="az-hero-tab" data-hero-tab="services" data-tab="jobs" role="tab" aria-selected="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+              <span>Travel Services</span>
+            </button>
+            <button type="button" class="az-hero-tab" data-hero-tab="community" data-tab="experts" role="tab" aria-selected="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>Communities</span>
+            </button>
           </div>
-
-          <!-- Dynamic Multi-Select Expert Checkboxes -->
-          <div id="az-expert-box" class="az-hero-expert-box" hidden>
-            <p class="az-expert-box-title">What type of expert or organisation do you need?</p>
-            <p class="az-expert-box-sub">Choose one or more. The options are based on your travel purpose.</p>
-            <div id="az-expert-grid" class="az-expert-grid"></div>
+          <div class="az-hero-tabs-right">
+            <span class="az-hero-eyebrow" id="az-hero-eyebrow">YOUR JOURNEY · 1 OF 5</span>
+            <button type="button" id="az-hero-clear-btn" class="az-hero-clear-btn">Clear</button>
           </div>
         </div>
 
-        <!-- TAB 2: Compare Consultants -->
-        <div class="az-hero-panel" data-hero-panel="compare">
-          <div class="az-hero-fields-grid">
-            <div class="az-hero-field c-drop" id="pill-cmp-dest-drop">
-              <label class="az-field-label">Target destination country</label>
-              <button type="button" class="az-field-box c-drop-trigger" id="pill-cmp-dest-btn">
-                <span class="az-field-val" id="pill-cmp-dest-val-text" data-placeholder="Choose country"><span class="pill-placeholder">Choose country</span></span>
-                <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
-              </button>
-              <input type="hidden" id="cmp-dest-val" value="" />
-              <div class="pill-drop-menu" id="pill-cmp-dest-menu">
-                <div class="pill-menu-eyebrow">Target destination country</div>
-                <div class="c-drop-search-wrap">
-                  <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
-                </div>
-                {DEST_COUNTRIES_LIST.map((d) => (
-                  <div class="c-drop-opt" data-v={d.name} data-f={d.code}>
-                    <div class="pill-icon-tile">
-                      <img src={`https://flagcdn.com/w40/${d.code}.png`} class="flag-icon" alt={d.name} loading="lazy" />
+        <!-- Inline Horizontal Pill Search Shell -->
+        <div class="az-hero-bar-shell">
+          <div class="az-hero-panels-wrap">
+            <!-- TAB 1: Visa & Immigration -->
+            <div class="az-hero-panel active" data-hero-panel="visas">
+              <div class="az-hero-fields-grid">
+                <!-- Field 1: Applying from -->
+                <div class="az-hero-field c-drop" id="pill-from-drop">
+                  <button type="button" class="az-field-box c-drop-trigger" id="pill-from-btn">
+                    <span class="az-field-ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                    </span>
+                    <span class="az-field-meta">
+                      <span class="az-field-label">Where are you applying from?</span>
+                      <span class="az-field-val-row">
+                        <span class="az-field-val" id="pill-from-val-text" data-placeholder="Choose your country"><span class="pill-placeholder">Choose your country</span></span>
+                        <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
+                      </span>
+                    </span>
+                  </button>
+                  <input type="hidden" id="from-val" value="" />
+                  <div class="pill-drop-menu" id="pill-from-menu">
+                    <div class="pill-menu-eyebrow">Where are you applying from?</div>
+                    <div class="c-drop-search-wrap">
+                      <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
                     </div>
-                    <div class="pill-text-block"><div class="pill-item-title">{d.name}</div></div>
-                    <svg class="i chk"><use href="#check"/></svg>
+                    {ALL_COUNTRIES.map((c) => (
+                      <div class="c-drop-opt" data-v={c.name} data-f={c.code}>
+                        <div class="pill-icon-tile">
+                          <img src={`https://flagcdn.com/w40/${c.code}.png`} class="flag-icon" alt={c.name} loading="lazy" />
+                        </div>
+                        <div class="pill-text-block">
+                          <div class="pill-item-title">{c.name}</div>
+                        </div>
+                        <svg class="i chk"><use href="#check"/></svg>
+                      </div>
+                    ))}
                   </div>
-                ))}
-                <div class="c-drop-opt" data-v="Other">
-                  <div class="pill-text-block"><div class="pill-item-title">Other</div></div>
-                  <svg class="i chk"><use href="#check"/></svg>
+                </div>
+
+                <!-- Field 2: Destination -->
+                <div class="az-hero-field c-drop" id="pill-dest-drop">
+                  <button type="button" class="az-field-box c-drop-trigger" id="pill-dest-btn">
+                    <span class="az-field-ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </span>
+                    <span class="az-field-meta">
+                      <span class="az-field-label">Which country do you want to go to?</span>
+                      <span class="az-field-val-row">
+                        <span class="az-field-val" id="pill-dest-val-text" data-placeholder="Choose destination country"><span class="pill-placeholder">Choose destination country</span></span>
+                        <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
+                      </span>
+                    </span>
+                  </button>
+                  <input type="hidden" id="dest-val" name="destination" value="" />
+                  <div class="pill-drop-menu" id="pill-dest-menu">
+                    <div class="pill-menu-eyebrow">Which country do you want to go to?</div>
+                    <div class="c-drop-search-wrap">
+                      <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
+                    </div>
+                    {DEST_COUNTRIES_LIST.map((c) => (
+                      <div class="c-drop-opt" data-v={c.name} data-f={c.code}>
+                        <div class="pill-icon-tile">
+                          <img src={`https://flagcdn.com/w40/${c.code}.png`} class="flag-icon" alt={c.name} loading="lazy" />
+                        </div>
+                        <div class="pill-text-block">
+                          <div class="pill-item-title">{c.name}</div>
+                        </div>
+                        <svg class="i chk"><use href="#check"/></svg>
+                      </div>
+                    ))}
+                    <div class="c-drop-opt" data-v="Other">
+                      <div class="pill-icon-tile" style="background:#f7f2fe;color:#6b34b3;border:1px solid #eee3fc;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+                      </div>
+                      <div class="pill-text-block">
+                        <div class="pill-item-title">Other</div>
+                      </div>
+                      <svg class="i chk"><use href="#check"/></svg>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Field 3: What do you need? / Purpose -->
+                <div class="az-hero-field c-drop" id="pill-service-drop">
+                  <button type="button" class="az-field-box c-drop-trigger" id="pill-service-btn">
+                    <span class="az-field-ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    </span>
+                    <span class="az-field-meta">
+                      <span class="az-field-label">What is your purpose of travel?</span>
+                      <span class="az-field-val-row">
+                        <span class="az-field-val" id="pill-service-val-text" data-placeholder="Choose your purpose"><span class="pill-placeholder">Choose your purpose</span></span>
+                        <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
+                      </span>
+                    </span>
+                  </button>
+                  <input type="hidden" id="q" name="purpose" value="" />
+                  <div class="pill-drop-menu" id="pill-service-menu">
+                    <div class="pill-menu-eyebrow">What is your purpose of travel?</div>
+                    <div class="c-drop-opt" data-v="Visit / Tourism" data-tab="tours">
+                      <div class="pill-icon-tile" style="background:#e2f7ee;color:#008f5a;border:1px solid #bbf7d0;">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                      </div>
+                      <div class="pill-text-block"><div class="pill-item-title">Visit / Tourism</div></div>
+                      <svg class="i chk"><use href="#check"/></svg>
+                    </div>
+                    <div class="c-drop-opt" data-v="Study abroad" data-tab="universities">
+                      <div class="pill-icon-tile" style="background:#f7f2fe;color:#6b34b3;border:1px solid #eee3fc;">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                      </div>
+                      <div class="pill-text-block"><div class="pill-item-title">Study abroad</div></div>
+                      <svg class="i chk"><use href="#check"/></svg>
+                    </div>
+                    <div class="c-drop-opt" data-v="Work abroad" data-tab="visas">
+                      <div class="pill-icon-tile" style="background:#eee3fc;color:#430f7a;border:1px solid #dccaf7;">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                      </div>
+                      <div class="pill-text-block"><div class="pill-item-title">Work abroad</div></div>
+                      <svg class="i chk"><use href="#check"/></svg>
+                    </div>
+                    <div class="c-drop-opt" data-v="Permanent residence / Migration" data-tab="visas">
+                      <div class="pill-icon-tile" style="background:#f7f2fe;color:#430f7a;border:1px solid #dccaf7;">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                      </div>
+                      <div class="pill-text-block"><div class="pill-item-title">Permanent residence / Migration</div></div>
+                      <svg class="i chk"><use href="#check"/></svg>
+                    </div>
+                    <div class="c-drop-opt" data-v="Join family" data-tab="visas">
+                      <div class="pill-icon-tile" style="background:#eee3fc;color:#430f7a;border:1px solid #dccaf7;">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                      </div>
+                      <div class="pill-text-block"><div class="pill-item-title">Join family</div></div>
+                      <svg class="i chk"><use href="#check"/></svg>
+                    </div>
+                    <div class="c-drop-opt" data-v="Business / Investor" data-tab="visas">
+                      <div class="pill-icon-tile" style="background:#f7f2fe;color:#6b34b3;border:1px solid #eee3fc;">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+                      </div>
+                      <div class="pill-text-block"><div class="pill-item-title">Business / Investor</div></div>
+                      <svg class="i chk"><use href="#check"/></svg>
+                    </div>
+                    <div class="c-drop-opt" data-v="Other / Not sure" data-tab="visas">
+                      <div class="pill-icon-tile" style="background:#f1f5f9;color:#475569;border:1px solid #e2e8f0;">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                      </div>
+                      <div class="pill-text-block"><div class="pill-item-title">Other / Not sure</div></div>
+                      <svg class="i chk"><use href="#check"/></svg>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Field 4: Current situation -->
+                <div class="az-hero-field c-drop" id="pill-situation-drop">
+                  <button type="button" class="az-field-box c-drop-trigger" id="pill-situation-btn">
+                    <span class="az-field-ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                    </span>
+                    <span class="az-field-meta">
+                      <span class="az-field-label">What is your current situation?</span>
+                      <span class="az-field-val-row">
+                        <span class="az-field-val" id="pill-situation-val-text" data-placeholder="Choose your situation"><span class="pill-placeholder">Choose your situation</span></span>
+                        <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
+                      </span>
+                    </span>
+                  </button>
+                  <input type="hidden" id="situation-val" name="situation" value="" />
+                  <div class="pill-drop-menu" id="pill-situation-menu" style="left:auto;right:0;">
+                    <div class="pill-menu-eyebrow">What is your current situation?</div>
+                    {[
+                      'First-time application',
+                      'Already applied / waiting for a decision',
+                      'Visa refused',
+                      'Renewal / extension',
+                      'Appeal / reconsideration',
+                      'Not sure'
+                    ].map((s) => (
+                      <div class="c-drop-opt" data-v={s}>
+                        <div class="pill-text-block"><div class="pill-item-title">{s}</div></div>
+                        <svg class="i chk"><use href="#check"/></svg>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div class="az-hero-field c-drop" id="pill-cmp-visa-drop">
-              <label class="az-field-label">Visa / service category</label>
-              <button type="button" class="az-field-box c-drop-trigger" id="pill-cmp-visa-btn">
-                <span class="az-field-val" id="pill-cmp-visa-val-text" data-placeholder="Choose visa category"><span class="pill-placeholder">Choose visa category</span></span>
-                <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
-              </button>
-              <input type="hidden" id="cmp-visa-val" value="" />
-              <div class="pill-drop-menu" id="pill-cmp-visa-menu" style="left:auto;right:0;">
-                <div class="pill-menu-eyebrow">Visa / service category</div>
-                {[
-                  'Student Visa',
-                  'Work Permit & Jobs',
-                  'PR & Residency',
-                  'Tourist & Visitor Visa',
-                  'Business / Investor Visa',
-                  'Visa Appeals & Refusal'
-                ].map((v) => (
-                  <div class="c-drop-opt" data-v={v}>
-                    <div class="pill-text-block"><div class="pill-item-title">{v}</div></div>
-                    <svg class="i chk"><use href="#check"/></svg>
+            <!-- TAB 2: Compare Consultants -->
+            <div class="az-hero-panel" data-hero-panel="compare">
+              <div class="az-hero-fields-grid">
+                <div class="az-hero-field c-drop" id="pill-cmp-dest-drop">
+                  <button type="button" class="az-field-box c-drop-trigger" id="pill-cmp-dest-btn">
+                    <span class="az-field-ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </span>
+                    <span class="az-field-meta">
+                      <span class="az-field-label">Target destination country</span>
+                      <span class="az-field-val-row">
+                        <span class="az-field-val" id="pill-cmp-dest-val-text" data-placeholder="Choose country"><span class="pill-placeholder">Choose country</span></span>
+                        <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
+                      </span>
+                    </span>
+                  </button>
+                  <input type="hidden" id="cmp-dest-val" value="" />
+                  <div class="pill-drop-menu" id="pill-cmp-dest-menu">
+                    <div class="pill-menu-eyebrow">Target destination country</div>
+                    <div class="c-drop-search-wrap">
+                      <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
+                    </div>
+                    {DEST_COUNTRIES_LIST.map((d) => (
+                      <div class="c-drop-opt" data-v={d.name} data-f={d.code}>
+                        <div class="pill-icon-tile">
+                          <img src={`https://flagcdn.com/w40/${d.code}.png`} class="flag-icon" alt={d.name} loading="lazy" />
+                        </div>
+                        <div class="pill-text-block"><div class="pill-item-title">{d.name}</div></div>
+                        <svg class="i chk"><use href="#check"/></svg>
+                      </div>
+                    ))}
+                    <div class="c-drop-opt" data-v="Other">
+                      <div class="pill-text-block"><div class="pill-item-title">Other</div></div>
+                      <svg class="i chk"><use href="#check"/></svg>
+                    </div>
                   </div>
-                ))}
+                </div>
+
+                <div class="az-hero-field c-drop" id="pill-cmp-visa-drop">
+                  <button type="button" class="az-field-box c-drop-trigger" id="pill-cmp-visa-btn">
+                    <span class="az-field-ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    </span>
+                    <span class="az-field-meta">
+                      <span class="az-field-label">Visa / service category</span>
+                      <span class="az-field-val-row">
+                        <span class="az-field-val" id="pill-cmp-visa-val-text" data-placeholder="Choose visa category"><span class="pill-placeholder">Choose visa category</span></span>
+                        <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
+                      </span>
+                    </span>
+                  </button>
+                  <input type="hidden" id="cmp-visa-val" value="" />
+                  <div class="pill-drop-menu" id="pill-cmp-visa-menu">
+                    <div class="pill-menu-eyebrow">Visa / service category</div>
+                    {[
+                      'Student Visa',
+                      'Work Permit & Jobs',
+                      'PR & Residency',
+                      'Tourist & Visitor Visa',
+                      'Business / Investor Visa',
+                      'Visa Appeals & Refusal'
+                    ].map((v) => (
+                      <div class="c-drop-opt" data-v={v}>
+                        <div class="pill-text-block"><div class="pill-item-title">{v}</div></div>
+                        <svg class="i chk"><use href="#check"/></svg>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div class="az-hero-field c-drop" id="pill-cmp-sort-drop">
+                  <button type="button" class="az-field-box c-drop-trigger" id="pill-cmp-sort-btn">
+                    <span class="az-field-ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </span>
+                    <span class="az-field-meta">
+                      <span class="az-field-label">What matters most to you?</span>
+                      <span class="az-field-val-row">
+                        <span class="az-field-val" id="pill-cmp-sort-val-text" data-placeholder="Choose priority"><span class="pill-placeholder">Choose priority</span></span>
+                        <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
+                      </span>
+                    </span>
+                  </button>
+                  <input type="hidden" id="cmp-sort-val" value="" />
+                  <div class="pill-drop-menu" id="pill-cmp-sort-menu">
+                    <div class="pill-menu-eyebrow">Compare priority</div>
+                    {[
+                      'Highest Rating',
+                      'Lowest Consultation Fee',
+                      'Most Years of Experience',
+                      'Highest Visa Success Rate'
+                    ].map((s) => (
+                      <div class="c-drop-opt" data-v={s}>
+                        <div class="pill-text-block"><div class="pill-item-title">{s}</div></div>
+                        <svg class="i chk"><use href="#check"/></svg>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div class="az-hero-field c-drop" id="pill-cmp-mode-drop">
+                  <button type="button" class="az-field-box c-drop-trigger" id="pill-cmp-mode-btn">
+                    <span class="az-field-ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </span>
+                    <span class="az-field-meta">
+                      <span class="az-field-label">Consultation preference</span>
+                      <span class="az-field-val-row">
+                        <span class="az-field-val" id="pill-cmp-mode-val-text" data-placeholder="Choose mode"><span class="pill-placeholder">Choose mode</span></span>
+                        <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
+                      </span>
+                    </span>
+                  </button>
+                  <input type="hidden" id="cmp-mode-val" value="" />
+                  <div class="pill-drop-menu" id="pill-cmp-mode-menu" style="left:auto;right:0;">
+                    <div class="pill-menu-eyebrow">Consultation preference</div>
+                    {[
+                      'End-to-End Escrow Support',
+                      'Online / Video Consultation',
+                      'In-Person Office Visit',
+                      'Fast Document Review'
+                    ].map((m) => (
+                      <div class="c-drop-opt" data-v={m}>
+                        <div class="pill-text-block"><div class="pill-item-title">{m}</div></div>
+                        <svg class="i chk"><use href="#check"/></svg>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div class="az-hero-field c-drop" id="pill-cmp-sort-drop">
-              <label class="az-field-label">What matters most to you?</label>
-              <button type="button" class="az-field-box c-drop-trigger" id="pill-cmp-sort-btn">
-                <span class="az-field-val" id="pill-cmp-sort-val-text" data-placeholder="Choose priority"><span class="pill-placeholder">Choose priority</span></span>
-                <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
-              </button>
-              <input type="hidden" id="cmp-sort-val" value="" />
-              <div class="pill-drop-menu" id="pill-cmp-sort-menu">
-                <div class="pill-menu-eyebrow">Compare priority</div>
-                {[
-                  'Highest Rating',
-                  'Lowest Consultation Fee',
-                  'Most Years of Experience',
-                  'Highest Visa Success Rate'
-                ].map((s) => (
-                  <div class="c-drop-opt" data-v={s}>
-                    <div class="pill-text-block"><div class="pill-item-title">{s}</div></div>
-                    <svg class="i chk"><use href="#check"/></svg>
+            <!-- TAB 3: Travel Services -->
+            <div class="az-hero-panel" data-hero-panel="services">
+              <div class="az-hero-fields-grid az-hero-fields-grid--3">
+                <div class="az-hero-field c-drop" id="pill-svc-country-drop">
+                  <button type="button" class="az-field-box c-drop-trigger" id="pill-svc-country-btn">
+                    <span class="az-field-ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </span>
+                    <span class="az-field-meta">
+                      <span class="az-field-label">Where do you need the service?</span>
+                      <span class="az-field-val-row">
+                        <span class="az-field-val" id="pill-svc-country-val-text" data-placeholder="Choose country"><span class="pill-placeholder">Choose country</span></span>
+                        <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
+                      </span>
+                    </span>
+                  </button>
+                  <input type="hidden" id="svc-country-val" value="" />
+                  <div class="pill-drop-menu" id="pill-svc-country-menu">
+                    <div class="pill-menu-eyebrow">Where do you need the service?</div>
+                    <div class="c-drop-search-wrap">
+                      <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
+                    </div>
+                    {ALL_COUNTRIES.map((c) => (
+                      <div class="c-drop-opt" data-v={c.name} data-f={c.code}>
+                        <div class="pill-icon-tile">
+                          <img src={`https://flagcdn.com/w40/${c.code}.png`} class="flag-icon" alt={c.name} loading="lazy" />
+                        </div>
+                        <div class="pill-text-block"><div class="pill-item-title">{c.name}</div></div>
+                        <svg class="i chk"><use href="#check"/></svg>
+                      </div>
+                    ))}
                   </div>
-                ))}
+                </div>
+
+                <div class="az-hero-field c-drop" id="pill-svc-type-drop">
+                  <button type="button" class="az-field-box c-drop-trigger" id="pill-svc-type-btn">
+                    <span class="az-field-ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    </span>
+                    <span class="az-field-meta">
+                      <span class="az-field-label">Which service do you need?</span>
+                      <span class="az-field-val-row">
+                        <span class="az-field-val" id="pill-svc-type-val-text" data-placeholder="Choose service"><span class="pill-placeholder">Choose service</span></span>
+                        <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
+                      </span>
+                    </span>
+                  </button>
+                  <input type="hidden" id="svc-type-val" value="" />
+                  <div class="pill-drop-menu" id="pill-svc-type-menu">
+                    <div class="pill-menu-eyebrow">Which service do you need?</div>
+                    {[
+                      'Travel insurance',
+                      'Foreign exchange / Forex',
+                      'International SIM card',
+                      'Flight booking',
+                      'Hotel booking',
+                      'Airport transfer',
+                      'Document translation & attestation',
+                      'Education loan',
+                      'University admissions',
+                      'Escrow milestone protection',
+                      'Other'
+                    ].map((s) => (
+                      <div class="c-drop-opt" data-v={s}>
+                        <div class="pill-text-block"><div class="pill-item-title">{s}</div></div>
+                        <svg class="i chk"><use href="#check"/></svg>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div class="az-hero-field c-drop" id="pill-svc-timing-drop">
+                  <button type="button" class="az-field-box c-drop-trigger" id="pill-svc-timing-btn">
+                    <span class="az-field-ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </span>
+                    <span class="az-field-meta">
+                      <span class="az-field-label">When do you need it?</span>
+                      <span class="az-field-val-row">
+                        <span class="az-field-val" id="pill-svc-timing-val-text" data-placeholder="Choose timing"><span class="pill-placeholder">Choose timing</span></span>
+                        <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
+                      </span>
+                    </span>
+                  </button>
+                  <input type="hidden" id="svc-timing-val" value="" />
+                  <div class="pill-drop-menu" id="pill-svc-timing-menu" style="left:auto;right:0;">
+                    <div class="pill-menu-eyebrow">When do you need it?</div>
+                    {[
+                      'As soon as possible',
+                      'Within 7 days',
+                      'Within 1 Month',
+                      '1 – 3 Months',
+                      'Just Exploring'
+                    ].map((t) => (
+                      <div class="c-drop-opt" data-v={t}>
+                        <div class="pill-text-block"><div class="pill-item-title">{t}</div></div>
+                        <svg class="i chk"><use href="#check"/></svg>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div class="az-hero-field c-drop" id="pill-cmp-mode-drop">
-              <label class="az-field-label">Consultation preference</label>
-              <button type="button" class="az-field-box c-drop-trigger" id="pill-cmp-mode-btn">
-                <span class="az-field-val" id="pill-cmp-mode-val-text" data-placeholder="Choose mode"><span class="pill-placeholder">Choose mode</span></span>
-                <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
-              </button>
-              <input type="hidden" id="cmp-mode-val" value="" />
-              <div class="pill-drop-menu" id="pill-cmp-mode-menu" style="left:auto;right:0;">
-                <div class="pill-menu-eyebrow">Consultation preference</div>
-                {[
-                  'End-to-End Escrow Support',
-                  'Online / Video Consultation',
-                  'In-Person Office Visit',
-                  'Fast Document Review'
-                ].map((m) => (
-                  <div class="c-drop-opt" data-v={m}>
-                    <div class="pill-text-block"><div class="pill-item-title">{m}</div></div>
-                    <svg class="i chk"><use href="#check"/></svg>
+            <!-- TAB 4: Communities -->
+            <div class="az-hero-panel" data-hero-panel="community">
+              <div class="az-hero-fields-grid">
+                <div class="az-hero-field c-drop" id="pill-comm-country-drop">
+                  <button type="button" class="az-field-box c-drop-trigger" id="pill-comm-country-btn">
+                    <span class="az-field-ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </span>
+                    <span class="az-field-meta">
+                      <span class="az-field-label">Which country are you in?</span>
+                      <span class="az-field-val-row">
+                        <span class="az-field-val" id="pill-comm-country-val-text" data-placeholder="Choose current country"><span class="pill-placeholder">Choose current country</span></span>
+                        <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
+                      </span>
+                    </span>
+                  </button>
+                  <input type="hidden" id="comm-country-val" value="" />
+                  <div class="pill-drop-menu" id="pill-comm-country-menu">
+                    <div class="pill-menu-eyebrow">Which country are you in?</div>
+                    <div class="c-drop-search-wrap">
+                      <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
+                    </div>
+                    {ALL_COUNTRIES.map((c) => (
+                      <div class="c-drop-opt" data-v={c.name} data-f={c.code}>
+                        <div class="pill-icon-tile">
+                          <img src={`https://flagcdn.com/w40/${c.code}.png`} class="flag-icon" alt={c.name} loading="lazy" />
+                        </div>
+                        <div class="pill-text-block"><div class="pill-item-title">{c.name}</div></div>
+                        <svg class="i chk"><use href="#check"/></svg>
+                      </div>
+                    ))}
                   </div>
-                ))}
+                </div>
+
+                <div class="az-hero-field c-drop" id="pill-comm-origin-drop">
+                  <button type="button" class="az-field-box c-drop-trigger" id="pill-comm-origin-btn">
+                    <span class="az-field-ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                    </span>
+                    <span class="az-field-meta">
+                      <span class="az-field-label">Which country are you originally from?</span>
+                      <span class="az-field-val-row">
+                        <span class="az-field-val" id="pill-comm-origin-val-text" data-placeholder="Choose home country"><span class="pill-placeholder">Choose home country</span></span>
+                        <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
+                      </span>
+                    </span>
+                  </button>
+                  <input type="hidden" id="comm-origin-val" value="" />
+                  <div class="pill-drop-menu" id="pill-comm-origin-menu">
+                    <div class="pill-menu-eyebrow">Which country are you originally from?</div>
+                    <div class="c-drop-search-wrap">
+                      <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
+                    </div>
+                    {ALL_COUNTRIES.map((c) => (
+                      <div class="c-drop-opt" data-v={c.name} data-f={c.code}>
+                        <div class="pill-icon-tile">
+                          <img src={`https://flagcdn.com/w40/${c.code}.png`} class="flag-icon" alt={c.name} loading="lazy" />
+                        </div>
+                        <div class="pill-text-block"><div class="pill-item-title">{c.name}</div></div>
+                        <svg class="i chk"><use href="#check"/></svg>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div class="az-hero-field c-drop" id="pill-comm-topic-drop">
+                  <button type="button" class="az-field-box c-drop-trigger" id="pill-comm-topic-btn">
+                    <span class="az-field-ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    </span>
+                    <span class="az-field-meta">
+                      <span class="az-field-label">What would you like to connect about?</span>
+                      <span class="az-field-val-row">
+                        <span class="az-field-val" id="pill-comm-topic-val-text" data-placeholder="Choose topic"><span class="pill-placeholder">Choose topic</span></span>
+                        <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
+                      </span>
+                    </span>
+                  </button>
+                  <input type="hidden" id="comm-topic-val" value="" />
+                  <div class="pill-drop-menu" id="pill-comm-topic-menu">
+                    <div class="pill-menu-eyebrow">What would you like to connect about?</div>
+                    {[
+                      'Visa Help & Filing Tips',
+                      'Study Abroad & Universities',
+                      'Work Permits & Careers',
+                      'Housing & Accommodation',
+                      'Banking, Forex & Setup',
+                      'PR & Express Entry',
+                      'First Week & Settling In'
+                    ].map((t) => (
+                      <div class="c-drop-opt" data-v={t}>
+                        <div class="pill-text-block"><div class="pill-item-title">{t}</div></div>
+                        <svg class="i chk"><use href="#check"/></svg>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div class="az-hero-field c-drop" id="pill-comm-group-drop">
+                  <button type="button" class="az-field-box c-drop-trigger" id="pill-comm-group-btn">
+                    <span class="az-field-ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </span>
+                    <span class="az-field-meta">
+                      <span class="az-field-label">Who would you like to meet?</span>
+                      <span class="az-field-val-row">
+                        <span class="az-field-val" id="pill-comm-group-val-text" data-placeholder="Choose group"><span class="pill-placeholder">Choose group</span></span>
+                        <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
+                      </span>
+                    </span>
+                  </button>
+                  <input type="hidden" id="comm-group-val" value="" />
+                  <div class="pill-drop-menu" id="pill-comm-group-menu" style="left:auto;right:0;">
+                    <div class="pill-menu-eyebrow">Who would you like to meet?</div>
+                    {[
+                      'Students & Applicants',
+                      'Working Professionals',
+                      'Expats & Relocators',
+                      'Licensed Experts & Mentors',
+                      'Travelers & Families'
+                    ].map((g) => (
+                      <div class="c-drop-opt" data-v={g}>
+                        <div class="pill-text-block"><div class="pill-item-title">{g}</div></div>
+                        <svg class="i chk"><use href="#check"/></svg>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
           </div>
+
+          <button type="button" id="go" class="az-hero-cta-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span id="az-hero-cta-label">Find matching experts</span>
+          </button>
         </div>
 
-        <!-- TAB 3: Travel Services -->
-        <div class="az-hero-panel" data-hero-panel="services">
-          <div class="az-hero-fields-grid">
-            <div class="az-hero-field c-drop" id="pill-svc-country-drop">
-              <label class="az-field-label">Where do you need the service?</label>
-              <button type="button" class="az-field-box c-drop-trigger" id="pill-svc-country-btn">
-                <span class="az-field-val" id="pill-svc-country-val-text" data-placeholder="Choose country"><span class="pill-placeholder">Choose country</span></span>
-                <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
-              </button>
-              <input type="hidden" id="svc-country-val" value="" />
-              <div class="pill-drop-menu" id="pill-svc-country-menu">
-                <div class="pill-menu-eyebrow">Where do you need the service?</div>
-                <div class="c-drop-search-wrap">
-                  <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
-                </div>
-                {ALL_COUNTRIES.map((c) => (
-                  <div class="c-drop-opt" data-v={c.name} data-f={c.code}>
-                    <div class="pill-icon-tile">
-                      <img src={`https://flagcdn.com/w40/${c.code}.png`} class="flag-icon" alt={c.name} loading="lazy" />
-                    </div>
-                    <div class="pill-text-block"><div class="pill-item-title">{c.name}</div></div>
-                    <svg class="i chk"><use href="#check"/></svg>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div class="az-hero-field c-drop" id="pill-svc-type-drop">
-              <label class="az-field-label">Which service do you need?</label>
-              <button type="button" class="az-field-box c-drop-trigger" id="pill-svc-type-btn">
-                <span class="az-field-val" id="pill-svc-type-val-text" data-placeholder="Choose service"><span class="pill-placeholder">Choose service</span></span>
-                <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
-              </button>
-              <input type="hidden" id="svc-type-val" value="" />
-              <div class="pill-drop-menu" id="pill-svc-type-menu" style="left:auto;right:0;">
-                <div class="pill-menu-eyebrow">Which service do you need?</div>
-                {[
-                  'Travel insurance',
-                  'Foreign exchange / Forex',
-                  'International SIM card',
-                  'Flight booking',
-                  'Hotel booking',
-                  'Airport transfer',
-                  'Document translation & attestation',
-                  'Education loan',
-                  'University admissions',
-                  'Escrow milestone protection',
-                  'Other'
-                ].map((s) => (
-                  <div class="c-drop-opt" data-v={s}>
-                    <div class="pill-text-block"><div class="pill-item-title">{s}</div></div>
-                    <svg class="i chk"><use href="#check"/></svg>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div class="az-hero-field c-drop" id="pill-svc-timing-drop">
-              <label class="az-field-label">When do you need it?</label>
-              <button type="button" class="az-field-box c-drop-trigger" id="pill-svc-timing-btn">
-                <span class="az-field-val" id="pill-svc-timing-val-text" data-placeholder="Choose timing"><span class="pill-placeholder">Choose timing</span></span>
-                <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
-              </button>
-              <input type="hidden" id="svc-timing-val" value="" />
-              <div class="pill-drop-menu" id="pill-svc-timing-menu">
-                <div class="pill-menu-eyebrow">When do you need it?</div>
-                {[
-                  'As soon as possible',
-                  'Within 7 days',
-                  'Within 1 Month',
-                  '1 – 3 Months',
-                  'Just Exploring'
-                ].map((t) => (
-                  <div class="c-drop-opt" data-v={t}>
-                    <div class="pill-text-block"><div class="pill-item-title">{t}</div></div>
-                    <svg class="i chk"><use href="#check"/></svg>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- TAB 4: Communities -->
-        <div class="az-hero-panel" data-hero-panel="community">
-          <div class="az-hero-fields-grid">
-            <div class="az-hero-field c-drop" id="pill-comm-country-drop">
-              <label class="az-field-label">Which country are you in?</label>
-              <button type="button" class="az-field-box c-drop-trigger" id="pill-comm-country-btn">
-                <span class="az-field-val" id="pill-comm-country-val-text" data-placeholder="Choose current country"><span class="pill-placeholder">Choose current country</span></span>
-                <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
-              </button>
-              <input type="hidden" id="comm-country-val" value="" />
-              <div class="pill-drop-menu" id="pill-comm-country-menu">
-                <div class="pill-menu-eyebrow">Which country are you in?</div>
-                <div class="c-drop-search-wrap">
-                  <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
-                </div>
-                {ALL_COUNTRIES.map((c) => (
-                  <div class="c-drop-opt" data-v={c.name} data-f={c.code}>
-                    <div class="pill-icon-tile">
-                      <img src={`https://flagcdn.com/w40/${c.code}.png`} class="flag-icon" alt={c.name} loading="lazy" />
-                    </div>
-                    <div class="pill-text-block"><div class="pill-item-title">{c.name}</div></div>
-                    <svg class="i chk"><use href="#check"/></svg>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div class="az-hero-field c-drop" id="pill-comm-origin-drop">
-              <label class="az-field-label">Which country are you originally from?</label>
-              <button type="button" class="az-field-box c-drop-trigger" id="pill-comm-origin-btn">
-                <span class="az-field-val" id="pill-comm-origin-val-text" data-placeholder="Choose home country"><span class="pill-placeholder">Choose home country</span></span>
-                <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
-              </button>
-              <input type="hidden" id="comm-origin-val" value="" />
-              <div class="pill-drop-menu" id="pill-comm-origin-menu" style="left:auto;right:0;">
-                <div class="pill-menu-eyebrow">Which country are you originally from?</div>
-                <div class="c-drop-search-wrap">
-                  <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
-                </div>
-                {ALL_COUNTRIES.map((c) => (
-                  <div class="c-drop-opt" data-v={c.name} data-f={c.code}>
-                    <div class="pill-icon-tile">
-                      <img src={`https://flagcdn.com/w40/${c.code}.png`} class="flag-icon" alt={c.name} loading="lazy" />
-                    </div>
-                    <div class="pill-text-block"><div class="pill-item-title">{c.name}</div></div>
-                    <svg class="i chk"><use href="#check"/></svg>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div class="az-hero-field c-drop" id="pill-comm-topic-drop">
-              <label class="az-field-label">What would you like to connect about?</label>
-              <button type="button" class="az-field-box c-drop-trigger" id="pill-comm-topic-btn">
-                <span class="az-field-val" id="pill-comm-topic-val-text" data-placeholder="Choose topic"><span class="pill-placeholder">Choose topic</span></span>
-                <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
-              </button>
-              <input type="hidden" id="comm-topic-val" value="" />
-              <div class="pill-drop-menu" id="pill-comm-topic-menu">
-                <div class="pill-menu-eyebrow">What would you like to connect about?</div>
-                {[
-                  'Visa Help & Filing Tips',
-                  'Study Abroad & Universities',
-                  'Work Permits & Careers',
-                  'Housing & Accommodation',
-                  'Banking, Forex & Setup',
-                  'PR & Express Entry',
-                  'First Week & Settling In'
-                ].map((t) => (
-                  <div class="c-drop-opt" data-v={t}>
-                    <div class="pill-text-block"><div class="pill-item-title">{t}</div></div>
-                    <svg class="i chk"><use href="#check"/></svg>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div class="az-hero-field c-drop" id="pill-comm-group-drop">
-              <label class="az-field-label">Who would you like to meet?</label>
-              <button type="button" class="az-field-box c-drop-trigger" id="pill-comm-group-btn">
-                <span class="az-field-val" id="pill-comm-group-val-text" data-placeholder="Choose group"><span class="pill-placeholder">Choose group</span></span>
-                <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
-              </button>
-              <input type="hidden" id="comm-group-val" value="" />
-              <div class="pill-drop-menu" id="pill-comm-group-menu" style="left:auto;right:0;">
-                <div class="pill-menu-eyebrow">Who would you like to meet?</div>
-                {[
-                  'Students & Applicants',
-                  'Working Professionals',
-                  'Expats & Relocators',
-                  'Licensed Experts & Mentors',
-                  'Travelers & Families'
-                ].map((g) => (
-                  <div class="c-drop-opt" data-v={g}>
-                    <div class="pill-text-block"><div class="pill-item-title">{g}</div></div>
-                    <svg class="i chk"><use href="#check"/></svg>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+        <!-- Dynamic Multi-Select Expert Checkboxes (Visa & Immigration tab) -->
+        <div id="az-expert-box" class="az-hero-expert-box" hidden>
+          <p class="az-expert-box-title">What type of expert or organisation do you need?</p>
+          <p class="az-expert-box-sub">Choose one or more. The options are based on your travel purpose.</p>
+          <div id="az-expert-grid" class="az-expert-grid"></div>
         </div>
 
         <div id="az-hero-validation" class="az-hero-validation" role="alert"></div>
-        <div class="az-hero-cta-row">
-          <button type="button" id="go" class="az-hero-cta-btn">
-            <span id="az-hero-cta-label">Find matching experts</span>
-          </button>
-          <button type="button" id="az-hero-clear-btn" class="az-hero-clear-btn">Clear</button>
-        </div>
         <p class="az-hero-helper" id="az-hero-helper">Select the expert types that you want to contact. You can choose more than one.</p>
       </div>
     </div>

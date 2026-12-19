@@ -65,22 +65,22 @@ export function CompareBar() {
 
   return (
     <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-2xl animate-in fade-in slide-in-from-bottom-5 duration-300 pointer-events-auto">
-      <div className="bg-[#0B0F17]/95 backdrop-blur-md text-white border border-teal-500/30 rounded-2xl p-3 sm:p-4 shadow-2xl flex items-center justify-between gap-3 sm:gap-4 ring-1 ring-white/10">
+      <div className="bg-white/95 backdrop-blur-md text-[#141028] border border-[#e7e2f5] rounded-2xl p-3 sm:p-4 shadow-[0_20px_50px_-14px_rgba(67,15,122,0.22),0_4px_16px_rgba(20,16,40,0.06)] flex items-center justify-between gap-3 sm:gap-4 ring-1 ring-[#6545bc]/5">
         {/* Left: Icon & Count */}
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-10 h-10 rounded-xl bg-teal-500/20 border border-teal-500/40 flex items-center justify-center shrink-0 text-teal-300">
+          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#f3efff] border border-[#e2d8fa] flex items-center justify-center shrink-0 text-[#5e24c6]">
             <Scale className="w-5 h-5" />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="font-bold text-sm sm:text-base text-white tracking-tight">
+              <span className="font-bold text-sm sm:text-base text-[#141028] tracking-tight">
                 {selectedIds.length} {selectedIds.length === 1 ? "Expert" : "Experts"} Selected
               </span>
-              <span className="text-[10px] font-bold text-teal-400 bg-teal-950/80 border border-teal-500/40 px-2 py-0.5 rounded-full">
+              <span className="text-[10px] font-bold text-[#5e24c6] bg-[#f4f0ff] border border-[#dfd5fb] px-2 py-0.5 rounded-full">
                 Max 4
               </span>
             </div>
-            <p className="text-xs text-slate-400 truncate hidden sm:block">
+            <p className="text-xs text-[#64607a] truncate hidden sm:block">
               Side-by-side comparison with real database credentials
             </p>
           </div>
@@ -90,7 +90,7 @@ export function CompareBar() {
         <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={handleClear}
-            className="text-xs text-slate-400 hover:text-rose-400 px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer"
+            className="text-xs font-semibold text-[#64607a] hover:text-rose-600 hover:bg-rose-50 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg transition-colors cursor-pointer"
             title="Clear comparison list"
           >
             Clear
@@ -98,10 +98,10 @@ export function CompareBar() {
 
           <a
             href={compareUrl}
-            className="bg-gradient-to-r from-emerald-400 via-teal-400 to-emerald-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 font-bold px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm transition-all shadow-md hover:shadow-lg hover:shadow-emerald-500/25 flex items-center gap-1.5 active:scale-95 whitespace-nowrap cursor-pointer"
+            className="bg-gradient-to-br from-[#5f27c7] to-[#44169c] hover:from-[#6d33d6] hover:to-[#4f1db3] text-white font-bold px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm transition-all shadow-[0_8px_20px_-4px_rgba(84,31,184,0.45)] hover:shadow-[0_12px_24px_-4px_rgba(84,31,184,0.55)] flex items-center gap-1.5 active:scale-95 whitespace-nowrap cursor-pointer"
           >
             <span>Compare Now</span>
-            <ArrowRight className="w-4 h-4 text-slate-950" />
+            <ArrowRight className="w-4 h-4 text-white" />
           </a>
         </div>
       </div>
