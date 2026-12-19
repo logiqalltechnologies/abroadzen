@@ -13,6 +13,7 @@ import { AREA_OF_EXPERTISE_OPTIONS, formatSpecialityLabel } from "../../lib/spec
 const ProviderVerificationModal = lazy(() => import("./ProviderVerificationModal").then(m => ({ default: m.ProviderVerificationModal })));
 const WorkPermitOrderForm = lazy(() => import("../dashboard/WorkPermitOrderForm").then(m => ({ default: m.WorkPermitOrderForm })));
 const PostClassifiedAdForm = lazy(() => import("../dashboard/PostClassifiedAdForm").then(m => ({ default: m.PostClassifiedAdForm })));
+const VisaApplicationWorkspace = lazy(() => import("../dashboard/VisaApplicationWorkspace").then(m => ({ default: m.VisaApplicationWorkspace })));
 
 const TabLoadingFallback = () => (
     <div className="bg-white/95 rounded-[24px] border border-[#dccaf7]/70 p-12 text-center shadow-[0_16px_40px_-18px_rgba(67,15,122,0.12)] animate-pulse">
@@ -47,6 +48,31 @@ export function ConsultantDashboard() {
         }
         return "overview";
     });
+    const [workspaceBookingId, setWorkspaceBookingId] = useState<number | null>(() => {
+        if (typeof window !== "undefined") {
+            const bid = parseInt(new URLSearchParams(window.location.search).get("bookingId") || "", 10);
+            if (bid > 0) return bid;
+        }
+        return null;
+    });
+    const [workspaceCaseCount, setWorkspaceCaseCount] = useState<number>(0);
+
+    useEffect(() => {
+        if (typeof window === "undefined") return;
+        try {
+            const url = new URL(window.location.href);
+            url.searchParams.set("tab", activeTab);
+            if (activeTab !== "case-workspace") {
+                url.searchParams.delete("section");
+            }
+            window.history.replaceState({}, "", url.toString());
+        } catch {}
+    }, [activeTab]);
+
+    const openBookingWorkspace = (bookingId?: number | null) => {
+        if (bookingId && bookingId > 0) setWorkspaceBookingId(bookingId);
+        setActiveTab("case-workspace");
+    };
     const [classifiedsViewMode, setClassifiedsViewMode] = useState<"form" | "list">(() => {
         if (typeof window !== "undefined") {
             const params = new URLSearchParams(window.location.search);
@@ -1125,6 +1151,13 @@ export function ConsultantDashboard() {
             items: [
                 { id: "overview", label: "Dashboard", icon: LayoutDashboard },
                 {
+                    id: "case-workspace",
+                    label: "Visa Workspace",
+                    icon: FileText,
+                    badge: workspaceCaseCount > 0 ? String(workspaceCaseCount) : "LIVE",
+                    badgeColor: "bg-[#eee3fc] text-[#430f7a] border border-[#dccaf7] font-bold"
+                },
+                {
                     id: "work-permit",
                     label: "Campaigns",
                     icon: Megaphone,
@@ -2152,6 +2185,16 @@ export function ConsultantDashboard() {
                         </>
                     )}
 
+                    {/* 1B. TAB: VISA APPLICATION WORKSPACE */}
+                    {activeTab === "case-workspace" && (
+                        <Suspense fallback={<TabLoadingFallback />}>
+                            <VisaApplicationWorkspace
+                                initialBookingId={workspaceBookingId}
+                                onCaseCountChange={setWorkspaceCaseCount}
+                            />
+                        </Suspense>
+                    )}
+
                     {/* 2. TAB: CAMPAIGNS (Current Campaign & All Campaigns) */}
                     {activeTab === "work-permit" && (
                         <div className="space-y-5 animate-fade-up">
@@ -2545,6 +2588,14 @@ export function ConsultantDashboard() {
                                                         </span>
                                                     </td>
                                                     <td className="p-3 text-right space-x-2">
+                                                        {String(lead.id).startsWith("db-l-") && (
+                                                            <button
+                                                                onClick={() => openBookingWorkspace(parseInt(String(lead.id).replace("db-l-", ""), 10))}
+                                                                className="bg-[#eee3fc] hover:bg-[#dccaf7] text-[#430f7a] px-3 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer"
+                                                            >
+                                                                Case Workspace
+                                                            </button>
+                                                        )}
                                                         <button onClick={() => { setActiveChatClient(lead.name); setActiveTab("messages"); }} className="bg-[#430f7a] hover:bg-[#581db5] text-white px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer">
                                                             Chat
                                                         </button>
@@ -2584,9 +2635,20 @@ export function ConsultantDashboard() {
                                 <div className="grid grid-cols-1 gap-4">
                                     {enquiriesList.map((enq, i) => (
                                         <div key={i} className="p-4 bg-[#f7f2fe]/45 border border-[#dccaf7]/70 rounded-2xl space-y-2">
-                                            <div className="flex items-center justify-between">
+                                            <div className="flex items-center justify-between gap-2 flex-wrap">
                                                 <span className="font-extrabold text-sm text-[#1b1233]">{enq.name}</span>
-                                                <span className="text-xs font-medium text-[#675f80]">{enq.time || enq.date}</span>
+                                                <div className="flex items-center gap-2">
+                                                    <span className="text-xs font-medium text-[#675f80]">{enq.time || enq.date}</span>
+                                                    {String(enq.id || "").startsWith("db-b-") && (
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => openBookingWorkspace(parseInt(String(enq.id).replace("db-b-", ""), 10))}
+                                                            className="bg-[#430f7a] hover:bg-[#581db5] text-white px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer"
+                                                        >
+                                                            Open Case Workspace →
+                                                        </button>
+                                                    )}
+                                                </div>
                                             </div>
                                             <p className="text-xs font-medium text-[#4b4268]">{enq.text || enq.message}</p>
                                         </div>

@@ -1179,6 +1179,121 @@ export async function runMigrations() {
     );
     CREATE INDEX IF NOT EXISTS idx_wa_conv_comp_phone ON whatsapp_conversations (company_id, customer_phone);
   `);
+
+  // 24. Service Provider Visa Application Workspace Modules & Notifications
+  await p.query(`
+    CREATE TABLE IF NOT EXISTS notifications (
+      id SERIAL PRIMARY KEY,
+      recipient_email VARCHAR(255) NOT NULL,
+      recipient_role VARCHAR(50) DEFAULT 'applicant',
+      booking_id INTEGER,
+      title VARCHAR(255) NOT NULL,
+      message TEXT NOT NULL,
+      is_read BOOLEAN DEFAULT FALSE,
+      created_at TIMESTAMP DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS idx_notifications_recipient_email ON notifications (LOWER(recipient_email));
+
+    CREATE TABLE IF NOT EXISTS case_workflow_milestones (
+      id SERIAL PRIMARY KEY,
+      booking_id INTEGER NOT NULL,
+      provider_id INTEGER NOT NULL,
+      step_order INTEGER NOT NULL,
+      name VARCHAR(255) NOT NULL,
+      description TEXT,
+      owner VARCHAR(50) DEFAULT 'Provider',
+      status VARCHAR(30) DEFAULT 'pending',
+      completed_date VARCHAR(50),
+      note TEXT,
+      updated_at TIMESTAMP DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS idx_case_wf_booking_provider ON case_workflow_milestones (booking_id, provider_id);
+
+    CREATE TABLE IF NOT EXISTS case_costs (
+      id SERIAL PRIMARY KEY,
+      booking_id INTEGER NOT NULL,
+      provider_id INTEGER NOT NULL,
+      name VARCHAR(255) NOT NULL,
+      payee VARCHAR(255) DEFAULT 'To be confirmed',
+      amount NUMERIC(12,2) NOT NULL DEFAULT 0,
+      cost_type VARCHAR(50) DEFAULT 'Provider fee',
+      note TEXT,
+      created_at TIMESTAMP DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS idx_case_costs_booking_provider ON case_costs (booking_id, provider_id);
+
+    CREATE TABLE IF NOT EXISTS case_payments (
+      id SERIAL PRIMARY KEY,
+      booking_id INTEGER NOT NULL,
+      provider_id INTEGER NOT NULL,
+      name VARCHAR(255) NOT NULL,
+      trigger_condition VARCHAR(255),
+      amount NUMERIC(12,2) NOT NULL DEFAULT 0,
+      due_date VARCHAR(100),
+      status VARCHAR(20) DEFAULT 'Pending',
+      created_at TIMESTAMP DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS idx_case_payments_booking_provider ON case_payments (booking_id, provider_id);
+
+    CREATE TABLE IF NOT EXISTS case_documents (
+      id SERIAL PRIMARY KEY,
+      booking_id INTEGER NOT NULL,
+      provider_id INTEGER NOT NULL,
+      name VARCHAR(255) NOT NULL,
+      requested_by_date VARCHAR(100),
+      availability VARCHAR(50) DEFAULT 'Not available',
+      user_comment TEXT,
+      provider_comment TEXT,
+      status VARCHAR(30) DEFAULT 'Requested',
+      file_name VARCHAR(255),
+      decision_comment TEXT,
+      updated_at TIMESTAMP DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS idx_case_docs_booking_provider ON case_documents (booking_id, provider_id);
+
+    CREATE TABLE IF NOT EXISTS case_disputes (
+      id SERIAL PRIMARY KEY,
+      booking_id INTEGER NOT NULL,
+      dispute_code VARCHAR(30) NOT NULL,
+      category VARCHAR(100) NOT NULL,
+      subject VARCHAR(255) NOT NULL,
+      detail TEXT NOT NULL,
+      status VARCHAR(30) DEFAULT 'Open',
+      raised_by VARCHAR(50) DEFAULT 'Applicant',
+      raised_at TIMESTAMP DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS idx_case_disputes_booking ON case_disputes (booking_id);
+
+    CREATE TABLE IF NOT EXISTS case_dispute_comments (
+      id SERIAL PRIMARY KEY,
+      dispute_id INTEGER REFERENCES case_disputes(id) ON DELETE CASCADE,
+      author_role VARCHAR(50) NOT NULL,
+      comment_text TEXT NOT NULL,
+      created_at TIMESTAMP DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS idx_case_dispute_comments_dispute ON case_dispute_comments (dispute_id);
+
+    CREATE TABLE IF NOT EXISTS case_terms_consent (
+      id SERIAL PRIMARY KEY,
+      booking_id INTEGER NOT NULL UNIQUE,
+      applicant_accepted BOOLEAN DEFAULT FALSE,
+      applicant_accepted_at TIMESTAMP,
+      provider_accepted BOOLEAN DEFAULT FALSE,
+      provider_accepted_at TIMESTAMP,
+      agreement_version VARCHAR(20) DEFAULT '1.0',
+      updated_at TIMESTAMP DEFAULT NOW()
+    );
+
+    CREATE TABLE IF NOT EXISTS case_activity_logs (
+      id SERIAL PRIMARY KEY,
+      booking_id INTEGER NOT NULL,
+      provider_id INTEGER,
+      actor_role VARCHAR(50) NOT NULL,
+      action_text TEXT NOT NULL,
+      created_at TIMESTAMP DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS idx_case_activity_booking ON case_activity_logs (booking_id);
+  `);
   })();
   return migrationsPromise;
 }
