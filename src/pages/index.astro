@@ -1858,7 +1858,7 @@ section{padding:64px 0;position:relative}
 /* Tabbed Floating Pill Search Card (Matched to Modern Pill Search Design) */
 .az-hero-search-wrap{
   width:100%;
-  max-width:860px;
+  max-width:960px;
   position:relative;
   z-index:20;
   text-align:left;
@@ -1879,27 +1879,27 @@ section{padding:64px 0;position:relative}
   justify-content:space-between;
   gap:10px;
   margin-bottom:14px;
-  flex-wrap:wrap;
+  flex-wrap:nowrap;
 }
 .az-hero-tabs{
   display:flex;
-  flex-wrap:wrap;
+  flex-wrap:nowrap;
   align-items:center;
-  gap:8px;
+  gap:6px;
   background:transparent;
 }
 .az-hero-tab{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:7px;
-  padding:9px 17px;
+  gap:6px;
+  padding:8px 13px;
   border:1px solid transparent;
   border-radius:9999px;
   background:#f3effc;
   color:#463f63;
   font-family:'Plus Jakarta Sans',system-ui,sans-serif;
-  font-size:13px;
+  font-size:12.5px;
   font-weight:700;
   cursor:pointer;
   white-space:nowrap;
@@ -2367,6 +2367,14 @@ section{padding:64px 0;position:relative}
   .az-hero-cta-btn{
     width:100%;
     min-height:48px;
+  }
+}
+@media(max-width:860px){
+  .az-hero-tabs-row{
+    flex-wrap:wrap;
+  }
+  .az-hero-tabs{
+    flex-wrap:wrap;
   }
 }
 @media(max-width:640px){
