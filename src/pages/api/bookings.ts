@@ -3,6 +3,7 @@
 import type { APIRoute } from 'astro';
 import { runMigrations, getPool } from '../../backend/db';
 import { createEscrowMilestones } from '../../lib/escrow';
+import { notifyProviderNewBooking } from '../../lib/providerCaseWorkspace';
 
 export const prerender = false;
 
@@ -30,6 +31,40 @@ export const POST: APIRoute = async ({ request }) => {
       );
     }
 
+    let resolvedExpertId = parseInt(String(body.expertId || '').replace(/\D/g, ''), 10) || 0;
+    let resolvedExpertName = expertName || '';
+    let resolvedExpertEmail = String(expertEmail || '').trim().toLowerCase();
+
+    if (resolvedExpertId > 0) {
+      const expRes = await pool.query(`SELECT id, business_name, email FROM experts WHERE id = $1 LIMIT 1`, [resolvedExpertId]);
+      if (expRes.rows.length === 0) {
+        return new Response(
+          JSON.stringify({ success: false, error: 'Selected service provider could not be found.' }),
+          { status: 404, headers: { 'Content-Type': 'application/json' } }
+        );
+      }
+      resolvedExpertId = Number(expRes.rows[0].id);
+      resolvedExpertName = expRes.rows[0].business_name || resolvedExpertName;
+      resolvedExpertEmail = (expRes.rows[0].email || resolvedExpertEmail).trim().toLowerCase();
+    } else if (resolvedExpertEmail) {
+      const expRes = await pool.query(`SELECT id, business_name, email FROM experts WHERE LOWER(email) = LOWER($1) LIMIT 1`, [resolvedExpertEmail]);
+      if (expRes.rows.length > 0) {
+        resolvedExpertId = Number(expRes.rows[0].id);
+        resolvedExpertName = expRes.rows[0].business_name || resolvedExpertName;
+        resolvedExpertEmail = (expRes.rows[0].email || resolvedExpertEmail).trim().toLowerCase();
+      }
+    }
+
+    let resolvedSeekerId = Number(body.seekerId) || 0;
+    const cleanSeekerEmail = seekerEmail.trim().toLowerCase();
+    if (!resolvedSeekerId && cleanSeekerEmail) {
+      const sRes = await pool.query(`SELECT id FROM seekers WHERE LOWER(email) = LOWER($1) LIMIT 1`, [cleanSeekerEmail]);
+      if (sRes.rows[0]?.id) resolvedSeekerId = Number(sRes.rows[0].id);
+    }
+
+    const totalAmount = Number(body.totalAmount || body.amount || 0);
+    const isPaid = totalAmount > 0 && Boolean(body.paid);
+
     const result = await pool.query(
       `INSERT INTO bookings (
         seeker_id,
@@ -42,33 +77,43 @@ export const POST: APIRoute = async ({ request }) => {
         visa_category,
         details,
         booking_date,
-        status
-      ) VALUES (COALESCE($1, 0), COALESCE($2, 0), $3, $4, $5, $6, $7, $8, $9, COALESCE($10::timestamp, CURRENT_TIMESTAMP), 'pending')
-      RETURNING id, created_at`,
+        status,
+        case_status,
+        payment_status,
+        escrow_status
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, COALESCE($10::timestamp, CURRENT_TIMESTAMP), $11, 'provider_requirements_pending', $12, $13)
+      RETURNING id, seeker_id, expert_id, seeker_name, seeker_email, expert_name, expert_email, visa_category, case_status, payment_status, escrow_status, created_at`,
       [
-        body.seekerId || 0,
-        body.expertId || 0,
+        resolvedSeekerId,
+        resolvedExpertId,
         seekerName,
-        seekerEmail,
+        cleanSeekerEmail,
         seekerPhone,
-        expertName,
-        expertEmail,
+        resolvedExpertName,
+        resolvedExpertEmail,
         visaCategory,
         details || body.notes || '',
-        bookingDate || body.preferredDate || null
+        bookingDate || body.preferredDate || null,
+        isPaid ? 'confirmed' : 'pending',
+        isPaid ? 'paid' : 'free_confirmed',
+        isPaid ? 'escrow_held' : 'free_session'
       ]
     );
 
     const inserted = result.rows[0];
 
-    // Auto-create Escrow Milestones for this booking
     try {
-      const totalAmount = Number(body.totalAmount || body.amount || 299);
       if (inserted?.id) {
-        await createEscrowMilestones(String(inserted.id), totalAmount);
+        if (totalAmount > 0) {
+          await createEscrowMilestones(String(inserted.id), totalAmount);
+        }
+        await notifyProviderNewBooking(pool, {
+          booking: inserted,
+          providerId: resolvedExpertId,
+        });
       }
-    } catch (escrowErr) {
-      console.warn('[Escrow Milestones Auto-Create Notice]:', escrowErr);
+    } catch (hookErr) {
+      console.warn('[API /api/bookings hook warning]:', hookErr);
     }
 
     // Trigger Automated Email Notification via Resend to Expert
@@ -138,14 +183,14 @@ export const GET: APIRoute = async ({ url }) => {
     const expertEmail = url.searchParams.get('expertEmail')?.trim();
     const seekerEmail = url.searchParams.get('seekerEmail')?.trim();
 
-    let query = `SELECT * FROM bookings ORDER BY created_at DESC LIMIT 50`;
+    let query = `SELECT b.*, ar.status AS requirement_status FROM bookings b LEFT JOIN appointment_requirements ar ON ar.booking_id = b.id ORDER BY b.created_at DESC LIMIT 50`;
     let params: any[] = [];
 
     if (expertEmail) {
-      query = `SELECT * FROM bookings WHERE LOWER(COALESCE(expert_email, '')) = LOWER($1) ORDER BY created_at DESC LIMIT 50`;
+      query = `SELECT b.*, ar.status AS requirement_status FROM bookings b LEFT JOIN appointment_requirements ar ON ar.booking_id = b.id WHERE LOWER(COALESCE(b.expert_email, '')) = LOWER($1) ORDER BY b.created_at DESC LIMIT 50`;
       params = [expertEmail];
     } else if (seekerEmail) {
-      query = `SELECT * FROM bookings WHERE LOWER(COALESCE(seeker_email, '')) = LOWER($1) ORDER BY created_at DESC LIMIT 50`;
+      query = `SELECT b.*, ar.status AS requirement_status FROM bookings b LEFT JOIN appointment_requirements ar ON ar.booking_id = b.id WHERE LOWER(COALESCE(b.seeker_email, '')) = LOWER($1) ORDER BY b.created_at DESC LIMIT 50`;
       params = [seekerEmail];
     }
 
@@ -153,6 +198,8 @@ export const GET: APIRoute = async ({ url }) => {
 
     const bookings = result.rows.map((row: any) => ({
       id: row.id,
+      seekerId: row.seeker_id || 0,
+      expertId: row.expert_id || 0,
       seekerName: row.seeker_name || 'Anonymous Applicant',
       seekerEmail: row.seeker_email || '',
       seekerPhone: row.seeker_phone || '',
@@ -160,6 +207,10 @@ export const GET: APIRoute = async ({ url }) => {
       expertEmail: row.expert_email || '',
       visaCategory: row.visa_category || 'General Consultation',
       status: row.status || 'pending',
+      caseStatus: row.case_status || 'provider_requirements_pending',
+      paymentStatus: row.payment_status || 'pending',
+      escrowStatus: row.escrow_status || 'pending',
+      requirementStatus: row.requirement_status || null,
       details: row.details || '',
       bookingDate: row.booking_date,
       createdAt: row.created_at

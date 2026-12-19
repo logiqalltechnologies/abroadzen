@@ -61,8 +61,8 @@ export const POST: APIRoute = async ({ request, params }) => {
         : `Applicant approved provider requirements ("${reqRes.rows[0].title}") and unlocked workflow`,
       notifyTarget: 'expert',
       notifyType: 'requirement_approved',
-      notifyTitle: `Requirements Approved for Case #${bookingId}`,
-      notifyMessage: `${booking.seeker_name || 'Your applicant'} approved your submitted requirements. Visa workflow is now unlocked.`,
+      notifyTitle: 'Requirements Approved — Process Started',
+      notifyMessage: `${booking.seeker_name || 'Your applicant'} approved your submitted requirements for Case #${bookingId}. Visa workflow is now unlocked.`,
     });
 
     const bundle = await fetchFullWorkspaceBundle(pool, bookingId, booking.expert_id);

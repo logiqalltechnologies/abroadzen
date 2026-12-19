@@ -262,18 +262,31 @@ export async function logCaseActionAndNotify(
     notifyTarget === 'expert'
       ? String(booking.expert_email || '').trim().toLowerCase()
       : String(booking.seeker_email || '').trim().toLowerCase();
+  const recipientId =
+    notifyTarget === 'expert'
+      ? Number(providerId || booking.expert_id) || 0
+      : Number(booking.seeker_id) || 0;
+  const recipientType = notifyTarget === 'expert' ? 'provider' : 'user';
+  const actionUrl =
+    notifyTarget === 'expert'
+      ? `/service-provider/dashboard?tab=case-workspace&bookingId=${booking.id}`
+      : `/traveller/dashboard?tab=consultations&bookingId=${booking.id}`;
 
-  if (recipientEmail && notifyTitle) {
+  if ((recipientEmail || recipientId > 0) && notifyTitle) {
     try {
       await pool.query(
-        `INSERT INTO notifications (recipient_email, recipient_role, recipient_type, type, booking_id, title, message, is_read)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, FALSE)`,
+        `INSERT INTO notifications (
+           recipient_id, recipient_email, recipient_role, recipient_type, type, booking_id, action_url, title, message, is_read
+         )
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, FALSE)`,
         [
-          recipientEmail,
+          recipientId,
+          recipientEmail || '',
           notifyTarget === 'expert' ? 'provider' : 'applicant',
-          notifyTarget,
+          recipientType,
           notifyType,
           booking.id,
+          actionUrl,
           notifyTitle,
           notifyMessage || actionText,
         ]
@@ -281,6 +294,53 @@ export async function logCaseActionAndNotify(
     } catch (err) {
       console.warn('[notifications insert notice]', err);
     }
+  }
+}
+
+export async function notifyProviderNewBooking(
+  pool: Pool,
+  params: { booking: any; providerId?: number; source?: string }
+): Promise<void> {
+  const { booking } = params;
+  if (!booking?.id) return;
+
+  const providerId = Number(params.providerId || booking.expert_id) || 0;
+  const providerEmail = String(booking.expert_email || '').trim().toLowerCase();
+  const seekerName = String(booking.seeker_name || 'Applicant').trim() || 'Applicant';
+  const visaCategory = String(booking.visa_category || 'Visa Consultation').trim() || 'Visa Consultation';
+  const bookingId = Number(booking.id);
+
+  // Idempotency: avoid duplicate new-booking notification on webhook/retry
+  const existingNotif = await pool.query(
+    `SELECT id FROM notifications WHERE booking_id = $1 AND type = 'new_booking_requirements' LIMIT 1`,
+    [bookingId]
+  );
+  if (existingNotif.rows.length > 0) return;
+
+  await pool.query(
+    `INSERT INTO case_activity_logs (booking_id, provider_id, actor_role, action_text)
+     VALUES ($1, $2, 'System', $3)`,
+    [
+      bookingId,
+      providerId,
+      `New booking created for ${seekerName} (${visaCategory}) — waiting for service provider to submit requirements.`,
+    ]
+  );
+
+  if (providerEmail || providerId > 0) {
+    await pool.query(
+      `INSERT INTO notifications (
+         recipient_id, recipient_email, recipient_role, recipient_type, type, booking_id, action_url, title, message, is_read
+       ) VALUES ($1, $2, 'provider', 'provider', 'new_booking_requirements', $3, $4, $5, $6, FALSE)`,
+      [
+        providerId,
+        providerEmail,
+        bookingId,
+        `/service-provider/dashboard?tab=case-workspace&bookingId=${bookingId}`,
+        'New Booking Received — Submit Requirements',
+        `${seekerName} ne ${visaCategory} ke liye booking ki hai. Case start karne ke liye requirements submit karein.`,
+      ]
+    );
   }
 }
 

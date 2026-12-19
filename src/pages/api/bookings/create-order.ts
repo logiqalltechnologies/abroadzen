@@ -51,12 +51,59 @@ export const POST: APIRoute = async ({ request }) => {
       );
     }
 
+    const cleanSeekerEmail = seekerEmail.trim().toLowerCase();
+    const numericExpertId = parseInt(String(expertId).replace(/\D/g, ''), 10) || 0;
+    let resolvedExpertId = numericExpertId;
+    let resolvedExpertName = expertName || 'Advisor';
+    let resolvedExpertEmail = String(expertEmail || '').trim().toLowerCase();
+
+    // Validate/resolve provider record so booking maps strictly to assigned expert
+    if (numericExpertId > 0) {
+      const expRes = await pool.query(
+        `SELECT id, business_name, email FROM experts WHERE id = $1 LIMIT 1`,
+        [numericExpertId]
+      );
+      if (expRes.rows.length === 0) {
+        return new Response(
+          JSON.stringify({ success: false, error: 'Selected service provider could not be found.' }),
+          { status: 404, headers: { 'Content-Type': 'application/json' } }
+        );
+      }
+      resolvedExpertId = Number(expRes.rows[0].id);
+      resolvedExpertName = expRes.rows[0].business_name || resolvedExpertName;
+      resolvedExpertEmail = (expRes.rows[0].email || resolvedExpertEmail).trim().toLowerCase();
+    } else if (resolvedExpertEmail) {
+      const expRes = await pool.query(
+        `SELECT id, business_name, email FROM experts WHERE LOWER(email) = LOWER($1) LIMIT 1`,
+        [resolvedExpertEmail]
+      );
+      if (expRes.rows.length > 0) {
+        resolvedExpertId = Number(expRes.rows[0].id);
+        resolvedExpertName = expRes.rows[0].business_name || resolvedExpertName;
+        resolvedExpertEmail = (expRes.rows[0].email || resolvedExpertEmail).trim().toLowerCase();
+      }
+    }
+
+    let resolvedSeekerId = Number(body.seekerId) || 0;
+    if (!resolvedSeekerId && cleanSeekerEmail) {
+      const seekRes = await pool.query(
+        `SELECT id FROM seekers WHERE LOWER(email) = LOWER($1) LIMIT 1`,
+        [cleanSeekerEmail]
+      );
+      if (seekRes.rows[0]?.id) resolvedSeekerId = Number(seekRes.rows[0].id);
+    }
+
+    const orderId = `order_${Date.now()}_${crypto.randomBytes(4).toString('hex')}`;
+    const numAmount = Math.max(0, Number(amount) || 0);
+    const feeNote = `Consultation: ${consultationFee} ${currency} + Booking Fee: €${Number(platformFeeEur) || 0}`;
+
     let actualBookingId = bookingId;
 
     // 1. Create or get pending booking in database
     if (!actualBookingId) {
       const bookRes = await pool.query(
         `INSERT INTO bookings (
+          seeker_id,
           seeker_name,
           seeker_email,
           seeker_phone,
@@ -66,19 +113,23 @@ export const POST: APIRoute = async ({ request }) => {
           visa_category,
           booking_date,
           status,
+          case_status,
+          payment_status,
+          escrow_status,
           details,
           terms_accepted,
           terms_accepted_at,
           commission_rate
-        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'pending', $9, $10, $11, $12)
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, 'pending', 'provider_requirements_pending', 'pending', 'pending', $10, $11, $12, $13)
         RETURNING id`,
         [
+          resolvedSeekerId,
           seekerName || 'Consultation Client',
-          seekerEmail.trim().toLowerCase(),
+          cleanSeekerEmail,
           seekerPhone || '',
-          expertId,
-          expertName || 'Advisor',
-          expertEmail || '',
+          resolvedExpertId,
+          resolvedExpertName,
+          resolvedExpertEmail,
           visaCategory,
           bookingDate,
           feeNote,
@@ -89,11 +140,6 @@ export const POST: APIRoute = async ({ request }) => {
       );
       actualBookingId = bookRes.rows[0].id;
     }
-
-    // 2. Generate unique server-side Order ID
-    const orderId = `order_${Date.now()}_${crypto.randomBytes(4).toString('hex')}`;
-    const numAmount = Math.max(0, Number(amount) || 0);
-    const feeNote = `Consultation: ${consultationFee} ${currency} + Booking Fee: €${Number(platformFeeEur) || 0}`;
 
     // 3. Register payment order record in database
     await pool.query(

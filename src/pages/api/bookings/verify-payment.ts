@@ -3,6 +3,8 @@
 import type { APIRoute } from 'astro';
 import { runMigrations, getPool } from '../../../backend/db';
 import { sendEmail } from '../../../lib/resend';
+import { createEscrowMilestones } from '../../../lib/escrow';
+import { notifyProviderNewBooking } from '../../../lib/providerCaseWorkspace';
 import crypto from 'crypto';
 
 export const prerender = false;
@@ -67,16 +69,35 @@ export const POST: APIRoute = async ({ request }) => {
       [paymentId, signature || 'verified_token', orderId]
     );
 
-    // 4. Update booking to 'confirmed' status
+    // 4. Update booking to confirmed status + internal escrow/case state (no external escrow agent)
     const bookingUpdate = await pool.query(
-      `UPDATE bookings 
-       SET status = 'confirmed' 
-       WHERE id = $1 
-       RETURNING id, seeker_name, seeker_email, expert_name, expert_email, visa_category, booking_date`,
+      `UPDATE bookings
+       SET status = 'confirmed',
+           payment_status = 'paid',
+           escrow_status = 'escrow_held',
+           case_status = COALESCE(NULLIF(case_status, ''), 'provider_requirements_pending')
+       WHERE id = $1
+       RETURNING id, seeker_id, expert_id, seeker_name, seeker_email, expert_name, expert_email, visa_category, booking_date, status, case_status, payment_status, escrow_status`,
       [targetBookingId]
     );
 
     const booking = bookingUpdate.rows[0];
+
+    if (booking?.id) {
+      try {
+        await createEscrowMilestones(String(booking.id), Number(order.amount) || 0);
+      } catch (escrowErr) {
+        console.warn('[verify-payment] Internal escrow milestones warning:', escrowErr);
+      }
+      try {
+        await notifyProviderNewBooking(pool, {
+          booking,
+          providerId: Number(booking.expert_id) || 0,
+        });
+      } catch (notifErr) {
+        console.warn('[verify-payment] Provider notification warning:', notifErr);
+      }
+    }
 
     // 5. Send automated confirmation email via Resend
     if (booking && booking.seeker_email) {

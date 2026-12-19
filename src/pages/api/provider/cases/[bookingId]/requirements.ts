@@ -58,8 +58,8 @@ export const POST: APIRoute = async ({ request, params }) => {
       actionText: `Submitted case requirements "${title}" (${requiredItems.length} item${requiredItems.length === 1 ? '' : 's'}) — awaiting applicant approval.`,
       notifyType: 'requirement_submitted',
       notifyTarget: 'seeker',
-      notifyTitle: `Action Required: Approve Requirements for Case #${bookingId}`,
-      notifyMessage: `${provider.business_name || 'Your consultant'} submitted requirements ("${title}"). Review and approve to unlock your visa workflow.`,
+      notifyTitle: 'Action Required: Review Provider Requirements',
+      notifyMessage: `${provider.business_name || 'Your consultant'} ne aapke appointment ke liye requirements submit ki hain ("${title}"). Process start karne ke liye review aur approve karein.`,
     });
 
     const row = upsertRes.rows[0];

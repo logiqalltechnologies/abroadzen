@@ -10,18 +10,24 @@ export const GET: APIRoute = async ({ request }) => {
 
     const { pool, type, user } = auth;
     const email = String(user.email || '').trim().toLowerCase();
-    if (!email) {
+    const userId = Number(user.id) || 0;
+    const allowedTypes = type === 'expert' ? ['expert', 'provider'] : ['seeker', 'user', 'applicant'];
+
+    if (!email && userId <= 0) {
       return jsonResponse({ success: true, unreadCount: 0, notifications: [] });
     }
 
     const res = await pool.query(
-      `SELECT id, recipient_email, recipient_role, recipient_type, type, booking_id, title, message, is_read, created_at
+      `SELECT id, recipient_id, recipient_email, recipient_role, recipient_type, type, booking_id, action_url, title, message, is_read, created_at
        FROM notifications
-       WHERE LOWER(recipient_email) = LOWER($1)
-         AND (recipient_type IS NULL OR recipient_type = $2)
+       WHERE (
+         (COALESCE($1, '') != '' AND LOWER(recipient_email) = LOWER($1))
+         OR ($2 > 0 AND COALESCE(recipient_id, 0) = $2)
+       )
+         AND (recipient_type IS NULL OR recipient_type = ANY($3::text[]))
        ORDER BY created_at DESC, id DESC
        LIMIT 30`,
-      [email, type]
+      [email, userId, allowedTypes]
     );
 
     const unreadCount = res.rows.filter((n: any) => !n.is_read).length;
@@ -43,20 +49,25 @@ export const PATCH: APIRoute = async ({ request }) => {
 
     const { pool, type, user } = auth;
     const email = String(user.email || '').trim().toLowerCase();
+    const userId = Number(user.id) || 0;
+    const allowedTypes = type === 'expert' ? ['expert', 'provider'] : ['seeker', 'user', 'applicant'];
     const body = await request.json().catch(() => ({}));
     const notifId = body.id ? Number(body.id) : null;
 
     if (notifId) {
       await pool.query(
         `UPDATE notifications SET is_read = TRUE
-         WHERE id = $1 AND LOWER(recipient_email) = LOWER($2) AND (recipient_type IS NULL OR recipient_type = $3)`,
-        [notifId, email, type]
+         WHERE id = $1
+           AND ((COALESCE($2, '') != '' AND LOWER(recipient_email) = LOWER($2)) OR ($3 > 0 AND COALESCE(recipient_id, 0) = $3))
+           AND (recipient_type IS NULL OR recipient_type = ANY($4::text[]))`,
+        [notifId, email, userId, allowedTypes]
       );
     } else {
       await pool.query(
         `UPDATE notifications SET is_read = TRUE
-         WHERE LOWER(recipient_email) = LOWER($1) AND (recipient_type IS NULL OR recipient_type = $2)`,
-        [email, type]
+         WHERE ((COALESCE($1, '') != '' AND LOWER(recipient_email) = LOWER($1)) OR ($2 > 0 AND COALESCE(recipient_id, 0) = $2))
+           AND (recipient_type IS NULL OR recipient_type = ANY($3::text[]))`,
+        [email, userId, allowedTypes]
       );
     }
 

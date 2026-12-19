@@ -62,12 +62,15 @@ export function ConsultantDashboard() {
         try {
             const url = new URL(window.location.href);
             url.searchParams.set("tab", activeTab);
-            if (activeTab !== "case-workspace") {
+            if (activeTab === "case-workspace" && workspaceBookingId) {
+                url.searchParams.set("bookingId", String(workspaceBookingId));
+            } else if (activeTab !== "case-workspace") {
                 url.searchParams.delete("section");
+                url.searchParams.delete("bookingId");
             }
             window.history.replaceState({}, "", url.toString());
         } catch {}
-    }, [activeTab]);
+    }, [activeTab, workspaceBookingId]);
 
     const openBookingWorkspace = (bookingId?: number | null) => {
         if (bookingId && bookingId > 0) setWorkspaceBookingId(bookingId);
@@ -593,10 +596,12 @@ export function ConsultantDashboard() {
                         if (data.success && Array.isArray(data.bookings) && data.bookings.length > 0) {
                             const dbEnquiries = data.bookings.map((b: any) => ({
                                 id: `db-b-${b.id}`,
+                                bookingId: b.id,
                                 name: b.seekerName || "Visa Applicant",
                                 email: b.seekerEmail || "",
                                 phone: b.seekerPhone || "Protected",
                                 visa: b.visaCategory || "Visa Consultation",
+                                caseStatus: b.caseStatus || "provider_requirements_pending",
                                 date: b.createdAt ? new Date(b.createdAt).toLocaleDateString() : "Recent",
                                 message: b.details || "Inquiry request submitted from website."
                             }));
@@ -604,11 +609,20 @@ export function ConsultantDashboard() {
 
                             const dbLeads = data.bookings.map((b: any) => ({
                                 id: `db-l-${b.id}`,
+                                bookingId: b.id,
                                 name: b.seekerName || "Visa Applicant",
                                 visa: b.visaCategory || "General Visa",
                                 country: "Target Country",
                                 phone: b.seekerPhone || "Protected",
-                                status: b.status === "confirmed" ? "In Progress" : "New",
+                                caseStatus: b.caseStatus || "provider_requirements_pending",
+                                status:
+                                    (b.caseStatus || "provider_requirements_pending") === "in_progress"
+                                        ? "Active & Unlocked"
+                                        : (b.caseStatus || "") === "awaiting_user_approval"
+                                        ? "Awaiting User Approval"
+                                        : (b.caseStatus || "") === "changes_requested"
+                                        ? "Changes Requested"
+                                        : "Requirements Pending",
                                 date: b.createdAt ? new Date(b.createdAt).toLocaleDateString() : "Today"
                             }));
                             setLeadsList(prev => [...dbLeads, ...prev.filter(p => !p.id.toString().startsWith('db-l-'))]);
@@ -2684,7 +2698,15 @@ export function ConsultantDashboard() {
                                                     <td className="p-3 text-[#1b1233] font-bold">{lead.country}</td>
                                                     <td className="p-3 text-[#675f80]">{lead.phone}</td>
                                                     <td className="p-3">
-                                                        <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${lead.status === "New" ? "bg-amber-500 text-white" : lead.status === "Contacted" ? "bg-[#eee3fc] text-[#430f7a]" : lead.status === "Qualified" ? "bg-[#e2f7ee] text-[#008f5a]" : "bg-slate-100 text-slate-600"}`}>
+                                                        <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${
+                                                            lead.status === "Requirements Pending" || lead.status === "New"
+                                                                ? "bg-amber-50 text-amber-800 border border-amber-200"
+                                                                : lead.status === "Awaiting User Approval" || lead.status === "Contacted"
+                                                                ? "bg-[#eee3fc] text-[#430f7a]"
+                                                                : lead.status === "Changes Requested"
+                                                                ? "bg-rose-50 text-rose-700 border border-rose-200"
+                                                                : "bg-[#e2f7ee] text-[#008f5a]"
+                                                        }`}>
                                                             {lead.status}
                                                         </span>
                                                     </td>
@@ -2692,9 +2714,15 @@ export function ConsultantDashboard() {
                                                         {String(lead.id).startsWith("db-l-") && (
                                                             <button
                                                                 onClick={() => openBookingWorkspace(parseInt(String(lead.id).replace("db-l-", ""), 10))}
-                                                                className="bg-[#eee3fc] hover:bg-[#dccaf7] text-[#430f7a] px-3 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer"
+                                                                className={`px-3 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+                                                                    lead.caseStatus === "provider_requirements_pending" || lead.caseStatus === "changes_requested"
+                                                                        ? "bg-[#ff9877] text-[#1b1233] hover:opacity-90"
+                                                                        : "bg-[#eee3fc] hover:bg-[#dccaf7] text-[#430f7a]"
+                                                                }`}
                                                             >
-                                                                Case Workspace
+                                                                {lead.caseStatus === "provider_requirements_pending" || lead.caseStatus === "changes_requested"
+                                                                    ? "Submit Requirements"
+                                                                    : "Case Workspace"}
                                                             </button>
                                                         )}
                                                         <button onClick={() => { setActiveChatClient(lead.name); setActiveTab("messages"); }} className="bg-[#430f7a] hover:bg-[#581db5] text-white px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer">
@@ -2738,15 +2766,36 @@ export function ConsultantDashboard() {
                                         <div key={i} className="p-4 bg-[#f7f2fe]/45 border border-[#dccaf7]/70 rounded-2xl space-y-2">
                                             <div className="flex items-center justify-between gap-2 flex-wrap">
                                                 <span className="font-extrabold text-sm text-[#1b1233]">{enq.name}</span>
-                                                <div className="flex items-center gap-2">
+                                                <div className="flex items-center gap-2 flex-wrap">
+                                                    {enq.caseStatus === "provider_requirements_pending" && (
+                                                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-50 text-amber-800 border border-amber-200">
+                                                            Requirements Pending
+                                                        </span>
+                                                    )}
+                                                    {enq.caseStatus === "awaiting_user_approval" && (
+                                                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#eee3fc] text-[#581db5]">
+                                                            Awaiting Approval
+                                                        </span>
+                                                    )}
+                                                    {enq.caseStatus === "in_progress" && (
+                                                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#e2f7ee] text-[#008f5a]">
+                                                            Active
+                                                        </span>
+                                                    )}
                                                     <span className="text-xs font-medium text-[#675f80]">{enq.time || enq.date}</span>
                                                     {String(enq.id || "").startsWith("db-b-") && (
                                                         <button
                                                             type="button"
                                                             onClick={() => openBookingWorkspace(parseInt(String(enq.id).replace("db-b-", ""), 10))}
-                                                            className="bg-[#430f7a] hover:bg-[#581db5] text-white px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer"
+                                                            className={`px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer ${
+                                                                enq.caseStatus === "provider_requirements_pending" || enq.caseStatus === "changes_requested"
+                                                                    ? "bg-[#ff9877] text-[#1b1233]"
+                                                                    : "bg-[#430f7a] hover:bg-[#581db5] text-white"
+                                                            }`}
                                                         >
-                                                            Open Case Workspace →
+                                                            {enq.caseStatus === "provider_requirements_pending" || enq.caseStatus === "changes_requested"
+                                                                ? "Submit Requirements →"
+                                                                : "Open Case Workspace →"}
                                                         </button>
                                                     )}
                                                 </div>

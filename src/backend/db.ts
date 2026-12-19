@@ -375,6 +375,8 @@ export async function runMigrations() {
   await p.query(`ALTER TABLE bookings ADD COLUMN IF NOT EXISTS expert_email VARCHAR(255);`);
   await p.query(`ALTER TABLE bookings ADD COLUMN IF NOT EXISTS visa_category VARCHAR(100);`);
   await p.query(`ALTER TABLE bookings ADD COLUMN IF NOT EXISTS case_status VARCHAR(50) DEFAULT 'provider_requirements_pending';`);
+  await p.query(`ALTER TABLE bookings ADD COLUMN IF NOT EXISTS payment_status VARCHAR(40) DEFAULT 'pending';`);
+  await p.query(`ALTER TABLE bookings ADD COLUMN IF NOT EXISTS escrow_status VARCHAR(40) DEFAULT 'pending';`);
   await p.query(`ALTER TABLE bookings ADD COLUMN IF NOT EXISTS terms_accepted BOOLEAN DEFAULT FALSE;`);
   await p.query(`ALTER TABLE bookings ADD COLUMN IF NOT EXISTS terms_accepted_at TIMESTAMP;`);
   await p.query(`ALTER TABLE bookings ADD COLUMN IF NOT EXISTS commission_rate NUMERIC(5,2) DEFAULT 15.00;`);
@@ -1195,9 +1197,12 @@ export async function runMigrations() {
       is_read BOOLEAN DEFAULT FALSE,
       created_at TIMESTAMP DEFAULT NOW()
     );
+    ALTER TABLE notifications ADD COLUMN IF NOT EXISTS recipient_id INTEGER DEFAULT 0;
     ALTER TABLE notifications ADD COLUMN IF NOT EXISTS recipient_type VARCHAR(30) DEFAULT 'seeker';
     ALTER TABLE notifications ADD COLUMN IF NOT EXISTS type VARCHAR(80) DEFAULT 'general';
+    ALTER TABLE notifications ADD COLUMN IF NOT EXISTS action_url TEXT;
     CREATE INDEX IF NOT EXISTS idx_notifications_recipient_email ON notifications (LOWER(recipient_email));
+    CREATE INDEX IF NOT EXISTS idx_notifications_recipient_id ON notifications (recipient_id);
 
     CREATE TABLE IF NOT EXISTS appointment_requirements (
       id SERIAL PRIMARY KEY,

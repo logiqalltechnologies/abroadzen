@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   AlertCircle,
   AlertTriangle,
@@ -21,7 +22,7 @@ import {
   X,
 } from "lucide-react";
 
-type TabKey = "requirements" | "workflow" | "costs" | "documents" | "terms" | "disputes";
+type TabKey = "requirements" | "workflow" | "costs" | "documents" | "terms" | "disputes" | "activity";
 
 export interface BookingSummary {
   id: number;
@@ -206,7 +207,7 @@ function statusBadgeMeta(caseStatus?: string) {
       };
     default:
       return {
-        label: "Submit Requirements to Unlock",
+        label: "Requirements Pending",
         cls: "bg-amber-50 text-amber-800 border-amber-200",
         Icon: Lock,
       };
@@ -377,17 +378,28 @@ export const VisaApplicationWorkspace: React.FC<Props> = ({
           : list[0]?.id || null;
       if (targetId) {
         setSelectedBookingId(targetId);
+        const targetItem = list.find((c) => c.id === targetId);
+        if (targetItem && targetItem.case_status === "in_progress") {
+          setActiveTab("workflow");
+        } else {
+          setActiveTab("requirements");
+        }
         await fetchWorkspace(targetId);
       }
     })();
-  }, [fetchCases, fetchWorkspace, initialBookingId]);
+  }, []);
 
   useEffect(() => {
-    if (initialBookingId && initialBookingId !== selectedBookingId) {
-      setSelectedBookingId(initialBookingId);
-      fetchWorkspace(initialBookingId);
-    }
-  }, [initialBookingId, selectedBookingId, fetchWorkspace]);
+    if (!initialBookingId || initialBookingId <= 0 || initialBookingId === selectedBookingId) return;
+    fetchCases().then((list) => {
+      const match = list.find((c) => c.id === initialBookingId);
+      if (match) {
+        setSelectedBookingId(initialBookingId);
+        setActiveTab(match.case_status === "in_progress" ? "workflow" : "requirements");
+        fetchWorkspace(initialBookingId);
+      }
+    });
+  }, [initialBookingId]);
 
   const handleSelectBooking = async (id: number) => {
     setSelectedBookingId(id);
@@ -792,35 +804,65 @@ export const VisaApplicationWorkspace: React.FC<Props> = ({
     }
   };
 
-  const tabs: Array<{ id: TabKey; label: string; locked?: boolean; badge?: string | number }> = [
-    { id: "requirements", label: "Submit Requirements" },
+  const workspaceModules: Array<{
+    id: TabKey;
+    symbol: string;
+    label: string;
+    locked?: boolean;
+    badge?: string | number;
+  }> = [
     {
       id: "workflow",
-      label: "Provider Workflow",
+      symbol: "↗",
+      label: "Provider workflow",
       locked: !isUnlocked,
       badge: isUnlocked && workflowProgress.total > 0 ? `${workflowProgress.doneCount}/${workflowProgress.total}` : undefined,
     },
-    { id: "costs", label: "Cost & Milestones", badge: (bundle?.costs?.length || 0) + (bundle?.payments?.length || 0) || undefined },
-    { id: "documents", label: "Documents Vault", locked: !isUnlocked, badge: docStats.total || undefined },
-    { id: "terms", label: "Terms & Consent" },
-    { id: "disputes", label: "Disputes & Activity", badge: (bundle?.disputes?.length || 0) || undefined },
+    {
+      id: "costs",
+      symbol: "₹",
+      label: "Cost & milestones",
+      badge: (bundle?.costs?.length || 0) + (bundle?.payments?.length || 0) || undefined,
+    },
+    {
+      id: "documents",
+      symbol: "▤",
+      label: "Documents vault",
+      locked: !isUnlocked,
+      badge: docStats.total || undefined,
+    },
+    {
+      id: "terms",
+      symbol: "§",
+      label: "Terms & consent",
+    },
+    {
+      id: "disputes",
+      symbol: "⚑",
+      label: "Disputes",
+      badge: (bundle?.disputes?.length || 0) || undefined,
+    },
   ];
+
+  const renderPortal = (node: React.ReactNode) =>
+    typeof document !== "undefined" ? createPortal(node, document.body) : null;
 
   return (
     <div className="space-y-5 animate-fade-up" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-      {/* Toast Notification */}
-      {toast && (
-        <div
-          className={`fixed bottom-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3 rounded-2xl border shadow-xl text-xs font-bold ${
-            toast.type === "ok"
-              ? "bg-white border-[#00b070]/40 text-[#008f5a]"
-              : "bg-white border-rose-200 text-rose-700"
-          }`}
-        >
-          {toast.type === "ok" ? <CheckCircle2 className="w-4 h-4 shrink-0" /> : <AlertCircle className="w-4 h-4 shrink-0" />}
-          <span>{toast.msg}</span>
-        </div>
-      )}
+      {/* Portal Toast Notification */}
+      {toast &&
+        renderPortal(
+          <div
+            className={`fixed bottom-5 right-5 z-[10000] flex items-center gap-2.5 px-4 py-3 rounded-2xl border shadow-xl text-xs font-bold ${
+              toast.type === "ok"
+                ? "bg-white border-[#00b070]/40 text-[#008f5a]"
+                : "bg-white border-rose-200 text-rose-700"
+            }`}
+          >
+            {toast.type === "ok" ? <CheckCircle2 className="w-4 h-4 shrink-0" /> : <AlertCircle className="w-4 h-4 shrink-0" />}
+            <span>{toast.msg}</span>
+          </div>
+        )}
 
       {/* Case Selector Header Card */}
       <div className={`${AZ_CARD} p-5`}>
@@ -866,6 +908,25 @@ export const VisaApplicationWorkspace: React.FC<Props> = ({
               <RefreshCw className={`w-3.5 h-3.5 ${loadingWorkspace ? "animate-spin" : ""}`} />
               Refresh
             </button>
+
+            {bundle && (
+              <button
+                type="button"
+                onClick={() => setActiveTab("requirements")}
+                className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  caseStatus === "provider_requirements_pending" || caseStatus === "changes_requested"
+                    ? "bg-[#ff9877] text-[#1b1233] shadow-sm hover:opacity-95"
+                    : activeTab === "requirements"
+                    ? "bg-[#430f7a] text-white"
+                    : "border border-[#dccaf7] bg-[#faf8fd] hover:bg-[#f7f2fe] text-[#430f7a]"
+                }`}
+              >
+                <Send className="w-3.5 h-3.5" />
+                {caseStatus === "provider_requirements_pending" || caseStatus === "changes_requested"
+                  ? "Submit Requirements"
+                  : "Requirements"}
+              </button>
+            )}
 
             <button
               type="button"
@@ -934,37 +995,96 @@ export const VisaApplicationWorkspace: React.FC<Props> = ({
           Loading real case workspace from database...
         </div>
       ) : selectedBookingId && bundle ? (
-        <>
-          {/* Pill Tabs Bar matching ConsultantDashboard */}
-          <div className={`${AZ_CARD} p-2 flex items-center gap-1.5 overflow-x-auto`}>
-            {tabs.map((tab) => {
-              const active = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
-                    active
-                      ? "bg-gradient-to-r from-[#430f7a] to-[#581db5] text-white shadow-sm"
-                      : "text-[#675f80] hover:bg-[#f7f2fe] hover:text-[#430f7a]"
-                  }`}
-                >
-                  {tab.locked && <Lock className="w-3 h-3 opacity-80" />}
-                  <span>{tab.label}</span>
-                  {tab.badge !== undefined && (
-                    <span
-                      className={`px-1.5 py-0.5 rounded-full text-[10px] font-extrabold ${
-                        active ? "bg-white/20 text-white" : "bg-[#f3ebfd] text-[#581db5]"
-                      }`}
-                    >
-                      {tab.badge}
+        <div className="flex flex-col md:flex-row gap-5 items-start">
+          {/* Dark-Purple Gradient Workspace Sidebar (Exact 5 Modules + Activity Log; top horizontal scroll <768px) */}
+          <aside
+            className="w-full md:w-[238px] shrink-0 rounded-[20px] p-2.5 text-white shadow-[0_18px_40px_-18px_rgba(36,32,79,0.55)] border border-[#5146a5]/40"
+            style={{ background: "linear-gradient(165deg, #24204f 0%, #31286c 55%, #40378a 100%)" }}
+          >
+            <div className="hidden md:flex items-center justify-between px-3 py-2 mb-1 border-b border-white/10">
+              <span className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-white/60">
+                Case Modules
+              </span>
+              <span className="text-[10px] font-bold text-[#ff9877]">
+                #{selectedBookingId}
+              </span>
+            </div>
+
+            <nav className="flex md:flex-col gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
+              {workspaceModules.map((mod) => {
+                const active = activeTab === mod.id;
+                return (
+                  <button
+                    key={mod.id}
+                    type="button"
+                    onClick={() => setActiveTab(mod.id)}
+                    style={
+                      active
+                        ? {
+                            background: "linear-gradient(90deg, rgba(255,255,255,0.16), rgba(255,255,255,0.05))",
+                            boxShadow: "inset 3px 0 #ff9877",
+                          }
+                        : undefined
+                    }
+                    className={`group flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-150 cursor-pointer shrink-0 ${
+                      active
+                        ? "text-white"
+                        : "text-white/75 hover:text-white hover:bg-white/10 md:hover:translate-x-1"
+                    }`}
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <span className="w-5 h-5 rounded-md bg-white/10 flex items-center justify-center text-[13px] font-extrabold shrink-0">
+                        {mod.symbol}
+                      </span>
+                      <span>{mod.label}</span>
                     </span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
+                    <span className="flex items-center gap-1.5 shrink-0">
+                      {mod.locked && <Lock className="w-3 h-3 text-[#ff9877]" />}
+                      {mod.badge !== undefined && (
+                        <span className="px-1.5 py-0.5 rounded-full bg-white/15 text-[10px] font-extrabold text-white">
+                          {mod.badge}
+                        </span>
+                      )}
+                    </span>
+                  </button>
+                );
+              })}
+
+              <div className="hidden md:block my-1 border-t border-white/10" />
+
+              <button
+                type="button"
+                onClick={() => setActiveTab("activity")}
+                style={
+                  activeTab === "activity"
+                    ? {
+                        background: "linear-gradient(90deg, rgba(255,255,255,0.16), rgba(255,255,255,0.05))",
+                        boxShadow: "inset 3px 0 #ff9877",
+                      }
+                    : undefined
+                }
+                className={`flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-150 cursor-pointer shrink-0 ${
+                  activeTab === "activity"
+                    ? "text-white"
+                    : "text-white/75 hover:text-white hover:bg-white/10 md:hover:translate-x-1"
+                }`}
+              >
+                <span className="flex items-center gap-2.5">
+                  <span className="w-5 h-5 rounded-md bg-white/10 flex items-center justify-center text-[13px] font-extrabold shrink-0">
+                    ◷
+                  </span>
+                  <span>Activity log</span>
+                </span>
+                {bundle.activity.length > 0 && (
+                  <span className="px-1.5 py-0.5 rounded-full bg-white/15 text-[10px] font-extrabold text-white">
+                    {bundle.activity.length}
+                  </span>
+                )}
+              </button>
+            </nav>
+          </aside>
+
+          <div className="flex-1 min-w-0 w-full space-y-5">
 
           {/* MODULE 0: SUBMIT REQUIREMENTS & APPROVAL GATE */}
           {activeTab === "requirements" && (
@@ -1857,385 +1977,492 @@ export const VisaApplicationWorkspace: React.FC<Props> = ({
               </div>
             </div>
           )}
-        </>
+
+          {/* MODULE 6: DEDICATED ACTIVITY LOG VIEW */}
+          {activeTab === "activity" && (
+            <div className={`${AZ_CARD} p-6 space-y-4`}>
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <h3 className="text-base font-extrabold text-[#1b1233]">Case Activity Audit Log</h3>
+                  <p className="text-xs text-[#675f80] mt-0.5">
+                    Chronological trail of bookings, requirements, workflow milestones, documents, consent, and disputes.
+                  </p>
+                </div>
+                <span className="px-3 py-1 rounded-full bg-[#f7f2fe] border border-[#dccaf7] text-xs font-extrabold text-[#430f7a]">
+                  {bundle.activity.length} Events
+                </span>
+              </div>
+              {bundle.activity.length === 0 ? (
+                <div className="text-center py-8 text-xs text-[#675f80] border border-dashed border-[#dccaf7] rounded-2xl">
+                  No activity recorded yet for this case.
+                </div>
+              ) : (
+                <div className="space-y-2.5 max-h-[520px] overflow-y-auto pr-1">
+                  {bundle.activity.map((act) => (
+                    <div
+                      key={act.id}
+                      className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 px-4 py-3 rounded-xl bg-[#faf8fd] border border-[#e7ddf8] text-xs"
+                    >
+                      <div>
+                        <span className="font-extrabold text-[#581db5]">{act.actor_role}: </span>
+                        <span className="text-[#1b1233] font-medium">{act.action_text}</span>
+                      </div>
+                      <span className="text-[11px] font-semibold text-[#675f80] shrink-0">
+                        {fmtTimestamp(act.created_at)}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+          </div>
+        </div>
       ) : null}
 
       {/* MODAL: CREATE NEW CASE */}
-      {showNewCaseModal && (
-        <div className="fixed inset-0 z-50 bg-[#1b1233]/40 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-[24px] border border-[#dccaf7] max-w-md w-full p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between">
-              <h3 className="text-base font-extrabold text-[#1b1233]">Create New Client Case</h3>
-              <button type="button" onClick={() => setShowNewCaseModal(false)} className="text-[#675f80] cursor-pointer">
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <form onSubmit={handleCreateNewCase} className="space-y-3">
-              <input
-                type="text"
-                required
-                placeholder="Applicant Full Name *"
-                value={newCaseForm.seeker_name}
-                onChange={(e) => setNewCaseForm({ ...newCaseForm, seeker_name: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] text-xs font-semibold outline-none"
-              />
-              <input
-                type="email"
-                required
-                placeholder="Applicant Registered Email *"
-                value={newCaseForm.seeker_email}
-                onChange={(e) => setNewCaseForm({ ...newCaseForm, seeker_email: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] text-xs font-semibold outline-none"
-              />
-              <input
-                type="text"
-                placeholder="Applicant Phone / WhatsApp"
-                value={newCaseForm.seeker_phone}
-                onChange={(e) => setNewCaseForm({ ...newCaseForm, seeker_phone: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] text-xs font-semibold outline-none"
-              />
-              <input
-                type="text"
-                placeholder="Visa Category (e.g., Work Permit, Study Visa)"
-                value={newCaseForm.visa_category}
-                onChange={(e) => setNewCaseForm({ ...newCaseForm, visa_category: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] text-xs font-semibold outline-none"
-              />
-              <textarea
-                rows={2}
-                placeholder="Case Notes / Initial Summary"
-                value={newCaseForm.details}
-                onChange={(e) => setNewCaseForm({ ...newCaseForm, details: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] text-xs outline-none"
-              />
-              <div className="flex justify-end gap-2 pt-2">
+      {showNewCaseModal &&
+        renderPortal(
+          <div
+            className="fixed inset-0 z-[9999] bg-[#1b1233]/55 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+            onClick={() => setShowNewCaseModal(false)}
+          >
+            <div
+              className="bg-white rounded-[24px] border border-[#dccaf7] max-w-md w-full p-6 shadow-[0_28px_70px_-15px_rgba(27,18,51,0.45)] space-y-4 max-h-[90vh] overflow-y-auto my-auto"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between pb-2 border-b border-[#f3ebfd]">
+                <div>
+                  <h3 className="text-base font-extrabold text-[#1b1233]">Create New Client Case</h3>
+                  <p className="text-[11px] text-[#675f80] mt-0.5">Open a real DB-backed visa workspace for an applicant.</p>
+                </div>
                 <button
                   type="button"
                   onClick={() => setShowNewCaseModal(false)}
-                  className="px-4 py-2 rounded-full border border-[#dccaf7] text-xs font-bold text-[#675f80] cursor-pointer"
+                  className="w-8 h-8 rounded-full bg-[#faf8fd] hover:bg-[#f3ebfd] text-[#430f7a] flex items-center justify-center cursor-pointer"
+                  aria-label="Close modal"
                 >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={busyKey === "create-case"}
-                  className="px-5 py-2 rounded-full bg-gradient-to-r from-[#430f7a] to-[#581db5] text-white text-xs font-bold cursor-pointer"
-                >
-                  {busyKey === "create-case" ? "Creating..." : "Create Case"}
+                  <X className="w-4 h-4" />
                 </button>
               </div>
-            </form>
+              <form onSubmit={handleCreateNewCase} className="space-y-3">
+                <div>
+                  <label className="block text-[11px] font-bold text-[#1b1233] mb-1">Applicant Full Name *</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g., Rohan Verma"
+                    value={newCaseForm.seeker_name}
+                    onChange={(e) => setNewCaseForm({ ...newCaseForm, seeker_name: e.target.value })}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] bg-[#faf8fd] focus:bg-white focus:border-[#581db5] text-xs font-semibold text-[#1b1233] outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold text-[#1b1233] mb-1">Applicant Registered Email *</label>
+                  <input
+                    type="email"
+                    required
+                    placeholder="applicant@example.com"
+                    value={newCaseForm.seeker_email}
+                    onChange={(e) => setNewCaseForm({ ...newCaseForm, seeker_email: e.target.value })}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] bg-[#faf8fd] focus:bg-white focus:border-[#581db5] text-xs font-semibold text-[#1b1233] outline-none"
+                  />
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[11px] font-bold text-[#1b1233] mb-1">Phone / WhatsApp</label>
+                    <input
+                      type="text"
+                      placeholder="+91 98765 43210"
+                      value={newCaseForm.seeker_phone}
+                      onChange={(e) => setNewCaseForm({ ...newCaseForm, seeker_phone: e.target.value })}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] bg-[#faf8fd] focus:bg-white focus:border-[#581db5] text-xs font-semibold text-[#1b1233] outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-[#1b1233] mb-1">Visa Category</label>
+                    <input
+                      type="text"
+                      placeholder="Work Permit / Study Visa"
+                      value={newCaseForm.visa_category}
+                      onChange={(e) => setNewCaseForm({ ...newCaseForm, visa_category: e.target.value })}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] bg-[#faf8fd] focus:bg-white focus:border-[#581db5] text-xs font-semibold text-[#1b1233] outline-none"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold text-[#1b1233] mb-1">Case Notes / Initial Summary</label>
+                  <textarea
+                    rows={3}
+                    placeholder="Initial case notes or target country details..."
+                    value={newCaseForm.details}
+                    onChange={(e) => setNewCaseForm({ ...newCaseForm, details: e.target.value })}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] bg-[#faf8fd] focus:bg-white focus:border-[#581db5] text-xs font-medium text-[#1b1233] outline-none"
+                  />
+                </div>
+                <div className="flex justify-end gap-2.5 pt-2 border-t border-[#f3ebfd]">
+                  <button
+                    type="button"
+                    onClick={() => setShowNewCaseModal(false)}
+                    className="px-4 py-2 rounded-full border border-[#dccaf7] bg-white hover:bg-[#faf8fd] text-xs font-bold text-[#675f80] cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={busyKey === "create-case"}
+                    className="px-5 py-2 rounded-full bg-gradient-to-r from-[#430f7a] to-[#581db5] text-white text-xs font-bold shadow-sm hover:opacity-95 cursor-pointer disabled:opacity-50"
+                  >
+                    {busyKey === "create-case" ? "Creating..." : "Create Case"}
+                  </button>
+                </div>
+              </form>
+            </div>
           </div>
-        </div>
-      )}
+        )}
 
       {/* MODAL: ADD MILESTONE */}
-      {showAddMilestone && (
-        <div className="fixed inset-0 z-50 bg-[#1b1233]/40 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-[24px] border border-[#dccaf7] max-w-md w-full p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between">
-              <h3 className="text-base font-extrabold text-[#1b1233]">Add Workflow Milestone</h3>
-              <button type="button" onClick={() => setShowAddMilestone(false)} className="text-[#675f80] cursor-pointer">
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <form onSubmit={handleAddMilestone} className="space-y-3">
-              <input
-                type="text"
-                required
-                placeholder="Milestone Title *"
-                value={newMilestone.name}
-                onChange={(e) => setNewMilestone({ ...newMilestone, name: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] text-xs font-semibold outline-none"
-              />
-              <input
-                type="text"
-                placeholder="Owner (Provider / Applicant)"
-                value={newMilestone.owner}
-                onChange={(e) => setNewMilestone({ ...newMilestone, owner: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] text-xs font-semibold outline-none"
-              />
-              <textarea
-                rows={2}
-                placeholder="Description"
-                value={newMilestone.description}
-                onChange={(e) => setNewMilestone({ ...newMilestone, description: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] text-xs outline-none"
-              />
-              <div className="flex justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => setShowAddMilestone(false)}
-                  className="px-4 py-2 rounded-full border border-[#dccaf7] text-xs font-bold text-[#675f80] cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={busyKey === "add-wf"}
-                  className="px-5 py-2 rounded-full bg-gradient-to-r from-[#430f7a] to-[#581db5] text-white text-xs font-bold cursor-pointer"
-                >
-                  Add Milestone
+      {showAddMilestone &&
+        renderPortal(
+          <div
+            className="fixed inset-0 z-[9999] bg-[#1b1233]/55 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+            onClick={() => setShowAddMilestone(false)}
+          >
+            <div
+              className="bg-white rounded-[24px] border border-[#dccaf7] max-w-md w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto my-auto"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between pb-2 border-b border-[#f3ebfd]">
+                <h3 className="text-base font-extrabold text-[#1b1233]">Add Workflow Milestone</h3>
+                <button type="button" onClick={() => setShowAddMilestone(false)} className="w-8 h-8 rounded-full bg-[#faf8fd] text-[#430f7a] flex items-center justify-center cursor-pointer">
+                  <X className="w-4 h-4" />
                 </button>
               </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* MODAL: ADD COST */}
-      {showAddCost && (
-        <div className="fixed inset-0 z-50 bg-[#1b1233]/40 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-[24px] border border-[#dccaf7] max-w-md w-full p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between">
-              <h3 className="text-base font-extrabold text-[#1b1233]">Add Itemized Cost</h3>
-              <button type="button" onClick={() => setShowAddCost(false)} className="text-[#675f80] cursor-pointer">
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <form onSubmit={handleAddCost} className="space-y-3">
-              <input
-                type="text"
-                required
-                placeholder="Cost Description *"
-                value={newCost.name}
-                onChange={(e) => setNewCost({ ...newCost, name: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] text-xs font-semibold outline-none"
-              />
-              <input
-                type="text"
-                placeholder="Payee (e.g., Consultant Firm, Embassy)"
-                value={newCost.payee}
-                onChange={(e) => setNewCost({ ...newCost, payee: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] text-xs font-semibold outline-none"
-              />
-              <div className="grid grid-cols-2 gap-2">
+              <form onSubmit={handleAddMilestone} className="space-y-3">
                 <input
-                  type="number"
+                  type="text"
                   required
-                  min={0}
-                  step="0.01"
-                  placeholder="Amount (₹) *"
-                  value={newCost.amount}
-                  onChange={(e) => setNewCost({ ...newCost, amount: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] text-xs font-semibold outline-none"
-                />
-                <select
-                  value={newCost.cost_type}
-                  onChange={(e) => setNewCost({ ...newCost, cost_type: e.target.value })}
-                  className="w-full px-3 py-2.5 rounded-xl border border-[#dccaf7] text-xs font-semibold outline-none"
-                >
-                  <option value="Provider fee">Provider fee</option>
-                  <option value="Government fee">Government fee</option>
-                  <option value="Third-party">Third-party</option>
-                  <option value="Tax">Tax</option>
-                </select>
-              </div>
-              <input
-                type="text"
-                placeholder="Notes (optional)"
-                value={newCost.note}
-                onChange={(e) => setNewCost({ ...newCost, note: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] text-xs outline-none"
-              />
-              <div className="flex justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => setShowAddCost(false)}
-                  className="px-4 py-2 rounded-full border border-[#dccaf7] text-xs font-bold text-[#675f80] cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={busyKey === "add-cost"}
-                  className="px-5 py-2 rounded-full bg-gradient-to-r from-[#430f7a] to-[#581db5] text-white text-xs font-bold cursor-pointer"
-                >
-                  Save Cost
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* MODAL: ADD PAYMENT MILESTONE */}
-      {showAddPayment && (
-        <div className="fixed inset-0 z-50 bg-[#1b1233]/40 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-[24px] border border-[#dccaf7] max-w-md w-full p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between">
-              <h3 className="text-base font-extrabold text-[#1b1233]">Schedule Payment Milestone</h3>
-              <button type="button" onClick={() => setShowAddPayment(false)} className="text-[#675f80] cursor-pointer">
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <form onSubmit={handleAddPayment} className="space-y-3">
-              <input
-                type="text"
-                required
-                placeholder="Milestone Payment Name *"
-                value={newPayment.name}
-                onChange={(e) => setNewPayment({ ...newPayment, name: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] text-xs font-semibold outline-none"
-              />
-              <input
-                type="text"
-                placeholder="Trigger Condition (e.g., After Offer Verification)"
-                value={newPayment.trigger_condition}
-                onChange={(e) => setNewPayment({ ...newPayment, trigger_condition: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] text-xs font-semibold outline-none"
-              />
-              <div className="grid grid-cols-2 gap-2">
-                <input
-                  type="number"
-                  required
-                  min={0}
-                  step="0.01"
-                  placeholder="Amount (₹) *"
-                  value={newPayment.amount}
-                  onChange={(e) => setNewPayment({ ...newPayment, amount: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] text-xs font-semibold outline-none"
+                  placeholder="Milestone Title *"
+                  value={newMilestone.name}
+                  onChange={(e) => setNewMilestone({ ...newMilestone, name: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] bg-[#faf8fd] focus:bg-white focus:border-[#581db5] text-xs font-semibold outline-none"
                 />
                 <input
                   type="text"
-                  placeholder="Due Date / Stage"
-                  value={newPayment.due_date}
-                  onChange={(e) => setNewPayment({ ...newPayment, due_date: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] text-xs font-semibold outline-none"
+                  placeholder="Owner (Provider / Applicant)"
+                  value={newMilestone.owner}
+                  onChange={(e) => setNewMilestone({ ...newMilestone, owner: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] bg-[#faf8fd] focus:bg-white focus:border-[#581db5] text-xs font-semibold outline-none"
                 />
-              </div>
-              <div className="flex justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => setShowAddPayment(false)}
-                  className="px-4 py-2 rounded-full border border-[#dccaf7] text-xs font-bold text-[#675f80] cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={busyKey === "add-pay"}
-                  className="px-5 py-2 rounded-full bg-gradient-to-r from-[#430f7a] to-[#581db5] text-white text-xs font-bold cursor-pointer"
-                >
-                  Schedule Payment
-                </button>
-              </div>
-            </form>
+                <textarea
+                  rows={2}
+                  placeholder="Description"
+                  value={newMilestone.description}
+                  onChange={(e) => setNewMilestone({ ...newMilestone, description: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] bg-[#faf8fd] focus:bg-white focus:border-[#581db5] text-xs outline-none"
+                />
+                <div className="flex justify-end gap-2 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowAddMilestone(false)}
+                    className="px-4 py-2 rounded-full border border-[#dccaf7] text-xs font-bold text-[#675f80] cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={busyKey === "add-wf"}
+                    className="px-5 py-2 rounded-full bg-gradient-to-r from-[#430f7a] to-[#581db5] text-white text-xs font-bold cursor-pointer"
+                  >
+                    Add Milestone
+                  </button>
+                </div>
+              </form>
+            </div>
           </div>
-        </div>
-      )}
+        )}
+
+      {/* MODAL: ADD COST */}
+      {showAddCost &&
+        renderPortal(
+          <div
+            className="fixed inset-0 z-[9999] bg-[#1b1233]/55 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+            onClick={() => setShowAddCost(false)}
+          >
+            <div
+              className="bg-white rounded-[24px] border border-[#dccaf7] max-w-md w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto my-auto"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between pb-2 border-b border-[#f3ebfd]">
+                <h3 className="text-base font-extrabold text-[#1b1233]">Add Itemized Cost</h3>
+                <button type="button" onClick={() => setShowAddCost(false)} className="w-8 h-8 rounded-full bg-[#faf8fd] text-[#430f7a] flex items-center justify-center cursor-pointer">
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              <form onSubmit={handleAddCost} className="space-y-3">
+                <input
+                  type="text"
+                  required
+                  placeholder="Cost Description *"
+                  value={newCost.name}
+                  onChange={(e) => setNewCost({ ...newCost, name: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] bg-[#faf8fd] focus:bg-white focus:border-[#581db5] text-xs font-semibold outline-none"
+                />
+                <input
+                  type="text"
+                  placeholder="Payee (e.g., Consultant Firm, Embassy)"
+                  value={newCost.payee}
+                  onChange={(e) => setNewCost({ ...newCost, payee: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] bg-[#faf8fd] focus:bg-white focus:border-[#581db5] text-xs font-semibold outline-none"
+                />
+                <div className="grid grid-cols-2 gap-2">
+                  <input
+                    type="number"
+                    required
+                    min={0}
+                    step="0.01"
+                    placeholder="Amount (₹) *"
+                    value={newCost.amount}
+                    onChange={(e) => setNewCost({ ...newCost, amount: e.target.value })}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] bg-[#faf8fd] focus:bg-white focus:border-[#581db5] text-xs font-semibold outline-none"
+                  />
+                  <select
+                    value={newCost.cost_type}
+                    onChange={(e) => setNewCost({ ...newCost, cost_type: e.target.value })}
+                    className="w-full px-3 py-2.5 rounded-xl border border-[#dccaf7] bg-[#faf8fd] focus:bg-white focus:border-[#581db5] text-xs font-semibold outline-none"
+                  >
+                    <option value="Provider fee">Provider fee</option>
+                    <option value="Government fee">Government fee</option>
+                    <option value="Third-party">Third-party</option>
+                    <option value="Tax">Tax</option>
+                  </select>
+                </div>
+                <input
+                  type="text"
+                  placeholder="Notes (optional)"
+                  value={newCost.note}
+                  onChange={(e) => setNewCost({ ...newCost, note: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] bg-[#faf8fd] focus:bg-white focus:border-[#581db5] text-xs outline-none"
+                />
+                <div className="flex justify-end gap-2 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowAddCost(false)}
+                    className="px-4 py-2 rounded-full border border-[#dccaf7] text-xs font-bold text-[#675f80] cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={busyKey === "add-cost"}
+                    className="px-5 py-2 rounded-full bg-gradient-to-r from-[#430f7a] to-[#581db5] text-white text-xs font-bold cursor-pointer"
+                  >
+                    Save Cost
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        )}
+
+      {/* MODAL: ADD PAYMENT MILESTONE */}
+      {showAddPayment &&
+        renderPortal(
+          <div
+            className="fixed inset-0 z-[9999] bg-[#1b1233]/55 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+            onClick={() => setShowAddPayment(false)}
+          >
+            <div
+              className="bg-white rounded-[24px] border border-[#dccaf7] max-w-md w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto my-auto"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between pb-2 border-b border-[#f3ebfd]">
+                <h3 className="text-base font-extrabold text-[#1b1233]">Schedule Payment Milestone</h3>
+                <button type="button" onClick={() => setShowAddPayment(false)} className="w-8 h-8 rounded-full bg-[#faf8fd] text-[#430f7a] flex items-center justify-center cursor-pointer">
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              <form onSubmit={handleAddPayment} className="space-y-3">
+                <input
+                  type="text"
+                  required
+                  placeholder="Milestone Payment Name *"
+                  value={newPayment.name}
+                  onChange={(e) => setNewPayment({ ...newPayment, name: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] bg-[#faf8fd] focus:bg-white focus:border-[#581db5] text-xs font-semibold outline-none"
+                />
+                <input
+                  type="text"
+                  placeholder="Trigger Condition (e.g., After Offer Verification)"
+                  value={newPayment.trigger_condition}
+                  onChange={(e) => setNewPayment({ ...newPayment, trigger_condition: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] bg-[#faf8fd] focus:bg-white focus:border-[#581db5] text-xs font-semibold outline-none"
+                />
+                <div className="grid grid-cols-2 gap-2">
+                  <input
+                    type="number"
+                    required
+                    min={0}
+                    step="0.01"
+                    placeholder="Amount (₹) *"
+                    value={newPayment.amount}
+                    onChange={(e) => setNewPayment({ ...newPayment, amount: e.target.value })}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] bg-[#faf8fd] focus:bg-white focus:border-[#581db5] text-xs font-semibold outline-none"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Due Date / Stage"
+                    value={newPayment.due_date}
+                    onChange={(e) => setNewPayment({ ...newPayment, due_date: e.target.value })}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] bg-[#faf8fd] focus:bg-white focus:border-[#581db5] text-xs font-semibold outline-none"
+                  />
+                </div>
+                <div className="flex justify-end gap-2 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowAddPayment(false)}
+                    className="px-4 py-2 rounded-full border border-[#dccaf7] text-xs font-bold text-[#675f80] cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={busyKey === "add-pay"}
+                    className="px-5 py-2 rounded-full bg-gradient-to-r from-[#430f7a] to-[#581db5] text-white text-xs font-bold cursor-pointer"
+                  >
+                    Schedule Payment
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        )}
 
       {/* MODAL: REQUEST DOCUMENT */}
-      {showRequestDoc && (
-        <div className="fixed inset-0 z-50 bg-[#1b1233]/40 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-[24px] border border-[#dccaf7] max-w-md w-full p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between">
-              <h3 className="text-base font-extrabold text-[#1b1233]">Request Applicant Document</h3>
-              <button type="button" onClick={() => setShowRequestDoc(false)} className="text-[#675f80] cursor-pointer">
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <form onSubmit={handleRequestDocument} className="space-y-3">
-              <input
-                type="text"
-                required
-                placeholder="Document Name (e.g., Passport Bio Page) *"
-                value={newDoc.name}
-                onChange={(e) => setNewDoc({ ...newDoc, name: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] text-xs font-semibold outline-none"
-              />
-              <input
-                type="text"
-                placeholder="Requested By Date (e.g., 25 Dec 2026)"
-                value={newDoc.requested_by_date}
-                onChange={(e) => setNewDoc({ ...newDoc, requested_by_date: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] text-xs font-semibold outline-none"
-              />
-              <textarea
-                rows={2}
-                placeholder="Provider Instructions"
-                value={newDoc.provider_comment}
-                onChange={(e) => setNewDoc({ ...newDoc, provider_comment: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] text-xs outline-none"
-              />
-              <div className="flex justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => setShowRequestDoc(false)}
-                  className="px-4 py-2 rounded-full border border-[#dccaf7] text-xs font-bold text-[#675f80] cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={busyKey === "req-doc"}
-                  className="px-5 py-2 rounded-full bg-gradient-to-r from-[#430f7a] to-[#581db5] text-white text-xs font-bold cursor-pointer"
-                >
-                  Send Request
+      {showRequestDoc &&
+        renderPortal(
+          <div
+            className="fixed inset-0 z-[9999] bg-[#1b1233]/55 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+            onClick={() => setShowRequestDoc(false)}
+          >
+            <div
+              className="bg-white rounded-[24px] border border-[#dccaf7] max-w-md w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto my-auto"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between pb-2 border-b border-[#f3ebfd]">
+                <h3 className="text-base font-extrabold text-[#1b1233]">Request Applicant Document</h3>
+                <button type="button" onClick={() => setShowRequestDoc(false)} className="w-8 h-8 rounded-full bg-[#faf8fd] text-[#430f7a] flex items-center justify-center cursor-pointer">
+                  <X className="w-4 h-4" />
                 </button>
               </div>
-            </form>
+              <form onSubmit={handleRequestDocument} className="space-y-3">
+                <input
+                  type="text"
+                  required
+                  placeholder="Document Name (e.g., Passport Bio Page) *"
+                  value={newDoc.name}
+                  onChange={(e) => setNewDoc({ ...newDoc, name: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] bg-[#faf8fd] focus:bg-white focus:border-[#581db5] text-xs font-semibold outline-none"
+                />
+                <input
+                  type="text"
+                  placeholder="Requested By Date (e.g., 25 Dec 2026)"
+                  value={newDoc.requested_by_date}
+                  onChange={(e) => setNewDoc({ ...newDoc, requested_by_date: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] bg-[#faf8fd] focus:bg-white focus:border-[#581db5] text-xs font-semibold outline-none"
+                />
+                <textarea
+                  rows={2}
+                  placeholder="Provider Instructions"
+                  value={newDoc.provider_comment}
+                  onChange={(e) => setNewDoc({ ...newDoc, provider_comment: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] bg-[#faf8fd] focus:bg-white focus:border-[#581db5] text-xs outline-none"
+                />
+                <div className="flex justify-end gap-2 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowRequestDoc(false)}
+                    className="px-4 py-2 rounded-full border border-[#dccaf7] text-xs font-bold text-[#675f80] cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={busyKey === "req-doc"}
+                    className="px-5 py-2 rounded-full bg-gradient-to-r from-[#430f7a] to-[#581db5] text-white text-xs font-bold cursor-pointer"
+                  >
+                    Send Request
+                  </button>
+                </div>
+              </form>
+            </div>
           </div>
-        </div>
-      )}
+        )}
 
       {/* MODAL: RAISE DISPUTE */}
-      {showRaiseDispute && (
-        <div className="fixed inset-0 z-50 bg-[#1b1233]/40 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-[24px] border border-[#dccaf7] max-w-md w-full p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between">
-              <h3 className="text-base font-extrabold text-[#1b1233]">Raise Case Dispute</h3>
-              <button type="button" onClick={() => setShowRaiseDispute(false)} className="text-[#675f80] cursor-pointer">
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <form onSubmit={handleRaiseDispute} className="space-y-3">
-              <select
-                value={newDispute.category}
-                onChange={(e) => setNewDispute({ ...newDispute, category: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] text-xs font-semibold outline-none"
-              >
-                <option value="Milestone Delivery">Milestone Delivery</option>
-                <option value="Cost & Billing">Cost & Billing</option>
-                <option value="Document Quality">Document Quality</option>
-                <option value="Communication">Communication</option>
-              </select>
-              <input
-                type="text"
-                required
-                placeholder="Dispute Subject *"
-                value={newDispute.subject}
-                onChange={(e) => setNewDispute({ ...newDispute, subject: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] text-xs font-semibold outline-none"
-              />
-              <textarea
-                rows={3}
-                required
-                placeholder="Describe issue in detail *"
-                value={newDispute.detail}
-                onChange={(e) => setNewDispute({ ...newDispute, detail: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] text-xs outline-none"
-              />
-              <div className="flex justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => setShowRaiseDispute(false)}
-                  className="px-4 py-2 rounded-full border border-[#dccaf7] text-xs font-bold text-[#675f80] cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={busyKey === "raise-dsp"}
-                  className="px-5 py-2 rounded-full bg-gradient-to-r from-[#430f7a] to-[#581db5] text-white text-xs font-bold cursor-pointer"
-                >
-                  Submit Dispute
+      {showRaiseDispute &&
+        renderPortal(
+          <div
+            className="fixed inset-0 z-[9999] bg-[#1b1233]/55 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+            onClick={() => setShowRaiseDispute(false)}
+          >
+            <div
+              className="bg-white rounded-[24px] border border-[#dccaf7] max-w-md w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto my-auto"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between pb-2 border-b border-[#f3ebfd]">
+                <h3 className="text-base font-extrabold text-[#1b1233]">Raise Case Dispute</h3>
+                <button type="button" onClick={() => setShowRaiseDispute(false)} className="w-8 h-8 rounded-full bg-[#faf8fd] text-[#430f7a] flex items-center justify-center cursor-pointer">
+                  <X className="w-4 h-4" />
                 </button>
               </div>
-            </form>
+              <form onSubmit={handleRaiseDispute} className="space-y-3">
+                <select
+                  value={newDispute.category}
+                  onChange={(e) => setNewDispute({ ...newDispute, category: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] bg-[#faf8fd] focus:bg-white focus:border-[#581db5] text-xs font-semibold outline-none"
+                >
+                  <option value="Milestone Delivery">Milestone Delivery</option>
+                  <option value="Cost & Billing">Cost & Billing</option>
+                  <option value="Document Quality">Document Quality</option>
+                  <option value="Communication">Communication</option>
+                </select>
+                <input
+                  type="text"
+                  required
+                  placeholder="Dispute Subject *"
+                  value={newDispute.subject}
+                  onChange={(e) => setNewDispute({ ...newDispute, subject: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] bg-[#faf8fd] focus:bg-white focus:border-[#581db5] text-xs font-semibold outline-none"
+                />
+                <textarea
+                  rows={3}
+                  required
+                  placeholder="Describe issue in detail *"
+                  value={newDispute.detail}
+                  onChange={(e) => setNewDispute({ ...newDispute, detail: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#dccaf7] bg-[#faf8fd] focus:bg-white focus:border-[#581db5] text-xs outline-none"
+                />
+                <div className="flex justify-end gap-2 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowRaiseDispute(false)}
+                    className="px-4 py-2 rounded-full border border-[#dccaf7] text-xs font-bold text-[#675f80] cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={busyKey === "raise-dsp"}
+                    className="px-5 py-2 rounded-full bg-gradient-to-r from-[#430f7a] to-[#581db5] text-white text-xs font-bold cursor-pointer"
+                  >
+                    Submit Dispute
+                  </button>
+                </div>
+              </form>
+            </div>
           </div>
-        </div>
-      )}
+        )}
     </div>
   );
 };
