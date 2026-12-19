@@ -11,7 +11,7 @@ export function jsonResponse(body: any, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: JSON_HEADERS });
 }
 
-export const STANDARD_WORKFLOW_MILESTONES: Array<{
+export const INITIAL_APPROVED_MILESTONES: Array<{
   step_order: number;
   name: string;
   description: string;
@@ -19,73 +19,45 @@ export const STANDARD_WORKFLOW_MILESTONES: Array<{
 }> = [
   {
     step_order: 1,
-    name: 'Enquiry intake & applicant profile',
-    description: 'Review applicant background, passport validity, destination goal, and prior travel or visa history.',
-    owner: 'Applicant & Provider',
-  },
-  {
-    step_order: 2,
-    name: 'Visa route & eligibility assessment',
-    description: 'Evaluate eligible visa pathways, statutory requirements, and refusal risk factors.',
+    name: 'Requirements Confirmed & Profile Review',
+    description: 'Review approved requirement checklist and applicant details to kick off preparation.',
     owner: 'Provider',
   },
   {
+    step_order: 2,
+    name: 'Document Collection & Verification',
+    description: 'Collect requested records in the Documents Vault and verify authenticity.',
+    owner: 'Applicant & Provider',
+  },
+  {
     step_order: 3,
-    name: 'Quotation, scope & agreement',
-    description: 'Confirm itemized cost breakdown, payment milestones, and mutual service terms consent.',
+    name: 'Application Form Preparation',
+    description: 'Draft visa portal forms, supporting statements, and submission package.',
     owner: 'Provider',
   },
   {
     step_order: 4,
-    name: 'Document checklist & collection',
-    description: 'Request mandatory identity, financial, academic, or employment documents in the Documents Vault.',
-    owner: 'Applicant',
-  },
-  {
-    step_order: 5,
-    name: 'Document quality review',
-    description: 'Verify document authenticity, formatting, translations, and embassy compliance standards.',
-    owner: 'Provider',
-  },
-  {
-    step_order: 6,
-    name: 'Application form preparation',
-    description: 'Draft visa application forms, cover letters, SOP/explanation notes, and full filing dossier.',
-    owner: 'Provider',
-  },
-  {
-    step_order: 7,
-    name: 'Appointment, fees & submission',
-    description: 'Coordinate official government fee payment, biometrics/VFS appointment, and portal submission.',
+    name: 'Appointment, Fees & Submission',
+    description: 'Coordinate official fee payment, biometrics/VFS appointment, and final filing.',
     owner: 'Applicant & Provider',
   },
   {
-    step_order: 8,
-    name: 'Tracking, decision & closure',
-    description: 'Track application progress until embassy decision and record final case completion.',
+    step_order: 5,
+    name: 'Tracking & Final Decision',
+    description: 'Track application progress through embassy decision and close case.',
     owner: 'Provider',
   },
 ];
 
-export interface ProviderAuthContext {
+export interface AuthSessionContext {
   pool: Pool;
-  provider: {
-    id: number;
-    business_name: string;
-    email: string;
-    contact_number?: string;
-    advisor_type?: string;
-  };
+  type: 'expert' | 'seeker';
+  user: any;
 }
 
-export interface ProviderBookingContext extends ProviderAuthContext {
-  bookingId: number;
-  booking: any;
-}
-
-export async function requireProviderAuth(
+export async function requireAuthenticatedUser(
   request: Request
-): Promise<ProviderAuthContext | { errorResponse: Response }> {
+): Promise<AuthSessionContext | { errorResponse: Response }> {
   await runMigrations();
   const pool = getPool();
   const cookieHeader = request.headers.get('Cookie') || '';
@@ -95,14 +67,29 @@ export async function requireProviderAuth(
   if (!token) {
     return {
       errorResponse: jsonResponse(
-        { success: false, error: 'Authentication required. Please log in as a service provider.' },
+        { success: false, error: 'Authentication required. Please log in.' },
         401
       ),
     };
   }
 
   const authResult = await verifySession(token);
-  if (!authResult || authResult.type !== 'expert' || !authResult.user?.id) {
+  if (!authResult || !authResult.user?.id) {
+    return {
+      errorResponse: jsonResponse(
+        { success: false, error: 'Invalid or expired session.' },
+        401
+      ),
+    };
+  }
+
+  return { pool, type: authResult.type, user: authResult.user };
+}
+
+export async function requireProviderAuth(request: Request) {
+  const auth = await requireAuthenticatedUser(request);
+  if ('errorResponse' in auth) return auth;
+  if (auth.type !== 'expert') {
     return {
       errorResponse: jsonResponse(
         { success: false, error: 'Service provider account access required.' },
@@ -110,14 +97,24 @@ export async function requireProviderAuth(
       ),
     };
   }
-
-  return { pool, provider: authResult.user };
+  return { pool: auth.pool, provider: auth.user };
 }
 
-export async function requireProviderBooking(
-  request: Request,
-  bookingIdRaw?: string
-): Promise<ProviderBookingContext | { errorResponse: Response }> {
+export async function requireSeekerAuth(request: Request) {
+  const auth = await requireAuthenticatedUser(request);
+  if ('errorResponse' in auth) return auth;
+  if (auth.type !== 'seeker') {
+    return {
+      errorResponse: jsonResponse(
+        { success: false, error: 'Applicant account access required.' },
+        403
+      ),
+    };
+  }
+  return { pool: auth.pool, seeker: auth.user };
+}
+
+export async function requireProviderBooking(request: Request, bookingIdRaw?: string) {
   const auth = await requireProviderAuth(request);
   if ('errorResponse' in auth) return auth;
 
@@ -149,26 +146,78 @@ export async function requireProviderBooking(
     };
   }
 
-  return {
-    pool: auth.pool,
-    provider: auth.provider,
-    bookingId,
-    booking,
-  };
+  return { pool: auth.pool, provider: auth.provider, bookingId, booking };
 }
 
-export async function ensureInitialWorkspaceData(
+export async function requireSeekerBooking(request: Request, bookingIdRaw?: string) {
+  const auth = await requireSeekerAuth(request);
+  if ('errorResponse' in auth) return auth;
+
+  const bookingId = parseInt(String(bookingIdRaw || '').replace(/\D/g, ''), 10);
+  if (!bookingId || isNaN(bookingId) || bookingId <= 0) {
+    return { errorResponse: jsonResponse({ success: false, error: 'Invalid bookingId.' }, 400) };
+  }
+
+  const bookingRes = await auth.pool.query('SELECT * FROM bookings WHERE id = $1 LIMIT 1', [bookingId]);
+  if (bookingRes.rows.length === 0) {
+    return { errorResponse: jsonResponse({ success: false, error: 'Booking case not found.' }, 404) };
+  }
+
+  const booking = bookingRes.rows[0];
+  const seekerEmail = String(auth.seeker.email || '').trim().toLowerCase();
+  const bookingSeekerEmail = String(booking.seeker_email || '').trim().toLowerCase();
+  const bookingSeekerId = Number(booking.seeker_id) || 0;
+
+  const isOwner =
+    (bookingSeekerId > 0 && bookingSeekerId === Number(auth.seeker.id)) ||
+    (Boolean(seekerEmail) && bookingSeekerEmail === seekerEmail);
+
+  if (!isOwner) {
+    return {
+      errorResponse: jsonResponse(
+        { success: false, error: 'Forbidden: you do not own this booking.' },
+        403
+      ),
+    };
+  }
+
+  return { pool: auth.pool, seeker: auth.seeker, bookingId, booking };
+}
+
+export function requireUnlockedBooking(booking: any): Response | null {
+  const status = String(booking?.case_status || 'provider_requirements_pending');
+  if (status !== 'in_progress') {
+    return jsonResponse(
+      {
+        success: false,
+        locked: true,
+        case_status: status,
+        error: 'Case execution is locked until the applicant approves your submitted requirements.',
+      },
+      409
+    );
+  }
+  return null;
+}
+
+export async function ensureConsentRow(pool: Pool, bookingId: number): Promise<void> {
+  await pool.query(
+    `INSERT INTO case_terms_consent (booking_id) VALUES ($1) ON CONFLICT (booking_id) DO NOTHING`,
+    [bookingId]
+  );
+}
+
+export async function activateWorkflowOnApproval(
   pool: Pool,
   bookingId: number,
   providerId: number
 ): Promise<void> {
-  const wfCountRes = await pool.query(
+  const existingRes = await pool.query(
     'SELECT COUNT(*)::int AS cnt FROM case_workflow_milestones WHERE booking_id = $1 AND provider_id = $2',
     [bookingId, providerId]
   );
-
-  if ((wfCountRes.rows[0]?.cnt || 0) === 0) {
-    for (const step of STANDARD_WORKFLOW_MILESTONES) {
+  if ((existingRes.rows[0]?.cnt || 0) === 0) {
+    for (const step of INITIAL_APPROVED_MILESTONES) {
       await pool.query(
         `INSERT INTO case_workflow_milestones (
           booking_id, provider_id, step_order, name, description, owner, status
@@ -176,18 +225,7 @@ export async function ensureInitialWorkspaceData(
         [bookingId, providerId, step.step_order, step.name, step.description, step.owner]
       );
     }
-
-    await pool.query(
-      `INSERT INTO case_activity_logs (booking_id, provider_id, actor_role, action_text)
-       VALUES ($1, $2, 'System', 'Initialized standard 8-step visa application workflow.')`,
-      [bookingId, providerId]
-    );
   }
-
-  await pool.query(
-    `INSERT INTO case_terms_consent (booking_id) VALUES ($1) ON CONFLICT (booking_id) DO NOTHING`,
-    [bookingId]
-  );
 }
 
 export async function logCaseActionAndNotify(
@@ -197,11 +235,22 @@ export async function logCaseActionAndNotify(
     providerId: number;
     actorRole?: string;
     actionText: string;
+    notifyType?: string;
+    notifyTarget?: 'seeker' | 'expert';
     notifyTitle?: string;
     notifyMessage?: string;
   }
 ): Promise<void> {
-  const { booking, providerId, actorRole = 'Service Provider', actionText, notifyTitle, notifyMessage } = params;
+  const {
+    booking,
+    providerId,
+    actorRole = 'Service Provider',
+    actionText,
+    notifyType = 'case_update',
+    notifyTarget = 'seeker',
+    notifyTitle,
+    notifyMessage,
+  } = params;
 
   await pool.query(
     `INSERT INTO case_activity_logs (booking_id, provider_id, actor_role, action_text)
@@ -209,13 +258,25 @@ export async function logCaseActionAndNotify(
     [booking.id, providerId, actorRole, actionText]
   );
 
-  const applicantEmail = String(booking.seeker_email || '').trim().toLowerCase();
-  if (applicantEmail && notifyTitle) {
+  const recipientEmail =
+    notifyTarget === 'expert'
+      ? String(booking.expert_email || '').trim().toLowerCase()
+      : String(booking.seeker_email || '').trim().toLowerCase();
+
+  if (recipientEmail && notifyTitle) {
     try {
       await pool.query(
-        `INSERT INTO notifications (recipient_email, recipient_role, booking_id, title, message)
-         VALUES ($1, 'applicant', $2, $3, $4)`,
-        [applicantEmail, booking.id, notifyTitle, notifyMessage || actionText]
+        `INSERT INTO notifications (recipient_email, recipient_role, recipient_type, type, booking_id, title, message, is_read)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, FALSE)`,
+        [
+          recipientEmail,
+          notifyTarget === 'expert' ? 'provider' : 'applicant',
+          notifyTarget,
+          notifyType,
+          booking.id,
+          notifyTitle,
+          notifyMessage || actionText,
+        ]
       );
     } catch (err) {
       console.warn('[notifications insert notice]', err);
@@ -228,7 +289,8 @@ export async function fetchFullWorkspaceBundle(
   bookingId: number,
   providerId: number
 ) {
-  const [wfRes, costRes, payRes, docRes, consentRes, dispRes, commRes, actRes] = await Promise.all([
+  const [reqRes, wfRes, costRes, payRes, docRes, consentRes, dispRes, commRes, actRes] = await Promise.all([
+    pool.query('SELECT * FROM appointment_requirements WHERE booking_id = $1 LIMIT 1', [bookingId]),
     pool.query(
       'SELECT * FROM case_workflow_milestones WHERE booking_id = $1 AND provider_id = $2 ORDER BY step_order ASC, id ASC',
       [bookingId, providerId]
@@ -245,14 +307,8 @@ export async function fetchFullWorkspaceBundle(
       'SELECT * FROM case_documents WHERE booking_id = $1 AND provider_id = $2 ORDER BY id DESC',
       [bookingId, providerId]
     ),
-    pool.query(
-      'SELECT * FROM case_terms_consent WHERE booking_id = $1 LIMIT 1',
-      [bookingId]
-    ),
-    pool.query(
-      'SELECT * FROM case_disputes WHERE booking_id = $1 ORDER BY raised_at DESC, id DESC',
-      [bookingId]
-    ),
+    pool.query('SELECT * FROM case_terms_consent WHERE booking_id = $1 LIMIT 1', [bookingId]),
+    pool.query('SELECT * FROM case_disputes WHERE booking_id = $1 ORDER BY raised_at DESC, id DESC', [bookingId]),
     pool.query(
       `SELECT c.* FROM case_dispute_comments c
        INNER JOIN case_disputes d ON d.id = c.dispute_id
@@ -260,10 +316,9 @@ export async function fetchFullWorkspaceBundle(
        ORDER BY c.created_at ASC, c.id ASC`,
       [bookingId]
     ),
-    pool.query(
-      'SELECT * FROM case_activity_logs WHERE booking_id = $1 ORDER BY created_at DESC, id DESC LIMIT 100',
-      [bookingId]
-    ),
+    pool.query('SELECT * FROM case_activity_logs WHERE booking_id = $1 ORDER BY created_at DESC, id DESC LIMIT 100', [
+      bookingId,
+    ]),
   ]);
 
   const commentsByDispute = new Map<number, any[]>();
@@ -278,7 +333,22 @@ export async function fetchFullWorkspaceBundle(
     comments: commentsByDispute.get(d.id) || [],
   }));
 
+  const rawReq = reqRes.rows[0] || null;
+  let requirements = null;
+  if (rawReq) {
+    let parsedItems: string[] = [];
+    if (Array.isArray(rawReq.required_items)) parsedItems = rawReq.required_items;
+    else if (typeof rawReq.required_items === 'string') {
+      try {
+        const j = JSON.parse(rawReq.required_items);
+        if (Array.isArray(j)) parsedItems = j;
+      } catch {}
+    }
+    requirements = { ...rawReq, required_items: parsedItems };
+  }
+
   return {
+    requirements,
     workflow: wfRes.rows,
     costs: costRes.rows.map((c: any) => ({ ...c, amount: Number(c.amount) || 0 })),
     payments: payRes.rows.map((p: any) => ({ ...p, amount: Number(p.amount) || 0 })),

@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import {
-  ensureInitialWorkspaceData,
+  ensureConsentRow,
   fetchFullWorkspaceBundle,
   jsonResponse,
   requireProviderBooking,
@@ -14,12 +14,13 @@ export const GET: APIRoute = async ({ request, params }) => {
     if ('errorResponse' in ctx) return ctx.errorResponse;
 
     const { pool, provider, booking, bookingId } = ctx;
-    await ensureInitialWorkspaceData(pool, bookingId, provider.id);
+    await ensureConsentRow(pool, bookingId);
     const bundle = await fetchFullWorkspaceBundle(pool, bookingId, provider.id);
 
     return jsonResponse({
       success: true,
       booking,
+      case_status: booking.case_status || 'provider_requirements_pending',
       ...bundle,
     });
   } catch (err: any) {

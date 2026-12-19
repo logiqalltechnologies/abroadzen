@@ -86,7 +86,7 @@ export const Header: React.FC<HeaderProps> = ({
               Welcome back,
             </span>
             <h1 className="text-xl lg:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-1.5 mt-1">
-              <span>{userName || 'Arjun Sharma'}</span>
+              <span>{userName || 'My Account'}</span>
               <span className="inline-block animate-wave text-xl">👋</span>
             </h1>
           </div>

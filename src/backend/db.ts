@@ -374,6 +374,7 @@ export async function runMigrations() {
   await p.query(`ALTER TABLE bookings ADD COLUMN IF NOT EXISTS expert_name VARCHAR(100);`);
   await p.query(`ALTER TABLE bookings ADD COLUMN IF NOT EXISTS expert_email VARCHAR(255);`);
   await p.query(`ALTER TABLE bookings ADD COLUMN IF NOT EXISTS visa_category VARCHAR(100);`);
+  await p.query(`ALTER TABLE bookings ADD COLUMN IF NOT EXISTS case_status VARCHAR(50) DEFAULT 'provider_requirements_pending';`);
   await p.query(`ALTER TABLE bookings ADD COLUMN IF NOT EXISTS terms_accepted BOOLEAN DEFAULT FALSE;`);
   await p.query(`ALTER TABLE bookings ADD COLUMN IF NOT EXISTS terms_accepted_at TIMESTAMP;`);
   await p.query(`ALTER TABLE bookings ADD COLUMN IF NOT EXISTS commission_rate NUMERIC(5,2) DEFAULT 15.00;`);
@@ -1186,13 +1187,33 @@ export async function runMigrations() {
       id SERIAL PRIMARY KEY,
       recipient_email VARCHAR(255) NOT NULL,
       recipient_role VARCHAR(50) DEFAULT 'applicant',
+      recipient_type VARCHAR(30) DEFAULT 'seeker',
+      type VARCHAR(80) DEFAULT 'general',
       booking_id INTEGER,
       title VARCHAR(255) NOT NULL,
       message TEXT NOT NULL,
       is_read BOOLEAN DEFAULT FALSE,
       created_at TIMESTAMP DEFAULT NOW()
     );
+    ALTER TABLE notifications ADD COLUMN IF NOT EXISTS recipient_type VARCHAR(30) DEFAULT 'seeker';
+    ALTER TABLE notifications ADD COLUMN IF NOT EXISTS type VARCHAR(80) DEFAULT 'general';
     CREATE INDEX IF NOT EXISTS idx_notifications_recipient_email ON notifications (LOWER(recipient_email));
+
+    CREATE TABLE IF NOT EXISTS appointment_requirements (
+      id SERIAL PRIMARY KEY,
+      booking_id INTEGER NOT NULL UNIQUE,
+      provider_id INTEGER NOT NULL,
+      title VARCHAR(255) NOT NULL,
+      instructions TEXT,
+      required_items JSONB DEFAULT '[]',
+      estimated_timeline VARCHAR(120),
+      status VARCHAR(40) DEFAULT 'pending_user_approval',
+      user_note TEXT,
+      submitted_at TIMESTAMP DEFAULT NOW(),
+      user_responded_at TIMESTAMP,
+      updated_at TIMESTAMP DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS idx_appt_req_booking_provider ON appointment_requirements (booking_id, provider_id);
 
     CREATE TABLE IF NOT EXISTS case_workflow_milestones (
       id SERIAL PRIMARY KEY,

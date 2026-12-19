@@ -3,6 +3,7 @@ import {
   jsonResponse,
   logCaseActionAndNotify,
   requireProviderBooking,
+  requireUnlockedBooking,
 } from '../../../../../../lib/providerCaseWorkspace';
 
 export const prerender = false;
@@ -24,6 +25,8 @@ export const PATCH: APIRoute = async ({ request, params }) => {
     if ('errorResponse' in ctx) return ctx.errorResponse;
 
     const { pool, provider, booking, bookingId } = ctx;
+    const lockedResponse = requireUnlockedBooking(booking);
+    if (lockedResponse) return lockedResponse;
     const docId = parseInt(String(params.id || ''), 10);
     if (!docId || isNaN(docId)) {
       return jsonResponse({ success: false, error: 'Invalid document ID.' }, 400);
@@ -103,6 +106,7 @@ export const PATCH: APIRoute = async ({ request, params }) => {
       booking,
       providerId: provider.id,
       actionText,
+      notifyType: 'document_update',
       notifyTitle: decisionRaw ? `Document ${nextStatus}: ${existing.name}` : `Document Updated: ${existing.name}`,
       notifyMessage: actionText,
     });

@@ -3,6 +3,7 @@ import {
   jsonResponse,
   logCaseActionAndNotify,
   requireProviderBooking,
+  requireUnlockedBooking,
 } from '../../../../../lib/providerCaseWorkspace';
 
 export const prerender = false;
@@ -13,6 +14,8 @@ export const POST: APIRoute = async ({ request, params }) => {
     if ('errorResponse' in ctx) return ctx.errorResponse;
 
     const { pool, provider, booking, bookingId } = ctx;
+    const lockedResponse = requireUnlockedBooking(booking);
+    if (lockedResponse) return lockedResponse;
     const body = await request.json();
     const name = String(body.name || '').trim();
     const requestedByDate = String(body.requested_by_date || '').trim() || new Date(Date.now() + 5 * 86400000).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });

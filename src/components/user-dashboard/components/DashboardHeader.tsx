@@ -1,6 +1,16 @@
 import React, { useState, useRef, useEffect, useMemo } from "react";
 import { Menu, Search, Bell, ChevronDown, ChevronRight, User, FileText, Briefcase, Settings, LogOut, X } from "lucide-react";
 
+interface NavNotification {
+  id: number;
+  booking_id?: number | null;
+  type?: string;
+  title: string;
+  message: string;
+  is_read: boolean;
+  created_at: string;
+}
+
 export function DashboardHeader({
   dashboardSearch,
   setDashboardSearch,
@@ -29,16 +39,79 @@ export function DashboardHeader({
   setSelectedApplicationId?: (id: string | null) => void;
 }) {
   const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const [isNotifOpen, setIsNotifOpen] = useState(false);
+  const [notifications, setNotifications] = useState<NavNotification[]>([]);
+  const [unreadCount, setUnreadCount] = useState(0);
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const profileMenuRef = useRef<HTMLDivElement | null>(null);
+  const notifMenuRef = useRef<HTMLDivElement | null>(null);
   const searchBoxRef = useRef<HTMLDivElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
+
+  const loadNotifications = React.useCallback(async () => {
+    try {
+      const res = await fetch("/api/notifications", { credentials: "include" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data.success) {
+        setNotifications(data.notifications || []);
+        setUnreadCount(Number(data.unreadCount) || 0);
+      }
+    } catch {
+      // ignore transient polling error
+    }
+  }, []);
+
+  useEffect(() => {
+    loadNotifications();
+    const timer = window.setInterval(loadNotifications, 15000);
+    return () => window.clearInterval(timer);
+  }, [loadNotifications]);
+
+  const handleNotificationClick = async (n: NavNotification) => {
+    try {
+      if (!n.is_read) {
+        await fetch("/api/notifications", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify({ id: n.id }),
+        });
+        loadNotifications();
+      }
+    } catch {
+      // ignore
+    }
+    if (n.booking_id && typeof window !== "undefined") {
+      window.localStorage.setItem("az_selected_seeker_booking_id", String(n.booking_id));
+      window.dispatchEvent(new CustomEvent("az-open-seeker-booking", { detail: { bookingId: n.booking_id } }));
+    }
+    setIsNotifOpen(false);
+    setActiveTab("consultations");
+  };
+
+  const handleMarkAllRead = async () => {
+    try {
+      await fetch("/api/notifications", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ markAllRead: true }),
+      });
+      loadNotifications();
+    } catch {
+      // ignore
+    }
+  };
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       const target = event.target as Node;
       if (profileMenuRef.current && !profileMenuRef.current.contains(target)) {
         setIsProfileOpen(false);
+      }
+      if (notifMenuRef.current && !notifMenuRef.current.contains(target)) {
+        setIsNotifOpen(false);
       }
       if (searchBoxRef.current && !searchBoxRef.current.contains(target)) {
         setIsSearchFocused(false);
@@ -52,6 +125,7 @@ export function DashboardHeader({
       } else if (event.key === "Escape") {
         setIsSearchFocused(false);
         setIsProfileOpen(false);
+        setIsNotifOpen(false);
       }
     }
     document.addEventListener("mousedown", handleClickOutside);
@@ -176,10 +250,69 @@ export function DashboardHeader({
           <Search className="w-3.5 h-3.5 text-[#00c985] stroke-[2.5]" /> Find Consultants
         </a>
 
-        <button onClick={() => setActiveTab("consultations")} className="relative p-2.5 rounded-full bg-white hover:bg-[#f7f2fe] border border-[#dccaf7]/70 text-[#430f7a] flex items-center justify-center transition-colors cursor-pointer" aria-label="Consultations">
-          <Bell className="w-4 h-4" />
-          <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#00b070] ring-2 ring-white" />
-        </button>
+        <div className="relative" ref={notifMenuRef}>
+          <button
+            type="button"
+            onClick={() => {
+              setIsNotifOpen((prev) => !prev);
+              loadNotifications();
+            }}
+            className="relative p-2.5 rounded-full bg-white hover:bg-[#f7f2fe] border border-[#dccaf7]/70 text-[#430f7a] flex items-center justify-center transition-colors cursor-pointer"
+            aria-label="Notifications"
+          >
+            <Bell className="w-4 h-4" />
+            {unreadCount > 0 && (
+              <>
+                <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#00b070] text-white text-[10px] font-extrabold flex items-center justify-center ring-2 ring-white animate-pulse">
+                  {unreadCount > 9 ? "9+" : unreadCount}
+                </span>
+              </>
+            )}
+          </button>
+
+          {isNotifOpen && (
+            <div className="absolute right-0 mt-2.5 w-80 max-w-[90vw] bg-white rounded-[24px] border border-[#dccaf7] shadow-[0_24px_50px_-16px_rgba(67,15,122,0.25)] py-2 z-[70]">
+              <div className="px-4 py-2.5 border-b border-[#f7f2fe] flex items-center justify-between">
+                <span className="text-xs font-extrabold text-[#1b1233]">
+                  Notifications {unreadCount > 0 ? `(${unreadCount})` : ""}
+                </span>
+                {unreadCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={handleMarkAllRead}
+                    className="text-[11px] font-bold text-[#581db5] hover:underline cursor-pointer"
+                  >
+                    Mark all read
+                  </button>
+                )}
+              </div>
+              <div className="max-h-72 overflow-y-auto divide-y divide-[#f7f2fe]">
+                {notifications.length === 0 ? (
+                  <div className="px-4 py-6 text-center text-xs text-[#675f80]">
+                    No notifications yet.
+                  </div>
+                ) : (
+                  notifications.map((n) => (
+                    <button
+                      key={n.id}
+                      type="button"
+                      onClick={() => handleNotificationClick(n)}
+                      className={`w-full text-left px-4 py-3 hover:bg-[#faf8fd] transition-colors cursor-pointer ${
+                        n.is_read ? "opacity-75" : "bg-[#f7f2fe]/45"
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <span className="text-xs font-extrabold text-[#1b1233]">{n.title}</span>
+                        {!n.is_read && <span className="w-2 h-2 rounded-full bg-[#00b070] shrink-0 mt-1" />}
+                      </div>
+                      <p className="text-[11px] text-[#675f80] mt-0.5 line-clamp-2">{n.message}</p>
+                    </button>
+                  ))
+                )}
+              </div>
+            </div>
+          )}
+        </div>
 
         {/* Profile Avatar & Dropdown */}
         <div className="relative" ref={profileMenuRef}>

@@ -3,6 +3,7 @@ import {
   jsonResponse,
   logCaseActionAndNotify,
   requireProviderBooking,
+  requireUnlockedBooking,
 } from '../../../../../../lib/providerCaseWorkspace';
 
 export const prerender = false;
@@ -13,6 +14,8 @@ export const PATCH: APIRoute = async ({ request, params }) => {
     if ('errorResponse' in ctx) return ctx.errorResponse;
 
     const { pool, provider, booking, bookingId } = ctx;
+    const lockedResponse = requireUnlockedBooking(booking);
+    if (lockedResponse) return lockedResponse;
     const milestoneId = parseInt(String(params.id || ''), 10);
     if (!milestoneId || isNaN(milestoneId)) {
       return jsonResponse({ success: false, error: 'Invalid milestone ID.' }, 400);

@@ -102,18 +102,43 @@ export function ConsultantDashboard() {
 
     // Dropdown & Shortcut Refs
     const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
+    const [isProviderNotifOpen, setIsProviderNotifOpen] = useState(false);
+    const [providerNotifications, setProviderNotifications] = useState<Array<{ id: number; booking_id?: number | null; title: string; message: string; is_read: boolean; created_at: string }>>([]);
+    const [providerUnreadCount, setProviderUnreadCount] = useState(0);
     const profileMenuRef = useRef<HTMLDivElement>(null);
+    const providerNotifRef = useRef<HTMLDivElement>(null);
     const timePeriodRef = useRef<HTMLDivElement>(null);
     const searchBoxRef = useRef<HTMLDivElement>(null);
     const searchInputRef = useRef<HTMLInputElement>(null);
     const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const [providerEmail, setProviderEmail] = useState("");
 
+    const loadProviderNotifications = async () => {
+        try {
+            const res = await fetch("/api/notifications", { credentials: "include" });
+            if (!res.ok) return;
+            const data = await res.json();
+            if (data.success) {
+                setProviderNotifications(data.notifications || []);
+                setProviderUnreadCount(Number(data.unreadCount) || 0);
+            }
+        } catch {}
+    };
+
+    useEffect(() => {
+        loadProviderNotifications();
+        const timer = window.setInterval(loadProviderNotifications, 15000);
+        return () => window.clearInterval(timer);
+    }, []);
+
     useEffect(() => {
         function handleClickOutside(event: MouseEvent) {
             const target = event.target as Node;
             if (profileMenuRef.current && !profileMenuRef.current.contains(target)) {
                 setIsProfileMenuOpen(false);
+            }
+            if (providerNotifRef.current && !providerNotifRef.current.contains(target)) {
+                setIsProviderNotifOpen(false);
             }
             if (timePeriodRef.current && !timePeriodRef.current.contains(target)) {
                 setTimePeriodOpen(false);
@@ -1351,16 +1376,92 @@ export function ConsultantDashboard() {
                         <span>Public View</span>
                     </a>
 
-                    {/* Quick Notifications Button */}
-                    <button 
-                        type="button"
-                        onClick={() => setActiveTab("messages")}
-                        className="relative p-2.5 rounded-full text-[#430f7a] bg-white hover:bg-[#f7f2fe] border border-[#dccaf7]/70 transition-colors cursor-pointer"
-                        aria-label="Notifications"
-                    >
-                        <Bell className="w-4 h-4" />
-                        <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#00b070] ring-2 ring-white animate-pulse" />
-                    </button>
+                    {/* Quick Notifications Button & Dropdown */}
+                    <div className="relative" ref={providerNotifRef}>
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setIsProviderNotifOpen((prev) => !prev);
+                                loadProviderNotifications();
+                            }}
+                            className="relative p-2.5 rounded-full text-[#430f7a] bg-white hover:bg-[#f7f2fe] border border-[#dccaf7]/70 transition-colors cursor-pointer"
+                            aria-label="Notifications"
+                        >
+                            <Bell className="w-4 h-4" />
+                            {providerUnreadCount > 0 && (
+                                <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#00b070] text-white text-[10px] font-extrabold flex items-center justify-center ring-2 ring-white animate-pulse">
+                                    {providerUnreadCount > 9 ? "9+" : providerUnreadCount}
+                                </span>
+                            )}
+                        </button>
+
+                        {isProviderNotifOpen && (
+                            <div className="absolute right-0 mt-2.5 w-80 max-w-[90vw] bg-white rounded-[24px] border border-[#dccaf7] shadow-[0_24px_50px_-16px_rgba(67,15,122,0.25)] py-2 z-[70]">
+                                <div className="px-4 py-2.5 border-b border-[#f7f2fe] flex items-center justify-between">
+                                    <span className="text-xs font-extrabold text-[#1b1233]">
+                                        Notifications {providerUnreadCount > 0 ? `(${providerUnreadCount})` : ""}
+                                    </span>
+                                    {providerUnreadCount > 0 && (
+                                        <button
+                                            type="button"
+                                            onClick={async () => {
+                                                await fetch("/api/notifications", {
+                                                    method: "PATCH",
+                                                    headers: { "Content-Type": "application/json" },
+                                                    credentials: "include",
+                                                    body: JSON.stringify({ markAllRead: true }),
+                                                });
+                                                loadProviderNotifications();
+                                            }}
+                                            className="text-[11px] font-bold text-[#581db5] hover:underline cursor-pointer"
+                                        >
+                                            Mark all read
+                                        </button>
+                                    )}
+                                </div>
+                                <div className="max-h-72 overflow-y-auto divide-y divide-[#f7f2fe]">
+                                    {providerNotifications.length === 0 ? (
+                                        <div className="px-4 py-6 text-center text-xs text-[#675f80]">
+                                            No notifications yet.
+                                        </div>
+                                    ) : (
+                                        providerNotifications.map((n) => (
+                                            <button
+                                                key={n.id}
+                                                type="button"
+                                                onClick={async () => {
+                                                    if (!n.is_read) {
+                                                        await fetch("/api/notifications", {
+                                                            method: "PATCH",
+                                                            headers: { "Content-Type": "application/json" },
+                                                            credentials: "include",
+                                                            body: JSON.stringify({ id: n.id }),
+                                                        });
+                                                        loadProviderNotifications();
+                                                    }
+                                                    setIsProviderNotifOpen(false);
+                                                    if (n.booking_id) {
+                                                        openBookingWorkspace(n.booking_id);
+                                                    } else {
+                                                        setActiveTab("messages");
+                                                    }
+                                                }}
+                                                className={`w-full text-left px-4 py-3 hover:bg-[#faf8fd] transition-colors cursor-pointer ${
+                                                    n.is_read ? "opacity-75" : "bg-[#f7f2fe]/45"
+                                                }`}
+                                            >
+                                                <div className="flex items-start justify-between gap-2">
+                                                    <span className="text-xs font-extrabold text-[#1b1233]">{n.title}</span>
+                                                    {!n.is_read && <span className="w-2 h-2 rounded-full bg-[#00b070] shrink-0 mt-1" />}
+                                                </div>
+                                                <p className="text-[11px] text-[#675f80] mt-0.5 line-clamp-2">{n.message}</p>
+                                            </button>
+                                        ))
+                                    )}
+                                </div>
+                            </div>
+                        )}
+                    </div>
 
                     {/* Quick Help Link */}
                     <button 
