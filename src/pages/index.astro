@@ -1754,7 +1754,7 @@ section{padding:64px 0;position:relative}
   position:relative;
   background:#ffffff;
   overflow:visible;
-  padding:80px 0 24px;
+  padding:104px 0 28px;
   border-bottom:1px solid rgba(67,15,122,0.06);
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
@@ -1858,7 +1858,7 @@ section{padding:64px 0;position:relative}
 /* Tabbed Floating Pill Search Card (Matched to Modern Pill Search Design) */
 .az-hero-search-wrap{
   width:100%;
-  max-width:1170px;
+  max-width:860px;
   position:relative;
   z-index:20;
   text-align:left;
@@ -1929,6 +1929,7 @@ section{padding:64px 0;position:relative}
   border-radius:20px;
   padding:8px;
   display:flex;
+  flex-direction:column;
   align-items:stretch;
   gap:8px;
 }
@@ -1958,14 +1959,12 @@ section{padding:64px 0;position:relative}
   margin:0;
   white-space:nowrap;
 }
-.az-hero-fields-grid{
+.az-hero-fields-grid,
+.az-hero-fields-grid--3{
   display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:8px;
   margin-bottom:0;
-}
-.az-hero-fields-grid--3{
-  grid-template-columns:repeat(3,minmax(0,1fr));
 }
 .az-hero-field{
   position:relative;
@@ -2201,20 +2200,20 @@ section{padding:64px 0;position:relative}
   display:block;
 }
 .az-hero-cta-btn{
-  flex:0 0 auto;
-  min-height:60px;
-  padding:0 20px;
+  width:100%;
+  min-height:48px;
+  padding:0 22px;
   border-radius:15px;
   border:none;
   background:linear-gradient(135deg,#6226cc 0%,#44169c 100%);
   color:#ffffff;
   font-family:'Plus Jakarta Sans',system-ui,sans-serif;
-  font-size:13px;
+  font-size:13.5px;
   font-weight:700;
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:7px;
+  gap:8px;
   cursor:pointer;
   white-space:nowrap;
   box-shadow:0 10px 24px -6px rgba(84,31,184,0.48);
