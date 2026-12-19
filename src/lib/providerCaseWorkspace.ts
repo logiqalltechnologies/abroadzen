@@ -349,7 +349,7 @@ export async function fetchFullWorkspaceBundle(
   bookingId: number,
   providerId: number
 ) {
-  const [reqRes, wfRes, costRes, payRes, docRes, consentRes, dispRes, commRes, actRes] = await Promise.all([
+  const [reqRes, wfRes, costRes, payRes, docRes, consentRes, dispRes, commRes, actRes, escRes] = await Promise.all([
     pool.query('SELECT * FROM appointment_requirements WHERE booking_id = $1 LIMIT 1', [bookingId]),
     pool.query(
       'SELECT * FROM case_workflow_milestones WHERE booking_id = $1 AND provider_id = $2 ORDER BY step_order ASC, id ASC',
@@ -379,6 +379,10 @@ export async function fetchFullWorkspaceBundle(
     pool.query('SELECT * FROM case_activity_logs WHERE booking_id = $1 ORDER BY created_at DESC, id DESC LIMIT 100', [
       bookingId,
     ]),
+    pool.query(
+      'SELECT id, step_order, title, percentage, amount, status, released_at FROM escrow_milestones WHERE booking_id = $1 ORDER BY step_order ASC',
+      [String(bookingId)]
+    ).catch(() => ({ rows: [] })),
   ]);
 
   const commentsByDispute = new Map<number, any[]>();
@@ -423,5 +427,10 @@ export async function fetchFullWorkspaceBundle(
     },
     disputes,
     activity: actRes.rows,
+    bookingPaymentMilestones: (escRes.rows || []).map((m: any) => ({
+      ...m,
+      amount: Number(m.amount) || 0,
+      percentage: Number(m.percentage) || 0,
+    })),
   };
 }

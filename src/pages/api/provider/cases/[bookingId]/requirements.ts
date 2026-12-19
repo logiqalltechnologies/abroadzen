@@ -26,6 +26,12 @@ export const POST: APIRoute = async ({ request, params }) => {
       return jsonResponse({ success: false, error: 'Requirement title is required.' }, 400);
     }
 
+    const existingReqRes = await pool.query(
+      'SELECT id FROM appointment_requirements WHERE booking_id = $1 LIMIT 1',
+      [bookingId]
+    );
+    const isResubmit = existingReqRes.rows.length > 0;
+
     const upsertRes = await pool.query(
       `INSERT INTO appointment_requirements (
         booking_id, provider_id, title, instructions, required_items,
@@ -55,10 +61,14 @@ export const POST: APIRoute = async ({ request, params }) => {
       booking,
       providerId: provider.id,
       actorRole: 'Service Provider',
-      actionText: `Submitted case requirements "${title}" (${requiredItems.length} item${requiredItems.length === 1 ? '' : 's'}) — awaiting applicant approval.`,
-      notifyType: 'requirement_submitted',
+      actionText: isResubmit
+        ? `Resubmitted updated case requirements "${title}" (${requiredItems.length} item${requiredItems.length === 1 ? '' : 's'}) — awaiting applicant approval.`
+        : `Submitted case requirements "${title}" (${requiredItems.length} item${requiredItems.length === 1 ? '' : 's'}) — awaiting applicant approval.`,
+      notifyType: isResubmit ? 'requirement_resubmitted' : 'requirement_submitted',
       notifyTarget: 'seeker',
-      notifyTitle: 'Action Required: Review Provider Requirements',
+      notifyTitle: isResubmit
+        ? 'Action Required: Review Updated Requirements'
+        : 'Action Required: Review Provider Requirements',
       notifyMessage: `${provider.business_name || 'Your consultant'} ne aapke appointment ke liye requirements submit ki hain ("${title}"). Process start karne ke liye review aur approve karein.`,
     });
 

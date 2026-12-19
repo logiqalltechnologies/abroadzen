@@ -74,7 +74,7 @@ try {
     `SELECT id, business_name, full_name, advisor_type, city, country, countries_expertise, expertise_tags, service_category, languages_spoken, experience_years, year_established, profile_photo, is_verified, escrow_protected, rating, review_count
      FROM experts
      WHERE id IN (23, 27, 28, 29, 30, 31, 33)
-     ORDER BY array_position(ARRAY[33, 29, 30, 31, 23, 27, 28], id) ASC`
+     ORDER BY array_position(ARRAY[33, 29, 30, 23, 27, 28, 31], id) ASC`
   );
   showcaseRealExperts = rows.map((row: any, idx: number) => {
     const name = (row.business_name || row.full_name || 'Verified Expert').trim();
@@ -112,7 +112,7 @@ try {
       gradient: GRADIENTS[idx % GRADIENTS.length],
     };
   });
-  realExperts = showcaseRealExperts.filter((e: any) => [31, 33, 34, 8].includes(e.id));
+  realExperts = showcaseRealExperts.filter((e: any) => [33, 34, 8, 31].includes(e.id));
 } catch (err) {
   console.warn('[index.astro] DB experts fetch fallback:', err);
 }
@@ -1858,7 +1858,7 @@ section{padding:64px 0;position:relative}
 /* Tabbed Floating Search Card (Classic Working 4-Tab Design) */
 .az-hero-search-wrap{
   width:100%;
-  max-width:690px;
+  max-width:960px;
   position:relative;
   z-index:20;
   text-align:left;
@@ -6087,7 +6087,10 @@ if (showcaseDbExperts.length > 0 && SHOWCASE_DATA.experts) {
       gradient: c.gradient || 'linear-gradient(135deg, #1e1b4b, #312e81)'
     };
   });
-  SHOWCASE_DATA.experts.items = [...realShowcaseExperts, ...SHOWCASE_DATA.experts.items];
+  const isOnePoint = (it) => String(it?.title || it?.name || '').toLowerCase().includes('one point');
+  const nonOnePointReal = realShowcaseExperts.filter((it) => !isOnePoint(it));
+  const onePointReal = realShowcaseExperts.filter(isOnePoint);
+  SHOWCASE_DATA.experts.items = [...nonOnePointReal, ...SHOWCASE_DATA.experts.items, ...onePointReal];
 }
 
 // Aliases for 3D Category Tabs

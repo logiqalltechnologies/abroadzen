@@ -84,6 +84,12 @@ export function DashboardHeader({
     }
     if (n.booking_id && typeof window !== "undefined") {
       window.localStorage.setItem("az_selected_seeker_booking_id", String(n.booking_id));
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("tab", "consultations");
+        url.searchParams.set("bookingId", String(n.booking_id));
+        window.history.replaceState({}, "", url.toString());
+      } catch {}
       window.dispatchEvent(new CustomEvent("az-open-seeker-booking", { detail: { bookingId: n.booking_id } }));
     }
     setIsNotifOpen(false);

@@ -931,7 +931,7 @@ export function FindExpertsPortal() {
         const getPriorityRank = (item: any) => {
             const n = `${item?.businessName || ''} ${item?.name || ''}`.toLowerCase();
             if (n.includes('matrix venture')) return 2;
-            if (n.includes('one point')) return -1;
+            if (n.includes('one point')) return -999;
             return 0;
         };
         const pA = getPriorityRank(a);

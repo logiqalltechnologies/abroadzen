@@ -33,6 +33,8 @@ export interface BookingSummary {
   visa_category?: string;
   status?: string;
   case_status?: string;
+  payment_status?: string;
+  escrow_status?: string;
   requirement_status?: string | null;
   requirement_title?: string | null;
   details?: string;
@@ -91,6 +93,9 @@ interface DocumentItem {
   provider_comment?: string | null;
   status: "Requested" | "Uploaded" | "Verified" | "Rejected" | string;
   file_name?: string | null;
+  file_url?: string | null;
+  file_size?: number | null;
+  mime_type?: string | null;
   decision_comment?: string | null;
   updated_at?: string;
 }
@@ -143,6 +148,15 @@ interface WorkspaceBundle {
   consent: ConsentRecord | null;
   disputes: DisputeItem[];
   activity: ActivityLogItem[];
+  bookingPaymentMilestones?: Array<{
+    id: number;
+    step_order: number;
+    title: string;
+    percentage: number;
+    amount: number;
+    status: string;
+    released_at?: string | null;
+  }>;
 }
 
 interface Props {
@@ -677,6 +691,28 @@ export const VisaApplicationWorkspace: React.FC<Props> = ({
       notifyToast("ok", "Document request sent to applicant.");
     } catch (err: any) {
       notifyToast("err", err?.message || "Failed to request document.");
+    } finally {
+      setBusyKey(null);
+    }
+  };
+
+  const handleUploadDocumentFile = async (docId: number, file: File) => {
+    if (!selectedBookingId || !isUnlocked) return;
+    setBusyKey(`upload-${docId}`);
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+      const res = await fetch(`/api/cases/${selectedBookingId}/documents/${docId}/upload`, {
+        method: "POST",
+        credentials: "include",
+        body: formData,
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.error || "File upload failed");
+      await fetchWorkspace(selectedBookingId);
+      notifyToast("ok", `Uploaded "${file.name}" successfully.`);
+    } catch (err: any) {
+      notifyToast("err", err?.message || "File upload failed.");
     } finally {
       setBusyKey(null);
     }
@@ -1442,6 +1478,36 @@ export const VisaApplicationWorkspace: React.FC<Props> = ({
                 </div>
               </div>
 
+              {/* Internal Booking Payment Milestones Reference (separate from custom case_costs/case_payments totals) */}
+              {Array.isArray(bundle.bookingPaymentMilestones) && bundle.bookingPaymentMilestones.length > 0 && (
+                <div className="rounded-2xl bg-[#faf8fd] border border-[#dccaf7]/80 p-4 space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <p className="text-xs font-extrabold text-[#430f7a]">
+                        Initial Booking Payment Milestones (Internal Record)
+                      </p>
+                      <p className="text-[11px] text-[#675f80]">
+                        Tracked separately from your custom Case Cost Breakdown &amp; Payment Schedule below (no duplicate totals).
+                      </p>
+                    </div>
+                    <span className="px-2.5 py-0.5 rounded-full bg-white border border-[#dccaf7] text-[10px] font-extrabold text-[#581db5] uppercase">
+                      {String(bundle.booking?.escrow_status || bundle.booking?.payment_status || "recorded").replace(/_/g, " ")}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    {bundle.bookingPaymentMilestones.map((m) => (
+                      <div key={m.id} className="bg-white rounded-xl border border-[#e7ddf8] px-3 py-2 flex items-center justify-between gap-2 text-xs">
+                        <div className="min-w-0">
+                          <p className="font-bold text-[#1b1233] truncate">{m.step_order}. {m.title}</p>
+                          <p className="text-[10px] text-[#675f80]">{m.percentage}% · {m.status}</p>
+                        </div>
+                        <span className="font-extrabold text-[#430f7a] shrink-0">{fmtINR(m.amount)}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {/* Itemized Cost Breakdown */}
               <div className={`${AZ_CARD} p-6 space-y-4`}>
                 <div className="flex items-center justify-between gap-3">
@@ -1707,7 +1773,35 @@ export const VisaApplicationWorkspace: React.FC<Props> = ({
                                 />
                               </div>
 
-                              <div className="flex flex-wrap items-center justify-end gap-2">
+                              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                                <div className="flex flex-wrap items-center gap-2">
+                                  <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#dccaf7] bg-[#f7f2fe] hover:bg-[#eee3fc] text-xs font-bold text-[#430f7a] cursor-pointer">
+                                    <FileUp className="w-3.5 h-3.5" />
+                                    {busyKey === `upload-${d.id}` ? "Uploading..." : "Upload File"}
+                                    <input
+                                      type="file"
+                                      accept=".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx"
+                                      className="hidden"
+                                      disabled={busyKey === `upload-${d.id}`}
+                                      onChange={(e) => {
+                                        const f = e.target.files?.[0];
+                                        if (f) handleUploadDocumentFile(d.id, f);
+                                        e.currentTarget.value = "";
+                                      }}
+                                    />
+                                  </label>
+                                  {d.file_url && (
+                                    <a
+                                      href={`/api/cases/${selectedBookingId}/documents/${d.id}/file`}
+                                      target="_blank"
+                                      rel="noreferrer"
+                                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white border border-[#00b070]/40 text-[#008f5a] text-xs font-bold hover:bg-[#e2f7ee]"
+                                    >
+                                      Open {d.file_name || "File"}
+                                    </a>
+                                  )}
+                                </div>
+                                <div className="flex flex-wrap items-center justify-end gap-2">
                                 <button
                                   type="button"
                                   disabled={busyKey === `doc-${d.id}`}
@@ -1740,6 +1834,7 @@ export const VisaApplicationWorkspace: React.FC<Props> = ({
                                 >
                                   Refuse
                                 </button>
+                                </div>
                               </div>
                             </div>
                           );

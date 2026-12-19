@@ -57,8 +57,8 @@ export const POST: APIRoute = async ({ request, params }) => {
       actionText: `Applicant requested changes to requirements: "${userNote}"`,
       notifyTarget: 'expert',
       notifyType: 'requirement_changes_requested',
-      notifyTitle: `Changes Requested on Case #${bookingId}`,
-      notifyMessage: `${booking.seeker_name || 'Applicant'} requested changes: "${userNote}"`,
+      notifyTitle: 'Changes Requested on Requirements',
+      notifyMessage: `${booking.seeker_name || 'Applicant'} requested changes on Case #${bookingId}: "${userNote}"`,
     });
 
     const bundle = await fetchFullWorkspaceBundle(pool, bookingId, booking.expert_id);

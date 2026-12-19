@@ -1197,6 +1197,9 @@ export async function runMigrations() {
       is_read BOOLEAN DEFAULT FALSE,
       created_at TIMESTAMP DEFAULT NOW()
     );
+    ALTER TABLE case_documents ADD COLUMN IF NOT EXISTS file_url TEXT;
+    ALTER TABLE case_documents ADD COLUMN IF NOT EXISTS file_size INTEGER;
+    ALTER TABLE case_documents ADD COLUMN IF NOT EXISTS mime_type VARCHAR(120);
     ALTER TABLE notifications ADD COLUMN IF NOT EXISTS recipient_id INTEGER DEFAULT 0;
     ALTER TABLE notifications ADD COLUMN IF NOT EXISTS recipient_type VARCHAR(30) DEFAULT 'seeker';
     ALTER TABLE notifications ADD COLUMN IF NOT EXISTS type VARCHAR(80) DEFAULT 'general';

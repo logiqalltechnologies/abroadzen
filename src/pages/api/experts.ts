@@ -158,7 +158,7 @@ export const GET: APIRoute = async ({ url }) => {
       ORDER BY
         CASE
           WHEN LOWER(COALESCE(e.business_name, '')) LIKE '%matrix venture%' THEN 0
-          WHEN LOWER(COALESCE(e.business_name, '')) LIKE '%one point%' THEN 2
+          WHEN LOWER(COALESCE(e.business_name, '')) LIKE '%one point%' THEN 99
           ELSE 1
         END,
         e.created_at DESC

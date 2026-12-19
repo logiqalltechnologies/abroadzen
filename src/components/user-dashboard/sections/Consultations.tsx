@@ -89,6 +89,9 @@ interface DocumentItem {
   provider_comment?: string | null;
   status: string;
   file_name?: string | null;
+  file_url?: string | null;
+  file_size?: number | null;
+  mime_type?: string | null;
   decision_comment?: string | null;
 }
 
@@ -259,9 +262,12 @@ export const Consultations: React.FC<ConsultationsProps> = ({ activeTab, setActi
       if (!res.ok || !data.success) throw new Error(data.error || "Failed to fetch cases");
       const list: SeekerCaseItem[] = data.cases || [];
       setCases(list);
+      const urlBidRaw = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("bookingId") : null;
+      const urlBid = urlBidRaw ? parseInt(urlBidRaw, 10) : null;
       const storedIdRaw = typeof window !== "undefined" ? window.localStorage.getItem("az_selected_seeker_booking_id") : null;
       const storedId = storedIdRaw ? parseInt(storedIdRaw, 10) : null;
       const preferred =
+        (urlBid && list.some((c) => c.id === urlBid) ? urlBid : null) ||
         (storedId && list.some((c) => c.id === storedId) ? storedId : null) ||
         list.find((c) => c.case_status === "awaiting_user_approval")?.id ||
         list[0]?.id ||
@@ -343,6 +349,28 @@ export const Consultations: React.FC<ConsultationsProps> = ({ activeTab, setActi
       showToast("ok", "Change request sent to provider. Process remains locked until resolved.");
     } catch (err: any) {
       showToast("err", err?.message || "Failed to request changes.");
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const handleUploadDocFile = async (docId: number, file: File) => {
+    if (!selectedId) return;
+    setBusy(`upload-${docId}`);
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+      const res = await fetch(`/api/cases/${selectedId}/documents/${docId}/upload`, {
+        method: "POST",
+        credentials: "include",
+        body: formData,
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.error || "File upload failed");
+      await loadWorkspace(selectedId);
+      showToast("ok", `Uploaded "${file.name}" and notified your provider.`);
+    } catch (err: any) {
+      showToast("err", err?.message || "Could not upload file.");
     } finally {
       setBusy(null);
     }
@@ -880,7 +908,33 @@ export const Consultations: React.FC<ConsultationsProps> = ({ activeTab, setActi
                             className="px-3 py-2 rounded-xl border border-[#dccaf7] bg-white text-xs outline-none"
                           />
                         </div>
-                        <div className="flex justify-end">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#dccaf7] bg-[#f7f2fe] hover:bg-[#eee3fc] text-xs font-bold text-[#430f7a] cursor-pointer">
+                              {busy === `upload-${d.id}` ? "Uploading..." : "Upload File (PDF/JPG/DOC)"}
+                              <input
+                                type="file"
+                                accept=".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx"
+                                className="hidden"
+                                disabled={busy === `upload-${d.id}`}
+                                onChange={(e) => {
+                                  const f = e.target.files?.[0];
+                                  if (f) handleUploadDocFile(d.id, f);
+                                  e.currentTarget.value = "";
+                                }}
+                              />
+                            </label>
+                            {d.file_url && (
+                              <a
+                                href={`/api/cases/${selectedId}/documents/${d.id}/file`}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white border border-[#00b070]/40 text-[#008f5a] text-xs font-bold hover:bg-[#e2f7ee]"
+                              >
+                                Open {d.file_name || "File"}
+                              </a>
+                            )}
+                          </div>
                           <button
                             type="button"
                             disabled={busy === `doc-${d.id}`}
