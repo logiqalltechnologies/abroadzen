@@ -43,6 +43,8 @@ interface ChatRoom {
   totalMembersCountText: string;
   memberAvatars: string[];
   members: GroupMember[];
+  parentId?: string;
+  isSubgroup?: boolean;
 }
 
 // Country Roundel Flag Components
@@ -190,6 +192,8 @@ export default function CommunityHub() {
   const [activeRoomId, setActiveRoomId] = useState<string>(() => {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
+      const roomParam = (params.get('room') || '').trim();
+      if (roomParam) return roomParam;
       const c = (params.get('country') || '').toLowerCase();
       const t = (params.get('topic') || '').toLowerCase();
       if (c.includes('canada')) return 'canada';
@@ -280,6 +284,90 @@ export default function CommunityHub() {
       description: 'Community hub for Chinese students and professionals in the UK: Skilled Worker visas, Graduate routes, NHS work permits, London & Manchester housing.',
       isJoined: true,
       totalMembersCountText: 'Group Members',
+      memberAvatars: [],
+      members: []
+    },
+    {
+      id: 'uk-skilled-worker',
+      parentId: 'uk',
+      isSubgroup: true,
+      title: 'Skilled Worker & CoS',
+      type: 'group',
+      countryCode: 'GB',
+      flagComponent: <UKRoundel />,
+      iconType: 'flag',
+      memberCount: 'UK Subgroup',
+      activeStatus: 'Live Chat',
+      lastMessageSnippet: 'Sponsorship, SOC codes, salary thresholds & IHS',
+      lastMessageTime: '',
+      unreadCount: 0,
+      bannerImage: '/images/univ_ucl_night.png',
+      description: 'Subgroup of Chinese in UK: Certificate of Sponsorship (CoS), Skilled Worker visa thresholds, SOC codes, IHS fees, and employer sponsorship.',
+      isJoined: true,
+      totalMembersCountText: 'Subgroup Members',
+      memberAvatars: [],
+      members: []
+    },
+    {
+      id: 'uk-graduate-route',
+      parentId: 'uk',
+      isSubgroup: true,
+      title: 'Graduate Route & UK Jobs',
+      type: 'group',
+      countryCode: 'GB',
+      flagComponent: <UKRoundel />,
+      iconType: 'flag',
+      memberCount: 'UK Subgroup',
+      activeStatus: 'Live Chat',
+      lastMessageSnippet: 'PSW to Skilled Worker switching & UK tech/finance roles',
+      lastMessageTime: '',
+      unreadCount: 0,
+      bannerImage: '/images/univ_ucl_night.png',
+      description: 'Subgroup of Chinese in UK: Graduate Route (PSW), switching to Skilled Worker, UK CV prep, ATAS clearance, and graduate job referrals.',
+      isJoined: true,
+      totalMembersCountText: 'Subgroup Members',
+      memberAvatars: [],
+      members: []
+    },
+    {
+      id: 'uk-housing',
+      parentId: 'uk',
+      isSubgroup: true,
+      title: 'London & Manchester Housing',
+      type: 'group',
+      countryCode: 'GB',
+      flagComponent: <UKRoundel />,
+      iconType: 'flag',
+      memberCount: 'UK Subgroup',
+      activeStatus: 'Live Chat',
+      lastMessageSnippet: 'Flatshares, student halls, council tax & guarantors',
+      lastMessageTime: '',
+      unreadCount: 0,
+      bannerImage: '/images/univ_ucl_night.png',
+      description: 'Subgroup of Chinese in UK: Safe flatshares in London, Manchester, Birmingham & Edinburgh, UK guarantor services, Right to Rent checks, and council tax exemptions.',
+      isJoined: true,
+      totalMembersCountText: 'Subgroup Members',
+      memberAvatars: [],
+      members: []
+    },
+    {
+      id: 'uk-life-banking',
+      parentId: 'uk',
+      isSubgroup: true,
+      title: 'NHS, Banking & eVisa',
+      type: 'group',
+      countryCode: 'GB',
+      flagComponent: <UKRoundel />,
+      iconType: 'flag',
+      memberCount: 'UK Subgroup',
+      activeStatus: 'Live Chat',
+      lastMessageSnippet: 'BRP to eVisa, Monzo/HSBC setup, GP & NI number',
+      lastMessageTime: '',
+      unreadCount: 0,
+      bannerImage: '/images/univ_ucl_night.png',
+      description: 'Subgroup of Chinese in UK: UKVI eVisa transition, Monzo/HSBC bank accounts, National Insurance number, GP registration, and daily life in the UK.',
+      isJoined: true,
+      totalMembersCountText: 'Subgroup Members',
       memberAvatars: [],
       members: []
     },
@@ -1072,28 +1160,44 @@ export default function CommunityHub() {
                   key={room.id}
                   onClick={() => handleSelectRoom(room.id)}
                   className={`
-                    px-3 py-2.5 flex items-center gap-3 cursor-pointer transition-all rounded-2xl border
+                    flex items-center gap-3 cursor-pointer transition-all rounded-2xl border
+                    ${room.isSubgroup ? 'ml-4 pl-3 pr-2.5 py-2 border-l-2 border-l-[#d8c7f7]' : 'px-3 py-2.5'}
                     ${isSelected 
                       ? 'bg-gradient-to-r from-[#f7f2fe] to-white border-[#dccaf7] shadow-xs' 
                       : 'hover:bg-[#faf8ff] bg-white border-transparent hover:border-[#f1eef9]'
                     }
                   `}
                 >
-                  {/* Flag Roundel / Icon */}
-                  <div className="w-10 h-10 rounded-full overflow-hidden shrink-0 border border-[#eee3fc] shadow-2xs flex items-center justify-center">
-                    {room.flagComponent ? (
-                      room.flagComponent
-                    ) : (
-                      <img src={room.avatar || room.bannerImage} alt={room.title} className="w-full h-full object-cover" />
-                    )}
-                  </div>
+                  {/* Flag Roundel / Subgroup Hash */}
+                  {room.isSubgroup ? (
+                    <div className={`w-7 h-7 rounded-lg shrink-0 flex items-center justify-center text-xs font-extrabold border ${
+                      isSelected ? 'bg-[#430f7a] text-white border-[#430f7a]' : 'bg-[#f4f0fd] text-[#6b34b3] border-[#e6dcf9]'
+                    }`}>
+                      #
+                    </div>
+                  ) : (
+                    <div className="w-10 h-10 rounded-full overflow-hidden shrink-0 border border-[#eee3fc] shadow-2xs flex items-center justify-center">
+                      {room.flagComponent ? (
+                        room.flagComponent
+                      ) : (
+                        <img src={room.avatar || room.bannerImage} alt={room.title} className="w-full h-full object-cover" />
+                      )}
+                    </div>
+                  )}
 
                   {/* Title & Real Snippet */}
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-1 mb-0.5">
-                      <h3 className={`text-xs truncate ${isSelected ? 'font-extrabold text-[#430f7a]' : 'font-bold text-[#1b1233]'}`}>
-                        {room.title}
-                      </h3>
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <h3 className={`truncate ${room.isSubgroup ? 'text-[11.5px]' : 'text-xs'} ${isSelected ? 'font-extrabold text-[#430f7a]' : 'font-bold text-[#1b1233]'}`}>
+                          {room.title}
+                        </h3>
+                        {room.isSubgroup && (
+                          <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#f4f0fd] text-[#6b34b3] shrink-0">
+                            Subgroup
+                          </span>
+                        )}
+                      </div>
                       {room.lastMessageTime && (
                         <span className="text-[10px] text-[#675f80] font-medium shrink-0">
                           {room.lastMessageTime}
