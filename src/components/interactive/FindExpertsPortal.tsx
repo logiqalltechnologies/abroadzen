@@ -852,7 +852,28 @@ export function FindExpertsPortal() {
             if (!hasCountry) return false;
         }
 
+        if (appliedExpertType.trim() !== "") {
+            const expLow = appliedExpertType.toLowerCase();
+            if (expLow.includes("tour operator") || expLow.includes("travel agent")) {
+                const isTourOperator =
+                    role.toLowerCase().includes("tour operator") ||
+                    role.toLowerCase().includes("travel agent") ||
+                    advisorType.includes("tour operator") ||
+                    advisorType.includes("travel agent");
+                if (!isTourOperator) return false;
+            }
+        }
+
         if (searchText && searchText.trim() !== "") {
+            const qLow = searchText.toLowerCase().trim();
+            if (qLow.includes("tour operator") || qLow.includes("travel agent")) {
+                const isTourOperator =
+                    role.toLowerCase().includes("tour operator") ||
+                    role.toLowerCase().includes("travel agent") ||
+                    advisorType.includes("tour operator") ||
+                    advisorType.includes("travel agent");
+                if (!isTourOperator) return false;
+            }
             const fullText = [name, fullName, role, cityStr, expert.state || '', expert.country || '', bio, expert.email || '', expert.phone || expert.contact_number || '', ...tags, ...countries].join(' ');
             if (!isTextMatchingQuery(fullText, searchText)) return false;
         }
