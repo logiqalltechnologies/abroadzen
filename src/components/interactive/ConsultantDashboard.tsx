@@ -105,6 +105,7 @@ export function ConsultantDashboard() {
 
     // Dropdown & Shortcut Refs
     const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
+    const [headerAvatarFailed, setHeaderAvatarFailed] = useState(false);
     const [isProviderNotifOpen, setIsProviderNotifOpen] = useState(false);
     const [providerNotifications, setProviderNotifications] = useState<Array<{ id: number; booking_id?: number | null; title: string; message: string; is_read: boolean; created_at: string }>>([]);
     const [providerUnreadCount, setProviderUnreadCount] = useState(0);
@@ -1499,8 +1500,8 @@ export function ConsultantDashboard() {
                             aria-haspopup="true"
                             aria-expanded={isProfileMenuOpen}
                         >
-                            {profile.image && !profile.image.includes("unsplash.com") ? (
-                                <img src={profile.image} alt={profile.name} className="w-9 h-9 rounded-full object-cover border-2 border-[#dccaf7] shrink-0" />
+                            {profile.image && !profile.image.includes("unsplash.com") && !headerAvatarFailed ? (
+                                <img src={profile.image} alt={profile.name} onError={() => setHeaderAvatarFailed(true)} className="w-9 h-9 rounded-full object-cover border-2 border-[#dccaf7] shrink-0" />
                             ) : (
                                 <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#430f7a] via-[#581db5] to-[#6c22c3] text-white text-sm font-black flex items-center justify-center border-2 border-[#dccaf7] shrink-0 shadow-xs">
                                     {(profile.name || "E").charAt(0).toUpperCase()}
@@ -1520,8 +1521,8 @@ export function ConsultantDashboard() {
                         {isProfileMenuOpen && (
                             <div className="absolute right-0 mt-2.5 w-72 bg-white rounded-[24px] border border-[#dccaf7] shadow-[0_24px_50px_-16px_rgba(67,15,122,0.25)] py-2 z-[70]">
                                 <div className="px-4 py-3.5 border-b border-[#f7f2fe] flex items-center gap-3">
-                                    {profile.image && !profile.image.includes("unsplash.com") ? (
-                                        <img src={profile.image} alt={profile.name} className="w-11 h-11 rounded-full object-cover border-2 border-[#dccaf7] shrink-0" />
+                                    {profile.image && !profile.image.includes("unsplash.com") && !headerAvatarFailed ? (
+                                        <img src={profile.image} alt={profile.name} onError={() => setHeaderAvatarFailed(true)} className="w-11 h-11 rounded-full object-cover border-2 border-[#dccaf7] shrink-0" />
                                     ) : (
                                         <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#430f7a] via-[#581db5] to-[#6c22c3] text-white text-base font-black flex items-center justify-center border-2 border-[#dccaf7] shrink-0 shadow-xs">
                                             {(profile.name || "E").charAt(0).toUpperCase()}
