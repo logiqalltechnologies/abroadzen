@@ -144,34 +144,108 @@ export function PaymentCheckoutModal({
 
       const generatedOrderId = orderData.orderId;
       const targetBookingId = orderData.bookingId;
-      const simulatedPaymentId = `booking_${Date.now()}`;
 
-      await new Promise((r) => setTimeout(r, 600));
+      const verifyAndConfirm = async (payload: {
+        orderId: string;
+        paymentId: string;
+        signature: string;
+      }) => {
+        const verifyRes = await fetch("/api/bookings/verify-payment", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            orderId: payload.orderId,
+            paymentId: payload.paymentId,
+            signature: payload.signature,
+            bookingId: targetBookingId
+          })
+        });
+        const verifyData = await verifyRes.json();
+        if (verifyRes.ok && verifyData.success) {
+          setConfirmedBookingId(targetBookingId);
+          setPaymentTxId(payload.paymentId);
+          setStep("success");
+          setLoading(false);
+          if (onPaymentSuccess) onPaymentSuccess(targetBookingId);
+        } else {
+          throw new Error(verifyData.error || "Booking confirmation failed on server.");
+        }
+      };
 
-      const verifyRes = await fetch("/api/bookings/verify-payment", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          orderId: generatedOrderId,
-          paymentId: simulatedPaymentId,
-          bookingId: targetBookingId,
-          signature: "verified_consultation_booking"
-        })
-      });
+      if (orderData.isLiveGateway && orderData.keyId && Number(orderData.amountSubunits) > 0) {
+        if (typeof window !== "undefined" && !(window as any).Razorpay) {
+          await new Promise<void>((resolve, reject) => {
+            const script = document.createElement("script");
+            script.src = "https://checkout.razorpay.com/v1/checkout.js";
+            script.async = true;
+            script.onload = () => resolve();
+            script.onerror = () => reject(new Error("Failed to load Razorpay Checkout. Please check your internet connection."));
+            document.body.appendChild(script);
+          });
+        }
 
-      const verifyData = await verifyRes.json();
-      if (verifyRes.ok && verifyData.success) {
-        setConfirmedBookingId(targetBookingId);
-        setPaymentTxId(simulatedPaymentId);
-        setStep("success");
-        if (onPaymentSuccess) onPaymentSuccess(targetBookingId);
-      } else {
-        throw new Error(verifyData.error || "Booking confirmation failed on server.");
+        const fullPhone = phone.startsWith("+") ? phone : `${phoneCode}${phone}`.trim();
+        const rzp = new (window as any).Razorpay({
+          key: orderData.keyId,
+          amount: orderData.amountSubunits,
+          currency: orderData.currency || pricing.consultationCurrency,
+          name: "AbroadZen",
+          description: `Consultation with ${expertName}`,
+          order_id: generatedOrderId,
+          prefill: {
+            name,
+            email,
+            contact: fullPhone
+          },
+          notes: {
+            booking_id: String(targetBookingId),
+            expert_id: String(expertId),
+            expert_name: expertName
+          },
+          theme: { color: "#5f27c7" },
+          handler: async (rzpResponse: any) => {
+            try {
+              setStep("processing");
+              setLoading(true);
+              await verifyAndConfirm({
+                orderId: rzpResponse.razorpay_order_id || generatedOrderId,
+                paymentId: rzpResponse.razorpay_payment_id,
+                signature: rzpResponse.razorpay_signature
+              });
+            } catch (err: any) {
+              setErrorMsg(err.message || "Payment verification failed. Please contact support.");
+              setStep("error");
+              setLoading(false);
+            }
+          },
+          modal: {
+            ondismiss: () => {
+              setLoading(false);
+              setStep("review");
+            }
+          }
+        });
+
+        rzp.on("payment.failed", (resp: any) => {
+          setErrorMsg(resp?.error?.description || "Payment was declined or failed. Please try again.");
+          setStep("error");
+          setLoading(false);
+        });
+
+        rzp.open();
+        return;
       }
+
+      // Free / local fallback when Razorpay keys are not configured
+      const fallbackPaymentId = `booking_${Date.now()}`;
+      await verifyAndConfirm({
+        orderId: generatedOrderId,
+        paymentId: fallbackPaymentId,
+        signature: "verified_consultation_booking"
+      });
     } catch (err: any) {
       setErrorMsg(err.message || "Booking could not be processed. Please try again.");
       setStep("error");
-    } finally {
       setLoading(false);
     }
   };

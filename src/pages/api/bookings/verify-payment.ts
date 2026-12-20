@@ -46,8 +46,19 @@ export const POST: APIRoute = async ({ request }) => {
     const targetBookingId = bookingId || order.booking_id;
 
     // 2. Server-side signature validation
-    const secret = import.meta?.env?.RAZORPAY_KEY_SECRET || process.env.RAZORPAY_KEY_SECRET || '';
-    if (secret && signature && parseFloat(order.amount || 0) > 0) {
+    const secret = (
+      process.env.RAZORPAY_KEY_SECRET ||
+      process.env.RAZORPAY_SECRET ||
+      (import.meta?.env as any)?.RAZORPAY_KEY_SECRET ||
+      ''
+    ).trim();
+    if (secret && parseFloat(order.amount || 0) > 0) {
+      if (!signature) {
+        return new Response(
+          JSON.stringify({ success: false, error: 'Payment signature missing. Verification failed.' }),
+          { status: 400, headers: { 'Content-Type': 'application/json' } }
+        );
+      }
       const generatedSignature = crypto
         .createHmac('sha256', secret)
         .update(`${orderId}|${paymentId}`)

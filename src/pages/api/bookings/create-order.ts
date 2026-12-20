@@ -6,6 +6,10 @@ import crypto from 'crypto';
 
 export const prerender = false;
 
+const getEnvVar = (key: string): string => {
+  return (process.env[key] || (import.meta.env && (import.meta.env as any)[key]) || '').trim();
+};
+
 export const POST: APIRoute = async ({ request }) => {
   try {
     await runMigrations();
@@ -93,9 +97,10 @@ export const POST: APIRoute = async ({ request }) => {
       if (seekRes.rows[0]?.id) resolvedSeekerId = Number(seekRes.rows[0].id);
     }
 
-    const orderId = `order_${Date.now()}_${crypto.randomBytes(4).toString('hex')}`;
+    const cleanCurrency = (currency || 'EUR').toUpperCase();
     const numAmount = Math.max(0, Number(amount) || 0);
-    const feeNote = `Consultation: ${consultationFee} ${currency} + Booking Fee: €${Number(platformFeeEur) || 0}`;
+    const amountInSubunits = Math.round(numAmount * 100);
+    const feeNote = `Consultation: ${consultationFee} ${cleanCurrency} + Booking Fee: €${Number(platformFeeEur) || 0}`;
 
     let actualBookingId = bookingId;
 
@@ -141,6 +146,54 @@ export const POST: APIRoute = async ({ request }) => {
       actualBookingId = bookRes.rows[0].id;
     }
 
+    // 2. Create real Razorpay order when keys are present and amount > 0
+    const razorpayKeyId =
+      getEnvVar('RAZORPAY_KEY_ID') ||
+      getEnvVar('NEXT_PUBLIC_RAZORPAY_KEY_ID') ||
+      getEnvVar('PUBLIC_RAZORPAY_KEY_ID');
+    const razorpaySecret =
+      getEnvVar('RAZORPAY_KEY_SECRET') ||
+      getEnvVar('RAZORPAY_SECRET');
+
+    let orderId = `order_${Date.now()}_${crypto.randomBytes(4).toString('hex')}`;
+    let isLiveGateway = false;
+
+    if (razorpayKeyId && razorpaySecret && amountInSubunits > 0) {
+      const receiptId = `rcpt_bk_${actualBookingId}_${Date.now().toString(36)}`;
+      const rzpRes = await fetch('https://api.razorpay.com/v1/orders', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: 'Basic ' + Buffer.from(`${razorpayKeyId}:${razorpaySecret}`).toString('base64')
+        },
+        body: JSON.stringify({
+          amount: amountInSubunits,
+          currency: cleanCurrency,
+          receipt: receiptId,
+          notes: {
+            booking_id: String(actualBookingId),
+            expert_id: String(resolvedExpertId),
+            visa_category: String(visaCategory || 'Consultation')
+          }
+        })
+      });
+
+      const rzpData = await rzpRes.json().catch(() => ({}));
+      if (!rzpRes.ok || !rzpData.id) {
+        console.error('[API /api/bookings/create-order] Razorpay error:', rzpData);
+        return new Response(
+          JSON.stringify({
+            success: false,
+            error: rzpData?.error?.description || 'Failed to create Razorpay payment order.'
+          }),
+          { status: rzpRes.status >= 400 ? rzpRes.status : 502, headers: { 'Content-Type': 'application/json' } }
+        );
+      }
+
+      orderId = rzpData.id;
+      isLiveGateway = true;
+    }
+
     // 3. Register payment order record in database
     await pool.query(
       `INSERT INTO payment_orders (
@@ -154,10 +207,8 @@ export const POST: APIRoute = async ({ request }) => {
         terms_accepted_at,
         commission_rate
       ) VALUES ($1, $2, $3, $4, 'razorpay', 'created', $5, $6, $7)`,
-      [orderId, actualBookingId, numAmount, currency, isTermsAccepted, parsedAcceptedAt, resolvedCommissionRate]
+      [orderId, actualBookingId, numAmount, cleanCurrency, isTermsAccepted, parsedAcceptedAt, resolvedCommissionRate]
     );
-
-    const razorpayKeyId = import.meta?.env?.RAZORPAY_KEY_ID || process.env.RAZORPAY_KEY_ID || 'rzp_test_travltik_live';
 
     return new Response(
       JSON.stringify({
@@ -165,11 +216,13 @@ export const POST: APIRoute = async ({ request }) => {
         orderId,
         bookingId: actualBookingId,
         amount: numAmount,
-        currency,
+        amountSubunits: amountInSubunits,
+        currency: cleanCurrency,
         keyId: razorpayKeyId,
-        expertName,
+        isLiveGateway,
+        expertName: resolvedExpertName,
         seekerName,
-        seekerEmail,
+        seekerEmail: cleanSeekerEmail,
         seekerPhone
       }),
       { status: 200, headers: { 'Content-Type': 'application/json' } }
