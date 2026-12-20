@@ -10,17 +10,16 @@ import { useAuth, AuthProvider } from "../providers/auth-provider";
 import { CountryCodeSelect } from "../common/CountryCodeSelect";
 import { ALL_COUNTRY_DIAL_CODES } from "../../data/countryDialCodes";
 
-// ─── Available Specialities (Area of Expertise - Step 3) ───────────────────
+// ─── Available Visa Specialities (Visa Categories Only - Step 3) ─────────────
 const AVAILABLE_SERVICES = [
   { id: "study_visa", name: "Study Visa Experts", icon: GraduationCap },
   { id: "work_permit", name: "Work Permits Experts", icon: Briefcase },
+  { id: "pr_migration", name: "PR & Permanent Residency", icon: Building },
   { id: "residency_investment", name: "Residency by Investment Experts", icon: Sparkles },
   { id: "visa_appeals", name: "Visa Appeals Experts", icon: Shield },
-  { id: "pr_migration", name: "PR & Permanent Residency", icon: Building },
   { id: "tourist_visa", name: "Tourist & Visitor Visas", icon: Plane },
   { id: "business_investor", name: "Business & Investor Visas", icon: Tag },
   { id: "family_sponsorship", name: "Family & Spouse Visas", icon: Luggage },
-  { id: "travel_insurance", name: "Travel Insurance", icon: Umbrella },
 ];
 
 // ─── Available Top Countries ──────────────────────────────────────────────────
@@ -220,7 +219,8 @@ function ExpertSignupPortalContent() {
   const [pinCode, setPinCode] = useState("");
 
   // ─── Step 3: Services & Expertise Form (Clean empty initial states) ────────
-  const [selectedServices, setSelectedServices] = useState<string[]>([]);
+  const [primarySpeciality, setPrimarySpeciality] = useState<string>("");
+  const [secondarySpecialities, setSecondarySpecialities] = useState<string[]>([]);
   const [selectedDestinations, setSelectedDestinations] = useState<string[]>([]);
   const [destinationSearch, setDestinationSearch] = useState("");
   const [experience, setExperience] = useState("");
@@ -286,12 +286,18 @@ function ExpertSignupPortalContent() {
   const isPasswordValid = isMinLength && hasUppercase && hasNumber && hasSpecial;
 
   // Toggle service selection
-  const toggleService = (serviceName: string) => {
+  const selectPrimarySpeciality = (serviceName: string) => {
     clearFieldError("selectedServices");
-    if (selectedServices.includes(serviceName)) {
-      setSelectedServices(selectedServices.filter(s => s !== serviceName));
+    setPrimarySpeciality(serviceName);
+    setSecondarySpecialities((prev) => prev.filter((s) => s !== serviceName));
+  };
+
+  const toggleSecondarySpeciality = (serviceName: string) => {
+    if (serviceName === primarySpeciality) return;
+    if (secondarySpecialities.includes(serviceName)) {
+      setSecondarySpecialities(secondarySpecialities.filter((s) => s !== serviceName));
     } else {
-      setSelectedServices([...selectedServices, serviceName]);
+      setSecondarySpecialities([...secondarySpecialities, serviceName]);
     }
   };
 
@@ -441,8 +447,8 @@ function ExpertSignupPortalContent() {
     setErrorMsg("");
     const errs: Record<string, string> = {};
 
-    if (selectedServices.length === 0) {
-      errs.selectedServices = "Please select this field (choose at least one service).";
+    if (!primarySpeciality) {
+      errs.selectedServices = "Please select your Primary Speciality (choose 1).";
     }
     if (selectedDestinations.length === 0) {
       errs.selectedDestinations = "Please select this field (choose at least one destination country).";
@@ -619,6 +625,14 @@ function ExpertSignupPortalContent() {
       const fullBusinessPhone = businessPhone 
         ? (businessPhone.startsWith("+") ? businessPhone : `${businessPhoneCode} ${businessPhone}`.trim())
         : fullContact;
+      const combinedSpecialities = [
+        primarySpeciality,
+        ...secondarySpecialities.filter((s) => s && s !== primarySpeciality),
+      ].filter(Boolean);
+      const resolvedPrimaryCat = primarySpeciality.toLowerCase().includes("work")
+        ? "work_permit"
+        : (primarySpeciality || "work_permit");
+
       const payload = {
         business_name: businessName || fullName || "Service Provider",
         full_name: fullName,
@@ -636,8 +650,10 @@ function ExpertSignupPortalContent() {
         city,
         office_address: businessAddress,
         pin_code: pinCode,
-        services: selectedServices,
-        expertise_tags: selectedServices,
+        primary_speciality: primarySpeciality,
+        secondary_specialities: secondarySpecialities,
+        services: combinedSpecialities,
+        expertise_tags: combinedSpecialities,
         destinations: selectedDestinations,
         countries_expertise: JSON.stringify(selectedDestinations),
         experience: experience,
@@ -648,8 +664,8 @@ function ExpertSignupPortalContent() {
         terms_accepted: true,
         terms_accepted_at: new Date().toISOString(),
         commission_rate: 15.0,
-        service_category: selectedServices.some(s => s.toLowerCase().includes("work")) ? "work_permit" : (selectedServices[0] || "work_permit"),
-        serviceCategory: selectedServices.some(s => s.toLowerCase().includes("work")) ? "work_permit" : (selectedServices[0] || "work_permit"),
+        service_category: resolvedPrimaryCat,
+        serviceCategory: resolvedPrimaryCat,
         referral_code: referralCode.trim() || undefined,
         invite_code: referralCode.trim() || undefined,
       };
@@ -673,7 +689,7 @@ function ExpertSignupPortalContent() {
       }
 
       // Save user session in localStorage
-      const primaryCategory = selectedServices.includes("work_permit") ? "work_permit" : (selectedServices[0] || "work_permit");
+      const primaryCategory = resolvedPrimaryCat;
       if (typeof window !== "undefined") {
         if (data.user) {
           localStorage.setItem("travltik_user", JSON.stringify({ ...data.user, serviceCategory: primaryCategory }));
@@ -710,7 +726,7 @@ function ExpertSignupPortalContent() {
           localStorage.setItem("expert_website", website);
           localStorage.setItem("expert_portfolioLink", website);
         }
-        if (selectedServices.length > 0) localStorage.setItem("expert_expertiseTags", JSON.stringify(selectedServices));
+        if (combinedSpecialities.length > 0) localStorage.setItem("expert_expertiseTags", JSON.stringify(combinedSpecialities));
         if (selectedDestinations.length > 0) localStorage.setItem("expert_countriesExpertise", selectedDestinations.join(", "));
         if (experience) localStorage.setItem("expert_experience", experience);
         if (selectedLanguages.length > 0) localStorage.setItem("expert_languages", JSON.stringify(selectedLanguages));
@@ -1447,48 +1463,86 @@ function ExpertSignupPortalContent() {
               </p>
             </div>
 
-            {/* 3x3 Grid of Services */}
+            {/* Primary Speciality (Limit to Only 1) */}
             <div className={`transition-all ${fieldErrors.selectedServices ? "p-3 rounded-2xl border-2 border-rose-400 bg-rose-50/20" : ""}`}>
-              <div className="flex items-center justify-between mb-2.5">
-                <label className="block text-xs font-bold text-slate-800">
-                  Areas of Expertise / Specialities (Select all that apply) *
-                </label>
+              <div className="flex items-center justify-between mb-2.5 gap-2">
+                <div>
+                  <label className="block text-xs font-bold text-slate-800">
+                    Primary Speciality (Select only 1) *
+                  </label>
+                  <p className="text-[11px] text-slate-500 mt-0.5">
+                    Choose your single core visa &amp; immigration speciality.
+                  </p>
+                </div>
                 {fieldErrors.selectedServices && (
-                  <span className="text-[11px] sm:text-xs text-rose-600 font-bold flex items-center gap-1 animate-fade-in">
-                    ⚠️ Please select this field
+                  <span className="text-[11px] sm:text-xs text-rose-600 font-bold flex items-center gap-1 animate-fade-in shrink-0">
+                    ⚠️ Please select 1 speciality
                   </span>
                 )}
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 {AVAILABLE_SERVICES.map((s) => {
                   const Icon = s.icon;
-                  const isSelected = selectedServices.includes(s.name);
+                  const isSelected = primarySpeciality === s.name;
                   return (
                     <button
                       key={s.id}
                       type="button"
-                      onClick={() => toggleService(s.name)}
-                      className={`relative p-3.5 sm:p-4 rounded-2xl border text-left flex flex-col justify-between transition-all cursor-pointer min-h-[90px] sm:min-h-[100px] ${
+                      onClick={() => selectPrimarySpeciality(s.name)}
+                      className={`relative p-3.5 rounded-2xl border text-left flex flex-col justify-between transition-all cursor-pointer min-h-[88px] ${
                         isSelected
-                          ? "border-2 border-[#481268] bg-purple-50/50 shadow-xs"
+                          ? "border-2 border-[#481268] bg-purple-50/60 shadow-xs"
                           : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/50"
                       }`}
                     >
-                      {/* Checkmark indicator */}
                       <div className="flex items-center justify-between w-full mb-2">
                         <div className={`p-1.5 rounded-xl ${isSelected ? "bg-[#481268] text-white" : "bg-slate-100 text-slate-600"}`}>
                           <Icon className="w-4 h-4" />
                         </div>
-                        <div className={`w-4 h-4 rounded-md border flex items-center justify-center transition-all ${
+                        <div className={`w-4 h-4 rounded-full border flex items-center justify-center transition-all ${
                           isSelected ? "border-[#481268] bg-[#481268] text-white" : "border-slate-300 bg-white"
                         }`}>
-                          {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
+                          {isSelected && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
                         </div>
                       </div>
 
                       <span className={`text-xs font-bold leading-snug ${isSelected ? "text-slate-900" : "text-slate-700"}`}>
                         {s.name}
                       </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Secondary Specialities (Visa Categories Only) */}
+            <div>
+              <div className="mb-2.5">
+                <label className="block text-xs font-bold text-slate-800">
+                  Secondary Specialities (Visa categories only · Optional)
+                </label>
+                <p className="text-[11px] text-slate-500 mt-0.5">
+                  Add other visa categories you handle (visa categories only — no forex, flights, or insurance).
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {AVAILABLE_SERVICES.filter((s) => s.name !== primarySpeciality).map((s) => {
+                  const Icon = s.icon;
+                  const isSelected = secondarySpecialities.includes(s.name);
+                  return (
+                    <button
+                      key={`sec-${s.id}`}
+                      type="button"
+                      onClick={() => toggleSecondarySpeciality(s.name)}
+                      className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+                        isSelected
+                          ? "border-[#481268] bg-purple-50 text-[#481268] shadow-2xs"
+                          : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50"
+                      }`}
+                    >
+                      <Icon className="w-3.5 h-3.5 shrink-0" />
+                      <span>{s.name}</span>
+                      {isSelected && <Check className="w-3.5 h-3.5 stroke-[3] shrink-0" />}
                     </button>
                   );
                 })}
@@ -1841,14 +1895,19 @@ function ExpertSignupPortalContent() {
                     </div>
                   </div>
 
-                  {/* Item: Services */}
+                  {/* Item: Specialities */}
                   <div className="flex items-start gap-3 text-xs sm:text-sm">
                     <div className="p-1.5 rounded-lg bg-purple-50 text-[#481268] shrink-0 mt-0.5">
                       <Shield className="w-4 h-4" />
                     </div>
                     <div>
-                      <div className="text-[11px] font-semibold text-slate-400">Services</div>
-                      <div className="font-bold text-slate-800">{selectedServices.join(", ")}</div>
+                      <div className="text-[11px] font-semibold text-slate-400">Primary Speciality</div>
+                      <div className="font-bold text-slate-800">{primarySpeciality}</div>
+                      {secondarySpecialities.length > 0 && (
+                        <div className="text-[11px] text-slate-500 mt-1">
+                          Secondary: <span className="font-semibold text-slate-700">{secondarySpecialities.join(", ")}</span>
+                        </div>
+                      )}
                     </div>
                   </div>
 
