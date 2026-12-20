@@ -1005,122 +1005,124 @@ export const VisaApplicationWorkspace: React.FC<Props> = ({
         )}
       </div>
 
-      {/* Empty State when no cases exist */}
-      {!loadingCases && cases.length === 0 && (
-        <div className={`${AZ_CARD} p-10 text-center space-y-3`}>
-          <div className="w-12 h-12 mx-auto rounded-2xl bg-[#f7f2fe] text-[#581db5] flex items-center justify-center">
-            <FileText className="w-6 h-6" />
+      {/* Main Workspace: Always-Visible 5-Option Sidebar + Case Content / Empty State */}
+      <div className="flex flex-col md:flex-row gap-5 items-start">
+        {/* Dark-Purple Gradient Workspace Sidebar (Exact 5 Modules + Activity Log; top horizontal scroll <768px) */}
+        <aside
+          className="w-full md:w-[238px] shrink-0 rounded-[20px] p-2.5 text-white shadow-[0_18px_40px_-18px_rgba(36,32,79,0.55)] border border-[#5146a5]/40"
+          style={{ background: "linear-gradient(165deg, #24204f 0%, #31286c 55%, #40378a 100%)" }}
+        >
+          <div className="hidden md:flex items-center justify-between px-3 py-2 mb-1 border-b border-white/10">
+            <span className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-white/60">
+              Case Modules
+            </span>
+            <span className="text-[10px] font-bold text-[#ff9877]">
+              {selectedBookingId ? `#${selectedBookingId}` : "No case"}
+            </span>
           </div>
-          <h3 className="text-base font-extrabold text-[#1b1233]">No Client Cases Yet</h3>
-          <p className="text-xs text-[#675f80] max-w-md mx-auto">
-            Once an applicant books a consultation or you create a client case, their case workspace will appear here.
-          </p>
-          <button
-            type="button"
-            onClick={() => setShowNewCaseModal(true)}
-            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#430f7a] to-[#581db5] text-white text-xs font-bold shadow-md cursor-pointer"
-          >
-            <Plus className="w-4 h-4" /> Create First Case
-          </button>
-        </div>
-      )}
 
-      {/* Main Workspace Tabs & Panels */}
-      {selectedBookingId && (loadingCases || loadingWorkspace) && !bundle ? (
-        <div className={`${AZ_CARD} p-10 text-center text-xs font-bold text-[#675f80]`}>
-          Loading real case workspace from database...
-        </div>
-      ) : selectedBookingId && bundle ? (
-        <div className="flex flex-col md:flex-row gap-5 items-start">
-          {/* Dark-Purple Gradient Workspace Sidebar (Exact 5 Modules + Activity Log; top horizontal scroll <768px) */}
-          <aside
-            className="w-full md:w-[238px] shrink-0 rounded-[20px] p-2.5 text-white shadow-[0_18px_40px_-18px_rgba(36,32,79,0.55)] border border-[#5146a5]/40"
-            style={{ background: "linear-gradient(165deg, #24204f 0%, #31286c 55%, #40378a 100%)" }}
-          >
-            <div className="hidden md:flex items-center justify-between px-3 py-2 mb-1 border-b border-white/10">
-              <span className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-white/60">
-                Case Modules
-              </span>
-              <span className="text-[10px] font-bold text-[#ff9877]">
-                #{selectedBookingId}
-              </span>
-            </div>
-
-            <nav className="flex md:flex-col gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
-              {workspaceModules.map((mod) => {
-                const active = activeTab === mod.id;
-                return (
-                  <button
-                    key={mod.id}
-                    type="button"
-                    onClick={() => setActiveTab(mod.id)}
-                    style={
-                      active
-                        ? {
-                            background: "linear-gradient(90deg, rgba(255,255,255,0.16), rgba(255,255,255,0.05))",
-                            boxShadow: "inset 3px 0 #ff9877",
-                          }
-                        : undefined
-                    }
-                    className={`group flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-150 cursor-pointer shrink-0 ${
-                      active
-                        ? "text-white"
-                        : "text-white/75 hover:text-white hover:bg-white/10 md:hover:translate-x-1"
-                    }`}
-                  >
-                    <span className="flex items-center gap-2.5">
-                      <span className="w-5 h-5 rounded-md bg-white/10 flex items-center justify-center text-[13px] font-extrabold shrink-0">
-                        {mod.symbol}
+          <nav className="flex md:flex-col gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
+            {workspaceModules.map((mod) => {
+              const active = activeTab === mod.id;
+              return (
+                <button
+                  key={mod.id}
+                  type="button"
+                  onClick={() => setActiveTab(mod.id)}
+                  style={
+                    active
+                      ? {
+                          background: "linear-gradient(90deg, rgba(255,255,255,0.16), rgba(255,255,255,0.05))",
+                          boxShadow: "inset 3px 0 #ff9877",
+                        }
+                      : undefined
+                  }
+                  className={`group flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-150 cursor-pointer shrink-0 ${
+                    active
+                      ? "text-white"
+                      : "text-white/75 hover:text-white hover:bg-white/10 md:hover:translate-x-1"
+                  }`}
+                >
+                  <span className="flex items-center gap-2.5">
+                    <span className="w-5 h-5 rounded-md bg-white/10 flex items-center justify-center text-[13px] font-extrabold shrink-0">
+                      {mod.symbol}
+                    </span>
+                    <span>{mod.label}</span>
+                  </span>
+                  <span className="flex items-center gap-1.5 shrink-0">
+                    {selectedBookingId && mod.locked && <Lock className="w-3 h-3 text-[#ff9877]" />}
+                    {mod.badge !== undefined && (
+                      <span className="px-1.5 py-0.5 rounded-full bg-white/15 text-[10px] font-extrabold text-white">
+                        {mod.badge}
                       </span>
-                      <span>{mod.label}</span>
-                    </span>
-                    <span className="flex items-center gap-1.5 shrink-0">
-                      {mod.locked && <Lock className="w-3 h-3 text-[#ff9877]" />}
-                      {mod.badge !== undefined && (
-                        <span className="px-1.5 py-0.5 rounded-full bg-white/15 text-[10px] font-extrabold text-white">
-                          {mod.badge}
-                        </span>
-                      )}
-                    </span>
-                  </button>
-                );
-              })}
+                    )}
+                  </span>
+                </button>
+              );
+            })}
 
-              <div className="hidden md:block my-1 border-t border-white/10" />
+            <div className="hidden md:block my-1 border-t border-white/10" />
 
+            <button
+              type="button"
+              onClick={() => setActiveTab("activity")}
+              style={
+                activeTab === "activity"
+                  ? {
+                      background: "linear-gradient(90deg, rgba(255,255,255,0.16), rgba(255,255,255,0.05))",
+                      boxShadow: "inset 3px 0 #ff9877",
+                    }
+                  : undefined
+              }
+              className={`flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-150 cursor-pointer shrink-0 ${
+                activeTab === "activity"
+                  ? "text-white"
+                  : "text-white/75 hover:text-white hover:bg-white/10 md:hover:translate-x-1"
+              }`}
+            >
+              <span className="flex items-center gap-2.5">
+                <span className="w-5 h-5 rounded-md bg-white/10 flex items-center justify-center text-[13px] font-extrabold shrink-0">
+                  ◷
+                </span>
+                <span>Activity log</span>
+              </span>
+              {(bundle?.activity?.length || 0) > 0 && (
+                <span className="px-1.5 py-0.5 rounded-full bg-white/15 text-[10px] font-extrabold text-white">
+                  {bundle?.activity?.length}
+                </span>
+              )}
+            </button>
+          </nav>
+        </aside>
+
+        <div className="flex-1 min-w-0 w-full space-y-5">
+          {!loadingCases && cases.length === 0 ? (
+            <div className={`${AZ_CARD} p-10 text-center space-y-3`}>
+              <div className="w-12 h-12 mx-auto rounded-2xl bg-[#f7f2fe] text-[#581db5] flex items-center justify-center">
+                <FileText className="w-6 h-6" />
+              </div>
+              <h3 className="text-base font-extrabold text-[#1b1233]">No Client Cases Yet</h3>
+              <p className="text-xs text-[#675f80] max-w-md mx-auto">
+                Once an applicant books a consultation or you create a client case, you can manage{" "}
+                <span className="font-bold text-[#430f7a]">
+                  {workspaceModules.find((m) => m.id === activeTab)?.label || "Activity log"}
+                </span>{" "}
+                and all case modules here.
+              </p>
               <button
                 type="button"
-                onClick={() => setActiveTab("activity")}
-                style={
-                  activeTab === "activity"
-                    ? {
-                        background: "linear-gradient(90deg, rgba(255,255,255,0.16), rgba(255,255,255,0.05))",
-                        boxShadow: "inset 3px 0 #ff9877",
-                      }
-                    : undefined
-                }
-                className={`flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-150 cursor-pointer shrink-0 ${
-                  activeTab === "activity"
-                    ? "text-white"
-                    : "text-white/75 hover:text-white hover:bg-white/10 md:hover:translate-x-1"
-                }`}
+                onClick={() => setShowNewCaseModal(true)}
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#430f7a] to-[#581db5] text-white text-xs font-bold shadow-md cursor-pointer"
               >
-                <span className="flex items-center gap-2.5">
-                  <span className="w-5 h-5 rounded-md bg-white/10 flex items-center justify-center text-[13px] font-extrabold shrink-0">
-                    ◷
-                  </span>
-                  <span>Activity log</span>
-                </span>
-                {bundle.activity.length > 0 && (
-                  <span className="px-1.5 py-0.5 rounded-full bg-white/15 text-[10px] font-extrabold text-white">
-                    {bundle.activity.length}
-                  </span>
-                )}
+                <Plus className="w-4 h-4" /> Create First Case
               </button>
-            </nav>
-          </aside>
-
-          <div className="flex-1 min-w-0 w-full space-y-5">
+            </div>
+          ) : selectedBookingId && (loadingCases || loadingWorkspace) && !bundle ? (
+            <div className={`${AZ_CARD} p-10 text-center text-xs font-bold text-[#675f80]`}>
+              Loading real case workspace from database...
+            </div>
+          ) : selectedBookingId && bundle ? (
+            <>
 
           {/* MODULE 0: SUBMIT REQUIREMENTS & APPROVAL GATE */}
           {activeTab === "requirements" && (
@@ -2111,9 +2113,10 @@ export const VisaApplicationWorkspace: React.FC<Props> = ({
               )}
             </div>
           )}
-          </div>
+            </>
+          ) : null}
         </div>
-      ) : null}
+      </div>
 
       {/* MODAL: CREATE NEW CASE */}
       {showNewCaseModal &&
