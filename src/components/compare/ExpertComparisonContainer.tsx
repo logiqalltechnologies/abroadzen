@@ -37,10 +37,17 @@ export function ExpertComparisonContainer() {
 
   useEffect(() => {
     let ids: string[] = [];
+    let filterDest = "";
+    let filterVisa = "";
+    let filterSort = "";
 
     if (typeof window !== "undefined") {
       const urlParams = new URLSearchParams(window.location.search);
       const urlIds = urlParams.get("ids");
+      filterDest = (urlParams.get("destination") || "").trim().toLowerCase();
+      filterVisa = (urlParams.get("visa") || "").trim().toLowerCase();
+      filterSort = (urlParams.get("sort") || "").trim().toLowerCase();
+
       if (urlIds) {
         ids = urlIds.split(",").map(s => s.trim().replace(/^db_/i, "")).filter(Boolean);
       } else {
@@ -58,13 +65,16 @@ export function ExpertComparisonContainer() {
       }
     }
 
-    loadComparisonData(ids);
+    if (ids.length > 0) {
+      loadComparisonData(ids);
+    }
 
-    // Fetch real registered experts for "+ Add Expert" and Popular Comparisons (zero dummy data)
+    // Fetch real registered experts for "+ Add Expert", Popular Comparisons, and query-param auto-compare (zero dummy data)
     fetch("/api/experts")
       .then(r => r.json())
       .then(data => {
         if ((data?.success || data?.status === "success") && Array.isArray(data.experts)) {
+          const realRows = data.experts.filter((row: any) => !row.isDummy && !String(row.id).startsWith("dummy_"));
           const mapped: DirectoryExpertOption[] = data.experts.map((row: any) => ({
             id: String(row.id).replace(/^db_/i, ""),
             name: row.businessName || row.business_name || row.fullName || row.full_name || row.name || "Registered Consultant",
@@ -74,9 +84,40 @@ export function ExpertComparisonContainer() {
             isVerified: Boolean(row.isVerified || row.is_verified),
           }));
           setDirectoryExperts(mapped);
+
+          if (ids.length === 0) {
+            const poolRows = realRows.length > 0 ? realRows : data.experts;
+            let matched = poolRows.filter((row: any) => {
+              const hay = JSON.stringify({
+                countries: row.countries || row.targetCountries || row.country || "",
+                specs: row.specialities || row.specializations || row.services || row.role || ""
+              }).toLowerCase();
+              const destOk = !filterDest || filterDest === "other" || hay.includes(filterDest);
+              const visaKeyword = filterVisa.split(" ")[0] || "";
+              const visaOk = !visaKeyword || hay.includes(visaKeyword);
+              return destOk && visaOk;
+            });
+            if (matched.length === 0) matched = poolRows;
+
+            if (filterSort.includes("fee") || filterSort.includes("lowest")) {
+              matched = [...matched].sort((a: any, b: any) => (Number(a.consultationFee || a.hourlyRate || 9999) - Number(b.consultationFee || b.hourlyRate || 9999)));
+            } else if (filterSort.includes("experience")) {
+              matched = [...matched].sort((a: any, b: any) => (Number(b.yearsExperience || b.experience || 0) - Number(a.yearsExperience || a.experience || 0)));
+            }
+
+            const autoIds = matched
+              .slice(0, 3)
+              .map((row: any) => String(row.id).replace(/^db_/i, ""))
+              .filter(Boolean);
+            loadComparisonData(autoIds);
+          }
+        } else if (ids.length === 0) {
+          setLoading(false);
         }
       })
-      .catch(() => {});
+      .catch(() => {
+        if (ids.length === 0) setLoading(false);
+      });
   }, []);
 
   const handleRemove = (removeId: string) => {

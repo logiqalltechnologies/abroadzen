@@ -1,14 +1,7 @@
 ---
 // src/pages/compare-consultants.astro
-import Layout from '../layouts/Layout.astro';
-import { CompareConsultantsPortal } from '../components/interactive/CompareConsultantsPortal';
+// Redirect legacy route to the real database-backed expert comparison page
+export const prerender = false;
+const targetSearch = new URL(Astro.request.url).search || '';
+return Astro.redirect(`/compare/experts${targetSearch}`, 302);
 ---
-
-<Layout 
-  title="Compare Immigration Consultants | Side-by-Side Comparison | Abroad Zen" 
-  description="Compare top-rated verified immigration consultants, experience, visa success rate, transparent fees, and client reviews side by side."
->
-  <div class="bg-[#f8fafc] min-h-screen">
-    <CompareConsultantsPortal client:only="react" />
-  </div>
-</Layout>

@@ -3679,7 +3679,7 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
         <a href="/pr-residency">🛂 PR &amp; Residency</a>
         <a href="/tools">🧮 Migration Calculators</a>
         <a href="/community">💬 Communities</a>
-        <a href="/compare-consultants">⚖️ Compare Consultants</a>
+        <a href="/compare/experts">⚖️ Compare Consultants</a>
       </div>
     </div>
   </div>
@@ -7128,7 +7128,7 @@ if (goBtn) {
       if (cmpVisa) cParams.set('visa', cmpVisa);
       if (cmpSort) cParams.set('sort', cmpSort);
       if (cmpMode) cParams.set('mode', cmpMode);
-      window.location.href = '/compare-consultants' + (cParams.toString() ? '?' + cParams.toString() : '');
+      window.location.href = '/compare/experts' + (cParams.toString() ? '?' + cParams.toString() : '');
       return;
     }
 

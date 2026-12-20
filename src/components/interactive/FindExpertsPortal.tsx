@@ -1353,7 +1353,7 @@ export function FindExpertsPortal() {
                                 </span>
                             )}
                             <a
-                                href={comparedIds.length > 0 ? `/compare/experts?ids=${comparedIds.join(",")}` : "/compare-consultants"}
+                                href={comparedIds.length > 0 ? `/compare/experts?ids=${comparedIds.join(",")}` : "/compare/experts"}
                                 className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#430f7a] bg-white hover:bg-[#f7f2fe] border border-[#dccaf7] hover:border-[#581db5] px-3 py-1 rounded-full shadow-2xs transition-all cursor-pointer"
                             >
                                 <Scale className="w-3.5 h-3.5 text-[#581db5]" />
