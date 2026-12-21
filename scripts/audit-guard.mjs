@@ -1,0 +1,205 @@
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = path.resolve(__dirname, '..');
+
+function loadEnv() {
+  const env = { ...process.env };
+  const envPath = path.join(rootDir, '.env');
+  if (fs.existsSync(envPath)) {
+    for (const line of fs.readFileSync(envPath, 'utf8').split(/\r?\n/)) {
+      const m = line.match(/^([A-Za-z0-9_]+)=(.*)$/);
+      if (m && !env[m[1]]) {
+        env[m[1]] = m[2].trim().replace(/^['"]|['"]$/g, '');
+      }
+    }
+  }
+  return env;
+}
+
+async function isServerUp(baseUrl) {
+  try {
+    const r = await fetch(`${baseUrl}/robots.txt`);
+    return r.ok;
+  } catch {
+    return false;
+  }
+}
+
+async function startTempServer(port) {
+  const entry = path.join(rootDir, 'dist', 'server', 'entry.mjs');
+  if (!fs.existsSync(entry)) {
+    throw new Error('dist/server/entry.mjs not found. Run `npm run build` first.');
+  }
+  const env = { ...loadEnv(), PORT: String(port), HOST: '127.0.0.1' };
+  const child = spawn('node', [entry], { env, stdio: ['ignore', 'pipe', 'pipe'] });
+  const baseUrl = `http://127.0.0.1:${port}`;
+  for (let i = 0; i < 40; i++) {
+    if (await isServerUp(baseUrl)) return { child, baseUrl };
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  child.kill();
+  throw new Error('Timed out waiting for SSR server to boot.');
+}
+
+async function main() {
+  let baseUrl = process.env.AUDIT_BASE_URL || 'http://localhost:4321';
+  let spawned = null;
+
+  if (!process.env.AUDIT_BASE_URL && !(await isServerUp(baseUrl))) {
+    const started = await startTempServer(4331);
+    spawned = started.child;
+    baseUrl = started.baseUrl;
+  }
+
+  const failures = [];
+  const fail = (msg) => failures.push(msg);
+
+  try {
+    const publicRoutes = [
+      '/',
+      '/find-experts',
+      '/universities',
+      '/jobs',
+      '/tours',
+      '/pr-residency',
+      '/ai-tools',
+      '/planner',
+      '/community',
+      '/contact',
+      '/visas',
+      '/support',
+      '/terms',
+      '/privacy',
+    ];
+
+    const forbiddenPatterns = [
+      { label: 'Signed in as', re: /Signed in as/i },
+      { label: 'TravlTik', re: /TravlTik/ },
+      { label: '100% Visa', re: /100%\s*(?:student\s*)?visa/i },
+      { label: '100% SUCCESS', re: /100%\s*SUCCESS/i },
+      { label: 'Zero Hallucinations', re: /Zero Hallucinations/i },
+      { label: 'raw *(All milestone', re: /\*\(All milestone/i },
+      { label: 'Preparing encrypted authentication', re: /Preparing encrypted authentication/i },
+    ];
+
+    for (const route of publicRoutes) {
+      const res = await fetch(`${baseUrl}${route}`);
+      if (res.status !== 200) {
+        fail(`${route}: expected HTTP 200, got ${res.status}`);
+        continue;
+      }
+      const html = await res.text();
+      for (const pat of forbiddenPatterns) {
+        if (pat.re.test(html)) {
+          fail(`${route}: forbidden string matched (${pat.label})`);
+        }
+      }
+      const optionCount = (html.match(/<option\b/gi) || []).length;
+      if (optionCount > 25) {
+        fail(`${route}: <option> count ${optionCount} exceeds limit (25)`);
+      }
+    }
+
+    // Check /login & /signup
+    for (const authRoute of ['/login', '/signup']) {
+      const res = await fetch(`${baseUrl}${authRoute}`);
+      if (res.status !== 200) {
+        fail(`${authRoute}: expected HTTP 200, got ${res.status}`);
+        continue;
+      }
+      const xRobots = (res.headers.get('x-robots-tag') || '').toLowerCase();
+      if (!xRobots.includes('noindex')) {
+        fail(`${authRoute}: missing X-Robots-Tag noindex header`);
+      }
+      const html = await res.text();
+      if (!/noindex,\s*nofollow/i.test(html)) {
+        fail(`${authRoute}: missing meta robots noindex, nofollow`);
+      }
+      if (authRoute === '/login') {
+        if (!html.includes('id="login-email"') || !html.includes('Continue with Google')) {
+          fail('/login: email input or Continue with Google missing from SSR HTML');
+        }
+        if (/Preparing encrypted authentication|Opening Secure Sign In/i.test(html)) {
+          fail('/login: placeholder loader still present in SSR HTML');
+        }
+      }
+    }
+
+    // Check private routes noindex headers
+    for (const priv of ['/traveller/dashboard', '/service-provider/dashboard', '/admin', '/checkout']) {
+      const res = await fetch(`${baseUrl}${priv}`, { redirect: 'manual' });
+      const xRobots = (res.headers.get('x-robots-tag') || '').toLowerCase();
+      if (!xRobots.includes('noindex')) {
+        fail(`${priv}: missing X-Robots-Tag noindex header`);
+      }
+    }
+
+    // Check /expert/db_2
+    const exp2Res = await fetch(`${baseUrl}/expert/db_2`);
+    const exp2Html = await exp2Res.text();
+    if (!/noindex,\s*nofollow/i.test(exp2Html)) {
+      fail('/expert/db_2: missing noindex, nofollow meta');
+    }
+    if (/\(0 Reviews\)/i.test(exp2Html)) {
+      fail('/expert/db_2: still showing (0 Reviews)');
+    }
+
+    // Check /api/experts hygiene & deduplication
+    const expApiRes = await fetch(`${baseUrl}/api/experts`);
+    if (!expApiRes.ok) {
+      fail(`/api/experts: HTTP ${expApiRes.status}`);
+    } else {
+      const expJson = await expApiRes.json();
+      const experts = Array.isArray(expJson.experts) ? expJson.experts : [];
+      const soulCount = experts.filter((e) => /soul/i.test(e.name || '')).length;
+      const travelPlayCount = experts.filter((e) => /travel\s*(and\s*)?play/i.test(e.name || '')).length;
+      if (soulCount > 1) fail(`/api/experts: duplicate Soul Overseas entries (${soulCount})`);
+      if (travelPlayCount > 1) fail(`/api/experts: duplicate Travel and Play entries (${travelPlayCount})`);
+      for (const bad of ['Manager Office', 'Technicalshrek123', 'sucess visas']) {
+        if (experts.some((e) => (e.name || '').toLowerCase() === bad.toLowerCase())) {
+          fail(`/api/experts: forbidden test/typo expert present (${bad})`);
+        }
+      }
+    }
+
+    // Check /api/community/messages test accounts
+    const commApiRes = await fetch(`${baseUrl}/api/community/messages`);
+    if (!commApiRes.ok) {
+      fail(`/api/community/messages: HTTP ${commApiRes.status}`);
+    } else {
+      const commText = await commApiRes.text();
+      if (/D Tejas|DT SF|Ecom RTX|Futurniq 1021|FF Gaming 1818|God Op|he lk/i.test(commText)) {
+        fail('/api/community/messages: test seeker accounts leaked into community roster');
+      }
+    }
+
+    // Check /sitemap.xml
+    const smRes = await fetch(`${baseUrl}/sitemap.xml`);
+    if (!smRes.ok) {
+      fail(`/sitemap.xml: HTTP ${smRes.status}`);
+    } else {
+      const smXml = await smRes.text();
+      if (smXml.includes('/expert/2<') || smXml.includes('/expert/5<')) {
+        fail('/sitemap.xml: archived/test expert IDs (2 or 5) present');
+      }
+    }
+
+    if (failures.length > 0) {
+      console.error('❌ AUDIT GUARD FAILED:\n' + failures.map((f) => `  - ${f}`).join('\n'));
+      process.exitCode = 1;
+    } else {
+      console.log(`✅ AUDIT GUARD PASSED (${publicRoutes.length} public routes, auth/private headers, experts DB, community roster, sitemap verified against ${baseUrl})`);
+    }
+  } finally {
+    if (spawned) spawned.kill();
+  }
+}
+
+main().catch((err) => {
+  console.error('❌ AUDIT GUARD CRASHED:', err);
+  process.exit(1);
+});

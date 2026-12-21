@@ -4280,7 +4280,7 @@ return (
               </div>
 
               <p className="text-[11px] text-slate-500 font-medium italic text-center mt-5">
-                *(All milestone and payment percentages shall be decided and mutually agreed upon between the consultant and applicant before starting the process)
+                <em>Note: All milestone and payment percentages shall be decided and mutually agreed upon between the consultant and applicant before starting the process.</em>
               </p>
 
             </div>
