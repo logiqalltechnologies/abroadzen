@@ -40,23 +40,6 @@ import { LoginPortal } from '../components/interactive/LoginPortal';
     <div class="absolute -bottom-24 right-1/4 w-[520px] h-[520px] rounded-full bg-[#dccaf7]/55 blur-[90px]"></div>
   </div>
 
-  <!-- Instant HTML Boot Loader (Removed by LoginPortal on mount) -->
-  <div id="az-login-boot-loader" class="fixed inset-0 z-40 bg-[#fdfcff]/80 backdrop-blur-sm flex items-center justify-center p-4 az-auth-crisp">
-    <div class="bg-white rounded-[28px] p-6 max-w-[425px] w-full shadow-[0_20px_50px_-16px_rgba(67,15,122,0.16)] border-[1.5px] border-[#430f7a]/15 flex flex-col items-center text-center space-y-4">
-      <img src="/logo.png?v=24" alt="Abroad Zen Logo" class="h-8 w-auto object-contain" />
-      <div class="relative flex items-center justify-center">
-        <div class="w-10 h-10 rounded-full border-4 border-[#eee3fc] border-t-[#581db5] animate-spin"></div>
-      </div>
-      <div class="space-y-1">
-        <h2 class="text-base font-bold text-[#1b1233]">Opening Secure Sign In</h2>
-        <p class="text-xs font-medium text-[#675f80]">Preparing encrypted authentication...</p>
-      </div>
-      <div class="w-36 h-1.5 bg-[#f4effb] rounded-full overflow-hidden">
-        <div class="h-full w-2/3 bg-gradient-to-r from-[#430f7a] via-[#581db5] to-[#00b070] rounded-full animate-pulse"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Flow-Aligned Crisp Login Card -->
-  <LoginPortal client:only="react" />
+  <!-- Flow-Aligned Crisp Login Card (Rendered immediately on SSR, hydrated via client:load) -->
+  <LoginPortal client:load />
 </Layout>

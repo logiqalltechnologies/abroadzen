@@ -10,153 +10,7 @@ import {
 import { JobSchema } from "../seo/JobSchema";
 import { InternationalJobDriveShowcase } from "./InternationalJobDriveShowcase";
 
-const initialJobs = [
-  {
-    id: "const-1",
-    title: "Construction Crew Recruitment",
-    company: "Maldives Agency Channel",
-    location: "Greece 🇬🇷",
-    country: "Greece",
-    countryCode: "gr",
-    category: "Engineering",
-    salary: "EUR €2,200–€2,800",
-    salaryNote: "per month",
-    posted: "Urgent",
-    type: "Contract (30 slots)",
-    sponsorship: true,
-    relocation: true,
-    featured: true,
-    urgent: true,
-    isVerified: false,
-    logo: "/images/construction_worker.jpg",
-    heroImg: "/images/job_construction_greece.png",
-    tags: ["Verified Contract", "Accommodations Provided", "Maldives Channel"],
-    desc: "Urgent hiring of 30 construction crew workers for multiple major sites in Athens & Corfu, Greece. Verified employment contracts with accommodation fully provided.",
-    icon: HardHat,
-    iconColor: "from-amber-500 to-orange-600",
-  },
-  {
-    id: "1",
-    title: "Senior Full Stack Engineer",
-    company: "Tech Innovations Inc.",
-    location: "Toronto, Canada",
-    country: "Canada",
-    countryCode: "ca",
-    category: "IT & Tech",
-    salary: "CAD $95K–$120K",
-    salaryNote: "per year",
-    posted: "2h ago",
-    type: "Full-Time",
-    sponsorship: true,
-    relocation: false,
-    featured: true,
-    urgent: true,
-    isVerified: true,
-    logo: "https://images.unsplash.com/photo-1549924231-f129b911e442?w=120&h=120&fit=crop",
-    heroImg: "/images/job_tech_engineer.png",
-    tags: ["React", "Node.js", "AWS", "LMIA"],
-    desc: "Looking for an experienced Full Stack Engineer. LMIA work permit pathway available for the right candidate.",
-    icon: Code2,
-    iconColor: "from-violet-500 to-indigo-600",
-  },
-  {
-    id: "2",
-    title: "Registered Nurse — ICU Specialist",
-    company: "Royal Dubai Hospital",
-    location: "Dubai, UAE",
-    country: "UAE",
-    countryCode: "ae",
-    category: "Healthcare",
-    salary: "AED 12K–18K",
-    salaryNote: "per month",
-    posted: "5h ago",
-    type: "Full-Time",
-    sponsorship: true,
-    relocation: true,
-    featured: false,
-    urgent: false,
-    isVerified: true,
-    logo: "https://images.unsplash.com/photo-1538108149393-fbbd81895907?w=120&h=120&fit=crop",
-    heroImg: "/images/job_nurse_dubai.png",
-    tags: ["ICU", "DHA License", "Tax-Free", "Relocation"],
-    desc: "Hiring ICU nurses for luxury hospital in Dubai. UAE employment visa provided. Tax-free salary with premium accommodation.",
-    icon: Stethoscope,
-    iconColor: "from-rose-500 to-pink-600",
-  },
-
-  {
-    id: "4",
-    title: "Executive Chef — Fine Dining",
-    company: "The Ritz London",
-    location: "London, UK",
-    country: "UK",
-    countryCode: "gb",
-    category: "Hospitality",
-    salary: "GBP £55K–£75K",
-    salaryNote: "per year",
-    posted: "3h ago",
-    type: "Full-Time",
-    sponsorship: true,
-    relocation: false,
-    featured: true,
-    urgent: false,
-    isVerified: true,
-    logo: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=120&h=120&fit=crop",
-    heroImg: "/images/job_chef_london.png",
-    tags: ["Fine Dining", "Skilled Worker Visa", "Tier 2"],
-    desc: "Prestigious fine-dining establishment seeks experienced executive chef. Full UK Skilled Worker permit support.",
-    icon: ChefHat,
-    iconColor: "from-emerald-500 to-teal-600",
-  },
-  {
-    id: "5",
-    title: "Data Scientist — AI Division",
-    company: "DataViz GmbH",
-    location: "Berlin, Germany",
-    country: "Germany",
-    countryCode: "de",
-    category: "IT & Tech",
-    salary: "€70K–€95K",
-    salaryNote: "per year",
-    posted: "6h ago",
-    type: "Full-Time",
-    sponsorship: true,
-    relocation: true,
-    featured: false,
-    urgent: true,
-    isVerified: true,
-    logo: "https://images.unsplash.com/photo-1573804633927-bfcbcd909acd?w=120&h=120&fit=crop",
-    heroImg: "/images/job_data_scientist_berlin.png",
-    tags: ["Python", "ML/AI", "EU Blue Card", "Relocation"],
-    desc: "Join our AI research division in Berlin. EU Blue Card work permit guidance, flexible hours, and relocation package included.",
-    icon: Code2,
-    iconColor: "from-amber-500 to-blue-600",
-  },
-  {
-    id: "6",
-    title: "University Lecturer — Business",
-    company: "Auckland University",
-    location: "Auckland, New Zealand",
-    country: "New Zealand",
-    countryCode: "nz",
-    category: "Education",
-    salary: "NZD $80K–$110K",
-    salaryNote: "per year",
-    posted: "2d ago",
-    type: "Full-Time",
-    sponsorship: true,
-    relocation: true,
-    featured: false,
-    urgent: false,
-    isVerified: true,
-    logo: "https://images.unsplash.com/photo-1562774053-701939374585?w=120&h=120&fit=crop",
-    heroImg: "/images/job_university_lecturer_auckland.png",
-    tags: ["MBA", "PhD", "Work Visa NZ", "Relocation"],
-    desc: "Auckland University seeks Business faculty. Accredited employer work visa support, family visa included, accommodation support.",
-    icon: GraduationCap,
-    iconColor: "from-purple-500 to-violet-600",
-  },
-];
+const initialJobs: any[] = [];
 
 const countryCards = [
   { name: "Canada",       code: "ca", jobs: "Verified Pilot", img: "/images/dest_canada_cold.png" },
@@ -1038,43 +892,47 @@ export function JobsPortal() {
 
                 <div className="h-px bg-red-50 animate-fade-in"></div>
 
-                {/* Country checkboxes */}
+                {/* Country checkboxes (Live DB Counts) */}
                 <div className="space-y-2">
                   <span className="text-xs font-light text-[#359FC2] tracking-normal block">Country</span>
                   {[
-                    { flag: "🇨🇦", label: "Canada",          count: "1,240" },
-                    { flag: "🇦🇪", label: "UAE / Dubai",     count: "980"   },
-                    { flag: "🇬🇧", label: "United Kingdom",  count: "720"   },
-                    { flag: "🇦🇺", label: "Australia",       count: "640"   },
-                    { flag: "🇩🇪", label: "Germany",         count: "380"   },
-                  ].map(item => (
+                    { flag: "🇨🇦", label: "Canada",         match: "canada" },
+                    { flag: "🇦🇪", label: "UAE / Dubai",    match: "uae" },
+                    { flag: "🇬🇧", label: "United Kingdom", match: "uk" },
+                    { flag: "🇦🇺", label: "Australia",      match: "australia" },
+                    { flag: "🇩🇪", label: "Germany",        match: "germany" },
+                  ].map(item => {
+                    const liveCount = allLoadedJobs.filter((j: any) => String(j.country || j.location || "").toLowerCase().includes(item.match)).length;
+                    return (
                     <label key={item.label} className="flex items-center gap-2 cursor-pointer text-xs text-[#475569] font-medium group">
-                      <input type="checkbox" className="rounded text-[#ef4444] border-red-200 w-4 h-4 accent-[#ef4444]" />
+                      <input type="checkbox" checked={selectedCountry.toLowerCase() === item.match} onChange={() => setSelectedCountry(selectedCountry.toLowerCase() === item.match ? "All" : item.label)} className="rounded text-[#ef4444] border-red-200 w-4 h-4 accent-[#ef4444]" />
                       <span className="flex-1 group-hover:text-navy transition-colors">{item.flag} {item.label}</span>
-                      <span className="text-[10px] text-[#94b0c4] font-bold">{item.count}</span>
+                      <span className="text-[10px] text-[#94b0c4] font-bold">{liveCount}</span>
                     </label>
-                  ))}
+                    );
+                  })}
                 </div>
 
                 <div className="h-px bg-red-50"></div>
 
-                {/* Job Category checkboxes */}
+                {/* Job Category checkboxes (Live DB Counts) */}
                 <div className="space-y-2">
                   <span className="text-xs font-light text-[#359FC2] tracking-normal block">Job Category</span>
                   {[
-                    { icon: Code2,        label: "IT & Tech",    count: "920" },
-                    { icon: Stethoscope,  label: "Healthcare",   count: "680" },
-                    { icon: HardHat,      label: "Engineering",  count: "540" },
-                    { icon: ChefHat,      label: "Hospitality",  count: "310" },
-                    { icon: GraduationCap,label: "Education",    count: "220" },
+                    { icon: Code2,        label: "IT & Tech" },
+                    { icon: Stethoscope,  label: "Healthcare" },
+                    { icon: HardHat,      label: "Engineering" },
+                    { icon: ChefHat,      label: "Hospitality" },
+                    { icon: GraduationCap,label: "Education" },
                   ].map(item => {
                     const CategoryIcon = item.icon;
+                    const liveCount = allLoadedJobs.filter((j: any) => String(j.category || "").toLowerCase().includes(item.label.toLowerCase().split(" ")[0])).length;
                     return (
                       <label key={item.label} className="flex items-center gap-2 cursor-pointer text-xs text-[#475569] font-medium group">
-                        <input type="checkbox" className="rounded text-[#ef4444] border-red-200 w-4 h-4 accent-[#ef4444]" />
+                        <input type="checkbox" checked={selectedCategory === item.label} onChange={() => setSelectedCategory(selectedCategory === item.label ? "All" : item.label)} className="rounded text-[#ef4444] border-red-200 w-4 h-4 accent-[#ef4444]" />
                         <CategoryIcon className="w-3.5 h-3.5 text-[#94b0c4] group-hover:text-[#ef4444] transition-colors" />
                         <span className="flex-1 group-hover:text-navy transition-colors">{item.label}</span>
-                        <span className="text-[10px] text-[#94b0c4] font-bold">{item.count}</span>
+                        <span className="text-[10px] text-[#94b0c4] font-bold">{liveCount}</span>
                       </label>
                     );
                   })}

@@ -83,7 +83,7 @@ const studyConsultantsList: UniversityConsultant[] = [
     license: "British Council Certified",
     experience: "8+ Years",
     specialities: ["Russell Group Universities", "Graduate Route Visa", "Scholarship Grants", "IELTS Waiver"],
-    bio: "Specialized in UK Master's and Bachelor's admissions with 100% visa success track record. Facilitated over £1.2M in university scholarships.",
+    bio: "Specialized in UK Master's and Bachelor's admissions with a 99.4% visa approval track record. Facilitated over £1.2M in university scholarships.",
     phone: "+91 98110 54321",
     whatsapp: "+919811054321",
     image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&h=200&fit=crop&crop=faces&q=80",
@@ -102,7 +102,7 @@ const studyConsultantsList: UniversityConsultant[] = [
     license: "BAMF-Certified Consultant",
     experience: "14+ Years",
     specialities: ["Tuition-Free Public Universities", "APS Certificate", "Blocked Account Setup", "Chancenkarte"],
-    bio: "Assists STEM and Engineering students in gaining admission to top German TU9 universities and Cyprus 100% visa colleges with English-taught programs.",
+    bio: "Assists STEM and Engineering students in gaining admission to top German TU9 universities and verified Cyprus colleges with English-taught programs.",
     phone: "+91 98220 98765",
     whatsapp: "+919822098765",
     image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=faces&q=80",
@@ -445,7 +445,7 @@ const countryCards = [
   { name: "Cyprus",       code: "cy", jobs: "CDA, UCLan, CWU",       img: "/images/cyprus.jpg" },
   { name: "Mauritius",    code: "mu", jobs: "BPG College Direct",    img: "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=500&h=300&fit=crop&q=90" },
   { name: "Russia",       code: "ru", jobs: "A.S. Griboyedov IMPE",  img: "https://images.unsplash.com/photo-1513326738677-b964603b136d?w=500&h=300&fit=crop&q=90" },
-  { name: "Canada",       code: "ca", jobs: "150 universities",      img: "/images/dest_canada_cold.png" },
+  { name: "Canada",       code: "ca", jobs: `${initialUniversities.filter(u => u.country === "Canada").length} Featured Programs`, img: "/images/dest_canada_cold.png" },
   { name: "UK",           code: "gb", jobs: "120 universities",      img: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=500&h=300&fit=crop&q=90" },
 ];
 
@@ -648,7 +648,7 @@ export function UniversitiesPortal() {
                   {/* Active status pill */}
                   <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-5 py-2 text-xs font-bold text-white/90 mb-6 backdrop-blur-sm shadow-sm">
                     <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
-                    150+ Verified Global Universities · PGWP Work Permits Included
+                    Verified Global Universities · PGWP Work Permits Included
                   </div>
 
                   {/* Main Header */}
@@ -660,7 +660,7 @@ export function UniversitiesPortal() {
                   <div className="grid grid-cols-3 gap-8 md:gap-16 text-center mb-10 w-full max-w-lg">
                       <div>
                           <span className="text-[10px] text-gray-300 font-bold uppercase tracking-wider block mb-1">UNIVERSITIES</span>
-                          <span className="text-[12px] text-white font-extrabold tracking-wide uppercase block">150+ VERIFIED</span>
+                          <span className="text-[12px] text-white font-extrabold tracking-wide uppercase block">{initialUniversities.length} FEATURED</span>
                       </div>
                       <div>
                           <span className="text-[10px] text-gray-300 font-bold uppercase tracking-wider block mb-1">STUDENT VISA</span>
@@ -861,7 +861,7 @@ export function UniversitiesPortal() {
           <div className="max-w-6xl mx-auto px-6 py-4 flex flex-wrap gap-6 items-center justify-between">
             <div className="flex items-center gap-8 flex-wrap">
               {[
-                { icon: Library, value: "150+", label: "Verified Universities" },
+                { icon: Library, value: `${initialUniversities.length}+`, label: "Verified Universities" },
                 { icon: Users, value: "850+", label: "Certified Study Consultants" },
                 { icon: Globe, value: "20+", label: "Target Countries" },
                 { icon: BadgeCheck, value: "99.4%", label: "Visa Approval Rate" },
@@ -1333,7 +1333,7 @@ export function UniversitiesPortal() {
               <div>
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-[10px] font-extrabold text-cyan-600 bg-cyan-50 border border-cyan-100 px-2.5 py-1 rounded-full uppercase tracking-wider inline-block">
-                    OCTOBER INTAKE • 100% VISA
+                    OCTOBER INTAKE • VERIFIED PATHWAY
                   </span>
                   <span className="text-emerald-600 font-bold text-xs flex items-center gap-1">
                     <BadgeCheck className="w-4 h-4 text-emerald-500" /> Verified Pathway

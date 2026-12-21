@@ -59,11 +59,12 @@ export const GET: APIRoute = async ({ request }) => {
                'Online' as status 
              FROM seekers 
              WHERE first_name IS NOT NULL AND TRIM(first_name) != ''
+               AND COALESCE(is_test, false) = false
            ) members
            ORDER BY name ASC
            LIMIT 12`
         ),
-        pool.query(`SELECT COUNT(*)::int as seeker_count FROM seekers`),
+        pool.query(`SELECT COUNT(*)::int as seeker_count FROM seekers WHERE COALESCE(is_test, false) = false`),
         pool.query(
           `SELECT DISTINCT ON (channel_slug) channel_slug, user_id, content, sender_name, created_at
            FROM chat_messages

@@ -41,7 +41,13 @@ export const GET: APIRoute = async () => {
   try {
     const pool = getPool();
     const res = await pool.query(
-      `SELECT id FROM experts WHERE business_name IS NOT NULL AND TRIM(business_name) != '' ORDER BY id ASC LIMIT 250`
+      `SELECT id FROM experts
+       WHERE business_name IS NOT NULL
+         AND TRIM(business_name) != ''
+         AND COALESCE(is_test, false) = false
+         AND COALESCE(verification_status, 'active') != 'archived'
+         AND COALESCE(expertise_tags::text, '[]') != '[]'
+       ORDER BY id ASC LIMIT 250`
     );
     for (const row of res.rows) {
       if (row?.id) {

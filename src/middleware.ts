@@ -1,7 +1,10 @@
+import { verifySession } from './backend/auth';
+
 export const onRequest = async (context: any, next: any): Promise<Response> => {
   const url = new URL(context.request.url);
   const proto = context.request.headers.get('x-forwarded-proto') || url.protocol.replace(':', '');
   const host = context.request.headers.get('host') || url.host;
+  const path = url.pathname;
 
   // Enforce HTTPS & apex-to-www canonical domain in production
   if (proto === 'http' && !host.includes('localhost') && !host.includes('127.0.0.1')) {
@@ -12,18 +15,40 @@ export const onRequest = async (context: any, next: any): Promise<Response> => {
     return context.redirect(`https://www.abroadzen.com${url.pathname}${url.search}`, 301);
   }
 
+  // Resolve SSR user session from travltik_sid cookie so headers render a single clean auth state
+  context.locals.user = null;
+  const isStaticAsset = path.startsWith('/_astro/') || path.startsWith('/images/') || path.startsWith('/favicon');
+  if (!isStaticAsset) {
+    try {
+      const cookieHeader = context.request.headers.get('Cookie') || '';
+      const match = cookieHeader.match(/travltik_sid=([^;]+)/);
+      if (match?.[1]) {
+        const authResult = await verifySession(match[1]);
+        if (authResult?.user) {
+          context.locals.user = authResult.user;
+        }
+      }
+    } catch {
+      context.locals.user = null;
+    }
+  }
+
   const response = await next();
 
-  const path = url.pathname;
-
-  // Routes that should NEVER be cached (private/dynamic)
+  // Routes that should NEVER be cached or indexed (private/auth/dynamic)
   const NO_CACHE_ROUTES = [
-    /^\/api\//,
-    /^\/dashboard/,
-    /^\/checkout/,
-    /^\/settings/,
-    /^\/auth/,
-    /^\/admin/,
+    /^\/api(\/|$)/,
+    /^\/dashboard(\/|$)/,
+    /^\/traveller(\/|$)/,
+    /^\/provider(\/|$)/,
+    /^\/service-provider(\/|$)/,
+    /^\/checkout(\/|$)/,
+    /^\/settings(\/|$)/,
+    /^\/auth(\/|$)/,
+    /^\/admin(\/|$)/,
+    /^\/login(\/|$)/,
+    /^\/signup(\/|$)/,
+    /^\/ielts(\/|$)/,
   ];
 
   // Routes that should be edge-cached (public static/informational)
@@ -36,6 +61,7 @@ export const onRequest = async (context: any, next: any): Promise<Response> => {
 
   if (NO_CACHE_ROUTES.some((r) => r.test(path))) {
     response.headers.set('Cache-Control', 'no-store, max-age=0');
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow');
   } else if (CACHEABLE_ROUTES.some((r) => r.test(path))) {
     response.headers.set(
       'Cache-Control',

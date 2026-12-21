@@ -4,6 +4,10 @@ import { TripPlannerModal } from '../interactive/TripPlannerModal';
 
 const pathname = Astro.url.pathname;
 const isHome = pathname === '/' || pathname === '';
+const ssrUser = (Astro.locals as any)?.user || null;
+const ssrDisplayName = ssrUser ? (ssrUser.name || ssrUser.displayName || ssrUser.email || 'Account') : '';
+const ssrInitial = ssrDisplayName ? ssrDisplayName.charAt(0).toUpperCase() : 'U';
+const ssrDashboardHref = ssrUser?.type === 'expert' || ssrUser?.role === 'expert' ? '/service-provider/dashboard' : '/traveller/dashboard';
 ---
 
 <!-- AbroadZen Fixed Header matching Landing Page Theme -->
@@ -69,143 +73,93 @@ const isHome = pathname === '/' || pathname === '';
         </svg>
       </button>
 
-      <!-- Logged Out Compact Auth Buttons -->
-      <div id="az-sub-auth-btns" class="inline-flex items-center gap-1.5 shrink-0">
-        <a
-          id="az-sub-login-btn"
-          href="/login"
-          class="inline-flex items-center justify-center px-2.5 sm:px-3.5 py-1.5 rounded-[10px] bg-white border border-[#dccaf7] hover:bg-[#f7f2fe] hover:border-[#9a6bdc] text-[#1b1233] hover:text-[#430f7a] font-bold text-[11.5px] sm:text-[13px] transition active:scale-95 whitespace-nowrap"
-        >
-          Log in
-        </a>
-        <a
-          id="az-sub-signup-btn"
-          href="/signup"
-          class="inline-flex items-center justify-center px-2.5 sm:px-3.5 py-[7px] rounded-[10px] bg-gradient-to-r from-[#6b34b3] to-[#430f7a] hover:brightness-105 text-white font-bold text-[11.5px] sm:text-[13px] shadow-[0_4px_14px_-3px_rgba(67,15,122,0.42)] transition active:scale-95 whitespace-nowrap"
-        >
-          Sign up
-        </a>
-      </div>
-
-      <!-- Logged In User Pill (Shown when signed in) -->
-      <div class="relative">
-        <button 
-          id="atlys-user-btn"
-          type="button"
-          class="hidden items-center gap-2.5 pl-3.5 pr-1.5 py-1.5 rounded-full border border-[#ede9f6] hover:border-[#dccaf7] hover:shadow-[0_4px_16px_rgba(67,15,122,0.12)] bg-white transition-all duration-150 cursor-pointer active:scale-95 focus:outline-none min-h-[42px]"
-          aria-label="Main navigation menu & user account"
-          aria-expanded="false"
-        >
-          <svg class="w-4 h-4 text-[#1b1233] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-          <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#370c63] hover:bg-[#430f7a] text-white flex items-center justify-center shrink-0 transition-colors shadow-2xs overflow-hidden">
-            <!-- Logged Out SVG Icon -->
-            <svg id="atlys-user-icon-svg" class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+      {!ssrUser ? (
+        <!-- Logged Out Compact Auth Buttons -->
+        <div id="az-sub-auth-btns" class="inline-flex items-center gap-1.5 shrink-0">
+          <a
+            id="az-sub-login-btn"
+            href="/login"
+            class="inline-flex items-center justify-center px-2.5 sm:px-3.5 py-1.5 rounded-[10px] bg-white border border-[#dccaf7] hover:bg-[#f7f2fe] hover:border-[#9a6bdc] text-[#1b1233] hover:text-[#430f7a] font-bold text-[11.5px] sm:text-[13px] transition active:scale-95 whitespace-nowrap"
+          >
+            Log in
+          </a>
+          <a
+            id="az-sub-signup-btn"
+            href="/signup"
+            class="inline-flex items-center justify-center px-2.5 sm:px-3.5 py-[7px] rounded-[10px] bg-gradient-to-r from-[#6b34b3] to-[#430f7a] hover:brightness-105 text-white font-bold text-[11.5px] sm:text-[13px] shadow-[0_4px_14px_-3px_rgba(67,15,122,0.42)] transition active:scale-95 whitespace-nowrap"
+          >
+            Sign up
+          </a>
+        </div>
+      ) : (
+        <!-- Logged In User Pill (Resolved cleanly on SSR) -->
+        <div class="relative">
+          <button 
+            id="atlys-user-btn"
+            type="button"
+            class="flex items-center gap-2.5 pl-3.5 pr-1.5 py-1.5 rounded-full border border-[#ede9f6] hover:border-[#dccaf7] hover:shadow-[0_4px_16px_rgba(67,15,122,0.12)] bg-white transition-all duration-150 cursor-pointer active:scale-95 focus:outline-none min-h-[42px]"
+            aria-label="Main navigation menu & user account"
+            aria-expanded="false"
+          >
+            <svg class="w-4 h-4 text-[#1b1233] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
             </svg>
-            <!-- Logged In Avatar (Hydrated dynamically) -->
-            <div id="atlys-user-avatar-wrap" class="hidden w-full h-full rounded-full items-center justify-center bg-gradient-to-br from-[#6226cc] to-[#44169c] text-white font-bold text-xs uppercase">
-              <img id="atlys-user-avatar-img" class="w-full h-full object-cover hidden" src="" alt="avatar" />
-              <span id="atlys-user-avatar-letters" class="leading-none text-[11px]"></span>
+            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#370c63] hover:bg-[#430f7a] text-white flex items-center justify-center shrink-0 transition-colors shadow-2xs overflow-hidden">
+              <div id="atlys-user-avatar-wrap" class="flex w-full h-full rounded-full items-center justify-center bg-gradient-to-br from-[#6226cc] to-[#44169c] text-white font-bold text-xs uppercase">
+                <img id="atlys-user-avatar-img" class="w-full h-full object-cover hidden" src="" alt="avatar" />
+                <span id="atlys-user-avatar-letters" class="leading-none text-[11px]">{ssrInitial}</span>
+              </div>
             </div>
-          </div>
-        </button>
+          </button>
 
-        <!-- Account & Menu Popover / Dropdown Menu -->
-        <div 
-          id="atlys-user-dropdown" 
-          class="hidden absolute right-0 mt-2 w-60 sm:w-64 bg-white rounded-2xl border border-slate-200 shadow-xl py-2 z-50 transform origin-top-right transition-all duration-150 font-sans"
-        >
-          <!-- 1. Logged Out State View -->
-          <div id="atlys-dropdown-logged-out" class="flex flex-col">
-            <div class="px-2 pb-1">
-              <a href="/signup" class="flex items-center px-4 py-2.5 rounded-xl hover:bg-slate-50 text-slate-900 font-bold text-xs sm:text-sm transition">
-                Sign up
-              </a>
-              <a href="/login" class="flex items-center px-4 py-2.5 rounded-xl hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm transition">
-                Log in
-              </a>
-            </div>
-
-            <div class="my-1 border-t border-slate-100"></div>
-
-            <div class="px-2 pt-1">
-              <a href="/find-experts" class="flex items-center gap-2.5 px-4 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-emerald-700 hover:bg-slate-50 transition">
-                <span class="text-sm">👨‍⚖️</span>
-                <span>Find Verified Experts</span>
-              </a>
-              <a href="/jobs" class="flex items-center gap-2.5 px-4 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-emerald-700 hover:bg-slate-50 transition">
-                <span class="text-sm">💼</span>
-                <span>Find Jobs</span>
-              </a>
-              <a href="/universities" class="flex items-center gap-2.5 px-4 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-emerald-700 hover:bg-slate-50 transition">
-                <span class="text-sm">🎓</span>
-                <span>Find Universities</span>
-              </a>
-              <a href="/ai-tools" class="flex items-center gap-2.5 px-4 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-emerald-700 hover:bg-slate-50 transition">
-                <span class="text-sm">⚡</span>
-                <span>AI Immigration Tools</span>
-              </a>
-              <a href="/escrow" class="flex items-center gap-2.5 px-4 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-emerald-700 hover:bg-slate-50 transition">
-                <span class="text-sm">🔒</span>
-                <span>Milestone Escrow Protection</span>
-              </a>
-            </div>
-
-            <div class="my-1 border-t border-slate-100"></div>
-
-            <div class="px-2">
-              <a href="/support" class="flex items-center gap-2.5 px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">
-                <span class="text-sm">💬</span>
-                <span>Help & Support</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- 2. Logged In State View (Hydrated) -->
-          <div id="atlys-dropdown-logged-in" class="hidden flex-col">
-            <div class="px-4 py-2.5 border-b border-slate-100 bg-slate-50/50">
-              <div id="atlys-dropdown-signed-label" class="text-[10px] text-slate-400 font-bold uppercase tracking-wider"></div>
-              <div id="atlys-dropdown-username" class="text-xs font-extrabold text-slate-900 truncate mt-0.5"></div>
-            </div>
-            <div class="p-2 flex flex-col gap-0.5">
-              <a id="atlys-dropdown-dashboard-link" href="/traveller/dashboard" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50 transition">
-                <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
-                <span>My Dashboard</span>
-              </a>
-              <a href="/find-experts" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition">
-                <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
-                <span>Find Experts</span>
-              </a>
-              <a href="/jobs" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition">
-                <span class="text-sm w-4 text-center">💼</span>
-                <span>Find Jobs</span>
-              </a>
-              <a href="/universities" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition">
-                <span class="text-sm w-4 text-center">🎓</span>
-                <span>Find Universities</span>
-              </a>
-              <a href="/ai-tools" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition">
-                <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
-                <span>AI Tools</span>
-              </a>
-              <a href="/support" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition">
-                <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
-                <span>Help & Support</span>
-              </a>
-            </div>
-            <div class="pt-1 border-t border-slate-100 px-2 pb-1">
-              <button id="atlys-dropdown-logout-btn" type="button" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 transition cursor-pointer text-left">
-                <svg class="w-4 h-4 text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
-                <span>Log out</span>
-              </button>
+          <!-- Account & Menu Popover / Dropdown Menu -->
+          <div 
+            id="atlys-user-dropdown" 
+            class="hidden absolute right-0 mt-2 w-60 sm:w-64 bg-white rounded-2xl border border-slate-200 shadow-xl py-2 z-50 transform origin-top-right transition-all duration-150 font-sans"
+          >
+            <div id="atlys-dropdown-logged-in" class="flex flex-col">
+              <div class="px-4 py-2.5 border-b border-slate-100 bg-slate-50/50">
+                <div id="atlys-dropdown-signed-label" class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Signed in as</div>
+                <div id="atlys-dropdown-username" class="text-xs font-extrabold text-slate-900 truncate mt-0.5">{ssrDisplayName}</div>
+              </div>
+              <div class="p-2 flex flex-col gap-0.5">
+                <a id="atlys-dropdown-dashboard-link" href={ssrDashboardHref} class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50 transition">
+                  <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                  <span>My Dashboard</span>
+                </a>
+                <a href="/find-experts" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition">
+                  <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+                  <span>Find Experts</span>
+                </a>
+                <a href="/jobs" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition">
+                  <span class="text-sm w-4 text-center">💼</span>
+                  <span>Find Jobs</span>
+                </a>
+                <a href="/universities" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition">
+                  <span class="text-sm w-4 text-center">🎓</span>
+                  <span>Find Universities</span>
+                </a>
+                <a href="/ai-tools" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition">
+                  <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                  <span>AI Tools</span>
+                </a>
+                <a href="/support" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition">
+                  <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                  <span>Help & Support</span>
+                </a>
+              </div>
+              <div class="pt-1 border-t border-slate-100 px-2 pb-1">
+                <button id="atlys-dropdown-logout-btn" type="button" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 transition cursor-pointer text-left">
+                  <svg class="w-4 h-4 text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
+                  <span>Log out</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      )}
 
       <button
         id="az-sub-mobile-burger"

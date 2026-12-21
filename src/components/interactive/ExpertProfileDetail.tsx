@@ -537,26 +537,32 @@ export function ExpertProfileDetail({
 
               {/* Star Rating & Traveller Recommend Button Row */}
               <div className="flex items-center justify-between gap-3 flex-wrap">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <div className="flex items-center gap-0.5 text-amber-400">
-                    {[1, 2, 3, 4, 5].map((s) => (
-                      <Star
-                        key={s}
-                        className={`w-4 h-4 ${
-                          reviewCount > 0 && s <= Math.round(Number(ratingVal) || 5)
-                            ? 'fill-amber-400 text-amber-400'
-                            : 'text-slate-300'
-                        }`}
-                      />
-                    ))}
+                {reviewCount > 0 ? (
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <div className="flex items-center gap-0.5 text-amber-400">
+                      {[1, 2, 3, 4, 5].map((s) => (
+                        <Star
+                          key={s}
+                          className={`w-4 h-4 ${
+                            s <= Math.round(Number(ratingVal) || 5)
+                              ? 'fill-amber-400 text-amber-400'
+                              : 'text-slate-300'
+                          }`}
+                        />
+                      ))}
+                    </div>
+                    <span className="text-sm font-black text-[#1b1233]">
+                      {ratingVal}
+                    </span>
+                    <span className="text-xs font-semibold text-[#675f80]">
+                      ({reviewCount} {reviewCount === 1 ? 'Review' : 'Reviews'})
+                    </span>
                   </div>
-                  <span className="text-sm font-black text-[#1b1233]">
-                    {ratingVal}
-                  </span>
-                  <span className="text-xs font-semibold text-[#675f80]">
-                    ({reviewCount} {reviewCount === 1 ? 'Review' : 'Reviews'})
-                  </span>
-                </div>
+                ) : (
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-extrabold">
+                    <span>{expert.isVerified ? 'New • Verified License' : 'New • Active Listing'}</span>
+                  </div>
+                )}
 
                 {numericExpertId > 0 && (
                   <button

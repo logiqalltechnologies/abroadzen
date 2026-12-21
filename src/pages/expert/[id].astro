@@ -13,6 +13,7 @@ const expertIdStr = String(id || '').trim();
 
 let expert: any = null;
 let related: any[] = [];
+let isDraftOrTestExpert = false;
 
 const foundDummy = getExpertById(expertIdStr);
 if (foundDummy) {
@@ -176,6 +177,10 @@ if (!expert && expertIdStr) {
         }));
       }
 
+      if (dbRow.is_test === true || dbRow.verification_status === 'archived' || (tags.length === 0 && realCampaigns.length === 0)) {
+        isDraftOrTestExpert = true;
+      }
+
       expert = {
         id: `db_${dbRow.id}`,
         name: dbRow.business_name || dbRow.full_name || 'Verified Consultant',
@@ -248,6 +253,8 @@ if (related.length === 0) {
       `SELECT id, business_name, full_name, advisor_type, city, country, is_verified, verification_status, profile_photo
        FROM experts
        WHERE ($1 = '' OR CAST(id AS TEXT) != $1)
+         AND COALESCE(is_test, false) = false
+         AND COALESCE(verification_status, 'active') != 'archived'
          AND COALESCE(email, '') NOT ILIKE '%@testdomain.com'
          AND COALESCE(email, '') NOT ILIKE '%@example.com'
        ORDER BY is_verified DESC, created_at DESC
@@ -270,6 +277,7 @@ if (related.length === 0) {
 <Layout 
   title={`${expert.name} - Verified Visa & Immigration Consultant | Abroad Zen`}
   description={expert.bio || `Consult with ${expert.name}, top-rated visa and immigration specialist in ${expert.city}.`}
+  noindex={isDraftOrTestExpert}
 >
   <main class="min-h-screen" style="background: radial-gradient(circle at 18% 12%, rgba(88, 29, 181, 0.045) 0%, transparent 45%), radial-gradient(circle at 82% 85%, rgba(0, 184, 147, 0.035) 0%, transparent 45%), #fbf9fe;">
     <ExpertProfileDetail 

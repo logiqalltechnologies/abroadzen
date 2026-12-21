@@ -3097,83 +3097,6 @@ return (
               </button>
             </div>
 
-            {/* Search Bar (Pill Design) */}
-            <form 
-              onSubmit={(e) => {
-                e.preventDefault();
-                const q = document.getElementById('airbnb-search-input')?.value || '';
-                const dest = document.getElementById('airbnb-dest-select')?.value || '';
-                const from = document.getElementById('airbnb-from-select')?.value || 'India';
-                const p = new URLSearchParams();
-                if (q) p.set('q', q);
-                if (dest && dest !== 'Select Country') p.set('country', dest);
-                if (from) p.set('from', from);
-                window.location.href = '/find-experts?' + p.toString();
-              }}
-              className="w-full max-w-4xl mx-auto bg-white rounded-full border border-slate-300 shadow-md flex flex-col md:flex-row items-center p-2 mb-8"
-            >
-              {/* Field 1 */}
-              <div className="flex-1 px-6 py-2 w-full border-b md:border-b-0 md:border-r border-slate-200 text-left">
-                <label className="block text-xs font-bold text-slate-900">What do you need?</label>
-                <input 
-                  id="airbnb-search-input"
-                  type="text" 
-                  placeholder="e.g. Canada Student Visa" 
-                  className="w-full focus:outline-none text-sm text-slate-600 bg-transparent placeholder-slate-400" 
-                />
-              </div>
-
-              {/* Field 2 */}
-              <div className="flex-1 px-6 py-2 w-full border-b md:border-b-0 md:border-r border-slate-200 text-left">
-                <label className="block text-xs font-bold text-slate-900">Destination</label>
-                <select 
-                  id="airbnb-dest-select"
-                  className="w-full focus:outline-none text-sm text-slate-600 bg-transparent cursor-pointer"
-                >
-                  <option value="">Select Country</option>
-                  <option value="Canada">Canada</option>
-                  <option value="United Kingdom">United Kingdom</option>
-                  <option value="Australia">Australia</option>
-                  <option value="United States">United States</option>
-                  <option value="UAE">UAE</option>
-                  <option value="Germany">Germany</option>
-                  <option value="Japan">Japan</option>
-                  <option value="Singapore">Singapore</option>
-                  <option value="Ireland">Ireland</option>
-                  <option value="France">France</option>
-                  <option value="New Zealand">New Zealand</option>
-                </select>
-              </div>
-
-              {/* Field 3 */}
-              <div className="flex-1 px-6 py-2 w-full text-left">
-                <label className="block text-xs font-bold text-slate-900">Moving from</label>
-                <select 
-                  id="airbnb-from-select"
-                  className="w-full focus:outline-none text-sm text-slate-600 bg-transparent cursor-pointer"
-                >
-                  <option value="India">India</option>
-                  <option value="Nigeria">Nigeria</option>
-                  <option value="Philippines">Philippines</option>
-                  <option value="Pakistan">Pakistan</option>
-                  <option value="Bangladesh">Bangladesh</option>
-                  <option value="Nepal">Nepal</option>
-                  <option value="Sri Lanka">Sri Lanka</option>
-                  <option value="UAE">UAE</option>
-                </select>
-              </div>
-
-              {/* Search Button */}
-              <div className="p-2 w-full md:w-auto mt-2 md:mt-0">
-                <button 
-                  type="submit"
-                  className="w-full md:w-auto bg-[#00b070] hover:bg-[#008f5a] text-white font-bold px-8 py-4 rounded-full transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm"
-                >
-                  <span>🔍</span> <span className="hidden md:inline">Search</span>
-                </button>
-              </div>
-            </form>
-
             {/* ── INTEGRATED HERO TABS + ENLARGED SEARCH CARD ── */}
             <div className="w-full max-w-full mt-2.5 sm:mt-4">
               
@@ -3770,115 +3693,102 @@ return (
       {/* Trust Strip (Hero Ke Neeche) */}
       <TrustStrip />
 
-      {/* Travel Readiness Score (Outside Hero) */}
+      {/* Interactive Travel Readiness Score (Outside Hero) */}
       <section className="py-5 sm:py-6 bg-slate-50/90 border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs">
-            <div className="flex items-center gap-4">
-              <div className="relative w-12 h-12 shrink-0 flex items-center justify-center">
-                <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
-                  <circle cx="50" cy="50" r="40" fill="none" stroke="#E2E8F0" strokeWidth="6" />
-                  <circle
-                    cx="50"
-                    cy="50"
-                    r="40"
-                    fill="none"
-                    stroke="#00a896"
-                    strokeWidth="6.5"
-                    strokeDasharray="251.33"
-                    strokeDashoffset="55.3"
-                    strokeLinecap="round"
-                  />
-                </svg>
-                <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
-                  <span className="text-xs font-black text-slate-900 leading-none">78%</span>
-                  <span className="text-[7.5px] font-bold text-[#00a896] uppercase leading-none mt-0.5">Ready</span>
+          {(() => {
+            const basePct = 45 + (passportCountry ? 15 : 0) + (journeyDestination ? 18 : 0) + (travelPurpose ? 12 : 0) + (serviceLookingFor ? 5 : 0);
+            const readyPct = Math.min(96, basePct);
+            const strokeOffset = Number((251.33 * (1 - readyPct / 100)).toFixed(1));
+            return (
+              <div className="flex flex-col md:flex-row items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs">
+                <div className="flex items-center gap-4">
+                  <div className="relative w-14 h-14 shrink-0 flex items-center justify-center">
+                    <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
+                      <circle cx="50" cy="50" r="40" fill="none" stroke="#E2E8F0" strokeWidth="6" />
+                      <circle
+                        cx="50"
+                        cy="50"
+                        r="40"
+                        fill="none"
+                        stroke="#00a896"
+                        strokeWidth="6.5"
+                        strokeDasharray="251.33"
+                        strokeDashoffset={strokeOffset}
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                    <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+                      <span className="text-xs font-black text-slate-900 leading-none">{readyPct}%</span>
+                      <span className="text-[7.5px] font-bold text-[#00a896] uppercase leading-none mt-0.5">Ready</span>
+                    </div>
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-slate-900">Interactive Travel Readiness Score</p>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      Route: <span className="font-semibold text-slate-700">{passportCountry || 'Select Origin'}</span> → <span className="font-semibold text-slate-700">{journeyDestination || 'Select Destination'}</span> ({travelPurpose || 'General Visa'})
+                    </p>
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 w-full md:w-auto justify-end">
+                  <select
+                    aria-label="Readiness destination"
+                    value={journeyDestination || 'Canada'}
+                    onChange={(e) => setJourneyDestination(e.target.value)}
+                    className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 outline-none"
+                  >
+                    <option value="Canada">Canada</option>
+                    <option value="United Kingdom">United Kingdom</option>
+                    <option value="Germany">Germany</option>
+                    <option value="Australia">Australia</option>
+                    <option value="United States">United States</option>
+                  </select>
+                  <select
+                    aria-label="Readiness purpose"
+                    value={travelPurpose || 'Student'}
+                    onChange={(e) => setTravelPurpose(e.target.value)}
+                    className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 outline-none"
+                  >
+                    <option value="Student">Student</option>
+                    <option value="Work">Work</option>
+                    <option value="PR / Residency">PR / Residency</option>
+                    <option value="Tourist">Tourist</option>
+                  </select>
+                  <a
+                    href={`/readiness?from=${encodeURIComponent(passportCountry || 'India')}&to=${encodeURIComponent(journeyDestination || 'Canada')}&purpose=${encodeURIComponent(travelPurpose || serviceLookingFor || 'Student')}`}
+                    className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold shadow-xs hover:shadow transition-all shrink-0 cursor-pointer"
+                  >
+                    <span>Full Assessment</span>
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </a>
                 </div>
               </div>
-              <div>
-                <p className="text-sm font-bold text-slate-900">Travel Readiness Score</p>
-                <p className="text-xs text-slate-500 mt-0.5">Check your visa eligibility &amp; document completeness in seconds</p>
-              </div>
-            </div>
-            <a
-              href={`/readiness?from=${encodeURIComponent(passportCountry || 'India')}&to=${encodeURIComponent(journeyDestination || 'Canada')}&purpose=${encodeURIComponent(travelPurpose || serviceLookingFor || 'Student')}`}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold shadow-xs hover:shadow transition-all shrink-0 cursor-pointer"
-            >
-              <span>Check Score</span>
-              <ChevronRight className="w-3.5 h-3.5" />
-            </a>
-          </div>
+            );
+          })()}
         </div>
       </section>
 
-      {/* ── HIGH-CONTRAST TRUST STRIP (Moving Floating Marquee Line Right-to-Left) ── */}
-      <section className="w-full bg-slate-900 text-white py-3.5 sm:py-4 border-y border-slate-800 shadow-sm relative z-20 overflow-hidden group">
-        <style>{`
-          @keyframes trustMarquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-          }
-          .animate-trust-marquee {
-            display: flex;
-            width: max-content;
-            animation: trustMarquee 32s linear infinite;
-          }
-          .animate-trust-marquee:hover {
-            animation-play-state: paused;
-          }
-        `}</style>
-        
-        {/* Left and right gradient fade masks for floating feel */}
-        <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-r from-slate-900 to-transparent z-10" />
-        <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-l from-slate-900 to-transparent z-10" />
-
-        <div className="animate-trust-marquee items-center text-xs sm:text-[13px] font-semibold tracking-wide">
-          {/* Track 1 */}
-          <div className="flex items-center shrink-0">
-            <div className="flex items-center gap-2 text-emerald-400 px-8">
-              <span className="text-base sm:text-lg">🛡️</span>
-              <span className="text-slate-100 whitespace-nowrap">Milestone Escrow Protection</span>
-            </div>
-            <div className="w-px h-4 bg-slate-700 shrink-0" />
-            <div className="flex items-center gap-2 text-sky-400 px-8">
-              <span className="text-base sm:text-lg">⚖️</span>
-              <span className="text-slate-100 whitespace-nowrap">Licensed MARA &amp; RCIC Affiliates</span>
-            </div>
-            <div className="w-px h-4 bg-slate-700 shrink-0" />
-            <div className="flex items-center gap-2 text-amber-400 px-8">
-              <span className="text-base sm:text-lg">🔒</span>
-              <span className="text-slate-100 whitespace-nowrap">AES-256 Encrypted Document Vault</span>
-            </div>
-            <div className="w-px h-4 bg-slate-700 shrink-0" />
-            <div className="flex items-center gap-2 text-teal-400 px-8">
-              <span className="text-base sm:text-lg">⚡</span>
-              <span className="text-slate-100 whitespace-nowrap">Verified Consultant Network</span>
-            </div>
-            <div className="w-px h-4 bg-slate-700 shrink-0" />
+      {/* ── HIGH-CONTRAST TRUST STRIP (Single Non-Duplicated SSR Strip) ── */}
+      <section className="w-full bg-slate-900 text-white py-3.5 sm:py-4 border-y border-slate-800 shadow-sm relative z-20">
+        <div className="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-xs sm:text-[13px] font-semibold tracking-wide">
+          <div className="flex items-center gap-2 text-emerald-400">
+            <span className="text-base sm:text-lg">🛡️</span>
+            <span className="text-slate-100 whitespace-nowrap">Milestone Escrow Protection</span>
           </div>
-
-          {/* Track 2 (Seamless loop duplicate) */}
-          <div className="flex items-center shrink-0" aria-hidden="true">
-            <div className="flex items-center gap-2 text-emerald-400 px-8">
-              <span className="text-base sm:text-lg">🛡️</span>
-              <span className="text-slate-100 whitespace-nowrap">Milestone Escrow Protection</span>
-            </div>
-            <div className="w-px h-4 bg-slate-700 shrink-0" />
-            <div className="flex items-center gap-2 text-sky-400 px-8">
-              <span className="text-base sm:text-lg">⚖️</span>
-              <span className="text-slate-100 whitespace-nowrap">Licensed MARA &amp; RCIC Affiliates</span>
-            </div>
-            <div className="w-px h-4 bg-slate-700 shrink-0" />
-            <div className="flex items-center gap-2 text-amber-400 px-8">
-              <span className="text-base sm:text-lg">🔒</span>
-              <span className="text-slate-100 whitespace-nowrap">AES-256 Encrypted Document Vault</span>
-            </div>
-            <div className="w-px h-4 bg-slate-700 shrink-0" />
-            <div className="flex items-center gap-2 text-teal-400 px-8">
-              <span className="text-base sm:text-lg">⚡</span>
-              <span className="text-slate-100 whitespace-nowrap">Verified Consultant Network</span>
-            </div>
-            <div className="w-px h-4 bg-slate-700 shrink-0" />
+          <div className="hidden sm:block w-px h-4 bg-slate-700 shrink-0" />
+          <div className="flex items-center gap-2 text-sky-400">
+            <span className="text-base sm:text-lg">⚖️</span>
+            <span className="text-slate-100 whitespace-nowrap">Licensed MARA &amp; RCIC Affiliates</span>
+          </div>
+          <div className="hidden sm:block w-px h-4 bg-slate-700 shrink-0" />
+          <div className="flex items-center gap-2 text-amber-400">
+            <span className="text-base sm:text-lg">🔒</span>
+            <span className="text-slate-100 whitespace-nowrap">AES-256 Encrypted Document Vault</span>
+          </div>
+          <div className="hidden sm:block w-px h-4 bg-slate-700 shrink-0" />
+          <div className="flex items-center gap-2 text-teal-400">
+            <span className="text-base sm:text-lg">⚡</span>
+            <span className="text-slate-100 whitespace-nowrap">Verified Consultant Network</span>
           </div>
         </div>
       </section>

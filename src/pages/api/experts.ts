@@ -40,8 +40,10 @@ export const GET: APIRoute = async ({ url }) => {
     const params: any[] = [];
     let idx = 1;
 
-    // Show all valid expert profiles
+    // Show all valid active non-test expert profiles
     conditions.push(`((business_name IS NOT NULL AND business_name != '') OR (email IS NOT NULL AND email != ''))`);
+    conditions.push(`COALESCE(is_test, false) = false`);
+    conditions.push(`COALESCE(verification_status, 'active') != 'archived'`);
 
     if (idParam) {
       const cleanId = idParam.replace(/^db_/i, '').trim();

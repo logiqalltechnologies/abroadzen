@@ -225,7 +225,7 @@ function SignupFlowPortalInner({ initialMode = "seeker" }: SignupFlowPortalProps
                 {/* Sub-Card Landing Trust Strip */}
                 <div className="mt-5 flex items-center justify-center gap-2.5 sm:gap-3 text-[11px] font-semibold text-[#675f80] flex-wrap">
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-[#dccaf7]/80 text-[#430f7a] shadow-2xs">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#00b070]"></span> 100% Milestone Escrow Protected
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#00b070]"></span> Milestone Escrow Protected
                     </span>
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-[#dccaf7]/80 text-[#430f7a] shadow-2xs">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#00b070]"></span> Verified RCIC &amp; MARA Consultants
@@ -233,6 +233,17 @@ function SignupFlowPortalInner({ initialMode = "seeker" }: SignupFlowPortalProps
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-[#dccaf7]/80 text-[#430f7a] shadow-2xs">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#00b070]"></span> 256-Bit SSL Encrypted
                     </span>
+                </div>
+
+                {/* Legal Footer Links */}
+                <div className="mt-4 flex items-center justify-center gap-3 text-[11px] font-semibold text-[#675f80] flex-wrap">
+                    <a href="/terms" className="hover:text-[#430f7a] hover:underline">Terms of Service</a>
+                    <span className="text-[#dccaf7]">•</span>
+                    <a href="/privacy" className="hover:text-[#430f7a] hover:underline">Privacy Policy</a>
+                    <span className="text-[#dccaf7]">•</span>
+                    <a href="/refund-policy" className="hover:text-[#430f7a] hover:underline">Refund Policy</a>
+                    <span className="text-[#dccaf7]">•</span>
+                    <a href="/escrow" className="hover:text-[#430f7a] hover:underline">Escrow Policy</a>
                 </div>
 
             </div>

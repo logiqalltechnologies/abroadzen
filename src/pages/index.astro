@@ -4,6 +4,11 @@ import { ALL_COUNTRIES } from '../data/countries';
 import { getPool, runMigrations } from '../backend/db';
 import { CookieConsent } from '../components/legal/CookieConsent';
 
+const ssrUser = (Astro.locals as any)?.user || null;
+const ssrDisplayName = ssrUser ? (ssrUser.name || ssrUser.displayName || ssrUser.email || 'Account') : '';
+const ssrInitial = ssrDisplayName ? ssrDisplayName.charAt(0).toUpperCase() : 'U';
+const ssrDashboardHref = ssrUser?.type === 'expert' || ssrUser?.role === 'expert' ? '/service-provider/dashboard' : '/traveller/dashboard';
+
 const PRIORITY_DEST_COUNTRIES = [
   { name: 'Canada', code: 'ca' },
   { name: 'United Kingdom', code: 'gb' },
@@ -15,12 +20,12 @@ const PRIORITY_DEST_COUNTRIES = [
   { name: 'United Arab Emirates', code: 'ae' },
 ];
 const PRIORITY_DEST_CODES = new Set(PRIORITY_DEST_COUNTRIES.map((c) => c.code.toLowerCase()));
-const DEST_COUNTRIES_LIST = [
+const SSR_TOP_COUNTRIES = [
+  { name: 'India', code: 'in' },
   ...PRIORITY_DEST_COUNTRIES,
-  ...ALL_COUNTRIES
-    .filter((c) => c.code && !PRIORITY_DEST_CODES.has(c.code.toLowerCase()))
-    .sort((a, b) => a.name.localeCompare(b.name)),
 ];
+const DEST_COUNTRIES_LIST = SSR_TOP_COUNTRIES;
+const ALL_COUNTRIES_SSR = SSR_TOP_COUNTRIES;
 const TRIP_POPULAR_DESTINATIONS = [
   { name: 'Switzerland & Europe', code: 'ch' },
   { name: 'Dubai & UAE', code: 'ae' },
@@ -74,6 +79,8 @@ try {
     `SELECT id, business_name, full_name, advisor_type, city, country, countries_expertise, expertise_tags, service_category, languages_spoken, experience_years, year_established, profile_photo, is_verified, escrow_protected, rating, review_count
      FROM experts
      WHERE id IN (23, 27, 28, 29, 30, 31, 33)
+       AND COALESCE(is_test, false) = false
+       AND COALESCE(verification_status, 'active') != 'archived'
      ORDER BY array_position(ARRAY[33, 29, 30, 23, 27, 28, 31], id) ASC`
   );
   showcaseRealExperts = rows.map((row: any, idx: number) => {
@@ -3599,67 +3606,51 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
         </svg>
       </button>
 
-      <!-- Logged Out Compact Auth Buttons -->
-      <div class="az-auth-btns" id="az-header-auth-btns">
-        <a href="/login" class="az-login-btn" id="az-header-login-btn">Log in</a>
-        <a href="/signup" class="az-signup-btn" id="az-header-signup-btn">Sign up</a>
-      </div>
-
-      <!-- Logged In User Pill (Shown automatically by syncHomeAuth) -->
-      <button type="button" class="airbnb-user-pill-btn" id="airbnb-user-pill-btn" aria-label="User Menu" aria-haspopup="true" style="display:none;">
-        <svg class="i" style="width:16px;height:16px;"><use href="#menu"/></svg>
-        <div class="airbnb-user-avatar" id="home-user-avatar-circle">
-          <svg id="home-user-default-icon" class="i" style="width:16px;height:16px;color:#fff"><use href="#user-check"/></svg>
-          <span id="home-user-avatar-letters" style="display:none;color:#fff;font-weight:700;font-size:12px;"></span>
+      {!ssrUser ? (
+        <!-- Logged Out Compact Auth Buttons -->
+        <div class="az-auth-btns" id="az-header-auth-btns">
+          <a href="/login" class="az-login-btn" id="az-header-login-btn">Log in</a>
+          <a href="/signup" class="az-signup-btn" id="az-header-signup-btn">Sign up</a>
         </div>
-      </button>
+      ) : (
+        <!-- Logged In User Pill (Resolved cleanly on SSR) -->
+        <button type="button" class="airbnb-user-pill-btn" id="airbnb-user-pill-btn" aria-label="User Menu" aria-haspopup="true">
+          <svg class="i" style="width:16px;height:16px;"><use href="#menu"/></svg>
+          <div class="airbnb-user-avatar" id="home-user-avatar-circle">
+            <span id="home-user-avatar-letters" style="color:#fff;font-weight:700;font-size:12px;">{ssrInitial}</span>
+          </div>
+        </button>
+      )}
 
       <button type="button" class="az-mobile-burger" id="az-mobile-burger" aria-label="Toggle Menu">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
 
-      <!-- User Account Dropdown Menu -->
-      <div class="airbnb-dropdown-menu" id="airbnb-dropdown-menu">
-        <div id="home-menu-logged-out" style="display:flex;flex-direction:column;">
-          <div style="padding:4px 6px;">
-            <a href="/signup" class="bold-link" style="color:#00b070;font-weight:800;">Sign up</a>
-            <a href="/login" style="color:#1b1233;font-weight:600;">Log in</a>
-          </div>
-          <div class="airbnb-dropdown-divider"></div>
-          <div style="padding:2px 6px;">
-            <a href="/find-experts"><span>👨‍⚖️</span><span>Find Verified Experts</span></a>
-            <a href="/jobs"><span>💼</span><span>Find Jobs</span></a>
-            <a href="/universities"><span>🎓</span><span>Find Universities</span></a>
-            <a href="/ai-tools"><span>⚡</span><span>AI Immigration Tools</span></a>
-            <a href="/escrow"><span>🔒</span><span>Milestone Escrow Protection</span></a>
-          </div>
-          <div class="airbnb-dropdown-divider"></div>
-          <div style="padding:2px 6px 4px;">
-            <a href="/support"><span>💬</span><span>Help &amp; Support</span></a>
-          </div>
-        </div>
-
-        <div id="home-menu-logged-in" style="display:none;flex-direction:column;">
-          <div style="padding:10px 14px;border-bottom:1px solid #ede9f6;background:#faf8fc;border-radius:14px 14px 0 0;">
-            <div id="home-menu-signed-label" style="font-size:10px;color:#8b82a3;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;"></div>
-            <div id="home-menu-username" style="font-size:13px;font-weight:800;color:#1b1233;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
-          </div>
-          <div style="padding:4px 6px;">
-            <a id="home-menu-dashboard-link" href="/traveller/dashboard"><span>📊</span><span>My Dashboard</span></a>
-            <a href="/find-experts"><span>👨‍⚖️</span><span>Find Verified Experts</span></a>
-            <a href="/jobs"><span>💼</span><span>Find Jobs</span></a>
-            <a href="/universities"><span>🎓</span><span>Find Universities</span></a>
-            <a href="/ai-tools"><span>⚡</span><span>AI Immigration Tools</span></a>
-            <a href="/support"><span>💬</span><span>Help &amp; Support</span></a>
-          </div>
-          <div class="airbnb-dropdown-divider"></div>
-          <div style="padding:2px 6px 4px;">
-            <button id="home-menu-logout-btn" type="button" style="display:flex;align-items:center;gap:10px;width:calc(100% - 12px);margin:2px 6px;padding:8px 14px;font-size:13px;color:#e11d48;font-weight:700;border-radius:12px;background:none;border:none;cursor:pointer;text-align:left;">
-              <span>🚪</span><span>Log out</span>
-            </button>
+      {ssrUser && (
+        <!-- User Account Dropdown Menu -->
+        <div class="airbnb-dropdown-menu" id="airbnb-dropdown-menu">
+          <div id="home-menu-logged-in" style="display:flex;flex-direction:column;">
+            <div style="padding:10px 14px;border-bottom:1px solid #ede9f6;background:#faf8fc;border-radius:14px 14px 0 0;">
+              <div id="home-menu-signed-label" style="font-size:10px;color:#8b82a3;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;">Signed in as</div>
+              <div id="home-menu-username" style="font-size:13px;font-weight:800;color:#1b1233;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{ssrDisplayName}</div>
+            </div>
+            <div style="padding:4px 6px;">
+              <a id="home-menu-dashboard-link" href={ssrDashboardHref}><span>📊</span><span>My Dashboard</span></a>
+              <a href="/find-experts"><span>👨‍⚖️</span><span>Find Verified Experts</span></a>
+              <a href="/jobs"><span>💼</span><span>Find Jobs</span></a>
+              <a href="/universities"><span>🎓</span><span>Find Universities</span></a>
+              <a href="/ai-tools"><span>⚡</span><span>AI Immigration Tools</span></a>
+              <a href="/support"><span>💬</span><span>Help &amp; Support</span></a>
+            </div>
+            <div class="airbnb-dropdown-divider"></div>
+            <div style="padding:2px 6px 4px;">
+              <button id="home-menu-logout-btn" type="button" style="display:flex;align-items:center;gap:10px;width:calc(100% - 12px);margin:2px 6px;padding:8px 14px;font-size:13px;color:#e11d48;font-weight:700;border-radius:12px;background:none;border:none;cursor:pointer;text-align:left;">
+                <span>🚪</span><span>Log out</span>
+              </button>
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </div>
   </div>
 
@@ -3769,12 +3760,12 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
                     </span>
                   </button>
                   <input type="hidden" id="from-val" value="" />
-                  <div class="pill-drop-menu" id="pill-from-menu">
+                  <div class="pill-drop-menu" id="pill-from-menu" data-lazy-countries="pill">
                     <div class="pill-menu-eyebrow">Where are you applying from?</div>
                     <div class="c-drop-search-wrap">
                       <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
                     </div>
-                    {ALL_COUNTRIES.map((c) => (
+                    {ALL_COUNTRIES_SSR.map((c) => (
                       <div class="c-drop-opt" data-v={c.name} data-f={c.code}>
                         <div class="pill-icon-tile">
                           <img src={`https://flagcdn.com/w40/${c.code}.png`} class="flag-icon" alt={c.name} loading="lazy" />
@@ -3803,7 +3794,7 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
                     </span>
                   </button>
                   <input type="hidden" id="dest-val" name="destination" value="" />
-                  <div class="pill-drop-menu" id="pill-dest-menu">
+                  <div class="pill-drop-menu" id="pill-dest-menu" data-lazy-countries="pill">
                     <div class="pill-menu-eyebrow">Which country do you want to go to?</div>
                     <div class="c-drop-search-wrap">
                       <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
@@ -4274,12 +4265,12 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
                     </span>
                   </button>
                   <input type="hidden" id="svc-country-val" value="" />
-                  <div class="pill-drop-menu" id="pill-svc-country-menu">
+                  <div class="pill-drop-menu" id="pill-svc-country-menu" data-lazy-countries="pill">
                     <div class="pill-menu-eyebrow">Where do you need the service?</div>
                     <div class="c-drop-search-wrap">
                       <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
                     </div>
-                    {ALL_COUNTRIES.map((c) => (
+                    {ALL_COUNTRIES_SSR.map((c) => (
                       <div class="c-drop-opt" data-v={c.name} data-f={c.code}>
                         <div class="pill-icon-tile">
                           <img src={`https://flagcdn.com/w40/${c.code}.png`} class="flag-icon" alt={c.name} loading="lazy" />
@@ -4378,12 +4369,12 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
                     </span>
                   </button>
                   <input type="hidden" id="comm-country-val" value="" />
-                  <div class="pill-drop-menu" id="pill-comm-country-menu">
+                  <div class="pill-drop-menu" id="pill-comm-country-menu" data-lazy-countries="pill">
                     <div class="pill-menu-eyebrow">Which country are you in?</div>
                     <div class="c-drop-search-wrap">
                       <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
                     </div>
-                    {ALL_COUNTRIES.map((c) => (
+                    {ALL_COUNTRIES_SSR.map((c) => (
                       <div class="c-drop-opt" data-v={c.name} data-f={c.code}>
                         <div class="pill-icon-tile">
                           <img src={`https://flagcdn.com/w40/${c.code}.png`} class="flag-icon" alt={c.name} loading="lazy" />
@@ -4409,12 +4400,12 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
                     </span>
                   </button>
                   <input type="hidden" id="comm-origin-val" value="" />
-                  <div class="pill-drop-menu" id="pill-comm-origin-menu">
+                  <div class="pill-drop-menu" id="pill-comm-origin-menu" data-lazy-countries="pill">
                     <div class="pill-menu-eyebrow">Which country are you originally from?</div>
                     <div class="c-drop-search-wrap">
                       <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
                     </div>
-                    {ALL_COUNTRIES.map((c) => (
+                    {ALL_COUNTRIES_SSR.map((c) => (
                       <div class="c-drop-opt" data-v={c.name} data-f={c.code}>
                         <div class="pill-icon-tile">
                           <img src={`https://flagcdn.com/w40/${c.code}.png`} class="flag-icon" alt={c.name} loading="lazy" />
@@ -4685,11 +4676,11 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
               <svg class="i chv"><use href="#chevron-down"/></svg>
             </button>
             <input type="hidden" id="easy-dest-val" value="Canada">
-            <div class="c-drop-menu" id="easy-dest-menu">
+            <div class="c-drop-menu" id="easy-dest-menu" data-lazy-countries="easy">
               <div class="c-drop-search-wrap">
                 <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
               </div>
-              {ALL_COUNTRIES.map((c) => (
+              {ALL_COUNTRIES_SSR.map((c) => (
                 <div class={`c-drop-opt ${c.name === 'Canada' ? 'on' : ''}`} data-v={c.name} data-f={c.code}>
                   <img src={`https://flagcdn.com/w40/${c.code}.png`} class="flag-icon" alt={c.name} loading="lazy" />
                   <span>{c.name}</span>
@@ -4708,11 +4699,11 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
               <svg class="i chv"><use href="#chevron-down"/></svg>
             </button>
             <input type="hidden" id="easy-from-val" value="India">
-            <div class="c-drop-menu" id="easy-from-menu">
+            <div class="c-drop-menu" id="easy-from-menu" data-lazy-countries="easy">
               <div class="c-drop-search-wrap">
                 <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
               </div>
-              {ALL_COUNTRIES.map((c) => (
+              {ALL_COUNTRIES_SSR.map((c) => (
                 <div class={`c-drop-opt ${c.name === 'India' ? 'on' : ''}`} data-v={c.name} data-f={c.code}>
                   <img src={`https://flagcdn.com/w40/${c.code}.png`} class="flag-icon" alt={c.name} loading="lazy" />
                   <span>{c.name}</span>
@@ -5499,6 +5490,34 @@ function initCustomDropdown(dropId, valInputId, textSpanId) {
     if (!isOpen) {
       drop.classList.add('open');
       if (pillSearch) pillSearch.classList.add('has-open');
+      const lazyMenu = drop.querySelector('[data-lazy-countries]');
+      if (lazyMenu && !lazyMenu.dataset.countriesLoaded) {
+        lazyMenu.dataset.countriesLoaded = 'loading';
+        const mode = lazyMenu.dataset.lazyCountries;
+        const loadCountries = window.__azCountriesCache
+          ? Promise.resolve(window.__azCountriesCache)
+          : fetch('/data/countries.json').then(r => r.json()).then(list => { window.__azCountriesCache = list; return list; }).catch(() => []);
+        loadCountries.then(list => {
+          if (!Array.isArray(list) || !list.length) return;
+          const existing = new Set(Array.from(lazyMenu.querySelectorAll('.c-drop-opt')).map(el => (el.dataset.v || '').toLowerCase()));
+          const frag = document.createDocumentFragment();
+          for (const c of list) {
+            if (!c?.name || existing.has(c.name.toLowerCase())) continue;
+            const div = document.createElement('div');
+            div.className = 'c-drop-opt';
+            div.dataset.v = c.name;
+            div.dataset.f = c.code || '';
+            if (mode === 'pill') {
+              div.innerHTML = `<div class="pill-icon-tile"><img src="https://flagcdn.com/w40/${c.code}.png" class="flag-icon" alt="${c.name}" loading="lazy" /></div><div class="pill-text-block"><div class="pill-item-title">${c.name}</div></div><svg class="i chk"><use href="#check"/></svg>`;
+            } else {
+              div.innerHTML = `<img src="https://flagcdn.com/w40/${c.code}.png" class="flag-icon" alt="${c.name}" loading="lazy" /><span>${c.name}</span><svg class="i chk"><use href="#check"/></svg>`;
+            }
+            frag.appendChild(div);
+          }
+          lazyMenu.appendChild(frag);
+          lazyMenu.dataset.countriesLoaded = '1';
+        });
+      }
       if (searchInput) {
         searchInput.value = '';
         drop.querySelectorAll('.c-drop-opt').forEach(opt => opt.style.display = 'flex');
@@ -5509,47 +5528,47 @@ function initCustomDropdown(dropId, valInputId, textSpanId) {
 
   drop.addEventListener('click', toggleDrop);
 
-  drop.querySelectorAll('.c-drop-opt').forEach(opt => {
-    opt.onclick = (e) => {
-      e.stopPropagation();
-      const val = opt.dataset.v;
-      const flag = opt.dataset.f;
-      const icon = opt.dataset.icon;
-      const displayTitle = opt.querySelector('.pill-item-title')?.textContent?.trim() || val;
-      if (valInput) valInput.value = val;
-      if (textSpan) {
-        if (flag) {
-          textSpan.innerHTML = `<img src="https://flagcdn.com/w40/${flag}.png" class="flag-icon" alt="${val}"> <span>${val}</span>`;
-        } else if (icon) {
-          textSpan.innerHTML = `<span class="flag-icon" style="font-size:16px">${icon}</span> <span>${val}</span>`;
-        } else if (dropId === '#pill-service-drop') {
-          textSpan.innerHTML = `<span>${displayTitle || 'All Services'}</span>`;
-        } else if (val === 'All Countries') {
-          textSpan.innerHTML = `<svg class="i qs-fld-icon"><use href="#globe"/></svg> <span>All Countries</span>`;
-        } else if (val === 'All Categories') {
-          textSpan.innerHTML = `<svg class="i qs-fld-icon"><use href="#file"/></svg> <span>All Categories</span>`;
-        } else if (!val) {
-          if (dropId === '#pill-service-drop') {
-            textSpan.innerHTML = `<span class="flag-icon" style="font-size:16px">🌐</span> <span>All Services</span>`;
-          } else if (dropId === '#pill-dest-drop') {
-            textSpan.innerHTML = `<span class="pill-placeholder">Select country</span>`;
-          } else if (dropId === '#pill-specialist-drop') {
-            textSpan.innerHTML = `<span class="pill-placeholder">Select specialist</span>`;
-          } else if (dropId === '#pill-req-drop') {
-            textSpan.innerHTML = `<span class="pill-placeholder">Select requirement</span>`;
-          } else {
-            textSpan.innerHTML = `<span class="pill-placeholder">All</span>`;
-          }
+  drop.addEventListener('click', (e) => {
+    const opt = e.target.closest('.c-drop-opt');
+    if (!opt) return;
+    e.stopPropagation();
+    const val = opt.dataset.v;
+    const flag = opt.dataset.f;
+    const icon = opt.dataset.icon;
+    const displayTitle = opt.querySelector('.pill-item-title')?.textContent?.trim() || val;
+    if (valInput) valInput.value = val;
+    if (textSpan) {
+      if (flag) {
+        textSpan.innerHTML = `<img src="https://flagcdn.com/w40/${flag}.png" class="flag-icon" alt="${val}"> <span>${val}</span>`;
+      } else if (icon) {
+        textSpan.innerHTML = `<span class="flag-icon" style="font-size:16px">${icon}</span> <span>${val}</span>`;
+      } else if (dropId === '#pill-service-drop') {
+        textSpan.innerHTML = `<span>${displayTitle || 'All Services'}</span>`;
+      } else if (val === 'All Countries') {
+        textSpan.innerHTML = `<svg class="i qs-fld-icon"><use href="#globe"/></svg> <span>All Countries</span>`;
+      } else if (val === 'All Categories') {
+        textSpan.innerHTML = `<svg class="i qs-fld-icon"><use href="#file"/></svg> <span>All Categories</span>`;
+      } else if (!val) {
+        if (dropId === '#pill-service-drop') {
+          textSpan.innerHTML = `<span class="flag-icon" style="font-size:16px">🌐</span> <span>All Services</span>`;
+        } else if (dropId === '#pill-dest-drop') {
+          textSpan.innerHTML = `<span class="pill-placeholder">Select country</span>`;
+        } else if (dropId === '#pill-specialist-drop') {
+          textSpan.innerHTML = `<span class="pill-placeholder">Select specialist</span>`;
+        } else if (dropId === '#pill-req-drop') {
+          textSpan.innerHTML = `<span class="pill-placeholder">Select requirement</span>`;
         } else {
-          textSpan.innerHTML = `<span>${val}</span>`;
+          textSpan.innerHTML = `<span class="pill-placeholder">All</span>`;
         }
+      } else {
+        textSpan.innerHTML = `<span>${val}</span>`;
       }
-      drop.querySelectorAll('.c-drop-opt').forEach(o => o.classList.remove('on'));
-      opt.classList.add('on');
-      drop.classList.remove('open');
-      const pillSearch = $('.airbnb-pill-search');
-      if (pillSearch) pillSearch.classList.remove('has-open');
-    };
+    }
+    drop.querySelectorAll('.c-drop-opt').forEach(o => o.classList.remove('on'));
+    opt.classList.add('on');
+    drop.classList.remove('open');
+    const pillSearch = $('.airbnb-pill-search');
+    if (pillSearch) pillSearch.classList.remove('has-open');
   });
 }
 
@@ -7785,7 +7804,6 @@ if (userPillBtn && userMenu) {
     const defaultIcon = document.getElementById('home-user-default-icon');
 
     if (isLoggedIn) {
-      if (signedLabelEl) signedLabelEl.textContent = 'Signed in as';
       if (authBtnsWrap) authBtnsWrap.style.display = 'none';
       if (userPillBtn) userPillBtn.style.display = 'inline-flex';
       let displayName = 'User';
