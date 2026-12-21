@@ -3733,9 +3733,9 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
               <span>Universities</span>
             </button>
-            <button type="button" class="az-hero-tab" data-hero-tab="compare" data-tab="experts" role="tab" aria-selected="false">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
-              <span>Compare Consultants</span>
+            <button type="button" class="az-hero-tab" data-hero-tab="pr" data-tab="visas" role="tab" aria-selected="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>PR &amp; Citizenships</span>
             </button>
             <button type="button" class="az-hero-tab" data-hero-tab="services" data-tab="tours" role="tab" aria-selected="false">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
@@ -4130,25 +4130,25 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
               </div>
             </div>
 
-            <!-- TAB 2: Compare Consultants -->
-            <div class="az-hero-panel" data-hero-panel="compare">
+            <!-- TAB: PR & Citizenships -->
+            <div class="az-hero-panel" data-hero-panel="pr">
               <div class="az-hero-fields-grid">
-                <div class="az-hero-field c-drop" id="pill-cmp-dest-drop">
-                  <button type="button" class="az-field-box c-drop-trigger" id="pill-cmp-dest-btn">
+                <div class="az-hero-field c-drop" id="pill-pr-country-drop">
+                  <button type="button" class="az-field-box c-drop-trigger" id="pill-pr-country-btn">
                     <span class="az-field-ico" aria-hidden="true">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                     </span>
                     <span class="az-field-meta">
-                      <span class="az-field-label">Target destination country</span>
+                      <span class="az-field-label">Target country</span>
                       <span class="az-field-val-row">
-                        <span class="az-field-val" id="pill-cmp-dest-val-text" data-placeholder="Choose country"><span class="pill-placeholder">Choose country</span></span>
+                        <span class="az-field-val" id="pill-pr-country-val-text" data-placeholder="Choose country"><span class="pill-placeholder">Choose country</span></span>
                         <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
                       </span>
                     </span>
                   </button>
-                  <input type="hidden" id="cmp-dest-val" value="" />
-                  <div class="pill-drop-menu" id="pill-cmp-dest-menu">
-                    <div class="pill-menu-eyebrow">Target destination country</div>
+                  <input type="hidden" id="pr-country-val" value="" />
+                  <div class="pill-drop-menu" id="pill-pr-country-menu">
+                    <div class="pill-menu-eyebrow">Target country for PR or citizenship</div>
                     <div class="c-drop-search-wrap">
                       <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
                     </div>
@@ -4161,99 +4161,94 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
                         <svg class="i chk"><use href="#check"/></svg>
                       </div>
                     ))}
-                    <div class="c-drop-opt" data-v="Other">
-                      <div class="pill-text-block"><div class="pill-item-title">Other</div></div>
-                      <svg class="i chk"><use href="#check"/></svg>
-                    </div>
                   </div>
                 </div>
 
-                <div class="az-hero-field c-drop" id="pill-cmp-visa-drop">
-                  <button type="button" class="az-field-box c-drop-trigger" id="pill-cmp-visa-btn">
+                <div class="az-hero-field c-drop" id="pill-pr-pathway-drop">
+                  <button type="button" class="az-field-box c-drop-trigger" id="pill-pr-pathway-btn">
                     <span class="az-field-ico" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                     </span>
                     <span class="az-field-meta">
-                      <span class="az-field-label">Visa / service category</span>
+                      <span class="az-field-label">Residency / citizenship pathway</span>
                       <span class="az-field-val-row">
-                        <span class="az-field-val" id="pill-cmp-visa-val-text" data-placeholder="Choose visa category"><span class="pill-placeholder">Choose visa category</span></span>
+                        <span class="az-field-val" id="pill-pr-pathway-val-text" data-placeholder="Choose pathway"><span class="pill-placeholder">Choose pathway</span></span>
                         <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
                       </span>
                     </span>
                   </button>
-                  <input type="hidden" id="cmp-visa-val" value="" />
-                  <div class="pill-drop-menu" id="pill-cmp-visa-menu">
-                    <div class="pill-menu-eyebrow">Visa / service category</div>
+                  <input type="hidden" id="pr-pathway-val" value="" />
+                  <div class="pill-drop-menu" id="pill-pr-pathway-menu">
+                    <div class="pill-menu-eyebrow">Residency / citizenship pathway</div>
                     {[
-                      'Student Visa',
-                      'Work Permit & Jobs',
-                      'PR & Residency',
-                      'Tourist & Visitor Visa',
-                      'Business / Investor Visa',
-                      'Visa Appeals & Refusal'
-                    ].map((v) => (
-                      <div class="c-drop-opt" data-v={v}>
-                        <div class="pill-text-block"><div class="pill-item-title">{v}</div></div>
+                      'Skilled Worker PR (Express Entry / Points)',
+                      'Residency by Investment (Golden Visa)',
+                      'Citizenship by Investment / Descent',
+                      'Family & Spouse Permanent Residency',
+                      'Entrepreneur / Start-up Residency'
+                    ].map((pw) => (
+                      <div class="c-drop-opt" data-v={pw}>
+                        <div class="pill-text-block"><div class="pill-item-title">{pw}</div></div>
                         <svg class="i chk"><use href="#check"/></svg>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <div class="az-hero-field c-drop" id="pill-cmp-sort-drop">
-                  <button type="button" class="az-field-box c-drop-trigger" id="pill-cmp-sort-btn">
+                <div class="az-hero-field c-drop" id="pill-pr-status-drop">
+                  <button type="button" class="az-field-box c-drop-trigger" id="pill-pr-status-btn">
                     <span class="az-field-ico" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
                     </span>
                     <span class="az-field-meta">
-                      <span class="az-field-label">What matters most to you?</span>
+                      <span class="az-field-label">Current status</span>
                       <span class="az-field-val-row">
-                        <span class="az-field-val" id="pill-cmp-sort-val-text" data-placeholder="Choose priority"><span class="pill-placeholder">Choose priority</span></span>
+                        <span class="az-field-val" id="pill-pr-status-val-text" data-placeholder="Choose status"><span class="pill-placeholder">Choose status</span></span>
                         <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
                       </span>
                     </span>
                   </button>
-                  <input type="hidden" id="cmp-sort-val" value="" />
-                  <div class="pill-drop-menu" id="pill-cmp-sort-menu">
-                    <div class="pill-menu-eyebrow">Compare priority</div>
+                  <input type="hidden" id="pr-status-val" value="" />
+                  <div class="pill-drop-menu" id="pill-pr-status-menu">
+                    <div class="pill-menu-eyebrow">Current residency status</div>
                     {[
-                      'Highest Rating',
-                      'Lowest Consultation Fee',
-                      'Most Years of Experience',
-                      'Highest Visa Success Rate'
-                    ].map((s) => (
-                      <div class="c-drop-opt" data-v={s}>
-                        <div class="pill-text-block"><div class="pill-item-title">{s}</div></div>
+                      'Applying from home country',
+                      'Currently on work permit',
+                      'Currently on student visa',
+                      'Ready for investment / business route'
+                    ].map((st) => (
+                      <div class="c-drop-opt" data-v={st}>
+                        <div class="pill-text-block"><div class="pill-item-title">{st}</div></div>
                         <svg class="i chk"><use href="#check"/></svg>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <div class="az-hero-field c-drop" id="pill-cmp-mode-drop">
-                  <button type="button" class="az-field-box c-drop-trigger" id="pill-cmp-mode-btn">
+                <div class="az-hero-field c-drop" id="pill-pr-timeline-drop">
+                  <button type="button" class="az-field-box c-drop-trigger" id="pill-pr-timeline-btn">
                     <span class="az-field-ico" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                     </span>
                     <span class="az-field-meta">
-                      <span class="az-field-label">Consultation preference</span>
+                      <span class="az-field-label">Target timeline</span>
                       <span class="az-field-val-row">
-                        <span class="az-field-val" id="pill-cmp-mode-val-text" data-placeholder="Choose mode"><span class="pill-placeholder">Choose mode</span></span>
+                        <span class="az-field-val" id="pill-pr-timeline-val-text" data-placeholder="Choose timeline"><span class="pill-placeholder">Choose timeline</span></span>
                         <svg class="i pill-drop-chv"><use href="#chevron-down"/></svg>
                       </span>
                     </span>
                   </button>
-                  <input type="hidden" id="cmp-mode-val" value="" />
-                  <div class="pill-drop-menu" id="pill-cmp-mode-menu" style="left:auto;right:0;">
-                    <div class="pill-menu-eyebrow">Consultation preference</div>
+                  <input type="hidden" id="pr-timeline-val" value="" />
+                  <div class="pill-drop-menu" id="pill-pr-timeline-menu" style="left:auto;right:0;">
+                    <div class="pill-menu-eyebrow">Target timeline</div>
                     {[
-                      'End-to-End Escrow Support',
-                      'Online / Video Consultation',
-                      'In-Person Office Visit',
-                      'Fast Document Review'
-                    ].map((m) => (
-                      <div class="c-drop-opt" data-v={m}>
-                        <div class="pill-text-block"><div class="pill-item-title">{m}</div></div>
+                      'Within 3 Months',
+                      '3 – 6 Months',
+                      '6 – 12 Months',
+                      'Just Exploring'
+                    ].map((tl) => (
+                      <div class="c-drop-opt" data-v={tl}>
+                        <div class="pill-text-block"><div class="pill-item-title">{tl}</div></div>
                         <svg class="i chk"><use href="#check"/></svg>
                       </div>
                     ))}
@@ -7108,7 +7103,7 @@ const heroTabCtaLabels = {
   visas: 'Find matching experts',
   jobs: 'Search overseas jobs',
   universities: 'Explore universities',
-  compare: 'Compare consultants',
+  pr: 'Explore PR & citizenships',
   services: 'Find tours & holidays',
   community: 'Explore communities'
 };
@@ -7116,7 +7111,7 @@ const heroTabEyebrows = {
   visas: 'YOUR JOURNEY · 1 OF 5',
   jobs: 'GLOBAL CAREERS & WORK PERMITS',
   universities: 'GLOBAL UNIVERSITIES & ADMISSIONS',
-  compare: 'SIDE-BY-SIDE COMPARISON',
+  pr: 'PR & CITIZENSHIPS',
   services: 'TOURS & HOLIDAYS',
   community: 'EXPATS ZONE & COMMUNITIES'
 };
@@ -7124,7 +7119,7 @@ const heroTabHelpers = {
   visas: 'Select the expert types that you want to contact. You can choose more than one.',
   jobs: 'Choose your target country, sector and experience level to browse overseas job drives.',
   universities: 'Pick your study destination, degree level and field to explore top global universities.',
-  compare: 'Pick your target country, visa category and priority to compare consultants side by side.',
+  pr: 'Explore permanent residency, Golden Visa, and citizenship pathways across top countries.',
   services: 'Pick the destination, holiday package or travel service and timing that match your trip.',
   community: 'Connect with verified expats, peers and country communities.'
 };
@@ -7368,17 +7363,17 @@ if (goBtn) {
       return;
     }
 
-    if (activeHeroTab === 'compare') {
-      const cmpDest = ($('#cmp-dest-val') && $('#cmp-dest-val').value.trim()) || '';
-      const cmpVisa = ($('#cmp-visa-val') && $('#cmp-visa-val').value.trim()) || '';
-      const cmpSort = ($('#cmp-sort-val') && $('#cmp-sort-val').value.trim()) || '';
-      const cmpMode = ($('#cmp-mode-val') && $('#cmp-mode-val').value.trim()) || '';
-      const cParams = new URLSearchParams();
-      if (cmpDest) cParams.set('destination', cmpDest);
-      if (cmpVisa) cParams.set('visa', cmpVisa);
-      if (cmpSort) cParams.set('sort', cmpSort);
-      if (cmpMode) cParams.set('mode', cmpMode);
-      window.location.href = '/compare/experts' + (cParams.toString() ? '?' + cParams.toString() : '');
+    if (activeHeroTab === 'pr') {
+      const prCountry = ($('#pr-country-val') && $('#pr-country-val').value.trim()) || '';
+      const prPathway = ($('#pr-pathway-val') && $('#pr-pathway-val').value.trim()) || '';
+      const prStatus = ($('#pr-status-val') && $('#pr-status-val').value.trim()) || '';
+      const prTimeline = ($('#pr-timeline-val') && $('#pr-timeline-val').value.trim()) || '';
+      const pParams = new URLSearchParams();
+      if (prCountry) pParams.set('country', prCountry);
+      if (prPathway) pParams.set('pathway', prPathway);
+      if (prStatus) pParams.set('status', prStatus);
+      if (prTimeline) pParams.set('timeline', prTimeline);
+      window.location.href = '/pr-residency' + (pParams.toString() ? '?' + pParams.toString() : '');
       return;
     }
 
@@ -7496,10 +7491,10 @@ initCustomDropdown('#pill-job-exp-drop', '#job-exp-val', '#pill-job-exp-val-text
 initCustomDropdown('#pill-uni-country-drop', '#uni-country-val', '#pill-uni-country-val-text');
 initCustomDropdown('#pill-uni-degree-drop', '#uni-degree-val', '#pill-uni-degree-val-text');
 initCustomDropdown('#pill-uni-field-drop', '#uni-field-val', '#pill-uni-field-val-text');
-initCustomDropdown('#pill-cmp-dest-drop', '#cmp-dest-val', '#pill-cmp-dest-val-text');
-initCustomDropdown('#pill-cmp-visa-drop', '#cmp-visa-val', '#pill-cmp-visa-val-text');
-initCustomDropdown('#pill-cmp-sort-drop', '#cmp-sort-val', '#pill-cmp-sort-val-text');
-initCustomDropdown('#pill-cmp-mode-drop', '#cmp-mode-val', '#pill-cmp-mode-val-text');
+initCustomDropdown('#pill-pr-country-drop', '#pr-country-val', '#pill-pr-country-val-text');
+initCustomDropdown('#pill-pr-pathway-drop', '#pr-pathway-val', '#pill-pr-pathway-val-text');
+initCustomDropdown('#pill-pr-status-drop', '#pr-status-val', '#pill-pr-status-val-text');
+initCustomDropdown('#pill-pr-timeline-drop', '#pr-timeline-val', '#pill-pr-timeline-val-text');
 initCustomDropdown('#pill-svc-country-drop', '#svc-country-val', '#pill-svc-country-val-text');
 initCustomDropdown('#pill-svc-type-drop', '#svc-type-val', '#pill-svc-type-val-text');
 initCustomDropdown('#pill-svc-timing-drop', '#svc-timing-val', '#pill-svc-timing-val-text');
