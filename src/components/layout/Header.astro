@@ -168,8 +168,8 @@ const isHome = pathname === '/' || pathname === '';
           <!-- 2. Logged In State View (Hydrated) -->
           <div id="atlys-dropdown-logged-in" class="hidden flex-col">
             <div class="px-4 py-2.5 border-b border-slate-100 bg-slate-50/50">
-              <div class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Signed in as</div>
-              <div id="atlys-dropdown-username" class="text-xs font-extrabold text-slate-900 truncate mt-0.5">User</div>
+              <div id="atlys-dropdown-signed-label" class="text-[10px] text-slate-400 font-bold uppercase tracking-wider"></div>
+              <div id="atlys-dropdown-username" class="text-xs font-extrabold text-slate-900 truncate mt-0.5"></div>
             </div>
             <div class="p-2 flex flex-col gap-0.5">
               <a id="atlys-dropdown-dashboard-link" href="/traveller/dashboard" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50 transition">
@@ -590,6 +590,7 @@ const isHome = pathname === '/' || pathname === '';
   const dropdownLoggedOut = document.getElementById('atlys-dropdown-logged-out');
   const dropdownLoggedIn = document.getElementById('atlys-dropdown-logged-in');
   const dropdownUsername = document.getElementById('atlys-dropdown-username');
+  const dropdownSignedLabel = document.getElementById('atlys-dropdown-signed-label');
   const dropdownDashboardLink = document.getElementById('atlys-dropdown-dashboard-link');
   const dropdownLogoutBtn = document.getElementById('atlys-dropdown-logout-btn');
 
@@ -823,6 +824,7 @@ const isHome = pathname === '/' || pathname === '';
     const subAuthBtns = document.getElementById('az-sub-auth-btns');
 
     if (isLoggedIn) {
+      if (dropdownSignedLabel) dropdownSignedLabel.textContent = 'Signed in as';
       if (subAuthBtns) { subAuthBtns.classList.add('hidden'); subAuthBtns.classList.remove('inline-flex'); }
       if (userBtn) { userBtn.classList.remove('hidden'); userBtn.classList.add('flex'); }
       let displayName = 'User';

@@ -2,7 +2,16 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /admin/
 Disallow: /admin
+Disallow: /traveller/
+Disallow: /service-provider/
+Disallow: /dashboard/
+Disallow: /checkout
+Disallow: /login
+Disallow: /signup
+Disallow: /register
+Disallow: /ielts/
 Disallow: /_astro/
 
 # Search Engine Crawlers

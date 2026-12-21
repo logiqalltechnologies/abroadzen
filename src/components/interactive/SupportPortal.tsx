@@ -37,7 +37,7 @@ const faqs = [
     },
     {
         question: "Is my personal identification and document data secure?",
-        answer: "Yes. Abroad Zen operates under sovereign ISO/IEC 27001 security standards with column-level AES-256-GCM encryption. Your sensitive passports, bank statements, and biometric PDFs are stored in encrypted vaults and shared strictly with your designated legal representative.",
+        answer: "Yes. Abroad Zen operates under enterprise-grade AES-256-GCM encryption standards. Your sensitive passports, bank statements, and biometric PDFs are stored in encrypted vaults and shared strictly with your designated legal representative.",
     },
     {
         question: "How are immigration consultants and attorneys verified?",
@@ -125,7 +125,7 @@ export function SupportPortal() {
                 {/* Eyebrow Pill */}
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider text-[#430f7a] bg-[#eee3fc] border border-[#dccaf7] mb-4">
                     <span className="w-2 h-2 rounded-full bg-[#00b070] animate-pulse" />
-                    24/7 Dedicated Assistance
+                    24/7 AI Assistant &amp; Ticket Support
                 </div>
 
                 {/* Main Heading */}
@@ -153,7 +153,7 @@ export function SupportPortal() {
                     </span>
                     <span className="inline-flex items-center gap-1.5 bg-white border border-slate-200/80 px-3.5 py-1.5 rounded-full shadow-xs">
                         <ShieldCheck className="w-3.5 h-3.5 text-amber-500" />
-                        <span>ISO/IEC 27001 Data Security</span>
+                        <span>AES-256 Encrypted Data Security</span>
                     </span>
                 </div>
             </div>
@@ -170,7 +170,7 @@ export function SupportPortal() {
                         <a href="tel:+917661989366" className="text-lg font-extrabold text-slate-900 group-hover:text-emerald-600 transition-colors block mb-1 font-plus-jakarta">
                             +91 766 1989 366
                         </a>
-                        <p className="text-xs text-slate-500 font-medium">Mon - Sat, 9:00 AM - 8:00 PM IST</p>
+                        <p className="text-xs text-slate-500 font-medium">Live Human Hotline: Mon – Sat, 9:00 AM – 8:00 PM IST</p>
                     </div>
 
                     {/* Email Card */}

@@ -3040,11 +3040,9 @@ return (
 
               {/* Subheading */}
               <p className="mt-1.5 sm:mt-3 text-slate-600 text-xs sm:text-base font-normal max-w-xl leading-relaxed">
-                <span className="sm:hidden">
-                  Everything you need for visas, immigration, and global mobility.
-                </span>
+                Everything you need for visas, immigration, and global mobility.{" "}
                 <span className="hidden sm:inline">
-                  Everything you need for visas, immigration, and global mobility. Find trusted consultants, compare verified services, and secure every milestone with escrow.
+                  Find trusted consultants, compare verified services, and secure every milestone with escrow.
                 </span>
               </p>
             </div>
@@ -3849,12 +3847,12 @@ return (
             <div className="w-px h-4 bg-slate-700 shrink-0" />
             <div className="flex items-center gap-2 text-amber-400 px-8">
               <span className="text-base sm:text-lg">🔒</span>
-              <span className="text-slate-100 whitespace-nowrap">ISO/IEC 27001 &amp; AES-256 Encrypted</span>
+              <span className="text-slate-100 whitespace-nowrap">AES-256 Encrypted Document Vault</span>
             </div>
             <div className="w-px h-4 bg-slate-700 shrink-0" />
             <div className="flex items-center gap-2 text-teal-400 px-8">
               <span className="text-base sm:text-lg">⚡</span>
-              <span className="text-slate-100 whitespace-nowrap">100% Verified Fast-Track Clearance</span>
+              <span className="text-slate-100 whitespace-nowrap">Verified Consultant Network</span>
             </div>
             <div className="w-px h-4 bg-slate-700 shrink-0" />
           </div>
@@ -3873,12 +3871,12 @@ return (
             <div className="w-px h-4 bg-slate-700 shrink-0" />
             <div className="flex items-center gap-2 text-amber-400 px-8">
               <span className="text-base sm:text-lg">🔒</span>
-              <span className="text-slate-100 whitespace-nowrap">ISO/IEC 27001 &amp; AES-256 Encrypted</span>
+              <span className="text-slate-100 whitespace-nowrap">AES-256 Encrypted Document Vault</span>
             </div>
             <div className="w-px h-4 bg-slate-700 shrink-0" />
             <div className="flex items-center gap-2 text-teal-400 px-8">
               <span className="text-base sm:text-lg">⚡</span>
-              <span className="text-slate-100 whitespace-nowrap">100% Verified Fast-Track Clearance</span>
+              <span className="text-slate-100 whitespace-nowrap">Verified Consultant Network</span>
             </div>
             <div className="w-px h-4 bg-slate-700 shrink-0" />
           </div>
@@ -4330,7 +4328,7 @@ return (
                       </div>
                       <div className="mt-4">
                         <span className="text-[11px] font-black uppercase tracking-wider text-blue-700 block">
-                          02nd installment of payment • Release
+                          2nd Installment • Release
                         </span>
                         <h4 className="text-base font-bold text-slate-900 mt-1 tracking-tight">
                           Application Filing &amp; VFS

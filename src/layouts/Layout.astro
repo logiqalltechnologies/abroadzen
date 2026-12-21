@@ -20,18 +20,21 @@ export interface Props {
   schema?: Record<string, any>;
   hideHeader?: boolean;
   hideFooter?: boolean;
+  hideWidgets?: boolean;
+  noindex?: boolean;
 }
 
 const { 
   title, 
-  description = "Abroad Zen — AI-powered visa & global mobility platform with 193+ countries, AI Photo Resizer, AI SOP Generator, AI PDF Audit, and 100% Escrow Protection.", 
+  description = "Abroad Zen — AI-powered visa & global mobility platform with 193+ countries, AI Photo Resizer, AI SOP Generator, AI PDF Audit, and Milestone Escrow Protection.", 
   keywords = "Abroad Zen, AbroadZen, visa, immigration, AI tools, AI Photo Resizer, AI SOP Generator, AI PDF Audit, escrow protection, consultants, 193 countries global mobility", 
   ogImage = "/og-image.jpg", 
   canonical,
   schema,
   hideHeader = false,
   hideFooter = false,
-  hideWidgets = false
+  hideWidgets = false,
+  noindex = false
 } = Astro.props;
 
 const siteUrl = 'https://www.abroadzen.com';
@@ -50,6 +53,18 @@ const isChannelPartner = Astro.url.pathname.startsWith('/channel-partner');
 const isCommunity = Astro.url.pathname.startsWith('/community');
 const isVisaCountryPage = pathname.startsWith('/visa');
 const isAuthPage = pathname.startsWith('/login') || pathname.startsWith('/signup') || pathname.startsWith('/forgot-password') || pathname.startsWith('/reset-password') || pathname.startsWith('/register');
+const isPrivateRoute =
+  noindex ||
+  isAuthPage ||
+  isChannelPartner ||
+  pathname.startsWith('/traveller') ||
+  pathname.startsWith('/service-provider') ||
+  pathname.startsWith('/dashboard') ||
+  pathname.startsWith('/admin') ||
+  pathname.startsWith('/checkout') ||
+  pathname.startsWith('/ielts') ||
+  pathname.startsWith('/api') ||
+  pathname.startsWith('/partner');
 const shouldHideWidgets = hideWidgets || hideHeader || hideFooter || isAuthPage || isChannelPartner || isCommunity || isVisaCountryPage;
 
 const cleanTitle = (title || "The Global Immigration & Mobility Platform")
@@ -90,8 +105,35 @@ const defaultSchema = {
       "@id": "https://www.abroadzen.com/#website",
       "url": "https://www.abroadzen.com",
       "name": "Abroad Zen",
-      "publisher": { "@id": "https://www.abroadzen.com/#organization" }
+      "publisher": { "@id": "https://www.abroadzen.com/#organization" },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.abroadzen.com/find-experts?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
     },
+    ...(normalizedPath && normalizedPath !== '/' && !isPrivateRoute
+      ? [{
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": siteUrl
+            },
+            ...normalizedPath
+              .split('/')
+              .filter(Boolean)
+              .map((seg, idx, arr) => ({
+                "@type": "ListItem",
+                "position": idx + 2,
+                "name": seg.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
+                "item": `${siteUrl}/${arr.slice(0, idx + 1).join('/')}`
+              }))
+          ]
+        }]
+      : []),
     {
       "@type": "WebApplication",
       "@id": "https://www.abroadzen.com/#webapp",
@@ -136,8 +178,8 @@ const defaultSchema = {
   <meta name="keywords" content={keywords} />
   <meta name="author" content="Abroad Zen" />
   <meta name="application-name" content="Abroad Zen" />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <meta name="googlebot" content="index, follow" />
+  <meta name="robots" content={isPrivateRoute ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
+  <meta name="googlebot" content={isPrivateRoute ? "noindex, nofollow" : "index, follow"} />
   <link rel="canonical" href={currentUrl} />
   
   <!-- Open Graph / Facebook -->

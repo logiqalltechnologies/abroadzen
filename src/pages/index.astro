@@ -3641,8 +3641,8 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
 
         <div id="home-menu-logged-in" style="display:none;flex-direction:column;">
           <div style="padding:10px 14px;border-bottom:1px solid #ede9f6;background:#faf8fc;border-radius:14px 14px 0 0;">
-            <div style="font-size:10px;color:#8b82a3;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;">Signed in as</div>
-            <div id="home-menu-username" style="font-size:13px;font-weight:800;color:#1b1233;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">User</div>
+            <div id="home-menu-signed-label" style="font-size:10px;color:#8b82a3;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;"></div>
+            <div id="home-menu-username" style="font-size:13px;font-weight:800;color:#1b1233;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
           </div>
           <div style="padding:4px 6px;">
             <a id="home-menu-dashboard-link" href="/traveller/dashboard"><span>📊</span><span>My Dashboard</span></a>
@@ -5454,7 +5454,7 @@ $('#cpt').innerHTML=`<div class="hd"></div><div class="hd tv">${ic('shield')}Abr
 const RV=[['Aman Kapoor','Delhi → Toronto · Express Entry PR','Escrow made the difference. I paid in stages and could see every milestone clear. My ITA came in 4 months and I never felt in the dark.',2],['Sarah Mitchell','Manchester → Sydney · Skilled visa','Found a MARA agent in minutes, compared three quotes and picked the best fit. The live chat answered my questions at midnight.',5],['Chidi Okafor','Lagos → Berlin · Opportunity Card','The community chat helped me find housing before I landed. Fixed fees and a verified consultant, exactly what I needed.',6]];
 $('#rvg').innerHTML=`<div class="rsum gc rv"><b>4.8</b>${stars(5)}<p>Based on 12,480 verified reviews</p><div class="bars">${[[5,88],[4,9],[3,2],[2,1]].map(x=>`<div>${x[0]}<i><s style="width:${x[1]}%"></s></i>${x[1]}%</div>`).join('')}</div></div>`+RV.map(r=>`<article class="rv2 gc lift rv">${stars(5)}<q>${r[2]}</q><div class="who">${av(r[3],46)}<div><b>${r[0]}</b><small>${r[1]}</small></div></div></article>`).join('');
 /* faq */
-const FQ=[['How does Abroad Zen escrow work?','You pay once into Abroad Zen escrow. Funds are released in agreed installments: 1st installment of payment upon document verification, 02nd installment of payment upon application filing, and Final payment upon visa decision. (All milestone and payment percentages shall be decided and mutually agreed upon between the consultant and applicant before starting the process)'],['Are the consultants really licensed?','Yes. We check MARA, RCIC and bar association registers before approval and re-verify licences every quarter. The licence number is shown on every profile.'],['What does it cost to use Abroad Zen?','Searching, comparing and joining the community is free. Consultants set fixed fees shown upfront; Abroad Zen adds a small, transparent service fee at checkout.'],['What if a milestone is not completed?','The funds for that milestone stay in escrow. Our team mediates, and you can request a refund or switch to another verified consultant.'],['Can I use Abroad Zen for tours and study as well?','Yes. Tours with visa support, study applications, global careers and housing are all available on the same platform.'],['Which countries are supported?','62 countries today, including Canada, the UK, Australia, the UAE, Germany, Japan, Ireland and New Zealand, with more added every month.']];
+const FQ=[['How does Abroad Zen escrow work?','You pay once into Abroad Zen escrow. Funds are released in agreed installments: 1st installment of payment upon document verification, 2nd installment upon application filing, and Final payment upon visa decision. (All milestone and payment percentages shall be decided and mutually agreed upon between the consultant and applicant before starting the process)'],['Are the consultants really licensed?','Yes. We check MARA, RCIC and bar association registers before approval and re-verify licences every quarter. The licence number is shown on every profile.'],['What does it cost to use Abroad Zen?','Searching, comparing and joining the community is free. Consultants set fixed fees shown upfront; Abroad Zen adds a small, transparent service fee at checkout.'],['What if a milestone is not completed?','The funds for that milestone stay in escrow. Our team mediates, and you can request a refund or switch to another verified consultant.'],['Can I use Abroad Zen for tours and study as well?','Yes. Tours with visa support, study applications, global careers and housing are all available on the same platform.'],['Which countries are supported?','62 countries today, including Canada, the UK, Australia, the UAE, Germany, Japan, Ireland and New Zealand, with more added every month.']];
 const drawF=o=>{$('#faq').innerHTML=FQ.map((q,i)=>`<div class="qa ${i==o?'on':''}"><button data-i="${i}">${q[0]}<i>${ic('plus')}</i></button><div class="an">${q[1]}</div></div>`).join('');$$('.qa button').forEach(b=>b.onclick=()=>drawF(b.parentElement.classList.contains('on')?-1:+b.dataset.i))};drawF(0);
 rvObs();
 
@@ -7779,11 +7779,13 @@ if (userPillBtn && userMenu) {
     const loggedInView = document.getElementById('home-menu-logged-in');
     const authBtnsWrap = document.getElementById('az-header-auth-btns');
     const usernameEl = document.getElementById('home-menu-username');
+    const signedLabelEl = document.getElementById('home-menu-signed-label');
     const dashLink = document.getElementById('home-menu-dashboard-link');
     const avatarLetters = document.getElementById('home-user-avatar-letters');
     const defaultIcon = document.getElementById('home-user-default-icon');
 
     if (isLoggedIn) {
+      if (signedLabelEl) signedLabelEl.textContent = 'Signed in as';
       if (authBtnsWrap) authBtnsWrap.style.display = 'none';
       if (userPillBtn) userPillBtn.style.display = 'inline-flex';
       let displayName = 'User';

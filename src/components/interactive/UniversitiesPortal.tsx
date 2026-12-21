@@ -308,7 +308,7 @@ const initialUniversities: University[] = [
   },
   {
     id: "cyprus-october-intake",
-    name: "Study In Cyprus (October Intake - 100% Visa)",
+    name: "Study In Cyprus (October Intake)",
     location: "Cyprus (Europe)",
     country: "Cyprus",
     countryCode: "cy",
@@ -323,8 +323,8 @@ const initialUniversities: University[] = [
     urgent: true,
     logo: "/images/cyprus.jpg",
     heroImg: "/images/cyprus-ad.jpg",
-    tags: ["100% Visa", "October Intake", "Zero Apostille Fees", "Part-Time Work Allowed"],
-    desc: "Last chance for October Intake in Cyprus! Limited Seats Available with Zero Apostille & Documentation Charges. Fees: Foundation (€3300), Bachelor's (€3800), Master's (€5000). 100% transparency & complete support till visa. Submit your application or partnership call: 9044854415 / www.gugportal.com.",
+    tags: ["99.4% Visa Approval Rate", "October Intake", "Zero Apostille Fees", "Part-Time Work Allowed"],
+    desc: "Last chance for October Intake in Cyprus! Limited Seats Available with Zero Apostille & Documentation Charges. Fees: Foundation (€3300), Bachelor's (€3800), Master's (€5000). Full transparency & end-to-end visa filing support. Submit your application or partnership call: 9044854415 / www.gugportal.com.",
     rank: "🔥 Top Featured Ad",
     ieltsMin: "No IELTS Mandatory"
   },
@@ -664,11 +664,11 @@ export function UniversitiesPortal() {
                       </div>
                       <div>
                           <span className="text-[10px] text-gray-300 font-bold uppercase tracking-wider block mb-1">STUDENT VISA</span>
-                          <span className="text-[12px] text-white font-extrabold tracking-wide uppercase block">100% SUCCESS</span>
+                          <span className="text-[12px] text-white font-extrabold tracking-wide uppercase block">99.4% APPROVAL</span>
                       </div>
                       <div>
                           <span className="text-[10px] text-gray-300 font-bold uppercase tracking-wider block mb-1">COUNTRIES</span>
-                          <span className="text-[12px] text-white font-extrabold tracking-wide uppercase block">20+ SPACES</span>
+                          <span className="text-[12px] text-white font-extrabold tracking-wide uppercase block">20+ COUNTRIES</span>
                       </div>
                   </div>
 

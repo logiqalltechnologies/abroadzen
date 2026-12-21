@@ -305,7 +305,7 @@ function LoginPortalContent() {
                     {loginStep === 0 ? (
                         <form onSubmit={handleNextStep} className="space-y-3.5">
                             <div>
-                                <label className="block text-xs font-bold text-[#1b1233] mb-1.5">
+                                <label htmlFor="login-email" className="block text-xs font-bold text-[#1b1233] mb-1.5">
                                     Email address
                                 </label>
                                 <div className="relative">
@@ -313,8 +313,11 @@ function LoginPortalContent() {
                                         <Mail className="w-4 h-4" />
                                     </div>
                                     <input
+                                        id="login-email"
+                                        name="email"
                                         ref={emailInputRef}
                                         type="email"
+                                        autoComplete="email"
                                         required
                                         value={email}
                                         onChange={(e) => {
@@ -364,7 +367,7 @@ function LoginPortalContent() {
                         <form onSubmit={handleEmailLogin} className="space-y-3.5">
                             <div>
                                 <div className="flex items-center justify-between mb-1.5">
-                                    <label className="block text-xs font-bold text-[#1b1233]">
+                                    <label htmlFor="login-password" className="block text-xs font-bold text-[#1b1233]">
                                         Password
                                     </label>
                                     <button
@@ -380,8 +383,11 @@ function LoginPortalContent() {
                                         <Lock className="w-4 h-4" />
                                     </div>
                                     <input
+                                        id="login-password"
+                                        name="password"
                                         ref={passwordInputRef}
                                         type={showPwd ? "text" : "password"}
+                                        autoComplete="current-password"
                                         required
                                         value={password}
                                         onChange={(e) => {
