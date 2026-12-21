@@ -606,16 +606,26 @@ export function WorkPermitOrderForm({ isEmbedded = false, onCancel, onPublished 
       )}
 
       {/* Header */}
-      <div className="mb-6">
-        <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#581db5]">
-          FOR SERVICE PROVIDERS AND RECRUITERS
-        </p>
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1b1233] tracking-tight mt-1">
-          Post a job offer
-        </h2>
-        <p className="text-sm text-slate-600 mt-1.5 max-w-2xl leading-relaxed">
-          Tell workers exactly what to expect: the role, where it is, the pay and benefits, and every step of the hiring process, including visa and work permit costs for overseas hires.
-        </p>
+      <div className="mb-5 rounded-2xl border border-[#dccaf7] bg-white p-5 sm:p-6 shadow-[0_8px_24px_rgba(67,15,122,0.05)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="min-w-0">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f5f0ff] border border-[#dccaf7] px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#581db5]">
+            <Briefcase className="w-3 h-3" />
+            For Service Providers and Recruiters
+          </span>
+          <h2 className="text-2xl sm:text-[28px] font-extrabold text-[#1b1233] leading-tight mt-2.5">
+            Post a job offer
+          </h2>
+          <p className="text-sm text-[#4b4268] mt-1.5 max-w-3xl leading-relaxed">
+            Tell workers exactly what to expect: the role, where it is, the pay and benefits, and every step of the hiring process, including visa and work permit costs for overseas hires.
+          </p>
+        </div>
+        <div className="shrink-0 hidden md:flex flex-col items-end gap-1.5">
+          <span className="inline-flex items-center gap-1.5 rounded-xl bg-[#e2f7ee] border border-[#00b070]/25 px-3 py-1.5 text-xs font-extrabold text-[#008f5a]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#00b070]" />
+            Publishes Live to Jobs
+          </span>
+          <span className="text-[11px] font-semibold text-slate-500">7 transparent sections</span>
+        </div>
       </div>
 
       {/* Success Banner after publish */}
