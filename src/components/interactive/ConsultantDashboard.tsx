@@ -2396,7 +2396,13 @@ export function ConsultantDashboard() {
                                         </div>
                                     )}
                                     <Suspense fallback={<TabLoadingFallback />}>
-                                        <WorkPermitOrderForm isEmbedded={true} onCancel={() => setActiveTab("overview")} />
+                                        <WorkPermitOrderForm
+                                            isEmbedded={true}
+                                            onCancel={() => setActiveTab("overview")}
+                                            onPublished={(job) => {
+                                                setCampaignsList((prev) => [job, ...prev.filter((p: any) => String(p.id) !== String(job.id))]);
+                                            }}
+                                        />
                                     </Suspense>
                                 </div>
                             ) : (
