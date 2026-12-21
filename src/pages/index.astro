@@ -83,14 +83,20 @@ try {
     const roleStr = [row.advisor_type || 'Immigration Consultant', locationStr].filter(Boolean).join(' · ');
     const countries = safeJsonArray(row.countries_expertise);
     const langs = safeJsonArray(row.languages_spoken);
-    const tags = safeJsonArray(row.expertise_tags);
+    const tags = safeJsonArray(row.expertise_tags).map((t: any) => String(t || '').trim()).filter(Boolean);
     const rawCat = row.service_category && String(row.service_category).trim()
       ? String(row.service_category).trim().replace(/_/g, ' ').replace(/\b\w/g, (ch: string) => ch.toUpperCase())
       : '';
-    const nicheStr = tags.length > 0 ? tags.slice(0, 2).join(', ') : rawCat;
+    const advisorRole = String(row.advisor_type || 'Immigration Consultant').trim();
+    const filteredTags = tags.filter((t: string) => t.toLowerCase() !== advisorRole.toLowerCase());
+    const primarySpec = filteredTags[0] || (rawCat && rawCat.toLowerCase() !== advisorRole.toLowerCase() ? rawCat : '');
+    const secondarySpecs = filteredTags.filter((t: string) => t !== primarySpec).slice(0, 2);
+    const nicheStr = primarySpec
+      ? [primarySpec, ...secondarySpecs].join(' · ')
+      : '';
     const badgeStr = countries.length > 0
       ? countries.slice(0, 2).join(', ') + (countries.length > 2 ? ` +${countries.length - 2} more` : '')
-      : (tags.length > 0 ? tags.slice(0, 2).join(' · ') : (row.is_verified ? 'Verified Expert' : 'Registered Consultant'));
+      : (filteredTags.length > 0 ? filteredTags.slice(0, 2).join(' · ') : (row.is_verified ? 'Verified Expert' : 'Registered Consultant'));
 
     return {
       id: row.id,
@@ -98,6 +104,8 @@ try {
       role: roleStr,
       badge: badgeStr,
       niche: nicheStr,
+      primarySpec,
+      secondarySpecs,
       languages: langs,
       countries,
       experience: row.experience_years && String(row.experience_years).trim() ? String(row.experience_years).trim() : null,
@@ -1866,9 +1874,9 @@ section{padding:64px 0;position:relative}
 }
 .az-hero-card{
   background:#ffffff;
-  border-radius:26px;
+  border-radius:14px;
   padding:18px 20px 15px;
-  border:1px solid #ede8f9;
+  border:1px solid #e6e0f6;
   box-shadow:0 24px 60px -18px rgba(79,32,168,0.14),0 4px 18px rgba(20,16,40,0.04);
   position:relative;
   overflow:visible;
@@ -1893,17 +1901,17 @@ section{padding:64px 0;position:relative}
   align-items:center;
   justify-content:center;
   gap:6px;
-  padding:8px 13px;
-  border:1px solid transparent;
-  border-radius:9999px;
-  background:#f3effc;
+  padding:8.5px 14px;
+  border:1px solid #e2dcf3;
+  border-radius:8px;
+  background:#f7f4fd;
   color:#463f63;
   font-family:'Plus Jakarta Sans',system-ui,sans-serif;
   font-size:12.5px;
   font-weight:700;
   cursor:pointer;
   white-space:nowrap;
-  transition:background-color .16s ease,color .16s ease,box-shadow .16s ease,transform .16s ease;
+  transition:background-color .16s ease,color .16s ease,border-color .16s ease,box-shadow .16s ease;
 }
 .az-hero-tab svg{
   width:15px;
@@ -1912,21 +1920,23 @@ section{padding:64px 0;position:relative}
   opacity:0.88;
 }
 .az-hero-tab:hover:not(.active){
-  background:#eae3fb;
+  background:#eee7fc;
+  border-color:#cbbcf5;
   color:#3b1685;
 }
 .az-hero-tab.active{
   background:linear-gradient(135deg,#6226cc 0%,#44169c 100%);
+  border-color:transparent;
   color:#ffffff;
-  box-shadow:0 8px 20px -4px rgba(84,31,184,0.42);
+  box-shadow:0 6px 16px -4px rgba(84,31,184,0.38);
 }
 .az-hero-tab.active svg{
   opacity:1;
 }
 .az-hero-bar-shell{
   background:#faf9fd;
-  border:1px solid #f0ecf8;
-  border-radius:20px;
+  border:1px solid #ede8f7;
+  border-radius:12px;
   padding:8px;
   display:flex;
   flex-direction:column;
@@ -2024,8 +2034,8 @@ section{padding:64px 0;position:relative}
   height:100%;
   min-height:60px;
   padding:9px 11px;
-  border-radius:15px;
-  border:1px solid #ebe7f5;
+  border-radius:10px;
+  border:1px solid #e4dff2;
   background:#ffffff;
   display:flex;
   align-items:center;
@@ -2203,7 +2213,7 @@ section{padding:64px 0;position:relative}
   width:100%;
   min-height:48px;
   padding:0 22px;
-  border-radius:15px;
+  border-radius:10px;
   border:none;
   background:linear-gradient(135deg,#6226cc 0%,#44169c 100%);
   color:#ffffff;
@@ -2235,7 +2245,7 @@ section{padding:64px 0;position:relative}
 .az-hero-clear-btn{
   height:32px;
   padding:0 13px;
-  border-radius:9999px;
+  border-radius:8px;
   border:1px solid #e7e1f5;
   background:transparent;
   color:#645d7f;
@@ -6326,8 +6336,10 @@ if (showcaseDbExperts.length > 0 && SHOWCASE_DATA.experts) {
       expertFlags,
       sub: c.role || 'Immigration Consultant',
       badge: c.isVerified ? 'VERIFIED' : '',
+      primarySpec: c.primarySpec || '',
+      secondarySpecs: Array.isArray(c.secondarySpecs) ? c.secondarySpecs.slice(0, 2) : [],
       col1Val: c.niche || '',
-      hideMetaLeft: !c.niche,
+      hideMetaLeft: !c.niche && !c.primarySpec,
       rating: c.rating ? String(c.rating) : null,
       href: `/expert/${c.id}`,
       img: c.image || '',
@@ -6372,17 +6384,26 @@ function renderAirbnbCard(it) {
   const mediaHtml = it.img
     ? `<img src="${it.img}" alt="${cleanTitle}" class="airbnb-home-card-img" loading="lazy" ${onErrAttr}/>${it.initials ? fallbackMonogram.replace('display:flex;', 'display:none;') : ''}`
     : fallbackMonogram;
-  const metaLeftText = it.hideMetaLeft ? '' : (it.col1Val || it.col3Val || (it.rating === null ? '' : 'Verified'));
-  const metaLeftHtml = metaLeftText ? `<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${metaLeftText}</span>` : '';
+  let metaLeftHtml = '';
+  if (!it.hideMetaLeft) {
+    if (it.primarySpec) {
+      const secText = Array.isArray(it.secondarySpecs) && it.secondarySpecs.length > 0
+        ? ` · ${it.secondarySpecs.slice(0, 2).join(', ')}`
+        : '';
+      metaLeftHtml = `<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><strong style="color:#ffffff;font-weight:800;">${it.primarySpec}</strong>${secText}</span>`;
+    } else {
+      const metaLeftText = it.col1Val || it.col3Val || (it.rating === null ? '' : 'Verified');
+      metaLeftHtml = metaLeftText ? `<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${metaLeftText}</span>` : '';
+    }
+  }
   let ratingFlagsHtml = '';
   if (Array.isArray(it.expertFlags) && it.expertFlags.length > 0) {
-    const shownFlags = it.expertFlags.slice(0, 4).map(f =>
+    const shownFlags = it.expertFlags.slice(0, 3).map(f =>
       f.code === 'globe'
         ? `<span title="${f.name}" style="font-size:12px;line-height:1;">🌍</span>`
         : `<img src="https://flagcdn.com/w40/${f.code}.png" alt="${f.name}" title="${f.name}" style="width:15px;height:11px;border-radius:2px;object-fit:cover;box-shadow:0 1px 2px rgba(0,0,0,0.14);" loading="lazy"/>`
     ).join('');
-    const extraCount = it.expertFlags.length > 4 ? `<span style="font-size:10.5px;font-weight:700;color:rgba(255,255,255,0.85);">+${it.expertFlags.length - 4}</span>` : '';
-    ratingFlagsHtml = `<span style="display:inline-flex;align-items:center;gap:3px;margin-left:4px;flex-shrink:0;">${shownFlags}${extraCount}</span>`;
+    ratingFlagsHtml = `<span style="display:inline-flex;align-items:center;gap:3px;margin-left:4px;flex-shrink:0;">${shownFlags}</span>`;
   }
   const ratingVal = it.rating === null ? null : (it.rating || '4.95');
   return `
