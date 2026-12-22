@@ -1,26 +1,6 @@
 ---
 // src/pages/job-drives.astro
-import Layout from '../layouts/Layout.astro';
-import { InternationalJobDrivesPage } from '../components/interactive/InternationalJobDrivesPage';
-import { JobSchema } from '../components/seo/JobSchema';
+import JobDrivesComingSoon from '../components/jobs/JobDrivesComingSoon.astro';
 ---
 
-<Layout 
-  title="Official 2026 International Recruitment Drives | Canada LMIA & Luxembourg EU Work Permits" 
-  description="Employer recruitment drives with work permit and EU Blue Card pathways on AbroadZen."
-  noindex={true}
->
-  <JobSchema
-    title="Official 2026 International Job Drives"
-    description="Official 2026 overseas employer drives offering direct LMIA and EU work permit pathways."
-    datePosted="2026-01-01"
-    validThrough="2026-12-31"
-    hiringOrganization="Abroad Zen Verified Global Recruitment Drives"
-    country="Canada"
-    currency="USD"
-    minSalary={3220}
-    maxSalary={5480}
-  />
-  
-  <InternationalJobDrivesPage client:load />
-</Layout>
+<JobDrivesComingSoon />

@@ -166,19 +166,28 @@ async function main() {
     }
 
     // Check private routes noindex headers
-    for (const priv of ['/traveller/dashboard', '/service-provider/dashboard', '/admin', '/checkout']) {
+    for (const priv of ['/traveller/dashboard', '/service-provider/dashboard', '/admin', '/checkout', '/job-drives', '/job-drives/canada']) {
       const res = await fetch(`${baseUrl}${priv}`, { redirect: 'manual' });
       const xRobots = (res.headers.get('x-robots-tag') || '').toLowerCase();
       if (!xRobots.includes('noindex')) {
         fail(`${priv}: missing X-Robots-Tag noindex header`);
       }
-    }
-
-    // Check unpublished routes return 404
-    for (const unpub of ['/job-drives', '/job-drives/canada']) {
-      const res = await fetch(`${baseUrl}${unpub}`, { redirect: 'manual' });
-      if (res.status !== 404) {
-        fail(`${unpub}: expected 404, got ${res.status}`);
+      if (priv.startsWith('/job-drives')) {
+        if (res.status !== 200) {
+          fail(`${priv}: expected HTTP 200 coming-soon page, got ${res.status}`);
+        } else {
+          const html = await res.text();
+          if (!/noindex,\s*nofollow/i.test(html)) fail(`${priv}: missing meta robots noindex, nofollow`);
+          if (!html.includes('Recruitment drives coming soon')) fail(`${priv}: missing coming soon heading`);
+          if (!html.includes('href="/jobs"')) fail(`${priv}: missing link to /jobs`);
+          const titleMatch = html.match(/<title>([^<]*)<\/title>/i);
+          if (titleMatch && /LMIA|salary|vacanc|verified/i.test(titleMatch[1])) {
+            fail(`${priv}: title contains forbidden claim: ${titleMatch[1]}`);
+          }
+          if (/LMIA|987|1,020/i.test(html)) {
+            fail(`${priv}: contains forbidden job-drive claim (LMIA/987/1,020)`);
+          }
+        }
       }
     }
 
