@@ -2521,7 +2521,7 @@ const DESTS: Record<string, any> = {
       {
         "icon": "\ud83c\udfe2",
         "title": "Certificate of Eligibility (COE)",
-        "description": "Pre-approved COE issued by Japanese immigration guarantees high visa issuance certainty at the consular stage."
+        "description": "Pre-approved COE issued by Japanese immigration provides high visa issuance certainty at the consular stage."
       },
       {
         "icon": "\u23f1\ufe0f",
