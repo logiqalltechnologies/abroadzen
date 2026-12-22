@@ -862,63 +862,57 @@ export function ToursPortal() {
                     </div>
                 </div>
 
-                {/* 1. Holiday Packages — Landing Page White/Purple Cards */}
+                {/* 1. Holiday Packages — PR Card Style */}
                 {activeTab === "holiday" && (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                         {sortedTours.map(tour => (
                             <div
                                 key={tour.id}
-                                className="group bg-white rounded-[24px] overflow-hidden text-left border border-[#dccaf7]/70 hover:border-[#581db5]/45 shadow-[0_12px_32px_-16px_rgba(67,15,122,0.12)] hover:shadow-[0_22px_45px_-16px_rgba(67,15,122,0.22)] transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col"
+                                className="group relative h-[450px] w-full rounded-[26px] overflow-hidden text-left bg-slate-900 border border-slate-200/90 hover:border-emerald-500/40 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1.5 cursor-pointer"
                                 onClick={() => handleBooking(tour)}
                             >
-                                <div className="relative h-52 overflow-hidden bg-[#faf8fd]">
+                                <div className="absolute inset-0 z-0">
                                     <img
                                         src={tour.image}
                                         alt={tour.name}
-                                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                                         loading="lazy"
                                     />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-[#1b1233]/45 via-transparent to-transparent" />
-                                    {tour.badge && (
-                                        <span
-                                            className="absolute top-3.5 right-3.5 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full tracking-wide uppercase shadow-sm"
-                                            style={{ background: tour.badgeColor || "#581db5" }}
-                                        >
-                                            {tour.badge}
-                                        </span>
-                                    )}
-                                    <div className="absolute bottom-3 left-3.5 inline-flex items-center gap-2 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full shadow-xs border border-[#eee3fc]">
-                                        <img
-                                            src={`https://flagcdn.com/w80/${(tour.countryCode || "us").toLowerCase()}.png`}
-                                            alt=""
-                                            className="w-4 h-3 rounded-[2px] object-cover"
-                                        />
-                                        <span className="text-[11px] font-bold text-[#1b1233]">{tour.destination}</span>
-                                    </div>
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-transparent" />
                                 </div>
-
-                                <div className="p-5 flex-1 flex flex-col justify-between gap-4">
-                                    <div>
-                                        <h3 className="text-base sm:text-[17px] font-extrabold text-[#1b1233] tracking-tight group-hover:text-[#581db5] transition-colors">
-                                            {tour.name}
-                                        </h3>
-                                        <p className="text-xs text-[#675f80] font-medium mt-1 line-clamp-2 leading-relaxed">
-                                            {tour.tagline || tour.description}
-                                        </p>
+                                {tour.badge && (
+                                    <div
+                                        className="absolute top-4 right-4 text-white text-[9px] font-black px-2.5 py-1 rounded-full tracking-widest shadow-md uppercase"
+                                        style={{ background: tour.badgeColor || "#430f7a" }}
+                                    >
+                                        {tour.badge}
                                     </div>
-
-                                    <div className="grid grid-cols-3 gap-2 text-center bg-[#faf8fd] rounded-2xl py-2.5 px-2 border border-[#eee3fc]">
+                                )}
+                                <div className="absolute inset-0 z-10 flex flex-col justify-end p-6">
+                                    <div className="flex justify-center mb-4">
+                                        <div className="w-11 h-11 bg-white/10 backdrop-blur-md rounded-full border border-white/20 flex items-center justify-center overflow-hidden shadow-xl transform transition-transform duration-300 group-hover:scale-110">
+                                            <img
+                                                src={`https://flagcdn.com/w320/${(tour.countryCode || "us").toLowerCase()}.png`}
+                                                alt={tour.destination}
+                                                className="w-full h-full object-cover scale-[1.3] transform"
+                                            />
+                                        </div>
+                                    </div>
+                                    <h3 className="font-plus-jakarta text-lg sm:text-[19px] font-extrabold text-white text-center tracking-tight mb-4 leading-snug drop-shadow-md group-hover:text-emerald-300 transition-colors">
+                                        {tour.name}
+                                    </h3>
+                                    <div className="grid grid-cols-3 gap-2 text-center bg-black/40 backdrop-blur-md rounded-2xl py-2.5 px-2 border border-white/15">
                                         <div>
-                                            <span className="text-[10px] text-[#675f80] font-bold uppercase block">Duration</span>
-                                            <span className="text-xs text-[#1b1233] font-extrabold">{tour.days}D/{tour.nights}N</span>
+                                            <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">DURATION</span>
+                                            <span className="text-[12px] text-white font-extrabold tracking-wide">{tour.days}D/{tour.nights}N</span>
                                         </div>
                                         <div>
-                                            <span className="text-[10px] text-[#675f80] font-bold uppercase block">Rating</span>
-                                            <span className="text-xs text-amber-600 font-extrabold">★ {Number(tour.rating || 5).toFixed(1)}</span>
+                                            <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">RATING</span>
+                                            <span className="text-[12px] text-amber-300 font-extrabold tracking-wide">★ {Number(tour.rating || 5).toFixed(1)}</span>
                                         </div>
                                         <div>
-                                            <span className="text-[10px] text-[#675f80] font-bold uppercase block">From</span>
-                                            <span className="text-xs text-[#008f5a] font-black">₹{tour.price.toLocaleString('en-IN')}</span>
+                                            <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">FROM</span>
+                                            <span className="text-[13px] text-emerald-400 font-black tracking-wide">₹{tour.price.toLocaleString('en-IN')}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -927,61 +921,58 @@ export function ToursPortal() {
                     </div>
                 )}
 
-                {/* 2. Sport Tours — Landing Page White/Purple Cards */}
+                {/* 2. Sport Tours — PR Card Style */}
                 {activeTab === "sports" && (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                         {sortedTours.map(tour => {
                             const countryMap: Record<string, string> = { greece: "gr", romania: "ro", usa: "us", uae: "ae", australia: "au", uk: "gb" };
                             const code = countryMap[tour.country?.toLowerCase() || ""] || "us";
                             return (
                                 <div
                                     key={tour.id}
-                                    className="group bg-white rounded-[24px] overflow-hidden text-left border border-[#dccaf7]/70 hover:border-[#581db5]/45 shadow-[0_12px_32px_-16px_rgba(67,15,122,0.12)] hover:shadow-[0_22px_45px_-16px_rgba(67,15,122,0.22)] transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col"
+                                    className="group relative h-[450px] w-full rounded-[26px] overflow-hidden text-left bg-slate-900 border border-slate-200/90 hover:border-emerald-500/40 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1.5 cursor-pointer"
                                     onClick={() => handleBooking(tour)}
                                 >
-                                    <div className="relative h-52 overflow-hidden bg-[#faf8fd]">
+                                    <div className="absolute inset-0 z-0">
                                         <img
                                             src={tour.image}
                                             alt={tour.name}
-                                            className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                                            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                                             loading="lazy"
                                         />
-                                        <div className="absolute inset-0 bg-gradient-to-t from-[#1b1233]/45 via-transparent to-transparent" />
-                                        <span className="absolute top-3.5 right-3.5 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full tracking-wide uppercase bg-[#00b070] shadow-sm">
-                                            {tour.sport?.toUpperCase() || "SPORTS"}
-                                        </span>
-                                        <div className="absolute bottom-3 left-3.5 inline-flex items-center gap-2 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full shadow-xs border border-[#eee3fc]">
-                                            <img
-                                                src={`https://flagcdn.com/w80/${code}.png`}
-                                                alt=""
-                                                className="w-4 h-3 rounded-[2px] object-cover"
-                                            />
-                                            <span className="text-[11px] font-bold text-[#1b1233] capitalize">{tour.country}</span>
-                                        </div>
+                                        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-transparent" />
                                     </div>
-
-                                    <div className="p-5 flex-1 flex flex-col justify-between gap-4">
-                                        <div>
-                                            <h3 className="text-base sm:text-[17px] font-extrabold text-[#1b1233] tracking-tight group-hover:text-[#581db5] transition-colors">
-                                                {tour.name}
-                                            </h3>
-                                            <p className="text-xs text-[#675f80] font-medium mt-1 line-clamp-2 leading-relaxed">
-                                                {tour.description}
-                                            </p>
+                                    <div
+                                        className="absolute top-4 right-4 text-white text-[9px] font-black px-2.5 py-1 rounded-full tracking-widest shadow-md uppercase"
+                                        style={{ background: "#00b070" }}
+                                    >
+                                        {tour.sport?.toUpperCase() || "SPORTS"}
+                                    </div>
+                                    <div className="absolute inset-0 z-10 flex flex-col justify-end p-6">
+                                        <div className="flex justify-center mb-4">
+                                            <div className="w-11 h-11 bg-white/10 backdrop-blur-md rounded-full border border-white/20 flex items-center justify-center overflow-hidden shadow-xl transform transition-transform duration-300 group-hover:scale-110">
+                                                <img
+                                                    src={`https://flagcdn.com/w320/${code}.png`}
+                                                    alt={tour.country}
+                                                    className="w-full h-full object-cover scale-[1.3] transform"
+                                                />
+                                            </div>
                                         </div>
-
-                                        <div className="grid grid-cols-3 gap-2 text-center bg-[#faf8fd] rounded-2xl py-2.5 px-2 border border-[#eee3fc]">
+                                        <h3 className="font-plus-jakarta text-lg sm:text-[19px] font-extrabold text-white text-center tracking-tight mb-4 leading-snug drop-shadow-md group-hover:text-emerald-300 transition-colors">
+                                            {tour.name}
+                                        </h3>
+                                        <div className="grid grid-cols-3 gap-2 text-center bg-black/40 backdrop-blur-md rounded-2xl py-2.5 px-2 border border-white/15">
                                             <div>
-                                                <span className="text-[10px] text-[#675f80] font-bold uppercase block">Event</span>
-                                                <span className="text-xs text-[#1b1233] font-extrabold uppercase truncate block">{tour.sport || "Sports"}</span>
+                                                <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">EVENT</span>
+                                                <span className="text-[12px] text-white font-extrabold uppercase truncate block">{tour.sport || "Sports"}</span>
                                             </div>
                                             <div>
-                                                <span className="text-[10px] text-[#675f80] font-bold uppercase block">Rating</span>
-                                                <span className="text-xs text-amber-600 font-extrabold">★ {Number(tour.rating || 5).toFixed(1)}</span>
+                                                <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">RATING</span>
+                                                <span className="text-[12px] text-amber-300 font-extrabold tracking-wide">★ {Number(tour.rating || 5).toFixed(1)}</span>
                                             </div>
                                             <div>
-                                                <span className="text-[10px] text-[#675f80] font-bold uppercase block">From</span>
-                                                <span className="text-xs text-[#008f5a] font-black">₹{tour.price.toLocaleString('en-IN')}</span>
+                                                <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">FROM</span>
+                                                <span className="text-[13px] text-emerald-400 font-black tracking-wide">₹{tour.price.toLocaleString('en-IN')}</span>
                                             </div>
                                         </div>
                                     </div>
@@ -991,62 +982,59 @@ export function ToursPortal() {
                     </div>
                 )}
 
-                {/* 3. Cruises — Landing Page White/Purple Cards */}
+                {/* 3. Cruises — PR Card Style */}
                 {activeTab === "cruises" && (
                     <div>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
                             {sortedTours.map(tour => {
                                 const countryMap: Record<string, string> = { c1: "es", c2: "ae", c3: "at", c4: "no" };
                                 const code = countryMap[tour.id] || "us";
                                 return (
                                     <div
                                         key={tour.id}
-                                        className="group bg-white rounded-[24px] overflow-hidden text-left border border-[#dccaf7]/70 hover:border-[#581db5]/45 shadow-[0_12px_32px_-16px_rgba(67,15,122,0.12)] hover:shadow-[0_22px_45px_-16px_rgba(67,15,122,0.22)] transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col"
+                                        className="group relative h-[450px] w-full rounded-[26px] overflow-hidden text-left bg-slate-900 border border-slate-200/90 hover:border-emerald-500/40 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1.5 cursor-pointer"
                                         onClick={() => handleBooking(tour)}
                                     >
-                                        <div className="relative h-52 overflow-hidden bg-[#faf8fd]">
+                                        <div className="absolute inset-0 z-0">
                                             <img
                                                 src={tour.image}
                                                 alt={tour.name}
-                                                className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                                                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                                                 loading="lazy"
                                             />
-                                            <div className="absolute inset-0 bg-gradient-to-t from-[#1b1233]/45 via-transparent to-transparent" />
-                                            <span className="absolute top-3.5 right-3.5 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full tracking-wide uppercase bg-[#581db5] shadow-sm">
-                                                CRUISE
-                                            </span>
-                                            <div className="absolute bottom-3 left-3.5 inline-flex items-center gap-2 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full shadow-xs border border-[#eee3fc]">
-                                                <img
-                                                    src={`https://flagcdn.com/w80/${code}.png`}
-                                                    alt=""
-                                                    className="w-4 h-3 rounded-[2px] object-cover"
-                                                />
-                                                <span className="text-[11px] font-bold text-[#1b1233]">{tour.route}</span>
-                                            </div>
+                                            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-transparent" />
                                         </div>
-
-                                        <div className="p-5 flex-1 flex flex-col justify-between gap-4">
-                                            <div>
-                                                <h3 className="text-base sm:text-[17px] font-extrabold text-[#1b1233] tracking-tight group-hover:text-[#581db5] transition-colors">
-                                                    {tour.name}
-                                                </h3>
-                                                <p className="text-xs text-[#675f80] font-medium mt-1 line-clamp-2 leading-relaxed">
-                                                    {tour.description}
-                                                </p>
+                                        <div
+                                            className="absolute top-4 right-4 text-white text-[9px] font-black px-2.5 py-1 rounded-full tracking-widest shadow-md uppercase"
+                                            style={{ background: "#430f7a" }}
+                                        >
+                                            CRUISE
+                                        </div>
+                                        <div className="absolute inset-0 z-10 flex flex-col justify-end p-6">
+                                            <div className="flex justify-center mb-4">
+                                                <div className="w-11 h-11 bg-white/10 backdrop-blur-md rounded-full border border-white/20 flex items-center justify-center overflow-hidden shadow-xl transform transition-transform duration-300 group-hover:scale-110">
+                                                    <img
+                                                        src={`https://flagcdn.com/w320/${code}.png`}
+                                                        alt={tour.route}
+                                                        className="w-full h-full object-cover scale-[1.3] transform"
+                                                    />
+                                                </div>
                                             </div>
-
-                                            <div className="grid grid-cols-3 gap-2 text-center bg-[#faf8fd] rounded-2xl py-2.5 px-2 border border-[#eee3fc]">
+                                            <h3 className="font-plus-jakarta text-lg sm:text-[19px] font-extrabold text-white text-center tracking-tight mb-4 leading-snug drop-shadow-md group-hover:text-emerald-300 transition-colors">
+                                                {tour.name}
+                                            </h3>
+                                            <div className="grid grid-cols-3 gap-2 text-center bg-black/40 backdrop-blur-md rounded-2xl py-2.5 px-2 border border-white/15">
                                                 <div>
-                                                    <span className="text-[10px] text-[#675f80] font-bold uppercase block">Duration</span>
-                                                    <span className="text-xs text-[#1b1233] font-extrabold truncate block">{tour.duration}</span>
+                                                    <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">DURATION</span>
+                                                    <span className="text-[12px] text-white font-extrabold truncate block">{tour.duration}</span>
                                                 </div>
                                                 <div>
-                                                    <span className="text-[10px] text-[#675f80] font-bold uppercase block">Rating</span>
-                                                    <span className="text-xs text-amber-600 font-extrabold">★ {Number(tour.rating || 5).toFixed(1)}</span>
+                                                    <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">RATING</span>
+                                                    <span className="text-[12px] text-amber-300 font-extrabold tracking-wide">★ {Number(tour.rating || 5).toFixed(1)}</span>
                                                 </div>
                                                 <div>
-                                                    <span className="text-[10px] text-[#675f80] font-bold uppercase block">From</span>
-                                                    <span className="text-xs text-[#008f5a] font-black">₹{tour.price.toLocaleString('en-IN')}</span>
+                                                    <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">FROM</span>
+                                                    <span className="text-[13px] text-emerald-400 font-black tracking-wide">₹{tour.price.toLocaleString('en-IN')}</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -1068,63 +1056,60 @@ export function ToursPortal() {
                     </div>
                 )}
 
-                {/* 4. Entertainment Events — Landing Page White/Purple Cards */}
+                {/* 4. Entertainment Events — PR Card Style */}
                 {activeTab === "events" && (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                         {sortedTours.map(tour => {
                             const countryMap: Record<string, string> = { uk: "gb", usa: "us" };
                             const code = countryMap[tour.country?.toLowerCase() || ""] || "us";
                             return (
                                 <div
                                     key={tour.id}
-                                    className="group bg-white rounded-[24px] overflow-hidden text-left border border-[#dccaf7]/70 hover:border-[#581db5]/45 shadow-[0_12px_32px_-16px_rgba(67,15,122,0.12)] hover:shadow-[0_22px_45px_-16px_rgba(67,15,122,0.22)] transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col"
+                                    className="group relative h-[450px] w-full rounded-[26px] overflow-hidden text-left bg-slate-900 border border-slate-200/90 hover:border-emerald-500/40 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1.5 cursor-pointer"
                                     onClick={() => handleBooking(tour)}
                                 >
-                                    <div className="relative h-52 overflow-hidden bg-[#faf8fd]">
+                                    <div className="absolute inset-0 z-0">
                                         <img
                                             src={tour.image}
                                             alt={tour.name}
-                                            className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                                            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                                             loading="lazy"
                                         />
-                                        <div className="absolute inset-0 bg-gradient-to-t from-[#1b1233]/45 via-transparent to-transparent" />
-                                        {tour.badge && (
-                                            <span className="absolute top-3.5 right-3.5 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full tracking-wide uppercase bg-[#581db5] shadow-sm">
-                                                {tour.badge}
-                                            </span>
-                                        )}
-                                        <div className="absolute bottom-3 left-3.5 inline-flex items-center gap-2 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full shadow-xs border border-[#eee3fc]">
-                                            <img
-                                                src={`https://flagcdn.com/w80/${code}.png`}
-                                                alt=""
-                                                className="w-4 h-3 rounded-[2px] object-cover"
-                                            />
-                                            <span className="text-[11px] font-bold text-[#1b1233]">{tour.venue}</span>
-                                        </div>
+                                        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-transparent" />
                                     </div>
-
-                                    <div className="p-5 flex-1 flex flex-col justify-between gap-4">
-                                        <div>
-                                            <h3 className="text-base sm:text-[17px] font-extrabold text-[#1b1233] tracking-tight group-hover:text-[#581db5] transition-colors">
-                                                {tour.name}
-                                            </h3>
-                                            <p className="text-xs text-[#675f80] font-medium mt-1 line-clamp-2 leading-relaxed">
-                                                {tour.description}
-                                            </p>
+                                    {tour.badge && (
+                                        <div
+                                            className="absolute top-4 right-4 text-white text-[9px] font-black px-2.5 py-1 rounded-full tracking-widest shadow-md uppercase"
+                                            style={{ background: "#430f7a" }}
+                                        >
+                                            {tour.badge}
                                         </div>
-
-                                        <div className="grid grid-cols-3 gap-2 text-center bg-[#faf8fd] rounded-2xl py-2.5 px-2 border border-[#eee3fc]">
+                                    )}
+                                    <div className="absolute inset-0 z-10 flex flex-col justify-end p-6">
+                                        <div className="flex justify-center mb-4">
+                                            <div className="w-11 h-11 bg-white/10 backdrop-blur-md rounded-full border border-white/20 flex items-center justify-center overflow-hidden shadow-xl transform transition-transform duration-300 group-hover:scale-110">
+                                                <img
+                                                    src={`https://flagcdn.com/w320/${code}.png`}
+                                                    alt={tour.venue}
+                                                    className="w-full h-full object-cover scale-[1.3] transform"
+                                                />
+                                            </div>
+                                        </div>
+                                        <h3 className="font-plus-jakarta text-lg sm:text-[19px] font-extrabold text-white text-center tracking-tight mb-4 leading-snug drop-shadow-md group-hover:text-emerald-300 transition-colors">
+                                            {tour.name}
+                                        </h3>
+                                        <div className="grid grid-cols-3 gap-2 text-center bg-black/40 backdrop-blur-md rounded-2xl py-2.5 px-2 border border-white/15">
                                             <div>
-                                                <span className="text-[10px] text-[#675f80] font-bold uppercase block">Date</span>
-                                                <span className="text-xs text-[#1b1233] font-extrabold">{tour.date} {tour.monthName}</span>
+                                                <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">DATE</span>
+                                                <span className="text-[12px] text-white font-extrabold">{tour.date} {tour.monthName}</span>
                                             </div>
                                             <div>
-                                                <span className="text-[10px] text-[#675f80] font-bold uppercase block">Rating</span>
-                                                <span className="text-xs text-amber-600 font-extrabold">★ {Number(tour.rating || 5).toFixed(1)}</span>
+                                                <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">RATING</span>
+                                                <span className="text-[12px] text-amber-300 font-extrabold tracking-wide">★ {Number(tour.rating || 5).toFixed(1)}</span>
                                             </div>
                                             <div>
-                                                <span className="text-[10px] text-[#675f80] font-bold uppercase block">From</span>
-                                                <span className="text-xs text-[#008f5a] font-black">₹{tour.price.toLocaleString('en-IN')}</span>
+                                                <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">FROM</span>
+                                                <span className="text-[13px] text-emerald-400 font-black tracking-wide">₹{tour.price.toLocaleString('en-IN')}</span>
                                             </div>
                                         </div>
                                     </div>
