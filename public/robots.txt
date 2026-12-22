@@ -12,6 +12,7 @@ Disallow: /login
 Disallow: /signup
 Disallow: /register
 Disallow: /ielts/
+Disallow: /job-drives
 Disallow: /_astro/
 
 # Search Engine Crawlers

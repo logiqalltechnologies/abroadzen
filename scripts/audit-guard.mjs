@@ -64,7 +64,6 @@ async function main() {
       '/find-experts',
       '/universities',
       '/jobs',
-      '/job-drives',
       '/tours',
       '/pr-residency',
       '/ai-tools',
@@ -167,7 +166,7 @@ async function main() {
     }
 
     // Check private routes noindex headers
-    for (const priv of ['/traveller/dashboard', '/service-provider/dashboard', '/admin', '/checkout']) {
+    for (const priv of ['/traveller/dashboard', '/service-provider/dashboard', '/admin', '/checkout', '/job-drives']) {
       const res = await fetch(`${baseUrl}${priv}`, { redirect: 'manual' });
       const xRobots = (res.headers.get('x-robots-tag') || '').toLowerCase();
       if (!xRobots.includes('noindex')) {
