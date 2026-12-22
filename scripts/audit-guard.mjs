@@ -64,6 +64,7 @@ async function main() {
       '/find-experts',
       '/universities',
       '/jobs',
+      '/job-drives',
       '/tours',
       '/pr-residency',
       '/ai-tools',

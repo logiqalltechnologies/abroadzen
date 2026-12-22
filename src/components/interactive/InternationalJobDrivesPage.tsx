@@ -212,14 +212,14 @@ export function InternationalJobDrivesPage() {
                 )}
               </div>
               <p className="text-xs text-purple-100/90 font-medium mt-0.5 drop-shadow-sm">
-                {CANADA_2026_VACANCIES.length} Job Roles · {TOTAL_CANADA_2026_VACANCIES.toLocaleString()} Total Seats · LMIA-Pathway Eligible
+                {CANADA_VACANCIES_2026.length} Job Roles · {TOTAL_CANADA_2026_VACANCIES.toLocaleString()} Total Seats · LMIA-Pathway Eligible
               </p>
 
               {/* 3-Column Meta Row */}
               <div className="grid grid-cols-3 gap-2 py-2.5 px-3 mt-3.5 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 text-center text-white">
                 <div className="flex flex-col items-center">
                   <span className="text-[9px] font-black uppercase tracking-widest text-purple-200">ROLES</span>
-                  <span className="text-xs sm:text-[13px] font-black text-white mt-0.5">{CANADA_2026_VACANCIES.length} POSITIONS</span>
+                  <span className="text-xs sm:text-[13px] font-black text-white mt-0.5">{CANADA_VACANCIES_2026.length} POSITIONS</span>
                 </div>
                 <div className="flex flex-col items-center border-x border-white/20 px-1">
                   <span className="text-[9px] font-black uppercase tracking-widest text-purple-200">VACANCIES</span>
