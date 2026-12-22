@@ -31,21 +31,21 @@ export const dummyExperts: PlatformExpert[] = [
     id: "d1", name: "Arjun Mehta", role: "Canada Immigration Consultant",
     city: "Hyderabad", bio: "10+ years helping Indian students and professionals get Canadian PR, Study Permits & PGWP. 850+ successful cases across Ontario and BC.",
     tags: ["Express Entry", "Study Permit", "PGWP", "PNP", "PR"],
-    countries: ["Canada"], rating: 4.9, reviews: 312, isVerified: true, isRemote: true, govReg: "CICC-Sample-Profile",
+    countries: ["Canada"], rating: 4.9, reviews: 312, isVerified: true, isRemote: true, govReg: "",
     image: "/experts/arjun_mehta.jpg", experienceYears: "10+ Years", languages: ["English", "Hindi", "Telugu"]
   },
   {
     id: "d2", name: "Priya Sharma", role: "UK & Australia Visa Specialist",
     city: "Mumbai", bio: "Specialist in UK Skilled Worker, Graduate Route, and Australian Skilled Independent visa. Former UK Home Office consultant with 8 years' experience.",
     tags: ["UK Skilled Worker", "Graduate Route", "Australia 189", "Student Visa", "SOL"],
-    countries: ["United Kingdom", "Australia"], rating: 4.8, reviews: 198, isVerified: true, isRemote: true, govReg: "OISC-L2-00234",
+    countries: ["United Kingdom", "Australia"], rating: 4.8, reviews: 198, isVerified: true, isRemote: true, govReg: "",
     image: "/experts/priya_sharma.jpg", experienceYears: "8+ Years", languages: ["English", "Hindi", "Marathi"]
   },
   {
     id: "d3", name: "Karthik Reddy", role: "US Immigration Attorney",
     city: "Bangalore", bio: "Specializing in H-1B, L-1, O-1 visas and EB-1/EB-2 NIW green cards. Handled 500+ USCIS petitions with a 96% approval rate.",
     tags: ["H-1B", "L-1A", "EB-1", "EB-2 NIW", "O-1"],
-    countries: ["United States"], rating: 5.0, reviews: 421, isVerified: true, isRemote: true, govReg: "BAR-CA-78912",
+    countries: ["United States"], rating: 5.0, reviews: 421, isVerified: true, isRemote: true, govReg: "",
     image: "/experts/karthik_reddy.jpg", experienceYears: "12+ Years", languages: ["English", "Hindi", "Kannada"]
   },
   {
@@ -59,14 +59,14 @@ export const dummyExperts: PlatformExpert[] = [
     id: "d5", name: "Rahul Kapoor", role: "Germany & Schengen Visa Specialist",
     city: "Pune", bio: "Fluent in German (C1) with deep expertise in Schengen Tourist Visas, Germany Blue Card, Job Seeker Visa, and EU mobility applications. 7+ years in Frankfurt.",
     tags: ["Schengen Visa", "Tourist Visa", "Visitor Visa", "Germany Blue Card", "Job Seeker Visa", "EU Blue Card", "Freelancer Visa"],
-    countries: ["Germany", "Greece", "Schengen Countries", "Netherlands", "Austria", "Europe"], rating: 4.8, reviews: 142, isVerified: true, isRemote: true, govReg: "BAMF-2023-4512",
+    countries: ["Germany", "Greece", "Schengen Countries", "Netherlands", "Austria", "Europe"], rating: 4.8, reviews: 142, isVerified: true, isRemote: true, govReg: "",
     image: "/experts/rahul_kapoor.jpg", experienceYears: "7+ Years", languages: ["English", "Hindi", "German"]
   },
   {
     id: "d6", name: "Deepa Nair", role: "PR & Citizenship Consultant",
     city: "Chennai", bio: "Certified RCIC with expertise in Canadian citizenship, family visas, and Refugee protection cases. 18 years of experience, 99% approval rate.",
     tags: ["Canadian PR", "Citizenship", "Family & Spouse Visas", "Refugee", "Super Visa"],
-    countries: ["Canada"], rating: 4.9, reviews: 389, isVerified: true, isRemote: true, govReg: "ICCRC-R987654",
+    countries: ["Canada"], rating: 4.9, reviews: 389, isVerified: true, isRemote: true, govReg: "",
     image: "/experts/deepa_nair.jpg", experienceYears: "18+ Years", languages: ["English", "Tamil", "Hindi"]
   },
   {

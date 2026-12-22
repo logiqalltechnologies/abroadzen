@@ -3001,7 +3001,7 @@ const VERIFIED_STUDY_CONSULTANTS: StudyConsultantItem[] = [
     rating: 5.0,
     reviews: 512,
     successRate: '99.8%',
-    license: 'US Bar Council #BAR-CA-78912',
+    license: 'US Immigration Specialist',
     experience: '14+ Years Experience',
     specialities: ['Form I-20 & SEVIS Filing', 'F-1 Visa Interview Prep', 'Financial Solvency Proofs', 'Refusal Overturns'],
     fee: 'Free Consultation',

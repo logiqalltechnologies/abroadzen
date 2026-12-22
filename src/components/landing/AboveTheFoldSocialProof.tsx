@@ -30,7 +30,7 @@ const successStories: SuccessStory[] = [
     country: 'Canada',
     flag: 'ca',
     visaType: 'Express Entry PR (Federal Skilled Worker)',
-    consultant: 'Arjun Mehta (CICC Licensed)',
+    consultant: 'Arjun Mehta',
     duration: '4.5 Months',
     review: 'Our consultant identified our CRS point gaps and guided our PNP nomination seamlessly. Abroad Zen made our dream move to Toronto effortless.',
     rating: 5,
