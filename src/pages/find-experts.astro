@@ -19,29 +19,7 @@ import { ProfessionalServiceSchema } from '../components/seo/ProfessionalService
   />
   <div class="min-h-screen font-sans selection:bg-purple-100 selection:text-purple-900 pt-1" style="background: radial-gradient(circle at 18% 12%, rgba(67, 15, 122, 0.035) 0%, transparent 45%), radial-gradient(circle at 82% 85%, rgba(0, 176, 112, 0.035) 0%, transparent 45%), #faf8fd;">
     <!-- INTERACTIVE FIND EXPERTS PORTAL -->
-    <FindExpertsPortal client:only="react">
-      <div slot="fallback" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6 animate-pulse">
-        <div class="h-14 w-full max-w-2xl bg-white rounded-2xl border border-slate-200/80 shadow-xs"></div>
-        <div class="grid grid-cols-1 gap-4">
-          <div class="h-44 bg-white rounded-3xl border border-slate-200/80 shadow-xs p-6 flex items-center gap-4">
-            <div class="w-16 h-16 rounded-2xl bg-slate-200/70 shrink-0"></div>
-            <div class="flex-1 space-y-2.5">
-              <div class="h-5 w-48 bg-slate-200/70 rounded-lg"></div>
-              <div class="h-4 w-72 bg-slate-100 rounded-lg"></div>
-              <div class="h-4 w-36 bg-slate-100 rounded-lg"></div>
-            </div>
-          </div>
-          <div class="h-44 bg-white rounded-3xl border border-slate-200/80 shadow-xs p-6 flex items-center gap-4">
-            <div class="w-16 h-16 rounded-2xl bg-slate-200/70 shrink-0"></div>
-            <div class="flex-1 space-y-2.5">
-              <div class="h-5 w-52 bg-slate-200/70 rounded-lg"></div>
-              <div class="h-4 w-64 bg-slate-100 rounded-lg"></div>
-              <div class="h-4 w-40 bg-slate-100 rounded-lg"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </FindExpertsPortal>
+    <FindExpertsPortal client:load />
   </div>
 </Layout>
 
