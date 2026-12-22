@@ -127,7 +127,7 @@ export function VisaDocumentationPortal() {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                 </span>
-                <span>VERIFIED LEGAL AUDIT · 100% ESCROW PROTECTED</span>
+                <span>STRUCTURED DOCUMENT AUDIT · MILESTONE PAYMENTS</span>
               </div>
 
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-950 leading-[1.08] mb-5 font-sora">

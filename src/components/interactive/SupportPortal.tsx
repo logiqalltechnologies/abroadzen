@@ -261,7 +261,7 @@ export function SupportPortal() {
 
                     <div className="border-t border-white/10 mt-8 pt-5 flex items-center justify-between text-[11px] font-semibold text-purple-200/70">
                         <span>Jurisdiction: Worldwide</span>
-                        <span className="text-emerald-400 font-bold">100% Escrow Protected</span>
+                        <span className="text-emerald-400 font-bold">Milestone Payments Protected</span>
                     </div>
                 </div>
 

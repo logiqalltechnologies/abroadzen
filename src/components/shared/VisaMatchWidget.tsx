@@ -990,11 +990,11 @@ export function VisaMatchWidget() {
                   <ul className="space-y-1.5 text-slate-600 text-[11px] font-medium">
                     <li className="flex items-center gap-1.5">
                       <span className="text-[#00A86B] font-bold">✓</span>
-                      <span>Verified Immigration Lawyers with active embassy licenses</span>
+                      <span>Immigration Consultants &amp; Lawyers</span>
                     </li>
                     <li className="flex items-center gap-1.5">
                       <span className="text-[#00A86B] font-bold">✓</span>
-                      <span>100% Escrow Milestone Payment Protection</span>
+                      <span>Milestone Payment Protection</span>
                     </li>
                   </ul>
                 </div>
