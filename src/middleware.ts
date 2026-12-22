@@ -46,6 +46,7 @@ export const onRequest = async (context: any, next: any): Promise<Response> => {
     /^\/settings(\/|$)/,
     /^\/auth(\/|$)/,
     /^\/admin(\/|$)/,
+    /^\/dt(\/|$)/,
     /^\/login(\/|$)/,
     /^\/signup(\/|$)/,
     /^\/ielts(\/|$)/,
