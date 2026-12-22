@@ -38,6 +38,7 @@ const {
 } = Astro.props;
 
 const siteUrl = 'https://www.abroadzen.com';
+const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage.startsWith('/') ? '' : '/'}${ogImage}`;
 const pathname = Astro.url.pathname;
 const normalizedPath = pathname.endsWith('/') && pathname !== '/' ? pathname.slice(0, -1) : pathname;
 const cleanCanonical = canonical 
@@ -188,15 +189,15 @@ const defaultSchema = {
   <meta property="og:url" content={currentUrl} />
   <meta property="og:title" content={ogTitle} />
   <meta property="og:description" content={description} />
-  <meta property="og:image" content={ogImage} />
-  <meta property="og:site_name" content="Abroad Zen" />
+  <meta property="og:image" content={absoluteOgImage} />
+  <meta property="og:site_name" content="AbroadZen" />
   
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content={currentUrl} />
   <meta name="twitter:title" content={ogTitle} />
   <meta name="twitter:description" content={description} />
-  <meta name="twitter:image" content={ogImage} />
+  <meta name="twitter:image" content={absoluteOgImage} />
   
   <!-- Google Fonts Preconnect & Fetch: Apple SF / Plus Jakarta Sans / Inter / Manrope / Caveat -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
