@@ -886,13 +886,11 @@ export default function CommunityHub() {
   const EMOJIS = ['👍', '❤️', '🎉', '🔥', '👏', '🙏', '💯', '✨', '🇨🇦', '🇩🇪', '🇬🇧', '🇦🇺', '✈️', '💼', '🏡', '🤝'];
 
   return (
-    <div className="h-[100dvh] w-full flex flex-col bg-[radial-gradient(ellipse_at_top_right,_#f3ecfc_0%,_#fdfcff_45%,_#edf9f4_100%)] text-[#1b1233] font-sans overflow-hidden relative">
+    <div className="pt-[72px] h-[calc(100dvh)] min-h-[680px] w-full flex flex-col bg-[radial-gradient(ellipse_at_top_right,_#f3ecfc_0%,_#fdfcff_45%,_#edf9f4_100%)] text-[#1b1233] font-sans overflow-hidden relative">
 
-      {/* ── TOP HEADER (AbroadZen Community — Centered Logo, No Bell) ── */}
-      <header className="h-[72px] bg-white border-b border-[#eceaf4] px-3 sm:px-6 lg:px-8 grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4 shrink-0 z-30 shadow-[0_2px_14px_-6px_rgba(67,15,122,0.08)]">
-        
-        {/* Left: Mobile Drawer Toggle & Desktop Search */}
-        <div className="flex items-center gap-2 sm:gap-3 min-w-0 justify-self-start w-full max-w-sm">
+      {/* ── SLIM CHANNEL TOOLBAR (Uses Global Layout Header above) ── */}
+      <div className="h-14 bg-white/90 backdrop-blur-sm border-b border-[#eceaf4] px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-3 shrink-0 z-20">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 max-w-md">
           <button
             type="button"
             onClick={() => setShowLeftSidebarMobile(!showLeftSidebarMobile)}
@@ -903,18 +901,7 @@ export default function CommunityHub() {
             <Users className="w-5 h-5" />
           </button>
 
-          <button
-            type="button"
-            onClick={() => setShowLeftSidebarMobile(true)}
-            className="md:hidden p-2 text-[#6b34b3] hover:bg-[#f7f2fe] rounded-xl transition-colors cursor-pointer shrink-0"
-            title="Search channels"
-            aria-label="Search channels"
-          >
-            <Search className="w-[18px] h-[18px]" />
-          </button>
-
-          {/* Desktop Search Pill Input */}
-          <div className="hidden md:block relative flex-1 min-w-0">
+          <div className="relative flex-1 min-w-0">
             <Search className="w-4 h-4 text-[#6b34b3] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
@@ -923,8 +910,8 @@ export default function CommunityHub() {
                 setGlobalSearch(e.target.value);
                 setRoomSearchQuery(e.target.value);
               }}
-              placeholder="Search channels & topics..."
-              className="w-full pl-9 pr-8 py-2 bg-[#f7f2fe]/70 hover:bg-[#f7f2fe] focus:bg-white border border-[#eee3fc] focus:border-[#6b34b3] focus:ring-2 focus:ring-[#430f7a]/10 rounded-full text-[13px] font-medium text-[#1b1233] placeholder-[#675f80] outline-none transition-all"
+              placeholder="Search community channels & topics..."
+              className="w-full pl-9 pr-8 py-1.5 bg-[#f7f2fe]/70 hover:bg-[#f7f2fe] focus:bg-white border border-[#eee3fc] focus:border-[#6b34b3] focus:ring-2 focus:ring-[#430f7a]/10 rounded-full text-[13px] font-medium text-[#1b1233] placeholder-[#675f80] outline-none transition-all"
             />
             {globalSearch && (
               <button
@@ -941,129 +928,11 @@ export default function CommunityHub() {
           </div>
         </div>
 
-        {/* Center: AbroadZen Official Brand Logo (Centered only on /community) */}
-        <a href="/" className="justify-self-center flex items-center gap-2.5 shrink-0 group" title="Return to Abroad Zen Home">
-          <img
-            src="/logo.png?v=25"
-            alt="AbroadZen"
-            loading="eager"
-            decoding="sync"
-            onError={(e) => {
-              const img = e.currentTarget;
-              if (!img.dataset.fallback) {
-                img.dataset.fallback = '1';
-                img.src = '/logo.svg';
-              }
-            }}
-            className="h-8 sm:h-9 w-auto max-h-[38px] object-contain transition-transform duration-200 group-hover:scale-[1.03]"
-          />
-          <div className="hidden xl:flex items-center pl-2.5 border-l border-slate-200">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#430f7a] bg-[#eee3fc] border border-[#dccaf7] px-2.5 py-0.5 rounded-full">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#00b070]" />
-              Community
-            </span>
-          </div>
-        </a>
-
-        {/* Right Actions: Quick Links & User Profile (No Notification Icon) */}
-        <div className="flex items-center justify-end gap-1.5 sm:gap-2.5 justify-self-end relative shrink-0">
-          <div className="hidden xl:flex items-center gap-1 mr-1">
-            <a href="/find-experts" className="px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-[#f7f2fe] hover:text-[#430f7a] transition whitespace-nowrap">Find Experts</a>
-            <a href="/visa" className="px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-[#f7f2fe] hover:text-[#430f7a] transition whitespace-nowrap">AI Visa Engine</a>
-            <a href="/ai-tools" className="px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-[#f7f2fe] hover:text-[#430f7a] transition whitespace-nowrap">Tools</a>
-          </div>
-
-          {/* User Profile Pill OR Login Buttons */}
-          {isAuthLoading ? (
-            <div className="w-20 sm:w-28 h-8 bg-slate-100 rounded-full animate-pulse ml-1" />
-          ) : currentUser.isLoggedIn ? (
-            <div className="relative">
-              <div
-                onClick={() => setShowUserDropdown(!showUserDropdown)}
-                className="flex items-center gap-2.5 pl-1 xl:pl-3 xl:border-l border-slate-200/80 cursor-pointer hover:opacity-90 transition-opacity select-none"
-              >
-                <div className="relative">
-                  {currentUser.avatar ? (
-                    <img
-                      src={currentUser.avatar}
-                      alt={currentUser.name}
-                      className="w-8 h-8 rounded-full object-cover border border-slate-200 shadow-2xs"
-                    />
-                  ) : (
-                    <div className={`w-8 h-8 rounded-full bg-gradient-to-tr ${getAvatarGradient(currentUser.name)} text-white font-bold text-xs flex items-center justify-center shadow-2xs`}>
-                      {getInitials(currentUser.name)}
-                    </div>
-                  )}
-                  <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 rounded-full border-2 border-white" />
-                </div>
-                <div className="hidden sm:flex flex-col text-left leading-tight max-w-[130px]">
-                  <span className="text-xs font-bold text-slate-800 truncate">
-                    {currentUser.name}
-                  </span>
-                  <span className="text-[10px] text-slate-400 truncate">
-                    {currentUser.role}
-                  </span>
-                </div>
-                <ChevronDown className="w-3.5 h-3.5 text-slate-400 hidden sm:inline-block" />
-              </div>
-
-              {/* User Dropdown Menu */}
-              {showUserDropdown && (
-                <div
-                  onClick={(e) => e.stopPropagation()}
-                  className="absolute top-12 right-0 bg-white rounded-2xl border border-slate-200 shadow-xl p-3 w-60 z-50 animate-in fade-in zoom-in-95 duration-150 text-left"
-                >
-                  <div className="px-2 py-1.5 border-b border-slate-100 mb-2">
-                    <p className="text-xs font-bold text-slate-900 truncate">{currentUser.name}</p>
-                    {currentUser.email && (
-                      <p className="text-[11px] text-slate-500 truncate">{currentUser.email}</p>
-                    )}
-                    <span className={`inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded-full border ${
-                      currentUser.isExpert
-                        ? 'bg-amber-50 text-amber-800 border-amber-200'
-                        : 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                    }`}>
-                      {currentUser.role}
-                    </span>
-                  </div>
-
-                  <a
-                    href={currentUser.isExpert ? '/service-provider/dashboard' : '/traveller/dashboard'}
-                    className="flex items-center gap-2 px-2.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 rounded-xl transition-colors"
-                  >
-                    <Shield className="w-3.5 h-3.5 text-[#00A86B]" />
-                    <span>My Dashboard</span>
-                  </a>
-
-                  <button
-                    type="button"
-                    onClick={handleLogout}
-                    className="w-full flex items-center gap-2 px-2.5 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 rounded-xl transition-colors text-left cursor-pointer"
-                  >
-                    <LogOut className="w-3.5 h-3.5 text-rose-500" />
-                    <span>Log Out / Switch Account</span>
-                  </button>
-                </div>
-              )}
-            </div>
-          ) : (
-            <div className="flex items-center gap-1.5 sm:gap-2 pl-1 xl:pl-3 xl:border-l border-slate-200/80">
-              <a
-                href="/login?redirect=%2Fcommunity"
-                className="hidden sm:inline-flex px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:text-slate-950 border border-slate-200 hover:border-slate-300 bg-white hover:bg-slate-50 rounded-xl transition-all shadow-2xs whitespace-nowrap cursor-pointer"
-              >
-                Log in
-              </a>
-              <a
-                href="/signup?redirect=%2Fcommunity"
-                className="px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs font-bold text-white bg-gradient-to-r from-[#6b34b3] to-[#430f7a] hover:brightness-105 rounded-xl transition-all shadow-[0_6px_16px_-4px_rgba(67,15,122,0.4)] whitespace-nowrap cursor-pointer"
-              >
-                Sign Up
-              </a>
-            </div>
-          )}
-
-          {/* Right Sidebar Toggle for Mobile */}
+        <div className="flex items-center gap-2 shrink-0">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#430f7a] bg-[#eee3fc] border border-[#dccaf7] px-3 py-1 rounded-full">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#00b070]" />
+            Expat Community Hub
+          </span>
           <button
             type="button"
             onClick={() => setShowRightDetailsMobile(!showRightDetailsMobile)}
@@ -1073,7 +942,7 @@ export default function CommunityHub() {
             <MoreVertical className="w-5 h-5" />
           </button>
         </div>
-      </header>
+      </div>
 
       {/* ── 3-COLUMN FLOATING CARDS LAYOUT (Airbnb / Landing Page Style) ── */}
       <div className="relative z-10 flex-1 min-h-0 max-w-[1440px] w-full mx-auto flex gap-3 lg:gap-4 p-2 sm:p-4 overflow-hidden">
@@ -1557,6 +1426,8 @@ export default function CommunityHub() {
             >
               {currentUser.isExpert
                 ? 'Travellers Only • Cannot Join'
+                : !currentUser.isLoggedIn
+                ? 'Sign in to Join'
                 : activeRoom.isJoined ? 'Joined • Click to Leave' : 'Join Group'}
             </button>
           </div>

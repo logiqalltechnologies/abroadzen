@@ -914,7 +914,7 @@ export function ToursPortal() {
                                         </div>
                                         <div>
                                             <span className="text-[10px] text-[#675f80] font-bold uppercase block">Rating</span>
-                                            <span className="text-xs text-amber-600 font-extrabold">★ {tour.rating}</span>
+                                            <span className="text-xs text-amber-600 font-extrabold">★ {Number(tour.rating || 5).toFixed(1)}</span>
                                         </div>
                                         <div>
                                             <span className="text-[10px] text-[#675f80] font-bold uppercase block">From</span>
@@ -977,7 +977,7 @@ export function ToursPortal() {
                                             </div>
                                             <div>
                                                 <span className="text-[10px] text-[#675f80] font-bold uppercase block">Rating</span>
-                                                <span className="text-xs text-amber-600 font-extrabold">★ {tour.rating}</span>
+                                                <span className="text-xs text-amber-600 font-extrabold">★ {Number(tour.rating || 5).toFixed(1)}</span>
                                             </div>
                                             <div>
                                                 <span className="text-[10px] text-[#675f80] font-bold uppercase block">From</span>
@@ -1042,7 +1042,7 @@ export function ToursPortal() {
                                                 </div>
                                                 <div>
                                                     <span className="text-[10px] text-[#675f80] font-bold uppercase block">Rating</span>
-                                                    <span className="text-xs text-amber-600 font-extrabold">★ {tour.rating}</span>
+                                                    <span className="text-xs text-amber-600 font-extrabold">★ {Number(tour.rating || 5).toFixed(1)}</span>
                                                 </div>
                                                 <div>
                                                     <span className="text-[10px] text-[#675f80] font-bold uppercase block">From</span>
@@ -1120,7 +1120,7 @@ export function ToursPortal() {
                                             </div>
                                             <div>
                                                 <span className="text-[10px] text-[#675f80] font-bold uppercase block">Rating</span>
-                                                <span className="text-xs text-amber-600 font-extrabold">★ {tour.rating}</span>
+                                                <span className="text-xs text-amber-600 font-extrabold">★ {Number(tour.rating || 5).toFixed(1)}</span>
                                             </div>
                                             <div>
                                                 <span className="text-[10px] text-[#675f80] font-bold uppercase block">From</span>

@@ -247,7 +247,7 @@ export function ExpertProfileDetail({
           id: 'pkg-audit',
           title: 'Document Audit & Application Filing',
           desc: 'Complete document checklist verification, cover letter drafting, and portal readiness.',
-          price: `${currencySymbol}${(baseRate * 2.5).toLocaleString()}`,
+          price: `${currencySymbol}${Number((baseRate * 2.5).toFixed(expert.country === 'India' ? 0 : 2)).toLocaleString('en-US', { minimumFractionDigits: expert.country === 'India' ? 0 : 2, maximumFractionDigits: expert.country === 'India' ? 0 : 2 })}`,
           tag: 'Documentation',
           image: '/images/law_office.png',
         },
@@ -532,7 +532,6 @@ export function ExpertProfileDetail({
                   <Briefcase className="w-3.5 h-3.5 text-[#581db5] shrink-0" />
                   <span>{displayRole}</span>
                 </span>
-                <span className="text-[11px] font-semibold text-[#675f80]">Consultant Type</span>
               </div>
 
               {/* Star Rating & Traveller Recommend Button Row */}

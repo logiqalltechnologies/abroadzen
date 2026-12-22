@@ -31,7 +31,7 @@ export const dummyExperts: PlatformExpert[] = [
     id: "d1", name: "Arjun Mehta", role: "Canada Immigration Consultant",
     city: "Hyderabad", bio: "10+ years helping Indian students and professionals get Canadian PR, Study Permits & PGWP. 850+ successful cases across Ontario and BC.",
     tags: ["Express Entry", "Study Permit", "PGWP", "PNP", "PR"],
-    countries: ["Canada"], rating: 4.9, reviews: 312, isVerified: true, isRemote: true, govReg: "ICCRC-R123456",
+    countries: ["Canada"], rating: 4.9, reviews: 312, isVerified: true, isRemote: true, govReg: "CICC-Sample-Profile",
     image: "/experts/arjun_mehta.jpg", experienceYears: "10+ Years", languages: ["English", "Hindi", "Telugu"]
   },
   {

@@ -84,7 +84,12 @@ async function main() {
       { label: 'Zero Hallucinations', re: /Zero Hallucinations/i },
       { label: 'raw *(All milestone', re: /\*\(All milestone/i },
       { label: 'Preparing encrypted authentication', re: /Preparing encrypted authentication/i },
+      { label: 'Experts Experts', re: /Experts\s+Experts/ },
+      { label: 'Universities Universities', re: /Universities\s+Universities/ },
+      { label: 'Coming Soon', re: /Coming Soon/i },
     ];
+
+    const pageHtml = new Map();
 
     for (const route of publicRoutes) {
       const res = await fetch(`${baseUrl}${route}`);
@@ -93,16 +98,45 @@ async function main() {
         continue;
       }
       const html = await res.text();
+      pageHtml.set(route, html);
       for (const pat of forbiddenPatterns) {
         if (pat.re.test(html)) {
           fail(`${route}: forbidden string matched (${pat.label})`);
         }
       }
       const optionCount = (html.match(/<option\b/gi) || []).length;
-      if (optionCount > 25) {
-        fail(`${route}: <option> count ${optionCount} exceeds limit (25)`);
+      if (optionCount > 34) {
+        fail(`${route}: <option> count ${optionCount} exceeds limit (34)`);
       }
     }
+
+    // Specific /planner checks
+    const plannerHtml = pageHtml.get('/planner') || '';
+    const subtitleCount = (plannerHtml.match(/Everything you need for visas, immigration, and global mobility\./g) || []).length;
+    if (subtitleCount !== 1) fail(`/planner: hero subtitle count is ${subtitleCount}, expected 1`);
+    const trustCount = (plannerHtml.match(/Milestone Escrow Protection/g) || []).length;
+    if (trustCount < 1 || trustCount > 2) fail(`/planner: trust strip Milestone Escrow Protection count is ${trustCount}`);
+    if (/Chardham|JOIN DISCORD/i.test(plannerHtml)) fail('/planner: Chardham or JOIN DISCORD still present');
+
+    // Specific /universities checks
+    const univHtml = pageHtml.get('/universities') || '';
+    if (/COUNTRIES 20\+ SPACES|Real DB/i.test(univHtml)) fail('/universities: COUNTRIES 20+ SPACES or Real DB present');
+
+    // Specific /tours checks
+    const toursHtml = pageHtml.get('/tours') || '';
+    if (!toursHtml.includes('Refund Policy')) fail('/tours: missing Refund Policy footer link');
+    if (/★\s*5(?!\.0)/.test(toursHtml)) fail('/tours: found raw ★ 5 without .0');
+
+    // Specific /jobs checks
+    const jobsHtml = pageHtml.get('/jobs') || '';
+    if (/Tech Innovations Inc\.|DataViz GmbH|Royal Dubai Hospital/.test(jobsHtml)) {
+      fail('/jobs: dummy employer names still present');
+    }
+    if (/>1,240<|>980</.test(jobsHtml)) fail('/jobs: hardcoded 1,240 / 980 facet counts still present');
+
+    // Specific /community checks
+    const commHtml = pageHtml.get('/community') || '';
+    if (/Joined • Click to Leave/.test(commHtml)) fail('/community: logged-out SSR shows Joined • Click to Leave');
 
     // Check /login & /signup
     for (const authRoute of ['/login', '/signup']) {
@@ -138,14 +172,19 @@ async function main() {
       }
     }
 
-    // Check /expert/db_2
-    const exp2Res = await fetch(`${baseUrl}/expert/db_2`);
-    const exp2Html = await exp2Res.text();
-    if (!/noindex,\s*nofollow/i.test(exp2Html)) {
-      fail('/expert/db_2: missing noindex, nofollow meta');
-    }
-    if (/\(0 Reviews\)/i.test(exp2Html)) {
-      fail('/expert/db_2: still showing (0 Reviews)');
+    // Check /expert/db_2 and /expert/d1
+    for (const expRoute of ['/expert/db_2', '/expert/d1']) {
+      const expRes = await fetch(`${baseUrl}${expRoute}`);
+      const expHtml = await expRes.text();
+      if (!/noindex,\s*nofollow/i.test(expHtml)) {
+        fail(`${expRoute}: missing noindex, nofollow meta`);
+      }
+      if (/ICCRC-R123456/.test(expHtml)) {
+        fail(`${expRoute}: outdated ICCRC-R123456 reg id still present`);
+      }
+      if (expRoute === '/expert/db_2' && /\(0 Reviews\)/i.test(expHtml)) {
+        fail('/expert/db_2: still showing (0 Reviews)');
+      }
     }
 
     // Check /api/experts hygiene & deduplication

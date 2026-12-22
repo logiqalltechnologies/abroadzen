@@ -191,8 +191,6 @@ function SignupFlowPortalInner({ initialMode = "seeker" }: SignupFlowPortalProps
                         {/* Bottom Auth Links */}
                         <div className="text-xs font-medium text-[#675f80] pt-4 border-t border-[#eee3fc] flex flex-wrap items-center justify-center gap-3">
                             <span>Already a member? <a href="/login" className="text-[#00b070] font-bold hover:underline">Log in</a></span>
-                            <span className="text-[#dccaf7]">•</span>
-                            <span>Channel Partner? <a href="/channel-partner/register" className="text-[#430f7a] font-bold hover:underline">Partner Sign Up</a></span>
                         </div>
                     </div>
                 ) : (

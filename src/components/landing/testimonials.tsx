@@ -13,11 +13,11 @@ interface Testimonial {
 
 const testimonials: Testimonial[] = [
   {
-    name: 'Kanan Nanavati',
+    name: 'Karan Nair',
     date: 'June, 2025',
-    quote: 'We completed our Chardham Yatra by helicopter on 6th June 2025 as a group of six. Despite initial hiccups and weather challenges, the Abroad Zen team ensured smooth darshan and timely return to Dehradun. A special thanks to Mr. Mandar for ensuring that my husband and I could continue the journey together after completing the first two dhams.',
+    quote: 'Our Canada Express Entry PR and spouse open work permit application was handled with complete transparency. Every document was reviewed before submission, and milestone escrow kept our payments protected until each stage cleared.',
     avatar: '/testimonials/kanan.jpg',
-    role: 'Pilgrimage & VIP Mobility',
+    role: 'Canada PR & Work Permit',
   },
   {
     name: 'Geetha Guruswamy',

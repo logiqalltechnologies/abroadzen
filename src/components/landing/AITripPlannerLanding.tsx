@@ -5203,7 +5203,7 @@ return (
                     className="px-4 py-1.5 rounded-full text-xs font-bold bg-[#0f172a] hover:bg-[#5865F2] text-white shadow-xs transition-all flex items-center gap-1.5 select-none active:scale-95"
                   >
                     <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0 animate-ping" />
-                    <span className="tracking-wide">JOIN DISCORD</span>
+                    <span className="tracking-wide">Join Expat Community</span>
                     <ArrowRight className="w-3.5 h-3.5 text-emerald-400 stroke-[2.5]" />
                   </a>
 

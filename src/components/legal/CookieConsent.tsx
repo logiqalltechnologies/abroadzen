@@ -103,7 +103,7 @@ export function CookieConsent() {
           </div>
 
           <div style={{ flex: 1, minWidth: 0 }}>
-            <h3 className="az-cc-title">We value your privacy</h3>
+            <h3 className="az-cc-title">Cookie &amp; Privacy Preferences</h3>
             <p className="az-cc-desc">
               AbroadZen uses essential cookies for secure login and milestone tracking, plus optional cookies to remember your country filters. See our{' '}
               <a href="/privacy">Privacy Policy</a>.
@@ -202,7 +202,7 @@ export function CookieConsent() {
                 onClick={() => saveConsent('essential_only', false, false)}
                 className="az-cc-btn-sec"
               >
-                Essential only
+                Reject Non-Essential
               </button>
             )}
             <button
