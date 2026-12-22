@@ -72,7 +72,7 @@ export function ResetPasswordPortal() {
                         <ArrowLeft className="w-3.5 h-3.5 text-[#581db5]" /> <span>Back to Login</span>
                     </a>
                     <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#f7f2fe] text-[#430f7a] text-[11px] font-bold border border-[#dccaf7] shadow-xs shrink-0 whitespace-nowrap">
-                        <span className="w-2 h-2 rounded-full bg-[#00b070] shadow-[0_0_0_3px_rgba(0,176,112,0.2)]"></span> Escrow Secured
+                        <span className="w-2 h-2 rounded-full bg-[#00b070] shadow-[0_0_0_3px_rgba(0,176,112,0.2)]"></span> Milestone Payments
                     </span>
                 </div>
 
@@ -192,7 +192,7 @@ export function ResetPasswordPortal() {
                 {/* Sub-Card Landing Trust Strip */}
                 <div className="mt-2.5 flex items-center justify-center gap-2 sm:gap-3 text-[11px] font-semibold text-[#675f80] flex-wrap">
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/85 border border-[#dccaf7]/80 text-[#430f7a]">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#00b070]"></span> 100% Milestone Escrow
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#00b070]"></span> Milestone Payments
                     </span>
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/85 border border-[#dccaf7]/80 text-[#430f7a]">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#00b070]"></span> Encrypted Recovery

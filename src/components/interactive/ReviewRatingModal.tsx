@@ -270,7 +270,7 @@ export function ReviewRatingModal({
               <label className="text-[10px] font-bold text-slate-700 block mb-1">Your Name</label>
               <input
                 type="text"
-                placeholder="e.g. Priya Sharma"
+                placeholder="e.g. Your Name"
                 value={seekerName}
                 onChange={(e) => setSeekerName(e.target.value)}
                 className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900 focus:outline-none focus:border-[#00a896]"

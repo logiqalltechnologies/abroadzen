@@ -3042,7 +3042,7 @@ return (
               <p className="mt-1.5 sm:mt-3 text-slate-600 text-xs sm:text-base font-normal max-w-xl leading-relaxed">
                 Everything you need for visas, immigration, and global mobility.{" "}
                 <span className="hidden sm:inline">
-                  Find trusted consultants, compare verified services, and secure every milestone with escrow.
+                  Find consultants, compare services, and pay stagewise with milestone payments.
                 </span>
               </p>
             </div>
@@ -4078,7 +4078,7 @@ return (
                   <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
                     <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
                       <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                      <span>Dedicated AC Cab &amp; Handpicked Stay Included with Escrow Protection</span>
+                      <span>Dedicated AC Cab &amp; Handpicked Stay Included with Milestone Payments</span>
                     </div>
 
                     <a
@@ -4190,7 +4190,7 @@ return (
                   </a>
                   <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#00A86B] flex items-center gap-1.5 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200/60">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#00A86B] animate-pulse" />
-                    3-Stage Escrow Protection
+                    3-Stage Milestone Payments
                   </span>
                 </div>
               </div>
@@ -4260,7 +4260,7 @@ return (
                           <Lock className="w-5 h-5 stroke-[2]" />
                         </div>
                         <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
-                          Locked in Escrow
+                          Milestone 3
                         </span>
                       </div>
                       <div className="mt-4">
@@ -4487,7 +4487,7 @@ return (
               >
                 <img
                   src="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?q=85&w=1200&auto=format&fit=crop"
-                  alt="Escrow Protected International Tours"
+                  alt="International Tours with Visa Support"
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   loading="lazy"
                 />
@@ -4496,13 +4496,13 @@ return (
 
                 <div className="relative z-10 max-w-[90%]">
                   <span className="inline-block px-2.5 py-0.5 rounded-md bg-teal-400/20 text-teal-200 text-[10px] font-black uppercase tracking-wider mb-2 border border-teal-400/30">
-                    ESCROW TOURS
+                    GLOBAL TOURS
                   </span>
                   <h4 className="text-xl sm:text-2xl font-black text-white tracking-tight leading-tight">
                     Curated Global Packages
                   </h4>
                   <p className="mt-1 text-xs sm:text-[13px] font-medium text-slate-200">
-                    Schengen Europe, Dubai &amp; SE Asia • Verified Itineraries with Visa Support
+                    Schengen Europe, Dubai &amp; SE Asia • Itineraries with Visa Support
                   </p>
                   <div className="mt-4">
                     <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-slate-950 text-xs font-bold shadow-md hover:bg-slate-50 transition-all border border-slate-100 group-hover:shadow-lg">

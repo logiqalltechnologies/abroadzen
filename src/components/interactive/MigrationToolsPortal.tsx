@@ -241,7 +241,7 @@ export function MigrationToolsPortal() {
         }
         return [
             "Employer Job Offer Letter & Contract",
-            "LMIA/Work Permit Documentation",
+            "Work Permit Documentation",
             "Valid Work Experience References",
             "Passport & Identity Documents",
             "IELTS Score Certificate"

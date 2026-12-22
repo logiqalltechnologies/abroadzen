@@ -125,7 +125,7 @@ export function TripPlannerModal() {
             </p>
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200">
               <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
-              Verified Safe &amp; 100% Free Consultation
+              Free Initial Consultation
             </div>
           </div>
         ) : (

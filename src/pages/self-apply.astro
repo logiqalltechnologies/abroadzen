@@ -7,7 +7,7 @@ const razorpayKeyId = process.env.RAZORPAY_KEY_ID || import.meta.env.NEXT_PUBLIC
 
 <Layout 
   title="Self Apply Visa Portal — Transparent, AI-Powered, Zero Broker Markup" 
-  description="File your visa application directly with AI assistance, instant document scanning, and optional verified expert review. Pay safely through Milestone Escrow."
+  description="File your visa application directly with AI assistance, document scanning, and optional expert review with Milestone Payments."
   hideHeader={false} 
   hideFooter={false}
 >
@@ -79,7 +79,7 @@ const razorpayKeyId = process.env.RAZORPAY_KEY_ID || import.meta.env.NEXT_PUBLIC
           <div class="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
             <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center font-bold text-lg">🛡️</div>
             <div>
-              <div class="text-sm font-extrabold text-slate-900 font-sora">100% Escrow Vault</div>
+              <div class="text-sm font-extrabold text-slate-900 font-sora">Milestone Vault</div>
               <div class="text-xs text-slate-500 font-medium">Funds Released on Delivery</div>
             </div>
           </div>
@@ -87,8 +87,8 @@ const razorpayKeyId = process.env.RAZORPAY_KEY_ID || import.meta.env.NEXT_PUBLIC
           <div class="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
             <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center font-bold text-lg">🎯</div>
             <div>
-              <div class="text-sm font-extrabold text-slate-900 font-sora">98.4% First-Pass</div>
-              <div class="text-xs text-slate-500 font-medium">AI Document Verification</div>
+              <div class="text-sm font-extrabold text-slate-900 font-sora">Structured Review</div>
+              <div class="text-xs text-slate-500 font-medium">AI Document Check</div>
             </div>
           </div>
         </div>
@@ -404,10 +404,10 @@ const razorpayKeyId = process.env.RAZORPAY_KEY_ID || import.meta.env.NEXT_PUBLIC
         <section id="stepContent4" class="step-panel hidden transition-opacity duration-300">
           <div class="mb-6">
             <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 font-sora">
-              📋 Summary & Escrow Protection
+              📋 Summary & Milestone Payment Protection
             </h2>
             <p class="text-sm text-slate-500 mt-1">
-              Verify your application details before proceeding to safe milestone escrow checkout.
+              Verify your application details before proceeding to milestone payment checkout.
             </p>
           </div>
 
@@ -435,7 +435,7 @@ const razorpayKeyId = process.env.RAZORPAY_KEY_ID || import.meta.env.NEXT_PUBLIC
 
             <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs text-emerald-800 flex items-center gap-2 mt-4">
               <span class="text-base">🔒</span>
-              <span><strong>Abroad Zen Escrow Protected:</strong> Your payment remains safeguarded in vault until all chosen deliverables are verified.</span>
+              <span><strong>Abroad Zen Milestone Payments:</strong> Your payment remains protected until chosen deliverables are completed.</span>
             </div>
           </div>
 
@@ -824,14 +824,14 @@ const razorpayKeyId = process.env.RAZORPAY_KEY_ID || import.meta.env.NEXT_PUBLIC
       const phone = document.getElementById('mobileNumber')?.value || "9999999999";
       const name = `${document.getElementById('firstName')?.value || 'Seeker'} ${document.getElementById('lastName')?.value || ''}`.trim();
 
-      toast('💳 Connecting to secure milestone escrow gateway...');
+      toast('💳 Connecting to secure milestone payment gateway...');
 
       const options = {
         key: razorpayKey,
         amount: amount,
         currency: "INR",
         name: "Abroad Zen",
-        description: "Visa Direct Application Escrow",
+        description: "Visa Direct Application Milestone Payment",
         image: "/logo.png?v=3",
         handler: function(response) {
           toast('✅ Payment successful! Txn ID: ' + response.razorpay_payment_id);

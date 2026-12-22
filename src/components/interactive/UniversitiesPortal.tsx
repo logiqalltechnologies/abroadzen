@@ -50,122 +50,7 @@ interface UniversityConsultant {
   freeCounselling: boolean;
 }
 
-const studyConsultantsList: UniversityConsultant[] = [
-  {
-    id: "c1",
-    name: "Arjun Mehta",
-    agencyName: "Apex Study Abroad & Immigration",
-    role: "Senior Canada University Admissions Specialist",
-    city: "Hyderabad",
-    countries: [{ name: "Canada", flag: "ca" }, { name: "USA", flag: "us" }],
-    rating: 4.9,
-    reviews: 412,
-    successRate: "99.4%",
-    license: "ICCRC-R705123",
-    experience: "11+ Years",
-    specialities: ["Canada Study Permit", "PGWP Pathways", "DLI Shortlisting", "SOP Writing"],
-    bio: "Helped 1,400+ Indian students secure direct admissions and visa approvals into top Canadian institutions like U of T, UBC, McGill, Humber, and Seneca.",
-    phone: "+91 98490 12345",
-    whatsapp: "+919849012345",
-    image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&h=200&fit=crop&crop=faces&q=80",
-    freeCounselling: true
-  },
-  {
-    id: "c2",
-    name: "Nisha Agarwal",
-    agencyName: "Global Scholar Consulting",
-    role: "UK & Ireland University Admissions Counsellor",
-    city: "Delhi NCR",
-    countries: [{ name: "UK", flag: "gb" }, { name: "Ireland", flag: "ie" }],
-    rating: 4.8,
-    reviews: 328,
-    successRate: "99.1%",
-    license: "British Council Certified",
-    experience: "8+ Years",
-    specialities: ["Russell Group Universities", "Graduate Route Visa", "Scholarship Grants", "IELTS Waiver"],
-    bio: "Specialized in UK Master's and Bachelor's admissions with a 99.4% visa approval track record. Facilitated over £1.2M in university scholarships.",
-    phone: "+91 98110 54321",
-    whatsapp: "+919811054321",
-    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&h=200&fit=crop&crop=faces&q=80",
-    freeCounselling: true
-  },
-  {
-    id: "c3",
-    name: "Dr. Sandeep Kulkarni",
-    agencyName: "EuroEd Pathways & Mobility",
-    role: "Germany & Europe Public Universities Advisor",
-    city: "Pune",
-    countries: [{ name: "Germany", flag: "de" }, { name: "Cyprus", flag: "cy" }, { name: "Austria", flag: "at" }],
-    rating: 5.0,
-    reviews: 289,
-    successRate: "98.8%",
-    license: "BAMF-Certified Consultant",
-    experience: "14+ Years",
-    specialities: ["Tuition-Free Public Universities", "APS Certificate", "Blocked Account Setup", "Chancenkarte"],
-    bio: "Assists STEM and Engineering students in gaining admission to top German TU9 universities and verified Cyprus colleges with English-taught programs.",
-    phone: "+91 98220 98765",
-    whatsapp: "+919822098765",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=faces&q=80",
-    freeCounselling: true
-  },
-  {
-    id: "c4",
-    name: "Priya Sharma",
-    agencyName: "Southern Cross Migration & Study",
-    role: "Australia & New Zealand Certified Counsellor",
-    city: "Mumbai",
-    countries: [{ name: "Australia", flag: "au" }, { name: "New Zealand", flag: "nz" }],
-    rating: 4.9,
-    reviews: 512,
-    successRate: "99.2%",
-    license: "MARA-1804210 / QEAC Certified",
-    experience: "10+ Years",
-    specialities: ["Group of Eight (Go8)", "Subclass 500 Visa", "Genuine Student (GS) Prep", "Post-Study Work"],
-    bio: "Ex-admissions officer guiding students through Australian university offers, GTE/GS statement drafting, and seamless student visa grant processing.",
-    phone: "+91 98200 45678",
-    whatsapp: "+919820045678",
-    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&h=200&fit=crop&crop=faces&q=80",
-    freeCounselling: true
-  },
-  {
-    id: "c5",
-    name: "Karthik Reddy",
-    agencyName: "Silicon Valley Student Visas",
-    role: "USA STEM Universities & F-1 Visa Strategist",
-    city: "Bangalore",
-    countries: [{ name: "USA", flag: "us" }],
-    rating: 4.8,
-    reviews: 375,
-    successRate: "98.5%",
-    license: "AIRC Certified Counsellor",
-    experience: "9+ Years",
-    specialities: ["F-1 Visa Mock Interviews", "STEM OPT 3-Year", "I-20 Shortlisting", "Assistantships"],
-    bio: "Expert in F-1 Visa mock interviews and funding guidance for MS in CS, Data Science, AI, and MBA programs at top tier US universities.",
-    phone: "+91 98450 78901",
-    whatsapp: "+919845078901",
-    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&crop=faces&q=80",
-    freeCounselling: true
-  },
-  {
-    id: "c6",
-    name: "Vikram Singh",
-    agencyName: "Gulf & Asia EduLink",
-    role: "Singapore & Dubai International Campuses Expert",
-    city: "Ahmedabad",
-    countries: [{ name: "Singapore", flag: "sg" }, { name: "UAE", flag: "ae" }, { name: "Cyprus", flag: "cy" }],
-    rating: 4.7,
-    reviews: 215,
-    successRate: "99.0%",
-    license: "Global EduPartner Verified",
-    experience: "7+ Years",
-    specialities: ["Fast-Track Student Pass", "Affordable Living Hubs", "October & Jan Intakes", "Corporate Internships"],
-    bio: "Direct university partner for Curtin Singapore, James Cook, Middlesex Dubai, and European universities with direct employment links.",
-    phone: "+91 98790 23456",
-    whatsapp: "+919879023456",
-    image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=200&h=200&fit=crop&crop=faces&q=80",
-    freeCounselling: true
-  }
-];
+const studyConsultantsList: UniversityConsultant[] = [];
 
 const initialUniversities: University[] = [
   {
@@ -785,7 +670,7 @@ export function UniversitiesPortal() {
                       <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
                       <input
                         type="text"
-                        placeholder="Search e.g. Arjun Mehta, Canada Visa, SOP..."
+                        placeholder="Search e.g. Canada Visa, SOP, Germany..."
                         value={consultantSearch}
                         onChange={e => setConsultantSearch(e.target.value)}
                         className="w-full bg-[#f8fafc] border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-sm font-semibold text-slate-900 outline-none focus:border-slate-900 transition-all"
@@ -1094,14 +979,14 @@ export function UniversitiesPortal() {
             {consultants.length === 0 ? (
               <div className="bg-white rounded-3xl p-12 text-center border border-slate-200 space-y-3">
                 <Users className="w-12 h-12 text-slate-300 mx-auto" />
-                <h3 className="text-base font-bold text-slate-900">No consultants found for this filter</h3>
-                <p className="text-xs text-slate-500">Try changing your destination country or city filter.</p>
-                <button
-                  onClick={clearConsultantFilters}
-                  className="bg-[#430f7a] text-white text-xs font-extrabold px-6 py-2.5 rounded-full hover:bg-[#340b61] transition-all cursor-pointer shadow-sm"
+                <h3 className="text-base font-bold text-slate-900">Study consultants onboarding soon</h3>
+                <p className="text-xs text-slate-500">Browse all registered immigration &amp; study consultants in our directory.</p>
+                <a
+                  href="/find-experts?category=student"
+                  className="inline-block bg-[#430f7a] text-white text-xs font-extrabold px-6 py-2.5 rounded-full hover:bg-[#340b61] transition-all cursor-pointer shadow-sm"
                 >
-                  View All Consultants
-                </button>
+                  Browse Experts Directory
+                </a>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">

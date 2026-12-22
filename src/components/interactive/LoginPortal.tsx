@@ -498,7 +498,7 @@ function LoginPortalContent() {
                 {/* Sub-Card Landing Trust Strip */}
                 <div className="mt-3.5 flex items-center justify-center gap-2 sm:gap-3 text-[11px] font-semibold text-[#675f80] flex-wrap">
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/85 border border-[#dccaf7]/80 text-[#430f7a]">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#00b070]"></span> 100% Milestone Escrow
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#00b070]"></span> Milestone Payments
                     </span>
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/85 border border-[#dccaf7]/80 text-[#430f7a]">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#00b070]"></span> Verified Consultants

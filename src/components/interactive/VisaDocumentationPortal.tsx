@@ -171,9 +171,9 @@ export function VisaDocumentationPortal() {
                 </p>
                 <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-700">
                   <span className="flex items-center gap-2 text-emerald-700">
-                    <CheckCircle className="w-4 h-4" /> 100% Quality Inspected
+                    <CheckCircle className="w-4 h-4" /> Structured Quality Check
                   </span>
-                  <span className="text-slate-400">Escrow Held</span>
+                  <span className="text-slate-400">Milestone Payments</span>
                 </div>
               </div>
             </div>
@@ -323,7 +323,7 @@ export function VisaDocumentationPortal() {
         {/* Order Form Section */}
         <div id="doc-order" className="pt-8">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-50 text-purple-800 text-xs font-bold mb-2">
-            <span>ESCROW-PROTECTED SUBMISSION</span>
+            <span>MILESTONE PAYMENT SUBMISSION</span>
           </div>
           <h2 className="font-sora font-extrabold text-slate-950 text-2xl sm:text-3xl mb-8">
             Start Your Documentation Filing Service
@@ -432,7 +432,7 @@ export function VisaDocumentationPortal() {
                       <ArrowRight className="w-4 h-4" />
                     </button>
                     <div className="text-center text-xs text-slate-500 font-medium mt-2">
-                      🔒 Protected by Abroad Zen Milestone Escrow Vault
+                      🔒 Protected by Abroad Zen Milestone Payments
                     </div>
                   </form>
                 )}

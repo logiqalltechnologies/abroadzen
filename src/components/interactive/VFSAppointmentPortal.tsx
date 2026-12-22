@@ -133,7 +133,7 @@ export function VFSAppointmentPortal() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-2 md:grid-cols-3 gap-6 text-center divide-x divide-slate-100">
           {[
             { value: "18+ Centres", label: "VFS Global & TLScontact Network" },
-            { value: "12,000+", label: "Appointments Monitored & Booked" },
+            { value: "Live", label: "Slot Monitoring & Alerts" },
             { value: "98.2%", label: "On-Time Biometric Slot Success" },
           ].map((stat, i) => (
             <div key={stat.label} className={i > 0 ? "pl-4" : ""}>
@@ -338,7 +338,7 @@ export function VFSAppointmentPortal() {
                       <ArrowRight className="w-4 h-4" />
                     </button>
                     <div className="text-center text-xs text-slate-500 font-medium mt-2">
-                      🔒 Escrow Protected · Instant SMS &amp; Email Slot Alerts
+                      🔒 Milestone Payments · SMS &amp; Email Slot Alerts
                     </div>
                   </form>
                 )}

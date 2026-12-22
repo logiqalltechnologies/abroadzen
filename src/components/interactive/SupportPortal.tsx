@@ -28,11 +28,11 @@ function Toast({ message, visible, onClose }: { message: string, visible: boolea
 
 const faqs = [
     {
-        question: "How does Abroad Zen Milestone Escrow protect my payments?",
-        answer: "With Abroad Zen Milestone Escrow, your funds are never paid upfront to the consultant. Funds are locked securely in an escrow vault and released only in verified phases: 1st installment of payment on agreement signing and document verification, 2nd installment of payment upon visa filing with official government receipt, and Final payment only when your final visa milestone or decision outcome is reached. (All milestone and payment percentages shall be decided and mutually agreed upon between the consultant and applicant before starting the process).",
+        question: "How do Abroad Zen Milestone Payments protect my payments?",
+        answer: "With Abroad Zen Milestone Payments, funds are released in agreed phases: 1st installment on agreement signing and document review, 2nd installment upon visa filing with receipt, and Final payment upon your visa milestone or decision outcome. (All milestone and payment percentages shall be decided and mutually agreed upon between the consultant and applicant before starting the process).",
     },
     {
-        question: "How do I book a consultation with a verified immigration lawyer?",
+        question: "How do I book a consultation with an immigration lawyer?",
         answer: "Visit the 'Find Experts' directory, filter by destination country (Canada, UK, Europe, Australia, USA) or visa category (Work, Study, PR), and select your consultant. You can compare profiles, specialities, and schedule an instant video consultation.",
     },
     {
@@ -138,7 +138,7 @@ export function SupportPortal() {
 
                 {/* Subtitle */}
                 <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto font-medium">
-                    Have questions about visas, milestone escrow protection, or finding verified consultants? Our global legal and support desk is ready to help you.
+                    Have questions about visas, milestone payments, or finding consultants? Our support desk is ready to help you.
                 </p>
 
                 {/* Trust Badges Strip */}
@@ -149,7 +149,7 @@ export function SupportPortal() {
                     </span>
                     <span className="inline-flex items-center gap-1.5 bg-white border border-slate-200/80 px-3.5 py-1.5 rounded-full shadow-xs">
                         <Lock className="w-3.5 h-3.5 text-purple-600" />
-                        <span>100% Milestone Escrow Protection</span>
+                        <span>Milestone Payment Protection</span>
                     </span>
                     <span className="inline-flex items-center gap-1.5 bg-white border border-slate-200/80 px-3.5 py-1.5 rounded-full shadow-xs">
                         <ShieldCheck className="w-3.5 h-3.5 text-amber-500" />
@@ -185,14 +185,14 @@ export function SupportPortal() {
                         <p className="text-xs text-slate-500 font-medium">Fast email replies in under 2 hours</p>
                     </div>
 
-                    {/* Milestone Escrow Help */}
+                    {/* Milestone Payments Help */}
                     <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-xs hover:shadow-xl hover:border-teal-500/30 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group">
                         <div className="w-12 h-12 rounded-2xl bg-teal-50 text-teal-700 border border-teal-100 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                             <Shield className="w-5 h-5" />
                         </div>
-                        <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 block mb-1 font-plus-jakarta">Escrow Safety Vault</span>
+                        <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 block mb-1 font-plus-jakarta">Milestone Payments</span>
                         <a href="/escrow" className="text-lg font-extrabold text-slate-900 group-hover:text-teal-600 transition-colors block mb-1 font-plus-jakarta flex items-center gap-1">
-                            <span>100% Protection</span>
+                            <span>Payment Protection</span>
                             <ArrowUpRight className="w-4 h-4 text-teal-500" />
                         </a>
                         <p className="text-xs text-slate-500 font-medium">Dispute resolution within 24 hours</p>
@@ -215,7 +215,7 @@ export function SupportPortal() {
                             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white font-plus-jakarta">
                                 Abroad Zen Global Offices
                             </h2>
-                            <p className="text-xs text-purple-200/80 mt-1 font-medium">Licensed Global Mobility &amp; Legal Escrow Entity</p>
+                            <p className="text-xs text-purple-200/80 mt-1 font-medium">Global Mobility &amp; Support Platform</p>
                         </div>
 
                         {/* Head Office Address */}
@@ -328,13 +328,13 @@ export function SupportPortal() {
                                     onChange={(e) => setVisaType(e.target.value)}
                                     className="w-full px-4 h-12 text-xs sm:text-sm font-bold rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:outline-none focus:border-[#430f7a] focus:ring-2 focus:ring-purple-500/10 appearance-none cursor-pointer transition-all"
                                 >
-                                    <option value="Work Permit">Work Permit &amp; LMIA</option>
+                                    <option value="Work Permit">Work Permit</option>
                                     <option value="Student Visa">Student Visa &amp; University Admissions</option>
                                     <option value="PR & Migration">Permanent Residency (PR) &amp; Express Entry</option>
                                     <option value="Tourist & Visit">Tourist &amp; Visitor Visa</option>
                                     <option value="Visa Appeals">Visa Refusals &amp; Legal Appeals</option>
                                     <option value="Digital Nomad">Digital Nomad &amp; Remote Worker</option>
-                                    <option value="Escrow Dispute">Escrow Payment &amp; Refund Request</option>
+                                    <option value="Escrow Dispute">Milestone Payment &amp; Refund Request</option>
                                     <option value="Other">Other Query</option>
                                 </select>
                                 <ChevronDown className="w-4 h-4 absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
@@ -380,7 +380,7 @@ export function SupportPortal() {
                         type="text"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        placeholder="Search answers about escrow, lawyers, refunds..."
+                        placeholder="Search answers about milestone payments, lawyers, refunds..."
                         className="w-full pl-11 pr-4 py-3 text-xs sm:text-sm font-medium rounded-2xl border border-slate-200 bg-white focus:outline-none focus:border-[#430f7a] focus:ring-2 focus:ring-purple-500/10 placeholder-slate-400 shadow-xs"
                     />
                 </div>

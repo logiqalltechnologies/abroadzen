@@ -128,7 +128,7 @@ const prPathways: PRPathway[] = [
       "Provincial Nominee (+600 pts) Option",
       "Universal Healthcare & Free Schooling",
       "Spouse Open Work Rights",
-      "Milestone Escrow Protected Filing"
+      "Milestone Payment Filing"
     ]
   },
   {
@@ -183,7 +183,7 @@ const prPathways: PRPathway[] = [
     description:
       "Self-sponsored 10-year residency in Dubai and Abu Dhabi for real estate investors, startup founders, doctors, engineers, and senior executives with zero personal income tax.",
     includes: [
-      "100% Business & Asset Ownership",
+      "Full Business & Asset Ownership",
       "Zero Personal Income Tax",
       "Direct PR Pathway (Self-Petition)",
       "Stay Abroad >6 Months Freely",
@@ -278,7 +278,7 @@ const prPathways: PRPathway[] = [
       "EU Citizenship Eligible After 5 Yrs",
       "Dual Citizenship Allowed",
       "Consulate & AIMA Biometric Filing",
-      "End-to-End Escrow Milestones"
+      "End-to-End Milestone Payments"
     ]
   },
   {
@@ -338,7 +338,7 @@ const prPathways: PRPathway[] = [
       "Partner Open Work Visa Included",
       "Children Eligible for Domestic Tuition",
       "Fast 4–6 Month Priority Queue",
-      "Milestone Escrow Protection"
+      "Milestone Payment Protection"
     ]
   },
   {
@@ -368,7 +368,7 @@ const prPathways: PRPathway[] = [
       "Spousal Open Work Permit Filing",
       "Complex Refusal & Appeal Support",
       "Biometrics & Medical Coordination",
-      "Stage-Wise Escrow Payments"
+      "Stage-Wise Milestone Payments"
     ]
   }
 ];

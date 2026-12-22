@@ -42,7 +42,7 @@ function SignupFlowPortalInner({ initialMode = "seeker" }: SignupFlowPortalProps
 
                     <div className="flex items-center justify-end shrink-0">
                         <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#f7f2fe] text-[#430f7a] text-xs font-bold border border-[#dccaf7] shadow-xs">
-                            <span className="w-2 h-2 rounded-full bg-[#00b070] shadow-[0_0_0_3px_rgba(0,176,112,0.2)]"></span> Escrow Secured
+                            <span className="w-2 h-2 rounded-full bg-[#00b070] shadow-[0_0_0_3px_rgba(0,176,112,0.2)]"></span> Milestone Payments
                         </span>
                     </div>
                 </div>

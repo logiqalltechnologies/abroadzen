@@ -407,7 +407,7 @@ export function VisaFormFilingPortal() {
                     {/* Step 4 */}
                     {step === 4 && (
                       <form onSubmit={handleOrder} className="space-y-4">
-                        <h3 className="font-sora font-bold text-base text-slate-900 mb-4">Step 4 — Review & Escrow Vault Order</h3>
+                        <h3 className="font-sora font-bold text-base text-slate-900 mb-4">Step 4 — Review &amp; Milestone Payment Order</h3>
                         <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-2 text-xs sm:text-sm">
                           <div className="flex justify-between">
                             <span className="text-slate-500">Applicant:</span>
@@ -451,7 +451,7 @@ export function VisaFormFilingPortal() {
 
             <div className="lg:col-span-5 space-y-6">
               <div className="bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-7 shadow-sm">
-                <h3 className="font-sora font-bold text-sm text-slate-900 mb-4">100% Peace of Mind</h3>
+                <h3 className="font-sora font-bold text-sm text-slate-900 mb-4">Clear Process &amp; Support</h3>
                 <div className="space-y-4 text-xs sm:text-sm text-slate-600">
                   <div className="flex gap-3 items-start">
                     <span className="w-6 h-6 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-xs shrink-0">✓</span>
@@ -463,7 +463,7 @@ export function VisaFormFilingPortal() {
                   </div>
                   <div className="flex gap-3 items-start">
                     <span className="w-6 h-6 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-xs shrink-0">✓</span>
-                    <span>Protected by Abroad Zen Milestone Escrow Vault</span>
+                    <span>Protected by Abroad Zen Milestone Payments</span>
                   </div>
                 </div>
               </div>
