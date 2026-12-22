@@ -9,7 +9,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://travltik.com',
+  site: 'https://www.abroadzen.com',
   output: 'server',
   adapter: node({
     mode: 'standalone'

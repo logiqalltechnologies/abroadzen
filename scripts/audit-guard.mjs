@@ -112,6 +112,8 @@ async function main() {
 
     // Specific /planner checks
     const plannerHtml = pageHtml.get('/planner') || '';
+    if (!plannerHtml.includes('name="az-build"')) fail('/planner: missing az-build marker');
+    if (!(pageHtml.get('/') || '').includes('name="az-build"')) fail('/: missing az-build marker');
     const subtitleCount = (plannerHtml.match(/Everything you need for visas, immigration, and global mobility\./g) || []).length;
     if (subtitleCount !== 1) fail(`/planner: hero subtitle count is ${subtitleCount}, expected 1`);
     const trustCount = (plannerHtml.match(/Milestone Escrow Protection/g) || []).length;
