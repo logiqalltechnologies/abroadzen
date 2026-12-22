@@ -3,6 +3,7 @@
 import { ALL_COUNTRIES } from '../data/countries';
 import { getPool, runMigrations } from '../backend/db';
 import { CookieConsent } from '../components/legal/CookieConsent';
+import CountryDropdownMenu from '../components/common/CountryDropdownMenu.astro';
 
 const ssrUser = (Astro.locals as any)?.user || null;
 const ssrDisplayName = ssrUser ? (ssrUser.name || ssrUser.displayName || ssrUser.email || 'Account') : '';
@@ -3763,23 +3764,7 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
                     </span>
                   </button>
                   <input type="hidden" id="from-val" value="" />
-                  <div class="pill-drop-menu" id="pill-from-menu" data-lazy-countries="pill">
-                    <div class="pill-menu-eyebrow">Where are you applying from?</div>
-                    <div class="c-drop-search-wrap">
-                      <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
-                    </div>
-                    {ALL_COUNTRIES_SSR.map((c) => (
-                      <div class="c-drop-opt" data-v={c.name} data-f={c.code}>
-                        <div class="pill-icon-tile">
-                          <img src={`https://flagcdn.com/w40/${c.code}.png`} class="flag-icon" alt={c.name} loading="lazy" />
-                        </div>
-                        <div class="pill-text-block">
-                          <div class="pill-item-title">{c.name}</div>
-                        </div>
-                        <svg class="i chk"><use href="#check"/></svg>
-                      </div>
-                    ))}
-                  </div>
+                  <CountryDropdownMenu id="pill-from-menu" eyebrow="Where are you applying from?" mode="pill" />
                 </div>
 
                 <!-- Field 2: Destination -->
@@ -3797,32 +3782,7 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
                     </span>
                   </button>
                   <input type="hidden" id="dest-val" name="destination" value="" />
-                  <div class="pill-drop-menu" id="pill-dest-menu" data-lazy-countries="pill">
-                    <div class="pill-menu-eyebrow">Which country do you want to go to?</div>
-                    <div class="c-drop-search-wrap">
-                      <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
-                    </div>
-                    {DEST_COUNTRIES_LIST.map((c) => (
-                      <div class="c-drop-opt" data-v={c.name} data-f={c.code}>
-                        <div class="pill-icon-tile">
-                          <img src={`https://flagcdn.com/w40/${c.code}.png`} class="flag-icon" alt={c.name} loading="lazy" />
-                        </div>
-                        <div class="pill-text-block">
-                          <div class="pill-item-title">{c.name}</div>
-                        </div>
-                        <svg class="i chk"><use href="#check"/></svg>
-                      </div>
-                    ))}
-                    <div class="c-drop-opt" data-v="Other">
-                      <div class="pill-icon-tile" style="background:#f7f2fe;color:#6b34b3;border:1px solid #eee3fc;">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-                      </div>
-                      <div class="pill-text-block">
-                        <div class="pill-item-title">Other</div>
-                      </div>
-                      <svg class="i chk"><use href="#check"/></svg>
-                    </div>
-                  </div>
+                  <CountryDropdownMenu id="pill-dest-menu" eyebrow="Which country do you want to go to?" mode="pill" includeOther={true} />
                 </div>
 
                 <!-- Field 3: What do you need? / Purpose -->
@@ -3946,21 +3906,7 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
                     </span>
                   </button>
                   <input type="hidden" id="job-country-val" value="" />
-                  <div class="pill-drop-menu" id="pill-job-country-menu">
-                    <div class="pill-menu-eyebrow">Where do you want to work?</div>
-                    <div class="c-drop-search-wrap">
-                      <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
-                    </div>
-                    {DEST_COUNTRIES_LIST.map((d) => (
-                      <div class="c-drop-opt" data-v={d.name} data-f={d.code}>
-                        <div class="pill-icon-tile">
-                          <img src={`https://flagcdn.com/w40/${d.code}.png`} class="flag-icon" alt={d.name} loading="lazy" />
-                        </div>
-                        <div class="pill-text-block"><div class="pill-item-title">{d.name}</div></div>
-                        <svg class="i chk"><use href="#check"/></svg>
-                      </div>
-                    ))}
-                  </div>
+                  <CountryDropdownMenu id="pill-job-country-menu" eyebrow="Where do you want to work?" mode="pill" />
                 </div>
 
                 <div class="az-hero-field c-drop" id="pill-job-cat-drop">
@@ -4044,21 +3990,7 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
                     </span>
                   </button>
                   <input type="hidden" id="uni-country-val" value="" />
-                  <div class="pill-drop-menu" id="pill-uni-country-menu">
-                    <div class="pill-menu-eyebrow">Where do you want to study?</div>
-                    <div class="c-drop-search-wrap">
-                      <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
-                    </div>
-                    {DEST_COUNTRIES_LIST.map((d) => (
-                      <div class="c-drop-opt" data-v={d.name} data-f={d.code}>
-                        <div class="pill-icon-tile">
-                          <img src={`https://flagcdn.com/w40/${d.code}.png`} class="flag-icon" alt={d.name} loading="lazy" />
-                        </div>
-                        <div class="pill-text-block"><div class="pill-item-title">{d.name}</div></div>
-                        <svg class="i chk"><use href="#check"/></svg>
-                      </div>
-                    ))}
-                  </div>
+                  <CountryDropdownMenu id="pill-uni-country-menu" eyebrow="Where do you want to study?" mode="pill" />
                 </div>
 
                 <div class="az-hero-field c-drop" id="pill-uni-degree-drop">
@@ -4141,21 +4073,7 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
                     </span>
                   </button>
                   <input type="hidden" id="pr-country-val" value="" />
-                  <div class="pill-drop-menu" id="pill-pr-country-menu">
-                    <div class="pill-menu-eyebrow">Target country for PR or citizenship</div>
-                    <div class="c-drop-search-wrap">
-                      <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
-                    </div>
-                    {DEST_COUNTRIES_LIST.map((d) => (
-                      <div class="c-drop-opt" data-v={d.name} data-f={d.code}>
-                        <div class="pill-icon-tile">
-                          <img src={`https://flagcdn.com/w40/${d.code}.png`} class="flag-icon" alt={d.name} loading="lazy" />
-                        </div>
-                        <div class="pill-text-block"><div class="pill-item-title">{d.name}</div></div>
-                        <svg class="i chk"><use href="#check"/></svg>
-                      </div>
-                    ))}
-                  </div>
+                  <CountryDropdownMenu id="pill-pr-country-menu" eyebrow="Target country for PR or citizenship" mode="pill" />
                 </div>
 
                 <div class="az-hero-field c-drop" id="pill-pr-pathway-drop">
@@ -4268,21 +4186,7 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
                     </span>
                   </button>
                   <input type="hidden" id="svc-country-val" value="" />
-                  <div class="pill-drop-menu" id="pill-svc-country-menu" data-lazy-countries="pill">
-                    <div class="pill-menu-eyebrow">Where do you need the service?</div>
-                    <div class="c-drop-search-wrap">
-                      <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
-                    </div>
-                    {ALL_COUNTRIES_SSR.map((c) => (
-                      <div class="c-drop-opt" data-v={c.name} data-f={c.code}>
-                        <div class="pill-icon-tile">
-                          <img src={`https://flagcdn.com/w40/${c.code}.png`} class="flag-icon" alt={c.name} loading="lazy" />
-                        </div>
-                        <div class="pill-text-block"><div class="pill-item-title">{c.name}</div></div>
-                        <svg class="i chk"><use href="#check"/></svg>
-                      </div>
-                    ))}
-                  </div>
+                  <CountryDropdownMenu id="pill-svc-country-menu" eyebrow="Where do you need the service?" mode="pill" />
                 </div>
 
                 <div class="az-hero-field c-drop" id="pill-svc-type-drop">
@@ -4372,21 +4276,7 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
                     </span>
                   </button>
                   <input type="hidden" id="comm-country-val" value="" />
-                  <div class="pill-drop-menu" id="pill-comm-country-menu" data-lazy-countries="pill">
-                    <div class="pill-menu-eyebrow">Which country are you in?</div>
-                    <div class="c-drop-search-wrap">
-                      <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
-                    </div>
-                    {ALL_COUNTRIES_SSR.map((c) => (
-                      <div class="c-drop-opt" data-v={c.name} data-f={c.code}>
-                        <div class="pill-icon-tile">
-                          <img src={`https://flagcdn.com/w40/${c.code}.png`} class="flag-icon" alt={c.name} loading="lazy" />
-                        </div>
-                        <div class="pill-text-block"><div class="pill-item-title">{c.name}</div></div>
-                        <svg class="i chk"><use href="#check"/></svg>
-                      </div>
-                    ))}
-                  </div>
+                  <CountryDropdownMenu id="pill-comm-country-menu" eyebrow="Which country are you in?" mode="pill" />
                 </div>
 
                 <div class="az-hero-field c-drop" id="pill-comm-origin-drop">
@@ -4403,21 +4293,7 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
                     </span>
                   </button>
                   <input type="hidden" id="comm-origin-val" value="" />
-                  <div class="pill-drop-menu" id="pill-comm-origin-menu" data-lazy-countries="pill">
-                    <div class="pill-menu-eyebrow">Which country are you originally from?</div>
-                    <div class="c-drop-search-wrap">
-                      <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
-                    </div>
-                    {ALL_COUNTRIES_SSR.map((c) => (
-                      <div class="c-drop-opt" data-v={c.name} data-f={c.code}>
-                        <div class="pill-icon-tile">
-                          <img src={`https://flagcdn.com/w40/${c.code}.png`} class="flag-icon" alt={c.name} loading="lazy" />
-                        </div>
-                        <div class="pill-text-block"><div class="pill-item-title">{c.name}</div></div>
-                        <svg class="i chk"><use href="#check"/></svg>
-                      </div>
-                    ))}
-                  </div>
+                  <CountryDropdownMenu id="pill-comm-origin-menu" eyebrow="Which country are you originally from?" mode="pill" />
                 </div>
 
                 <div class="az-hero-field c-drop" id="pill-comm-topic-drop">
@@ -4679,18 +4555,7 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
               <svg class="i chv"><use href="#chevron-down"/></svg>
             </button>
             <input type="hidden" id="easy-dest-val" value="Canada">
-            <div class="c-drop-menu" id="easy-dest-menu" data-lazy-countries="easy">
-              <div class="c-drop-search-wrap">
-                <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
-              </div>
-              {ALL_COUNTRIES_SSR.map((c) => (
-                <div class={`c-drop-opt ${c.name === 'Canada' ? 'on' : ''}`} data-v={c.name} data-f={c.code}>
-                  <img src={`https://flagcdn.com/w40/${c.code}.png`} class="flag-icon" alt={c.name} loading="lazy" />
-                  <span>{c.name}</span>
-                  <svg class="i chk"><use href="#check"/></svg>
-                </div>
-              ))}
-            </div>
+            <CountryDropdownMenu id="easy-dest-menu" mode="easy" />
           </div>
         </div>
         <div class="fld c-drop" id="easy-from-drop">
@@ -4702,18 +4567,7 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
               <svg class="i chv"><use href="#chevron-down"/></svg>
             </button>
             <input type="hidden" id="easy-from-val" value="India">
-            <div class="c-drop-menu" id="easy-from-menu" data-lazy-countries="easy">
-              <div class="c-drop-search-wrap">
-                <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
-              </div>
-              {ALL_COUNTRIES_SSR.map((c) => (
-                <div class={`c-drop-opt ${c.name === 'India' ? 'on' : ''}`} data-v={c.name} data-f={c.code}>
-                  <img src={`https://flagcdn.com/w40/${c.code}.png`} class="flag-icon" alt={c.name} loading="lazy" />
-                  <span>{c.name}</span>
-                  <svg class="i chk"><use href="#check"/></svg>
-                </div>
-              ))}
-            </div>
+            <CountryDropdownMenu id="easy-from-menu" mode="easy" />
           </div>
         </div>
         <button type="button" class="btn g" id="easy-go" style="background: linear-gradient(135deg, #430f7a, #581db5, #6c22c3) !important; color: #ffffff !important; box-shadow: 0 8px 24px -6px rgba(88, 29, 181, .55) !important;"><svg class="i"><use href="#search"/></svg>Search</button>

@@ -1,0 +1,27 @@
+---
+export interface Props {
+  id: string;
+  eyebrow?: string;
+  mode?: 'pill' | 'easy';
+  includeOther?: boolean;
+}
+
+const { id, eyebrow = '', mode = 'pill', includeOther = false } = Astro.props;
+const menuClass = mode === 'pill' ? 'pill-drop-menu' : 'c-drop-menu';
+---
+
+<div class={menuClass} id={id} data-lazy-countries={mode}>
+  {eyebrow && <div class="pill-menu-eyebrow">{eyebrow}</div>}
+  <div class="c-drop-search-wrap">
+    <input type="text" class="c-drop-search" placeholder="Type to filter country..." onclick="event.stopPropagation()" />
+  </div>
+  {includeOther && (
+    <div class="c-drop-opt" data-v="Other">
+      <div class="pill-icon-tile" style="background:#f7f2fe;color:#6b34b3;border:1px solid #eee3fc;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+      </div>
+      <div class="pill-text-block"><div class="pill-item-title">Other</div></div>
+      <svg class="i chk"><use href="#check"/></svg>
+    </div>
+  )}
+</div>
