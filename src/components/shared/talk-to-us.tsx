@@ -77,7 +77,7 @@ export function TalkToUs() {
                 <div className="w-10 h-10 bg-white/15 rounded-xl flex items-center justify-center text-white shrink-0"><MessageSquare className="w-5 h-5 text-white" /></div>
                 <div className="flex-1">
                   <div className="font-sans font-bold text-white text-sm">Talk to Abroad Zen</div>
-                  <div className="flex items-center gap-1.5 text-purple-200 text-xs"><span className="w-2 h-2 bg-[#00e5a3] rounded-full animate-pulse" />8 experts online now</div>
+                  <div className="flex items-center gap-1.5 text-purple-200 text-xs"><span className="w-2 h-2 bg-[#00e5a3] rounded-full animate-pulse" />Support &amp; Visa Guidance</div>
                 </div>
                 <button onClick={() => setOpen(false)} className="w-7 h-7 bg-white/15 rounded-full flex items-center justify-center text-white hover:bg-white/25 transition-all"><X className="w-4 h-4" /></button>
               </div>

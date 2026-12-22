@@ -348,7 +348,7 @@ export function PaymentPortal({ bookingId }: { bookingId: string }) {
 
                         {/* Trust Badges */}
                         <div className="flex justify-center gap-6 text-xs text-slate-400 font-bold">
-                            <span className="flex items-center gap-1.5"><Shield className="w-3.5 h-3.5 text-emerald-600" /> 256-Bit SSL</span>
+                            <span className="flex items-center gap-1.5"><Shield className="w-3.5 h-3.5 text-emerald-600" /> Secure HTTPS</span>
                             <span className="flex items-center gap-1.5"><Lock className="w-3.5 h-3.5 text-emerald-600" /> Escrow Protected</span>
                             <span className="flex items-center gap-1.5"><CheckCircle className="w-3.5 h-3.5 text-emerald-600" /> Verified Gateway</span>
                         </div>

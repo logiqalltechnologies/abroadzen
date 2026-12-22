@@ -20,16 +20,11 @@ const ads = [
       description: 'Unlock top scores in IELTS Academic and General Training with targeted 1-on-1 coaching, real exam mock tests, SOP essay grading, and speaking interview practice with native English instructors.',
       features: [
         'Live Interactive Online Classes & Masterclasses',
-        'Unlimited Mock Tests with Detailed Writing & Speaking Evaluation',
+        'Mock Tests with Detailed Writing & Speaking Evaluation',
         'Grammar, Vocabulary & Listening Practice Workbooks',
-        '100% Money-Back Score Upgrade Assurance'
+        'Score Improvement Guidance'
       ],
-      stats: [
-        { label: 'Success Rate', val: '98.4%' },
-        { label: 'Students Trained', val: '12,500+' },
-        { label: 'Avg Band Score', val: '7.5' },
-        { label: 'Certified Tutors', val: '50+' }
-      ],
+      stats: [],
       contactEmail: 'ielts@abroadzen.com',
       contactPhone: '+91 98765 11223',
       whatsapp: '+919876511223'
@@ -43,19 +38,14 @@ const ads = [
       tagline: 'Fastest pathway to Canadian Permanent Residency for Healthcare, STEM & Trades!',
       price: 'Free Eligibility Check',
       img: 'https://images.unsplash.com/photo-1517935706615-2717063c2225?w=1200&auto=format&fit=crop&q=80',
-      description: 'Get verified support for Canada Express Entry draw draws in 2026. Specialized assistance in STEM, Healthcare, Agriculture, Transport, and French Language proficiency categories.',
+      description: 'Get structured support for Canada Express Entry draws in 2026. Specialized assistance in STEM, Healthcare, Agriculture, Transport, and French Language proficiency categories.',
       features: [
         'CRS Score Optimization & ECA WES filing',
         'PNP (Provincial Nominee Program) nomination filings',
         'Express Entry Profile creation and ITA submission',
         'Post-ITA Document compilation & PR Visa landing support'
       ],
-      stats: [
-        { label: 'PR Grants', val: '3,800+' },
-        { label: 'Avg CRS Boost', val: '+50 Pts' },
-        { label: 'Processing', val: '6 Months' },
-        { label: 'Satisfaction', val: '99%' }
-      ],
+      stats: [],
       contactEmail: 'canada-pr@canamoverseas.com',
       contactPhone: '+91 98765 44332',
       whatsapp: '+919876544332'
@@ -66,22 +56,17 @@ const ads = [
       category: 'Sponsored Offer',
       sponsorName: 'UK Care & Career Mobility',
       badge: 'FEATURED AD',
-      tagline: 'Connect directly with licensed UK Home Office Skilled Worker employers.',
+      tagline: 'Connect with UK Skilled Worker employers and mobility advisors.',
       price: 'Consultation Included',
       img: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=1200&auto=format&fit=crop&q=80',
-      description: 'Direct assistance for healthcare workers, IT professionals, engineers, and finance specialists seeking UK Skilled Worker Visas with licensed UK employers.',
+      description: 'Assistance for healthcare workers, IT professionals, engineers, and finance specialists seeking UK Skilled Worker Visas.',
       features: [
-        'Match with UK Home Office licensed employers',
+        'UK Skilled Worker employer guidance',
         'Skilled Worker work permit documentation guidance',
         'UK Dependents Visa inclusion for family',
-        '5-Year Indefinite Leave to Remain (ILTR) pathway'
+        '5-Year Indefinite Leave to Remain (ILR) pathway'
       ],
-      stats: [
-        { label: 'CoS Issued', val: '1,450+' },
-        { label: 'Partner Employers', val: '120+' },
-        { label: 'Family Visas', val: '2,200+' },
-        { label: 'UK Support', val: '24/7' }
-      ],
+      stats: [],
       contactEmail: 'uk@ukcareers.co.uk',
       contactPhone: '+44 20 7123 4567',
       whatsapp: '+442071234567'
@@ -117,7 +102,7 @@ const ad = Astro.props?.ad || ads.find(a => a.id === id) || ads[0];
                 SPONSORED PROMO
               </span>
               <span class="text-xs text-blue-300 font-bold flex items-center gap-1">
-                <ShieldCheck class="w-4 h-4 text-[#00a896]" /> Verified Partner: {ad.sponsorName}
+                <ShieldCheck class="w-4 h-4 text-[#00a896]" /> Partner: {ad.sponsorName}
               </span>
             </div>
 
@@ -130,15 +115,16 @@ const ad = Astro.props?.ad || ads.find(a => a.id === id) || ads[0];
             </p>
           </div>
 
-          {/* Key Stats Bar */}
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 py-4 border-y border-white/10">
-            {ad.stats.map((st, i) => (
-              <div key={i} class="bg-white/5 p-3 rounded-2xl border border-white/10 text-center">
-                <p class="text-lg font-black text-white">{st.val}</p>
-                <p class="text-[10px] font-bold text-slate-300 uppercase">{st.label}</p>
-              </div>
-            ))}
-          </div>
+          {ad.stats && ad.stats.length > 0 && (
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 py-4 border-y border-white/10">
+              {ad.stats.map((st: any, i: number) => (
+                <div key={i} class="bg-white/5 p-3 rounded-2xl border border-white/10 text-center">
+                  <p class="text-lg font-black text-white">{st.val}</p>
+                  <p class="text-[10px] font-bold text-slate-300 uppercase">{st.label}</p>
+                </div>
+              ))}
+            </div>
+          )}
 
           {/* Action CTAs */}
           <div class="flex flex-col sm:flex-row items-center gap-3 pt-2">

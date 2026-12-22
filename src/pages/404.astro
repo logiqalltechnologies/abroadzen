@@ -1,6 +1,9 @@
 ---
 // src/pages/404.astro
 ---
+<head>
+    <meta name="robots" content="noindex, nofollow" />
+</head>
 <script is:inline>
     // Redirect user back to the previous page (referrer) or home page
     const referrer = document.referrer;

@@ -404,8 +404,8 @@ export function ToursPortal() {
     const sortedTours: any[] = [...getFilteredTours()].sort((a, b) => {
         if (sortBy === "price-low") return a.price - b.price;
         if (sortBy === "price-high") return b.price - a.price;
-        if (sortBy === "rating") return b.rating - a.rating;
-        return b.reviews - a.reviews;
+        if (sortBy === "price-low") return a.price - b.price;
+        return 0;
     });
 
     const heroMeta = useMemo(() => {
@@ -440,7 +440,7 @@ export function ToursPortal() {
                 eyebrow: "CONCERTS, FESTIVALS & SHOWS",
                 titlePre: "See the Show.",
                 titleGrad: "Visas Sorted.",
-                sub: "Global concerts, West End shows, and cultural festivals with verified stays and visitor visa filing support.",
+                sub: "Global concerts, West End shows, and cultural festivals with stays and visitor visa filing support.",
                 stats: [
                     { k: "COVERAGE", v: "Global Venues" },
                     { k: "CATEGORY", v: "Live Events" },
@@ -452,7 +452,7 @@ export function ToursPortal() {
             eyebrow: "CURATED HOLIDAYS & PACKAGES",
             titlePre: "Dream Holidays.",
             titleGrad: "Visas Sorted.",
-            sub: "Explore verified international holiday packages, luxury stays, and visa-included itineraries across 120+ destinations.",
+            sub: "Explore international holiday packages, luxury stays, and visa-included itineraries.",
             stats: [
                 { k: "VALID", v: "120+ Countries" },
                 { k: "PURPOSE", v: "Tourism" },
@@ -855,7 +855,7 @@ export function ToursPortal() {
                             className="bg-white border border-slate-200 rounded-xl py-1.5 pl-3 pr-8 text-xs font-bold text-navy outline-none appearance-none cursor-pointer shadow-sm"
                         >
                             <option value="popular">Most Popular</option>
-                            <option value="rating">Highest Rated</option>
+                            <option value="popular">Default Order</option>
                             <option value="price-low">Price: Low → High</option>
                             <option value="price-high">Price: High → Low</option>
                         </select>
@@ -907,8 +907,8 @@ export function ToursPortal() {
                                             <span className="text-[12px] text-white font-extrabold tracking-wide">{tour.days}D/{tour.nights}N</span>
                                         </div>
                                         <div>
-                                            <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">RATING</span>
-                                            <span className="text-[12px] text-amber-300 font-extrabold tracking-wide">★ {Number(tour.rating || 5).toFixed(1)}</span>
+                                            <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">VISA</span>
+                                            <span className="text-[12px] text-amber-300 font-extrabold tracking-wide">Included</span>
                                         </div>
                                         <div>
                                             <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">FROM</span>
@@ -967,8 +967,8 @@ export function ToursPortal() {
                                                 <span className="text-[12px] text-white font-extrabold uppercase truncate block">{tour.sport || "Sports"}</span>
                                             </div>
                                             <div>
-                                                <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">RATING</span>
-                                                <span className="text-[12px] text-amber-300 font-extrabold tracking-wide">★ {Number(tour.rating || 5).toFixed(1)}</span>
+                                                <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">VISA</span>
+                                                <span className="text-[12px] text-amber-300 font-extrabold tracking-wide">Included</span>
                                             </div>
                                             <div>
                                                 <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">FROM</span>
@@ -1029,8 +1029,8 @@ export function ToursPortal() {
                                                     <span className="text-[12px] text-white font-extrabold truncate block">{tour.duration}</span>
                                                 </div>
                                                 <div>
-                                                    <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">RATING</span>
-                                                    <span className="text-[12px] text-amber-300 font-extrabold tracking-wide">★ {Number(tour.rating || 5).toFixed(1)}</span>
+                                                    <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">VISA</span>
+                                                    <span className="text-[12px] text-amber-300 font-extrabold tracking-wide">Included</span>
                                                 </div>
                                                 <div>
                                                     <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">FROM</span>
@@ -1104,8 +1104,8 @@ export function ToursPortal() {
                                                 <span className="text-[12px] text-white font-extrabold">{tour.date} {tour.monthName}</span>
                                             </div>
                                             <div>
-                                                <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">RATING</span>
-                                                <span className="text-[12px] text-amber-300 font-extrabold tracking-wide">★ {Number(tour.rating || 5).toFixed(1)}</span>
+                                                <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">VISA</span>
+                                                <span className="text-[12px] text-amber-300 font-extrabold tracking-wide">Included</span>
                                             </div>
                                             <div>
                                                 <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">FROM</span>

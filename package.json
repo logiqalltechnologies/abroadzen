@@ -10,6 +10,7 @@
     "dev": "astro dev --port 4321",
     "build": "astro build",
     "audit:guard": "node scripts/audit-guard.mjs",
+    "audit:dump": "node scripts/audit-dump.mjs",
     "start": "node ./dist/server/entry.mjs",
     "preview": "astro preview",
     "astro": "astro",

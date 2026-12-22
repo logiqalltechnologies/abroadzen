@@ -323,7 +323,7 @@ const initialUniversities: University[] = [
     urgent: true,
     logo: "/images/cyprus.jpg",
     heroImg: "/images/cyprus-ad.jpg",
-    tags: ["99.4% Visa Approval Rate", "October Intake", "Zero Apostille Fees", "Part-Time Work Allowed"],
+    tags: ["Student Visa Support", "October Intake", "Zero Apostille Fees", "Part-Time Work Allowed"],
     desc: "Last chance for October Intake in Cyprus! Limited Seats Available with Zero Apostille & Documentation Charges. Fees: Foundation (€3300), Bachelor's (€3800), Master's (€5000). Full transparency & end-to-end visa filing support. Submit your application or partnership call: 9044854415 / www.gugportal.com.",
     rank: "🔥 Top Featured Ad",
     ieltsMin: "No IELTS Mandatory"
@@ -446,7 +446,7 @@ const countryCards = [
   { name: "Mauritius",    code: "mu", jobs: "BPG College Direct",    img: "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=500&h=300&fit=crop&q=90" },
   { name: "Russia",       code: "ru", jobs: "A.S. Griboyedov IMPE",  img: "https://images.unsplash.com/photo-1513326738677-b964603b136d?w=500&h=300&fit=crop&q=90" },
   { name: "Canada",       code: "ca", jobs: `${initialUniversities.filter(u => u.country === "Canada").length} Featured Programs`, img: "/images/dest_canada_cold.png" },
-  { name: "UK",           code: "gb", jobs: "120 universities",      img: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=500&h=300&fit=crop&q=90" },
+  { name: "UK",           code: "gb", jobs: "Study in UK",      img: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=500&h=300&fit=crop&q=90" },
 ];
 
 const streamsList = ["All Categories", "Higher Education", "IT & Tech", "Business", "Engineering", "Arts"];
@@ -648,7 +648,7 @@ export function UniversitiesPortal() {
                   {/* Active status pill */}
                   <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-5 py-2 text-xs font-bold text-white/90 mb-6 backdrop-blur-sm shadow-sm">
                     <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
-                    Verified Global Universities · PGWP Work Permits Included
+                    Global Universities · PGWP Work Permits Included
                   </div>
 
                   {/* Main Header */}
@@ -664,11 +664,11 @@ export function UniversitiesPortal() {
                       </div>
                       <div>
                           <span className="text-[10px] text-gray-300 font-bold uppercase tracking-wider block mb-1">STUDENT VISA</span>
-                          <span className="text-[12px] text-white font-extrabold tracking-wide uppercase block">99.4% APPROVAL</span>
+                          <span className="text-[12px] text-white font-extrabold tracking-wide uppercase block">STUDY PERMITS</span>
                       </div>
                       <div>
                           <span className="text-[10px] text-gray-300 font-bold uppercase tracking-wider block mb-1">COUNTRIES</span>
-                          <span className="text-[12px] text-white font-extrabold tracking-wide uppercase block">20+ COUNTRIES</span>
+                          <span className="text-[12px] text-white font-extrabold tracking-wide uppercase block">{new Set(initialUniversities.map((u: any) => u.country).filter(Boolean)).size} COUNTRIES</span>
                       </div>
                   </div>
 
@@ -861,10 +861,9 @@ export function UniversitiesPortal() {
           <div className="max-w-6xl mx-auto px-6 py-4 flex flex-wrap gap-6 items-center justify-between">
             <div className="flex items-center gap-8 flex-wrap">
               {[
-                { icon: Library, value: `${initialUniversities.length}+`, label: "Verified Universities" },
-                { icon: Users, value: "850+", label: "Certified Study Consultants" },
-                { icon: Globe, value: "20+", label: "Target Countries" },
-                { icon: BadgeCheck, value: "99.4%", label: "Visa Approval Rate" },
+                { icon: Library, value: `${initialUniversities.length}`, label: "Listed Universities" },
+                ...(consultants.length > 0 ? [{ icon: Users, value: `${consultants.length}`, label: "Study Consultants" }] : []),
+                { icon: Globe, value: `${new Set(initialUniversities.map((u: any) => u.country).filter(Boolean)).size}`, label: "Target Countries" },
               ].map(s => {
                 const Icon = s.icon;
                 return (
@@ -1004,8 +1003,8 @@ export function UniversitiesPortal() {
                 <div className="bg-gradient-to-r from-slate-50 to-white border border-slate-200 border-l-4 border-l-slate-900 rounded-2xl p-4 flex gap-3">
                   <Zap className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                   <div>
-                    <h4 className="text-xs font-extrabold text-emerald-900 mb-0.5">Verified Student Visa Pathways</h4>
-                    <p className="text-[11px] text-slate-600 font-semibold leading-normal">Every listing includes verified post-graduation work permit (PGWP) guides. Get admission assistance in one tap.</p>
+                    <h4 className="text-xs font-extrabold text-emerald-900 mb-0.5">Student Visa Pathways</h4>
+                    <p className="text-[11px] text-slate-600 font-semibold leading-normal">Every listing includes post-graduation work permit (PGWP) guides. Get admission assistance in one tap.</p>
                   </div>
                 </div>
 
@@ -1077,9 +1076,9 @@ export function UniversitiesPortal() {
           <div className="max-w-6xl mx-auto px-6 py-10 space-y-6 text-left">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-100">
               <div>
-                <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Verified Network</span>
-                <h2 className="font-sans font-extrabold text-2xl text-slate-900">Certified University Admissions Consultants</h2>
-                <p className="text-xs text-slate-500 mt-0.5">Connect directly with licensed education counsellors for college shortlisting, SOPs, scholarships &amp; student visas.</p>
+                <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Education Network</span>
+                <h2 className="font-sans font-extrabold text-2xl text-slate-900">University Admissions Consultants</h2>
+                <p className="text-xs text-slate-500 mt-0.5">Connect directly with education counsellors for college shortlisting, SOPs, scholarships &amp; student visas.</p>
               </div>
               <a
                 href="https://wa.me/917661989366?text=Hi%20Abroad Zen,%20I%20need%20help%20finding%20the%20best%20study%20abroad%20consultant"
@@ -1134,13 +1133,8 @@ export function UniversitiesPortal() {
 
                         {/* Rating & License Badge */}
                         <div className="text-right">
-                          <div className="inline-flex items-center gap-1 bg-amber-50 border border-amber-200/60 px-2 py-0.5 rounded-lg text-xs font-bold text-amber-700">
-                            <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                            <span>{consultant.rating}</span>
-                            <span className="text-[10px] text-amber-600 font-normal">({consultant.reviews})</span>
-                          </div>
                           <span className="block text-[9px] font-bold text-slate-400 mt-1 uppercase tracking-wider">
-                            {consultant.license}
+                            {consultant.experience}
                           </span>
                         </div>
                       </div>
@@ -1162,9 +1156,6 @@ export function UniversitiesPortal() {
                             <span>{c.name}</span>
                           </span>
                         ))}
-                        <span className="ml-auto text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
-                          {consultant.successRate} Visa Rate
-                        </span>
                       </div>
 
                       {/* Specialities tags */}
@@ -1224,7 +1215,7 @@ export function UniversitiesPortal() {
 
               <div>
                 <div className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full uppercase tracking-wider mb-2">
-                  100% Free 1-on-1 Profile Assessment
+                  Free 1-on-1 Profile Assessment
                 </div>
                 <h3 className="font-bold text-lg text-slate-900">Book Session with {activeConsultant.name}</h3>
                 <p className="text-xs text-slate-500 mt-0.5">{activeConsultant.role} ({activeConsultant.agencyName})</p>
@@ -1333,10 +1324,10 @@ export function UniversitiesPortal() {
               <div>
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-[10px] font-extrabold text-cyan-600 bg-cyan-50 border border-cyan-100 px-2.5 py-1 rounded-full uppercase tracking-wider inline-block">
-                    OCTOBER INTAKE • VERIFIED PATHWAY
+                    OCTOBER INTAKE • STUDY PATHWAY
                   </span>
                   <span className="text-emerald-600 font-bold text-xs flex items-center gap-1">
-                    <BadgeCheck className="w-4 h-4 text-emerald-500" /> Verified Pathway
+                    <BadgeCheck className="w-4 h-4 text-emerald-500" /> Study Pathway
                   </span>
                 </div>
                 <h2 className="font-sans font-extrabold text-lg sm:text-xl text-[#0c1a2e] leading-snug">{activeUniv.name}</h2>

@@ -12,10 +12,10 @@ import { JobSchema } from "../seo/JobSchema";
 const initialJobs: any[] = [];
 
 const countryCards = [
-  { name: "Canada",       code: "ca", jobs: "Verified Pilot", img: "/images/dest_canada_cold.png" },
+  { name: "Canada",       code: "ca", jobs: "Pilot Cohort", img: "/images/dest_canada_cold.png" },
   { name: "Dubai, UAE",   code: "ae", jobs: "Employment Visa", img: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=500&h=300&fit=crop&q=90" },
   { name: "UK",           code: "gb", jobs: "Skilled Worker", img: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=500&h=300&fit=crop&q=90" },
-  { name: "Australia",    code: "au", jobs: "Verified Pilot", img: "https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?w=500&h=300&fit=crop&q=90" },
+  { name: "Australia",    code: "au", jobs: "Pilot Cohort", img: "https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?w=500&h=300&fit=crop&q=90" },
   { name: "Germany",      code: "de", jobs: "EU Blue Card",   img: "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=500&h=300&fit=crop&q=90" },
 ];
 
@@ -586,7 +586,7 @@ export function JobsPortal() {
             <div className="border-t border-slate-100 py-5">
               <h3 className="text-xs font-extrabold text-navy tracking-wider mb-2">Job Description</h3>
               <p className="text-sm text-[#475569] leading-relaxed">
-                {activeJob.desc} We are hiring premium international candidates for this role. Direct work permit filing, relocation credits, and verified employer onboarding will be arranged by our expert immigration panel.
+                {activeJob.desc} Direct work permit filing and relocation guidance can be discussed with your immigration consultant.
               </p>
             </div>
 
@@ -630,7 +630,7 @@ export function JobsPortal() {
                 <Shield className="w-4 h-4 text-black" /> Visa & Relocation Package Included
               </h4>
               <p className="text-xs text-gray-500 leading-relaxed font-semibold">
-                This employer provides full support — LMIA (Canada), DHA (UAE), TSS 482 (Australia), or EU Blue Card (Germany). Consult our experts to fast-track your onboarding.
+                Work permit categories include Canada Work Permit, UAE Employment Visa, Australia TSS 482, or EU Blue Card. Consult an expert to review eligibility.
               </p>
             </div>
 
@@ -682,11 +682,11 @@ export function JobsPortal() {
                   <div className="grid grid-cols-3 gap-8 md:gap-16 text-center mb-10 w-full max-w-lg">
                       <div>
                           <span className="text-[10px] text-gray-300 font-bold uppercase tracking-wider block mb-1">PARTNERS</span>
-                          <span className="text-[12px] text-white font-extrabold tracking-wide uppercase block">15+ VERIFIED</span>
+                          <span className="text-[12px] text-white font-extrabold tracking-wide uppercase block">PILOT LISTINGS</span>
                       </div>
                       <div>
-                          <span className="text-[10px] text-gray-300 font-bold uppercase tracking-wider block mb-1">ESCROW</span>
-                          <span className="text-[12px] text-white font-extrabold tracking-wide uppercase block">100% PROTECTED</span>
+                          <span className="text-[10px] text-gray-300 font-bold uppercase tracking-wider block mb-1">PAYMENTS</span>
+                          <span className="text-[12px] text-white font-extrabold tracking-wide uppercase block">MILESTONE PAY</span>
                       </div>
                       <div>
                           <span className="text-[10px] text-gray-300 font-bold uppercase tracking-wider block mb-1">COHORT</span>
@@ -798,23 +798,23 @@ export function JobsPortal() {
             <div className="max-w-6xl mx-auto px-6 py-4 flex flex-wrap gap-8 items-center justify-between">
               <div className="flex items-center gap-8 md:gap-12 flex-wrap text-sm font-semibold text-slate-600">
                 <div>
-                  <span className="block text-xl md:text-2xl font-black text-slate-900">15+</span>
-                  <span className="text-xs text-slate-500 font-semibold">Verified Partners</span>
-                </div>
-                <div className="h-8 w-px bg-slate-200 hidden sm:block"></div>
-                <div>
-                  <span className="block text-xl md:text-2xl font-black text-slate-900">100%</span>
-                  <span className="text-xs text-slate-500 font-semibold">Escrow Protected</span>
-                </div>
-                <div className="h-8 w-px bg-slate-200 hidden sm:block"></div>
-                <div>
                   <span className="block text-xl md:text-2xl font-black text-slate-900">Pilot</span>
+                  <span className="text-xs text-slate-500 font-semibold">Global Employers</span>
+                </div>
+                <div className="h-8 w-px bg-slate-200 hidden sm:block"></div>
+                <div>
+                  <span className="block text-xl md:text-2xl font-black text-slate-900">Milestone</span>
+                  <span className="text-xs text-slate-500 font-semibold">Payment Flow</span>
+                </div>
+                <div className="h-8 w-px bg-slate-200 hidden sm:block"></div>
+                <div>
+                  <span className="block text-xl md:text-2xl font-black text-slate-900">Live</span>
                   <span className="text-xs text-slate-500 font-semibold">Launch Cohort</span>
                 </div>
               </div>
               <div className="flex items-center gap-2 bg-emerald-50 border border-emerald-200/60 px-3.5 py-1.5 rounded-full">
                 <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
-                <span className="text-xs font-extrabold text-emerald-700">Verified Pilot Network</span>
+                <span className="text-xs font-extrabold text-emerald-700">Pilot Employer Network</span>
               </div>
             </div>
           </div>
@@ -1181,7 +1181,7 @@ export function JobsPortal() {
                 {/* Form Content */}
                 <form onSubmit={handleConfirmApplication} className="p-6 space-y-4">
                   <div className="bg-blue-50/70 border border-blue-100 rounded-xl p-3 text-xs text-blue-900 leading-relaxed">
-                    💡 <strong>Direct Hiring &amp; Work Permits:</strong> Please verify your details below. The verified employer team will contact you regarding required documents and interviews.
+                    💡 <strong>Direct Hiring &amp; Work Permits:</strong> Submit your details below to share your inquiry with the employer.
                   </div>
 
                   {/* Full Name */}

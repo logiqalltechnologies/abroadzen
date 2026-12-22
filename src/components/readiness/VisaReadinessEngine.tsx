@@ -1300,7 +1300,7 @@ export default function VisaReadinessEngine() {
           {/* Footer Brand Trust Badge (Single clean footer) */}
           <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-center gap-1.5 text-center font-sans">
             <Lock className="w-4 h-4 text-slate-900" />
-            <span className="text-xs font-bold text-slate-800 font-sans">100% Secure & Encrypted</span>
+            <span className="text-xs font-bold text-slate-800 font-sans">Secure HTTPS Connection</span>
           </div>
         </div>
       </div>

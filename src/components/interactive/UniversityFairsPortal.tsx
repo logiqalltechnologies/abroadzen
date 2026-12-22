@@ -31,9 +31,9 @@ const bgGradientMap: Record<string, string> = {
 
 // 1. Upcoming Local Fairs (Horizontal Cards)
 const localFairs = [
-    { id: "lf1", name: "QS World University Tour — Mumbai", location: "Grand Hyatt, Mumbai", date: "14", monthName: "Jun", month: "June 2026", type: "mumbai", destCountry: "canada", time: "10 AM – 5 PM · Free Entry", tags: ["🇨🇦 Canada", "🇬🇧 UK", "80+ universities"], rating: 4.9, registered: 342, image: "https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=600&h=360&fit=crop" },
-    { id: "lf2", name: "British Council UK University Fair — Bangalore", location: "Taj West End, Bangalore", date: "05", monthName: "Jul", month: "July 2026", type: "bangalore", destCountry: "uk", time: "10 AM – 4 PM · Free Entry", tags: ["🇬🇧 Russell Group", "Scholarships"], rating: 4.9, registered: 187, image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600&h=360&fit=crop" },
-    { id: "lf3", name: "IDP Study Abroad Fair — Delhi", location: "The Lalit, New Delhi", date: "22", monthName: "Jun", month: "June 2026", type: "delhi", destCountry: "australia", time: "11 AM – 6 PM · Free Entry", tags: ["🇦🇺 Australia", "🇳🇿 New Zealand"], rating: 4.8, registered: 218, image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=360&fit=crop" }
+    { id: "lf1", name: "QS World University Tour — Mumbai", location: "Grand Hyatt, Mumbai", date: "14", monthName: "Jun", month: "June 2026", type: "mumbai", destCountry: "canada", time: "10 AM – 5 PM · Free Entry", tags: ["🇨🇦 Canada", "🇬🇧 UK", "Multi-university"], image: "https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=600&h=360&fit=crop" },
+    { id: "lf2", name: "British Council UK University Fair — Bangalore", location: "Taj West End, Bangalore", date: "05", monthName: "Jul", month: "July 2026", type: "bangalore", destCountry: "uk", time: "10 AM – 4 PM · Free Entry", tags: ["🇬🇧 Russell Group", "Scholarships"], image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600&h=360&fit=crop" },
+    { id: "lf3", name: "IDP Study Abroad Fair — Delhi", location: "The Lalit, New Delhi", date: "22", monthName: "Jun", month: "June 2026", type: "delhi", destCountry: "australia", time: "11 AM – 6 PM · Free Entry", tags: ["🇦🇺 Australia", "🇳🇿 New Zealand"], image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=360&fit=crop" }
 ];
 
 // 2. Grid Premium Packages (₹999 Fairs)
@@ -166,12 +166,12 @@ export function UniversityFairsPortal() {
             <div className="bg-slate-100/50 border-y border-slate-200 py-4">
                 <div className="max-w-6xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
                     <div className="border-r border-slate-200 last:border-0">
-                        <div className="font-sans font-extrabold text-slate-900 text-2xl">120+</div>
-                        <div className="text-[10px] font-bold text-gray-400 mt-0.5">Fairs Every Year</div>
+                        <div className="font-sans font-extrabold text-slate-900 text-2xl">{localFairs.length + megaFairs.length}</div>
+                        <div className="text-[10px] font-bold text-gray-400 mt-0.5">Listed Fairs</div>
                     </div>
                     <div className="border-r border-slate-200 last:border-0">
-                        <div className="font-sans font-extrabold text-slate-900 text-2xl">500+</div>
-                        <div className="text-[10px] font-bold text-gray-400 mt-0.5">Universities Attend</div>
+                        <div className="font-sans font-extrabold text-slate-900 text-2xl">Direct</div>
+                        <div className="text-[10px] font-bold text-gray-400 mt-0.5">University Reps</div>
                     </div>
                     <div className="border-r border-slate-200 last:border-0">
                         <div className="font-sans font-extrabold text-slate-900 text-2xl">Free Entry</div>
@@ -211,7 +211,7 @@ export function UniversityFairsPortal() {
                 <div className="mb-6">
                     <span className="text-[10px] font-bold text-slate-900 tracking-widest block mb-1">Upcoming Fairs</span>
                     <h2 className="font-sans font-bold text-slate-900 text-xl">University Fairs Near You</h2>
-                    <p className="text-xs text-gray-400 mt-0.5">Register for free. Meet verified international admissions officers directly.</p>
+                    <p className="text-xs text-gray-400 mt-0.5">Register for free. Meet international admissions officers directly.</p>
                 </div>
 
                 {/* 3 Columns Grid Local Fairs */}
@@ -234,9 +234,6 @@ export function UniversityFairsPortal() {
                                 </div>
 
                                 <div className="p-6">
-                                    <span className="inline-block text-[9px] font-extrabold px-2 py-0.5 rounded-full mb-2.5 bg-slate-100 text-slate-800 border border-slate-200">
-                                        ⭐ {fair.rating} · {fair.registered} spots
-                                    </span>
                                     <h3 className="font-sans font-bold text-slate-900 text-sm group-hover:text-black transition-colors leading-snug mb-4">{fair.name}</h3>
 
                                     {/* Middle: Location & Time */}

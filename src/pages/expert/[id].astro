@@ -2,7 +2,6 @@
 // src/pages/expert/[id].astro
 import Layout from '../../layouts/Layout.astro';
 import { ExpertProfileDetail } from '../../components/interactive/ExpertProfileDetail';
-import { getExpertById } from '../../data/dummyExperts';
 import { runMigrations, getReadPool } from '../../backend/db';
 import { computeRecommendationPercent } from '../../lib/recommendations';
 
@@ -14,12 +13,6 @@ const expertIdStr = String(id || '').trim();
 let expert: any = null;
 let related: any[] = [];
 let isDraftOrTestExpert = false;
-
-const foundDummy = getExpertById(expertIdStr);
-if (foundDummy) {
-  expert = foundDummy;
-  isDraftOrTestExpert = true;
-}
 
 const pool = getReadPool();
 const cleanId = expertIdStr.replace(/^(?:db_|expert_)/i, '').trim();
@@ -169,7 +162,7 @@ if (!expert && expertIdStr) {
       if (relSettled.status === 'fulfilled' && relSettled.value.rows?.length) {
         related = relSettled.value.rows.map((row: any) => ({
           id: `db_${row.id}`,
-          name: row.business_name || row.full_name || 'Verified Consultant',
+          name: row.business_name || row.full_name || 'Immigration Consultant',
           role: row.advisor_type || 'Immigration Consultant',
           city: row.city || '',
           country: row.country || 'India',
@@ -225,28 +218,7 @@ if (!expert && expertIdStr) {
 
 if (!expert) {
   isDraftOrTestExpert = true;
-  expert = {
-    id: expertIdStr || 'globalpath',
-    name: 'GlobalPath Immigration Services',
-    businessName: 'GlobalPath Immigration Services',
-    role: 'Visa & Immigration Consultancy',
-    city: 'Hyderabad',
-    country: 'India',
-    bio: 'GlobalPath Immigration Services is a certified, results-driven immigration consultancy dedicated to facilitating seamless global mobility for individuals, students, and skilled professionals.',
-    tags: ['Tourist Visa', 'Student Visa', 'Work Visa', 'Business Visa', 'Family/Dependent Visa', 'Visa Appeals'],
-    countries: ['India', 'United Kingdom', 'Canada', 'Australia', 'Germany', 'United States', 'Poland'],
-    budgetRanges: [],
-    rating: 0,
-    reviews: 0,
-    reviewsList: [],
-    isVerified: true,
-    isPremium: false,
-    consultationFee: 0,
-    consultationCurrency: 'EUR',
-    govReg: 'Sample Profile',
-    experienceYears: '8+ Years',
-    languages: ['English', 'Hindi', 'Telugu']
-  };
+  Astro.response.status = 404;
 }
 
 if (related.length === 0) {
@@ -265,7 +237,7 @@ if (related.length === 0) {
     );
     related = (relRes.rows || []).map((row: any) => ({
       id: `db_${row.id}`,
-      name: row.business_name || row.full_name || 'Verified Consultant',
+      name: row.business_name || row.full_name || 'Immigration Consultant',
       role: row.advisor_type || 'Immigration Consultant',
       city: row.city || '',
       country: row.country || 'India',
@@ -277,16 +249,28 @@ if (related.length === 0) {
 ---
 
 <Layout 
-  title={`${expert.name} - Verified Visa & Immigration Consultant | Abroad Zen`}
-  description={expert.bio || `Consult with ${expert.name}, top-rated visa and immigration specialist in ${expert.city}.`}
+  title={expert ? `${expert.name} - Visa & Immigration Consultant | Abroad Zen` : 'Expert Not Found | Abroad Zen'}
+  description={expert?.bio || 'Explore immigration consultants and lawyers on AbroadZen.'}
   noindex={isDraftOrTestExpert}
 >
   <main class="min-h-screen" style="background: radial-gradient(circle at 18% 12%, rgba(88, 29, 181, 0.045) 0%, transparent 45%), radial-gradient(circle at 82% 85%, rgba(0, 184, 147, 0.035) 0%, transparent 45%), #fbf9fe;">
-    <ExpertProfileDetail 
-      client:load 
-      expert={expert} 
-      initialReviews={expert.reviewsList || []}
-      relatedExperts={related} 
-    />
+    {expert ? (
+      <ExpertProfileDetail 
+        client:load 
+        expert={expert} 
+        initialReviews={expert.reviewsList || []}
+        relatedExperts={related} 
+      />
+    ) : (
+      <div class="max-w-xl mx-auto px-4 py-24 text-center">
+        <div class="bg-white border border-slate-200 rounded-2xl p-8 shadow-sm">
+          <h1 class="text-2xl font-bold text-slate-900 mb-3">Experts onboarding soon</h1>
+          <p class="text-slate-600 mb-6">This profile is not available. Browse active consultants in our directory.</p>
+          <a href="/find-experts" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#430f7a] text-white font-semibold hover:bg-[#5146a5] transition-colors">
+            Browse Experts
+          </a>
+        </div>
+      </div>
+    )}
   </main>
 </Layout>

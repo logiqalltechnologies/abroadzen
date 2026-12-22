@@ -34,10 +34,10 @@ const trainingCategories = [
 ];
 
 const featuredInstitutes = [
-    { name: "IELTS Academy Pro", city: "Mumbai", rating: 4.9, students: "2.5K+", type: "IELTS", image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=400&h=300&fit=crop" },
-    { name: "Alliance Française", city: "Delhi", rating: 4.8, students: "1.8K+", type: "French", image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&h=300&fit=crop" },
-    { name: "Goethe-Institut", city: "Bangalore", rating: 4.7, students: "1.2K+", type: "German", image: "https://images.unsplash.com/photo-1577036421869-7c8d388d2123?w=400&h=300&fit=crop" },
-    { name: "FinVisa Advisors", city: "Pune", rating: 4.8, students: "900+", type: "Finance", image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&h=300&fit=crop" },
+    { name: "IELTS Academy Pro", city: "Mumbai", type: "IELTS", image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=400&h=300&fit=crop" },
+    { name: "Alliance Française", city: "Delhi", type: "French", image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&h=300&fit=crop" },
+    { name: "Goethe-Institut", city: "Bangalore", type: "German", image: "https://images.unsplash.com/photo-1577036421869-7c8d388d2123?w=400&h=300&fit=crop" },
+    { name: "FinVisa Advisors", city: "Pune", type: "Finance", image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&h=300&fit=crop" },
 ];
 ---
 
@@ -147,7 +147,7 @@ const featuredInstitutes = [
                             </div>
                             <div>
                                 <div class="font-bold text-xs text-navy">IELTS Centers near you</div>
-                                <div class="text-[10px] text-gray-400">140+ verified options</div>
+                                <div class="text-[10px] text-gray-400">Language coaching options</div>
                             </div>
                         </div>
                         <a href="/training/ielts">
@@ -163,7 +163,7 @@ const featuredInstitutes = [
         <!-- FEATURED TRAINING INSTITUTES -->
         <section class="max-w-5xl mx-auto px-4 mt-16">
             <div class="text-center mb-10">
-                <span class="text-[10px] font-black text-slate-600 tracking-widest block mb-1">Top Rated</span>
+                <span class="text-[10px] font-black text-slate-600 tracking-widest block mb-1">Language &amp; Finance</span>
                 <h2 class="font-sans font-bold text-navy text-2xl">Featured Training Institutes</h2>
                 <p class="text-xs text-gray-400 mt-1 max-w-md mx-auto">Learn from certified instructors and access premium classroom setups.</p>
             </div>
@@ -179,11 +179,9 @@ const featuredInstitutes = [
                             <h3 class="font-sans font-bold text-navy text-sm mt-1 group-hover:text-slate-800 transition-colors">{inst.name}</h3>
                             <div class="flex items-center gap-2 mt-2.5 text-xs text-gray-500">
                                 <span class="flex items-center gap-0.5"><MapPin class="w-3 h-3 text-slate-500" /> {inst.city}</span>
-                                <span>·</span>
-                                <span class="flex items-center gap-0.5"><Star class="w-3 h-3 text-amber-500 fill-amber-500" /> {inst.rating}</span>
                             </div>
                             <div class="flex justify-between items-center mt-4 pt-3 border-t border-slate-100">
-                                <span class="text-[10px] text-gray-400 font-bold">{inst.students} students trained</span>
+                                <span class="text-[10px] text-gray-400 font-bold">{inst.type} Program</span>
                                 <div class="w-7 h-7 bg-slate-50 text-gray-400 group-hover:bg-[#111111] group-hover:text-white flex items-center justify-center rounded-lg transition-all shadow-inner">
                                     <ArrowRight class="w-3.5 h-3.5" />
                                 </div>

@@ -116,8 +116,8 @@ async function main() {
     if (!(pageHtml.get('/') || '').includes('name="az-build"')) fail('/: missing az-build marker');
     const subtitleCount = (plannerHtml.match(/Everything you need for visas, immigration, and global mobility\./g) || []).length;
     if (subtitleCount !== 1) fail(`/planner: hero subtitle count is ${subtitleCount}, expected 1`);
-    const trustCount = (plannerHtml.match(/Milestone Escrow Protection/g) || []).length;
-    if (trustCount < 1 || trustCount > 2) fail(`/planner: trust strip Milestone Escrow Protection count is ${trustCount}`);
+    const trustCount = (plannerHtml.match(/Milestone Payments Protection/g) || []).length;
+    if (trustCount < 1 || trustCount > 2) fail(`/planner: trust strip Milestone Payments Protection count is ${trustCount}`);
     if (/Chardham|JOIN DISCORD/i.test(plannerHtml)) fail('/planner: Chardham or JOIN DISCORD still present');
 
     // Specific /universities checks

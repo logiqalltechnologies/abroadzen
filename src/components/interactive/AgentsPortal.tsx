@@ -474,7 +474,7 @@ export function AgentsPortal() {
             {regStep === 3 && (
               <div>
                 <h3 className="font-sans font-bold text-lg text-[#0c1a2e] mb-2">Step 3 — KYC Upload</h3>
-                <p className="text-xs text-[#475569] mb-6">Your documents are encrypted and used only for agent verification and payout setup.</p>
+                <p className="text-xs text-[#475569] mb-6">Your documents are transmitted over a secure HTTPS connection and used only for agent onboarding and payout setup.</p>
                 <div className="space-y-4">
                   {[
                     { label: "Government ID (Aadhar / PAN)", note: "Accepted: Aadhar Card, PAN Card, Passport — PDF, JPG, PNG (max 5MB)" },
@@ -492,7 +492,7 @@ export function AgentsPortal() {
                 </div>
                 <div className="bg-emerald-50 border border-emerald-100 rounded-2xl p-4 mt-4 flex gap-3">
                   <ShieldCheck className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
-                  <p className="text-xs text-emerald-700 font-medium leading-relaxed">Your documents are 256-bit encrypted and never shared with third parties. Used only for KYC verification and UPI payout setup.</p>
+                  <p className="text-xs text-emerald-700 font-medium leading-relaxed">Your documents are sent over a secure HTTPS connection and never shared with third parties. Used only for onboarding and UPI payout setup.</p>
                 </div>
               </div>
             )}
@@ -695,8 +695,8 @@ export function AgentsPortal() {
                 name="Priya Sharma" type="Immigration Consultant · Applies to list on Abroad Zen"
                 location="Mumbai" exp="8 yrs experience" badge="🎓 Student Visa · PR"
                 earn="+₹150" earnLabel="on approval"
-                desc={`"I am a certified RCIC with 8 years of experience helping Indian students apply to Canadian universities. I have helped 400+ clients get their study permits."`}
-                documents={[{icon:"🪪",label:"Government ID (Aadhar)"},{icon:"📋",label:"RCIC Licence — R706842"},{icon:"🤳",label:"Selfie with ID (KYC)"}]}
+                desc={`"I am an immigration consultant helping Indian students apply to Canadian universities."`}
+                documents={[{icon:"🪪",label:"Government ID (Aadhar)"},{icon:"📋",label:"Consultant Registration"},{icon:"🤳",label:"Selfie with ID"}]}
                 onApprove={() => showToast("✅ Priya Sharma Approved! +₹150 added to earnings")}
                 onReject={() => showToast("❌ Rejected — notified applicant")}
                 onFlag={() => showToast("🚩 Flagged for senior review")}
@@ -707,7 +707,7 @@ export function AgentsPortal() {
                 name="Aryan Mathur" type="IELTS Training Institute · Applies to list on Abroad Zen"
                 location="Delhi" exp="Institute since 2018" badge="📚 IELTS · PTE"
                 earn="+₹120" earnLabel="on approval"
-                desc={`"Aryan's IELTS Academy has trained 2,000+ students since 2018. We offer classroom and online batches with a 95% band 7+ success rate."`}
+                desc={`"Aryan's IELTS Academy offers classroom and online IELTS/PTE preparation batches."`}
                 documents={[{icon:"🏛️",label:"Institute Registration Certificate"},{icon:"🪪",label:"Director Aadhar / PAN"},{icon:"📷",label:"Institute photos & brochure"}]}
                 onApprove={() => showToast("✅ Aryan Mathur Approved! +₹120 added to earnings")}
                 onReject={() => showToast("❌ Rejected — notified applicant")}

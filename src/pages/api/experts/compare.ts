@@ -1,6 +1,5 @@
 import type { APIRoute } from 'astro';
 import { runMigrations, getReadPool } from '../../../backend/db';
-import { dummyExperts } from '../../../data/dummyExperts';
 import { resolveExpertSpecialities } from '../../../lib/specialities';
 import { formatConsultationPrice } from '../../../lib/pricing';
 
@@ -165,7 +164,7 @@ export const GET: APIRoute = async ({ url }) => {
           reviewCount: dbReviews,
           hourlyRate,
           responseTime: row.response_time_minutes ? (row.response_time_minutes <= 60 ? '< 1 hour' : `${Math.round(row.response_time_minutes / 60)} hours`) : 'Fast Response',
-          successRate: row.success_rate ? `${row.success_rate}%` : 'Verified Process',
+          successRate: row.success_rate ? `${row.success_rate}%` : 'Standard Process',
           specializations,
           countries,
           languages,
@@ -176,33 +175,7 @@ export const GET: APIRoute = async ({ url }) => {
       });
     }
 
-    const dummyMapped = dummyExperts
-      .filter(de => rawIds.includes(de.id.toLowerCase()))
-      .map(de => ({
-        id: de.id,
-        name: de.name,
-        businessName: de.businessName || '',
-        avatar: de.image || '',
-        role: de.role,
-        license: de.govReg || 'Registered Provider',
-        licenseType: de.govReg?.includes('ICCRC') ? 'RCIC' : de.govReg?.includes('OISC') ? 'OISC' : de.govReg?.includes('BAR') ? 'Bar Council' : 'Registered',
-        isVerified: true,
-        isPremium: false,
-        experienceYears: String(de.experienceYears || '8+ Years'),
-        rating: Number(de.rating) || 0,
-        reviewCount: Number(de.reviews) || 0,
-        hourlyRate: 'Pay & Use Consultation',
-        responseTime: '< 1 hour',
-        successRate: 'Verified Process',
-        specializations: resolveExpertSpecialities({ tags: de.tags }),
-        countries: de.countries || [],
-        languages: de.languages && de.languages.length > 0 ? de.languages : ['English'],
-        location: `${de.city}, India`,
-        escrowProtected: true,
-        profileUrl: `/expert/${de.id}`
-      }));
-
-    const allFound = [...dbExperts, ...dummyMapped];
+    const allFound = [...dbExperts];
 
     const sortedExperts = rawIds
       .map(id => allFound.find(e => e.id.toLowerCase() === id.toLowerCase()))

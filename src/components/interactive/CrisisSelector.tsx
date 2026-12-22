@@ -55,7 +55,7 @@ export function CrisisSelector() {
                     <button className="w-full bg-gradient-to-r from-amber-500 to-rose-600 text-white py-4 rounded-2xl font-bold text-xs tracking-wider hover:shadow-lg transition-all active:scale-[0.97] flex items-center justify-center gap-2">
                         <Phone className="w-4 h-4" /> Connect with Attorney Now
                     </button>
-                    <p className="text-[10px] text-gray-400 text-center">Your privacy is legally protected. Case details are encrypted under Client-Attorney privilege guidelines.</p>
+                    <p className="text-[10px] text-gray-400 text-center">Your privacy is protected. Case details are transmitted over a secure HTTPS connection.</p>
                 </div>
             )}
         </div>

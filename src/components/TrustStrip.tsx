@@ -15,10 +15,10 @@ export default function TrustStrip() {
           </div>
           <div className="leading-tight text-left">
             <span className="block text-xs sm:text-sm font-black text-slate-800 tracking-tight uppercase">
-              100% ESCROW
+              MILESTONE
             </span>
             <span className="block text-[9.5px] sm:text-[10.5px] font-bold text-slate-500 uppercase tracking-wider">
-              MILESTONE RELEASE
+              PAYMENT RELEASE
             </span>
           </div>
         </div>
@@ -37,10 +37,10 @@ export default function TrustStrip() {
           </div>
           <div className="leading-tight text-left">
             <span className="block text-xs sm:text-sm font-black text-slate-800 tracking-tight uppercase">
-              BANK-GRADE
+              SECURE HTTPS
             </span>
             <span className="block text-[9.5px] sm:text-[10.5px] font-bold text-indigo-600 uppercase tracking-wider">
-              256-BIT ENCRYPTION
+              CONNECTION
             </span>
           </div>
         </div>
@@ -58,11 +58,11 @@ export default function TrustStrip() {
           </div>
           <div className="leading-tight text-left">
             <div className="flex items-baseline gap-1">
-              <span className="text-xs sm:text-sm font-black text-slate-900 tracking-tight">MARA &amp; RCIC</span>
-              <span className="text-[8.5px] font-bold text-slate-400 uppercase tracking-tight">AFFILIATES</span>
+              <span className="text-xs sm:text-sm font-black text-slate-900 tracking-tight">EXPERT</span>
+              <span className="text-[8.5px] font-bold text-slate-400 uppercase tracking-tight">CONSULTANTS</span>
             </div>
             <span className="block text-[9.5px] font-medium text-slate-500">
-              Government Regulated
+              Transparent Profiles
             </span>
           </div>
         </div>
@@ -80,7 +80,7 @@ export default function TrustStrip() {
               <span className="text-[8px] font-bold text-slate-400">®</span>
             </div>
             <span className="block text-[9.5px] font-bold text-slate-700 uppercase tracking-wider">
-              VERIFIED REVIEWS
+              CLIENT FEEDBACK
             </span>
           </div>
         </div>

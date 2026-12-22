@@ -36,12 +36,13 @@ const STATIC_PUBLIC_ROUTES: Array<{ path: string; changefreq: string; priority: 
 ];
 
 export const GET: APIRoute = async () => {
-  const expertRoutes: Array<{ path: string; changefreq: string; priority: string }> = [];
+  const defaultLastmod = new Date().toISOString();
+  const expertRoutes: Array<{ path: string; changefreq: string; priority: string; lastmod?: string }> = [];
 
   try {
     const pool = getPool();
     const res = await pool.query(
-      `SELECT id FROM experts
+      `SELECT id, updated_at, created_at FROM experts
        WHERE business_name IS NOT NULL
          AND TRIM(business_name) != ''
          AND COALESCE(is_test, false) = false
@@ -51,10 +52,12 @@ export const GET: APIRoute = async () => {
     );
     for (const row of res.rows) {
       if (row?.id) {
+        const ts = row.updated_at || row.created_at;
         expertRoutes.push({
           path: `/expert/${row.id}`,
           changefreq: 'weekly',
           priority: '0.8',
+          lastmod: ts ? new Date(ts).toISOString() : defaultLastmod,
         });
       }
     }
@@ -62,11 +65,14 @@ export const GET: APIRoute = async () => {
     console.warn('[sitemap.xml] Could not fetch expert IDs, serving static public routes:', err);
   }
 
-  const allRoutes = [...STATIC_PUBLIC_ROUTES, ...expertRoutes];
+  const allRoutes: Array<{ path: string; changefreq: string; priority: string; lastmod?: string }> = [
+    ...STATIC_PUBLIC_ROUTES,
+    ...expertRoutes,
+  ];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${allRoutes
     .map(
       (r) =>
-        `  <url>\n    <loc>${SITE_URL}${r.path}</loc>\n    <changefreq>${r.changefreq}</changefreq>\n    <priority>${r.priority}</priority>\n  </url>`
+        `  <url>\n    <loc>${SITE_URL}${r.path}</loc>\n    <lastmod>${r.lastmod || defaultLastmod}</lastmod>\n    <changefreq>${r.changefreq}</changefreq>\n    <priority>${r.priority}</priority>\n  </url>`
     )
     .join('\n')}\n</urlset>\n`;
 

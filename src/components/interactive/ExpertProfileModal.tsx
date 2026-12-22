@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
 import { ExpertProfileDetail } from './ExpertProfileDetail';
-import { dummyExperts } from '../../data/dummyExperts';
 
 interface ExpertProfileModalProps {
   expert: any;
@@ -21,7 +20,7 @@ export function ExpertProfileModal({ expert, isOpen, onClose }: ExpertProfileMod
 
   if (!isOpen || !expert) return null;
 
-  const related = dummyExperts.filter(e => e.id !== expert.id).slice(0, 4);
+  const related: any[] = [];
 
   return (
     <div 

@@ -188,7 +188,7 @@ export function VisaDocumentationPortal() {
             { value: "120+", label: "Destinations Supported" },
             { value: "50+", label: "Visa Subclasses & Categories" },
             { value: "24 Hours", label: "Average Dossier Turnaround" },
-            { value: "99.4%", label: "Consular First-Pass Rate" },
+            { value: "Structured", label: "Consular Document Audit" },
           ].map((stat, i) => (
             <div key={stat.label} className={i > 0 ? "pl-4" : ""}>
               <div className="font-sora font-extrabold text-2xl md:text-3xl bg-gradient-to-r from-emerald-600 to-teal-700 bg-clip-text text-transparent">
@@ -215,7 +215,7 @@ export function VisaDocumentationPortal() {
             {[
               { icon: "🔍", title: "Automated AI File Audit", desc: "We scan scans and statements for resolution, missing stamps, and expired credential dates." },
               { icon: "📋", title: "Consular Custom Checklist", desc: "Country-specific and subclass-specific inventories — tailored to your individual profile." },
-              { icon: "🧑‍⚖️", title: "Human Legal Review", desc: "A verified immigration specialist inspects the dossier before submission to consulate." },
+              { icon: "🧑‍⚖️", title: "Human Legal Review", desc: "An immigration specialist inspects the dossier before submission to the consulate." },
               { icon: "📄", title: "Tailored Cover Letter", desc: "Legally sound cover letter highlighting ties to home country and genuine temporary intent." },
               { icon: "✍️", title: "SOP & Financial Clarification", desc: "Personal statements refined by professional immigration writers to address refusal risks." },
               { icon: "📦", title: "Submission-Ready Package", desc: "Fully indexed, numbered, and bookmarked PDF ready for VFS or consular upload." },

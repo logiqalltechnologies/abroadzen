@@ -223,13 +223,13 @@ function SignupFlowPortalInner({ initialMode = "seeker" }: SignupFlowPortalProps
                 {/* Sub-Card Landing Trust Strip */}
                 <div className="mt-5 flex items-center justify-center gap-2.5 sm:gap-3 text-[11px] font-semibold text-[#675f80] flex-wrap">
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-[#dccaf7]/80 text-[#430f7a] shadow-2xs">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#00b070]"></span> Milestone Escrow Protected
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#00b070]"></span> Milestone Payments
                     </span>
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-[#dccaf7]/80 text-[#430f7a] shadow-2xs">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#00b070]"></span> Verified RCIC &amp; MARA Consultants
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#00b070]"></span> Immigration Consultants &amp; Lawyers
                     </span>
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-[#dccaf7]/80 text-[#430f7a] shadow-2xs">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#00b070]"></span> 256-Bit SSL Encrypted
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#00b070]"></span> Secure HTTPS Connection
                     </span>
                 </div>
 

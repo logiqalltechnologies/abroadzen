@@ -158,7 +158,7 @@ const prPathways: PRPathway[] = [
       "SkillSelect EOI Submission",
       "Medicare Public Health Access",
       "Pathway to Australian Citizenship",
-      "Licensed MARA Agent Review"
+      "Immigration Agent Review"
     ]
   },
   {
@@ -248,7 +248,7 @@ const prPathways: PRPathway[] = [
       "Absence Log & Continuous Audit",
       "Life in the UK Test Prep Support",
       "British Citizenship in 12 Months",
-      "OISC Regulated Counsel Support"
+      "Regulated Counsel Support"
     ]
   },
   {
@@ -383,16 +383,16 @@ const HERO_THEMES: Record<string, {
   all: {
     title: "Global PR. Residency Sorted.",
     image: "/images/hero_luxury_relocation.jpg",
-    col1Label: "PATHWAYS", col1Val: "60+ COUNTRIES",
+    col1Label: "PATHWAYS", col1Val: "PR & CITIZENSHIP",
     col2Label: "PURPOSE", col2Val: "PERMANENT PR",
-    col3Label: "EXPERTS", col3Val: "LICENSED MARA/RCIC"
+    col3Label: "EXPERTS", col3Val: "IMMIGRATION COUNSEL"
   },
   skilled: {
     title: "Skilled PR. Points Optimized.",
     image: "/images/univ_toronto_night.png",
     col1Label: "SYSTEM", col1Val: "EXPRESS ENTRY/GSM",
     col2Label: "PURPOSE", col2Val: "SKILLED PR",
-    col3Label: "ESCROW", col3Val: "100% PROTECTED"
+    col3Label: "PAYMENTS", col3Val: "MILESTONE PAY"
   },
   golden: {
     title: "Golden Visas. Global Mobility.",
@@ -406,7 +406,7 @@ const HERO_THEMES: Record<string, {
     image: "/images/gatebridge_munich_luxury.jpg",
     col1Label: "ROUTE", col1Val: "BLUE CARD / ILR",
     col2Label: "PURPOSE", col2Val: "SETTLEMENT",
-    col3Label: "COUNSEL", col3Val: "VERIFIED FIRMS"
+    col3Label: "COUNSEL", col3Val: "GLOBAL ADVISORS"
   }
 };
 
@@ -757,9 +757,9 @@ export function PRResidencyPortal() {
         <div className="bg-slate-50 border border-slate-150 rounded-3xl p-5 flex gap-4 items-start shadow-sm mt-10">
           <div className="text-3xl shrink-0">🛡️</div>
           <div>
-            <h4 className="font-sans font-bold text-navy text-xs sm:text-sm mb-1">100% Milestone Escrow Protection on PR Filings</h4>
+            <h4 className="font-sans font-bold text-navy text-xs sm:text-sm mb-1">Milestone Payment Protection on PR Filings</h4>
             <p className="text-[11px] sm:text-xs text-gray-500 leading-relaxed font-medium">
-              Permanent Residency applications involve multiple stages — credential assessment, language filing, and final PR submission. With AbroadZen Milestone Escrow, consultation payments unlock stage by stage only as agreed milestones are verified.
+              Permanent Residency applications involve multiple stages — credential assessment, language filing, and final PR submission. With AbroadZen Milestone Payments, consultation payments unlock stage by stage only as agreed milestones are completed.
             </p>
           </div>
         </div>

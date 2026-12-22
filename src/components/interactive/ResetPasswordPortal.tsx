@@ -198,7 +198,7 @@ export function ResetPasswordPortal() {
                         <span className="w-1.5 h-1.5 rounded-full bg-[#00b070]"></span> Encrypted Recovery
                     </span>
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/85 border border-[#dccaf7]/80 text-[#430f7a]">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#00b070]"></span> 256-Bit SSL
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#00b070]"></span> Secure HTTPS
                     </span>
                 </div>
             </div>

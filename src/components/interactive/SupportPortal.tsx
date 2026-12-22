@@ -33,19 +33,19 @@ const faqs = [
     },
     {
         question: "How do I book a consultation with a verified immigration lawyer?",
-        answer: "Visit the 'Find Experts' directory, filter by destination country (Canada, UK, Europe, Australia, USA) or visa category (Work, Study, PR), and select your consultant. You can compare profiles, review official registry numbers (CICC, MARA, OISC), and schedule an instant video consultation.",
+        answer: "Visit the 'Find Experts' directory, filter by destination country (Canada, UK, Europe, Australia, USA) or visa category (Work, Study, PR), and select your consultant. You can compare profiles, specialities, and schedule an instant video consultation.",
     },
     {
         question: "Is my personal identification and document data secure?",
-        answer: "Yes. Abroad Zen operates under enterprise-grade AES-256-GCM encryption standards. Your sensitive passports, bank statements, and biometric PDFs are stored in encrypted vaults and shared strictly with your designated legal representative.",
+        answer: "Yes. Abroad Zen uses a secure HTTPS connection for all data transfers. Your passports, bank statements, and PDFs are stored in your document vault and shared strictly with your designated representative.",
     },
     {
         question: "How are immigration consultants and attorneys verified?",
-        answer: "Every consultant on Abroad Zen undergoes a 4-tier verification protocol: regulatory council license verification (CICC for Canada, MARA for Australia, OISC for UK, Bar Council for legal attorneys), identity KYC, professional liability insurance, and historic case audit.",
+        answer: "Consultants on Abroad Zen complete profile and identity onboarding and list their specialities, languages, and milestone terms transparently.",
     },
     {
         question: "What is your satisfaction and refund policy?",
-        answer: "If an initial consultation does not take place as scheduled or fails to meet professional standards, you are entitled to a 100% refund under our Milestone Escrow Guarantee within 48 hours.",
+        answer: "If an initial consultation does not take place as scheduled, you can request a review and refund under our Milestone Payments policy.",
     },
     {
         question: "What should I do in case of an urgent visa refusal or deadline?",
@@ -153,7 +153,7 @@ export function SupportPortal() {
                     </span>
                     <span className="inline-flex items-center gap-1.5 bg-white border border-slate-200/80 px-3.5 py-1.5 rounded-full shadow-xs">
                         <ShieldCheck className="w-3.5 h-3.5 text-amber-500" />
-                        <span>AES-256 Encrypted Data Security</span>
+                        <span>Secure HTTPS Connection</span>
                     </span>
                 </div>
             </div>

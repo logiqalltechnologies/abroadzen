@@ -218,7 +218,7 @@ const ssrDashboardHref = ssrUser?.type === 'expert' || ssrUser?.role === 'expert
         type="text" 
         autocomplete="off" 
         spellcheck="false"
-        placeholder="Search visas, countries, verified experts, AI tools, jobs..."
+        placeholder="Search visas, countries, experts, AI tools, jobs..."
         class="w-full h-14 sm:h-16 bg-transparent text-[#1b1233] placeholder:text-[#8b82a3] font-bold text-base sm:text-[17px] focus:outline-none"
       />
       <div class="flex items-center gap-2 shrink-0">
@@ -243,7 +243,7 @@ const ssrDashboardHref = ssrUser?.type === 'expert' || ssrUser?.role === 'expert
         <span>🌍</span><span>Visas & Countries</span>
       </button>
       <button type="button" data-filter="expert" class="search-filter-tab px-3.5 py-1.5 rounded-full bg-white text-[#4b4268] hover:text-[#1e1338] hover:bg-[#ede8f5] border border-[#ede9f6] cursor-pointer transition-all duration-150 flex items-center gap-1.5">
-        <span>👨‍⚖️</span><span>Verified Experts</span>
+        <span>👨‍⚖️</span><span>Experts</span>
       </button>
       <button type="button" data-filter="ai-tool" class="search-filter-tab px-3.5 py-1.5 rounded-full bg-white text-[#4b4268] hover:text-[#1e1338] hover:bg-[#ede8f5] border border-[#ede9f6] cursor-pointer transition-all duration-150 flex items-center gap-1.5">
         <span>⚡</span><span>AI Tools</span>
@@ -289,9 +289,9 @@ const ssrDashboardHref = ssrUser?.type === 'expert' || ssrUser?.role === 'expert
       category: 'Visa & Immigration',
       badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
       title: 'Canada Express Entry & Permanent Residency',
-      description: 'CRS score calculator, Federal Skilled Worker, PNP, CEC eligibility & verified RCIC guidance.',
+      description: 'CRS score calculator, Federal Skilled Worker, PNP, CEC eligibility & Canada PR guidance.',
       href: '/find-experts?country=Canada',
-      keywords: ['canada', 'express entry', 'pr', 'permanent residency', 'fsw', 'crs', 'rcic', 'ontario', 'bc']
+      keywords: ['canada', 'express entry', 'pr', 'permanent residency', 'fsw', 'crs', 'ontario', 'bc']
     },
     {
       type: 'visa',
@@ -334,9 +334,9 @@ const ssrDashboardHref = ssrUser?.type === 'expert' || ssrUser?.role === 'expert
       category: 'Visa & Immigration',
       badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
       title: 'Australia Permanent Residency (Subclass 189 & 190)',
-      description: 'SkillSelect points test, MARA accredited agent guidance & state nomination pathways.',
+      description: 'SkillSelect points test, skilled migration & state nomination pathways.',
       href: '/find-experts?country=Australia',
-      keywords: ['australia', 'pr', 'subclass 189', 'subclass 190', 'subclass 491', 'mara', 'sydney', 'melbourne']
+      keywords: ['australia', 'pr', 'subclass 189', 'subclass 190', 'subclass 491', 'sydney', 'melbourne']
     },
     {
       type: 'visa',
@@ -366,67 +366,13 @@ const ssrDashboardHref = ssrUser?.type === 'expert' || ssrUser?.role === 'expert
       keywords: ['schengen', 'europe', 'france', 'italy', 'spain', 'switzerland', 'tourist visa', 'visit visa']
     },
 
-    // --- 2. Verified Immigration Consultants & Lawyers ---
+    // --- 2. Immigration Consultants & Lawyers ---
     {
       type: 'expert',
-      category: 'Verified Expert',
+      category: 'Experts Directory',
       badgeClass: 'bg-purple-50 text-purple-700 border-purple-200',
-      title: 'Dr. Sneha Joshi — New Zealand & Australia Specialist',
-      description: 'Expert in New Zealand Skilled Migrant, Essential Skills & Australian state-nominated PR pathways. 450+ approvals.',
-      href: '/expert/d8',
-      keywords: ['sneha joshi', 'sneha', 'd8', 'new zealand', 'australia', 'skilled migrant', 'nagpur', 'iaa']
-    },
-    {
-      type: 'expert',
-      category: 'Verified Expert',
-      badgeClass: 'bg-purple-50 text-purple-700 border-purple-200',
-      title: 'Arjun Mehta — Canada Immigration Consultant (RCIC)',
-      description: '10+ years helping professionals get Canadian PR, Study Permits & PGWP. 850+ successful cases.',
-      href: '/expert/d1',
-      keywords: ['arjun mehta', 'arjun', 'd1', 'canada', 'express entry', 'rcic', 'hyderabad']
-    },
-    {
-      type: 'expert',
-      category: 'Verified Expert',
-      badgeClass: 'bg-purple-50 text-purple-700 border-purple-200',
-      title: 'Priya Sharma — UK & Australia Visa Solicitor',
-      description: 'Specialist in UK Skilled Worker, Graduate Route & Australian 189 PR. Former UK Home Office consultant.',
-      href: '/expert/d2',
-      keywords: ['priya sharma', 'priya', 'd2', 'uk', 'australia', 'mumbai', 'oisc', 'skilled worker']
-    },
-    {
-      type: 'expert',
-      category: 'Verified Expert',
-      badgeClass: 'bg-purple-50 text-purple-700 border-purple-200',
-      title: 'Karthik Reddy — US Immigration Attorney',
-      description: 'Specializing in H-1B, L-1, O-1 visas and EB-1/EB-2 NIW green cards with 96% approval rate.',
-      href: '/expert/d3',
-      keywords: ['karthik reddy', 'karthik', 'd3', 'us attorney', 'h1b', 'eb2', 'bangalore', 'bar']
-    },
-    {
-      type: 'expert',
-      category: 'Verified Expert',
-      badgeClass: 'bg-purple-50 text-purple-700 border-purple-200',
-      title: 'Rahul Kapoor — Germany Blue Card & Schengen Advisor',
-      description: 'Fluent in German (C1) with deep expertise in German Opportunity Card, Blue Card and Job Seeker visas.',
-      href: '/expert/d5',
-      keywords: ['rahul kapoor', 'rahul', 'd5', 'germany', 'blue card', 'chancenkarte', 'pune']
-    },
-    {
-      type: 'expert',
-      category: 'Verified Expert',
-      badgeClass: 'bg-purple-50 text-purple-700 border-purple-200',
-      title: 'Deepa Nair — Canada PR & Citizenship RCIC',
-      description: 'Certified RCIC with 18 years experience in Canadian citizenship, family visas, and appeals. 99% approval.',
-      href: '/expert/d6',
-      keywords: ['deepa nair', 'deepa', 'd6', 'canada pr', 'citizenship', 'chennai', 'rcic']
-    },
-    {
-      type: 'expert',
-      category: 'Verified Expert',
-      badgeClass: 'bg-purple-50 text-purple-700 border-purple-200',
-      title: 'Browse All 850+ Verified Immigration Experts',
-      description: 'Compare RCIC, MARA, OISC & Bar-certified immigration consultants with verified client reviews.',
+      title: 'Browse Immigration Experts & Consultants',
+      description: 'Compare immigration consultants and lawyers by destination, speciality, and transparent pricing.',
       href: '/find-experts',
       keywords: ['experts', 'find experts', 'consultants', 'lawyers', 'attorneys', 'agents', 'directory']
     },

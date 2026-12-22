@@ -11,45 +11,10 @@ interface Testimonial {
   role?: string;
 }
 
-const testimonials: Testimonial[] = [
-  {
-    name: 'Karan Nair',
-    date: 'June, 2025',
-    quote: 'Our Canada Express Entry PR and spouse open work permit application was handled with complete transparency. Every document was reviewed before submission, and milestone escrow kept our payments protected until each stage cleared.',
-    avatar: '/testimonials/kanan.jpg',
-    role: 'Canada PR & Work Permit',
-  },
-  {
-    name: 'Geetha Guruswamy',
-    date: 'January, 2026',
-    quote: 'It was a pleasure traveling with Abroad Zen again—first Europe, now Vietnam—both trips were fantastic! We loved the hotels, itinerary, food, and especially Tour Manager Dr. Mehak’s engaging guidance. Looking forward to more memorable trips with Abroad Zen.',
-    avatar: '/testimonials/geetha.jpg',
-    role: 'Global Holiday Package',
-  },
-  {
-    name: 'Lawrence Yesudass',
-    date: 'December, 2025',
-    quote: 'My family and I enjoyed a wonderful Europe holiday with Abroad Zen last Christmas. The entire trip was well planned, seamless, and truly memorable. We also appreciate the smooth handling of our Schengen visa process, which made our journey even easier. We plan to do more such holidays with you.',
-    avatar: '/testimonials/lawrence.jpg',
-    role: 'Family Tour & Schengen Visa',
-  },
-  {
-    name: 'Sunil & Meera Kapoor',
-    date: 'February, 2026',
-    quote: 'Our recent tour to Japan with Abroad Zen was executed to perfection. From our expedited visa documentation to luxury bullet train transfers and curated ryokan stays, their knowledgeable team delivered exceptional care at every touchpoint.',
-    avatar: '/testimonials/sunil_meera.jpg',
-    role: 'Japan Cherry Blossom Package',
-  },
-  {
-    name: 'Priya Sharma',
-    date: 'October, 2025',
-    quote: 'Abroad Zen escrow protection gave me complete peace of mind while filing my Canada Express Entry PR petition. The lawyer provided direct milestone sign-offs at every step and I received my CoPR without a hitch!',
-    avatar: '/testimonials/priya.jpg',
-    role: 'Canada Express Entry PR',
-  },
-]
+const testimonials: Testimonial[] = [];
 
 export function Testimonials() {
+  if (testimonials.length === 0) return null;
   const [currentIndex, setCurrentIndex] = useState(0)
 
   // Max starting index so the last 3 cards sit neatly on desktop

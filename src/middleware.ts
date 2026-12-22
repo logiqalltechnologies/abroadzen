@@ -61,16 +61,19 @@ export const onRequest = async (context: any, next: any): Promise<Response> => {
     /^\/tools\/[^\/]+$/,
   ];
 
-  if (NO_CACHE_ROUTES.some((r) => r.test(path))) {
-    response.headers.set('Cache-Control', 'no-store, max-age=0');
-    response.headers.set('X-Robots-Tag', 'noindex, nofollow');
-  } else if (CACHEABLE_ROUTES.some((r) => r.test(path))) {
-    response.headers.set(
-      'Cache-Control',
-      'public, s-maxage=3600, stale-while-revalidate=86400'
-    );
-    response.headers.set('CDN-Cache-Control', 'public, s-maxage=3600');
-    response.headers.set('Vercel-CDN-Cache-Control', 'public, s-maxage=3600');
+  if (!isStaticAsset) {
+    if (NO_CACHE_ROUTES.some((r) => r.test(path))) {
+      response.headers.set('Cache-Control', 'no-store, max-age=0');
+      response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    } else if (
+      CACHEABLE_ROUTES.some((r) => r.test(path)) ||
+      (response.headers.get('content-type') || '').includes('text/html')
+    ) {
+      response.headers.set(
+        'Cache-Control',
+        'public, max-age=0, s-maxage=60, must-revalidate'
+      );
+    }
   }
 
   // Strict Production Security Headers

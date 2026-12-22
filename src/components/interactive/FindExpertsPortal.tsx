@@ -11,7 +11,6 @@ import { RequestQuoteModal } from "./RequestQuoteModal";
 import { ReviewRatingModal } from "./ReviewRatingModal";
 import { DisputeReportModal } from "./DisputeReportModal";
 import { PaymentCheckoutModal } from "./PaymentCheckoutModal";
-import { dummyExperts } from "../../data/dummyExperts";
 import { getConsultationPricingBreakdown } from "../../lib/pricing";
 import { resolveExpertSpecialities } from "../../lib/specialities";
 import { CompareBar } from "../compare/CompareBar";
@@ -1360,12 +1359,12 @@ export function FindExpertsPortal() {
                         <div className="flex items-center gap-2.5">
                             {loading ? (
                                 <p className="text-xs font-extrabold tracking-wider text-slate-400 flex items-center gap-2 font-sans">
-                                    <Loader2 className="w-3.5 h-3.5 animate-spin text-[#00b070]" /> Loading verified experts...
+                                    <Loader2 className="w-3.5 h-3.5 animate-spin text-[#00b070]" /> Loading experts...
                                 </p>
                             ) : (
                                 <p className="text-xs font-extrabold tracking-wider text-slate-600 flex items-center gap-2 font-sans">
                                     <span className="w-2 h-2 rounded-full bg-[#00b070]" />
-                                    <span>{sorted.length} verified consultant{sorted.length !== 1 ? "s" : ""} available</span>
+                                    <span>{sorted.length > 0 ? `${sorted.length} consultant${sorted.length !== 1 ? "s" : ""} available` : "Experts onboarding soon"}</span>
                                 </p>
                             )}
                             {!loading && syncingDb && (
@@ -1511,7 +1510,7 @@ export function FindExpertsPortal() {
                             <div className="space-y-1">
                                 <h3 className="font-plus-jakarta font-extrabold text-slate-900 text-lg">No Experts Match Your Search</h3>
                                 <p className="text-xs text-slate-500 max-w-sm mx-auto font-medium leading-relaxed">
-                                    No verified consultants match your active search query "{searchText}" or selected filter options.
+                                    No consultants match your active search query "{searchText}" or selected filter options.
                                 </p>
                             </div>
                             <button
@@ -1742,7 +1741,7 @@ export function FindExpertsPortal() {
                         <div className="bg-white border border-slate-200/80 rounded-3xl p-8 text-center space-y-4 shadow-sm">
                             <MapIcon className="w-12 h-12 text-[#430f7a] mx-auto animate-bounce" />
                             <h3 className="font-plus-jakarta font-extrabold text-slate-900 text-lg">Interactive Map View</h3>
-                            <p className="text-xs text-slate-500 max-w-sm mx-auto">Displaying {sorted.length} verified immigration experts and attorneys across global jurisdictions.</p>
+                            <p className="text-xs text-slate-500 max-w-sm mx-auto">Displaying {sorted.length} immigration experts and attorneys across global jurisdictions.</p>
                         </div>
                     ) : null}
                 </section>

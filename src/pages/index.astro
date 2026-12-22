@@ -85,7 +85,7 @@ try {
      ORDER BY array_position(ARRAY[33, 29, 30, 23, 27, 28, 31], id) ASC`
   );
   showcaseRealExperts = rows.map((row: any, idx: number) => {
-    const name = (row.business_name || row.full_name || 'Verified Expert').trim();
+    const name = (row.business_name || row.full_name || 'Immigration Consultant').trim();
     const locParts = [row.city, row.country].filter((v: any) => v && String(v).trim());
     const locationStr = locParts.join(', ');
     const roleStr = [row.advisor_type || 'Immigration Consultant', locationStr].filter(Boolean).join(' · ');
@@ -104,7 +104,7 @@ try {
       : '';
     const badgeStr = countries.length > 0
       ? countries.slice(0, 2).join(', ') + (countries.length > 2 ? ` +${countries.length - 2} more` : '')
-      : (filteredTags.length > 0 ? filteredTags.slice(0, 2).join(' · ') : (row.is_verified ? 'Verified Expert' : 'Registered Consultant'));
+      : (filteredTags.length > 0 ? filteredTags.slice(0, 2).join(' · ') : 'Immigration Consultant');
 
     return {
       id: row.id,
@@ -200,7 +200,7 @@ try {
 ---
 <!DOCTYPE html>
 <html lang="en" data-build="AZ-2026-12-22-audit-clean"><head><meta charset="utf-8"><meta name="az-build" content="AZ-2026-12-22-audit-clean"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-<title>AbroadZen — Verified Visas, Immigration Experts &amp; Global Mobility</title>
+<title>AbroadZen — Visas, Immigration Experts &amp; Global Mobility</title>
 <meta property="og:image" content="https://www.abroadzen.com/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.abroadzen.com/og-image.jpg">
@@ -4475,7 +4475,7 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
     <!-- Showcase Section Header (Exact Match to Reference Image 2) -->
     <div class="showcase-header-wrap" style="text-align:center;max-width:820px;margin:0 auto 16px;padding:0 12px;">
       <h2 id="showcase-title" class="showcase-title-h2" style="font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;font-size:clamp(24px,4.5vw,34px);font-weight:800;color:#1b1233;margin:0;letter-spacing:-0.025em;line-height:1.22;">Explore Everything on <span class="sh-brand-zen" style="color:#0052cc;font-weight:800;">Abroad Zen</span></h2>
-      <p id="showcase-subtitle" class="showcase-subtitle-p" style="font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;font-size:clamp(14px,2.2vw,16px);color:#675f80;margin:10px auto 0;max-width:640px;font-weight:500;line-height:1.55;">Search verified visa routes, licensed experts, study programs and universities across 193+ countries.</p>
+      <p id="showcase-subtitle" class="showcase-subtitle-p" style="font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;font-size:clamp(14px,2.2vw,16px);color:#675f80;margin:10px auto 0;max-width:640px;font-weight:500;line-height:1.55;">Search visa routes, immigration experts, study programs and universities worldwide.</p>
     </div>
 
     <!-- The Dynamic Showcase Grid (Pure Airbnb Category Rows Style) -->
@@ -4485,14 +4485,14 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
     <div class="airbnb-floating-badge-pill" style="display:flex;justify-content:center;margin-top:20px;">
       <div style="display:inline-flex;align-items:center;gap:8px;padding:8px 20px;border-radius:9999px;background:#ffffff;border:1.5px solid rgba(67,15,122,0.14);box-shadow:0 8px 24px -6px rgba(67,15,122,0.14),0 2px 6px rgba(0,0,0,0.02);font-size:12px;font-weight:800;color:#1b1233;">
         <span style="color:#00b070;font-size:14px;">🔒</span>
-        <span>100% Milestone Escrow Protected</span>
+        <span>Milestone Payments Protected</span>
       </div>
     </div>
 
     <!-- Clean Bottom View-All CTA (Dynamic per category) -->
     <div style="display:flex;justify-content:center;margin-top:16px;">
       <a id="showcase-view-all" href="/find-experts" style="font-size:13.5px;font-weight:700;color:#370c63;text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 24px;border-radius:9999px;background:#f7f2fe;border:1.5px solid #dccaf7;box-shadow:0 4px 16px rgba(67,15,122,0.06);transition:all .2s ease;">
-        <span id="showcase-view-all-text">Explore all categories (500+)</span>
+        <span id="showcase-view-all-text">Explore all categories</span>
         <span style="font-size:16px;line-height:1;">→</span>
       </a>
     </div>
@@ -4500,13 +4500,13 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
 </section>
 
 <!-- COMMUNITY -->
-<section id="community" data-animate-on-scroll style="padding:36px 0 40px;background:linear-gradient(180deg,#ffffff 0%,#faf8ff 50%,#ffffff 100%);"><div class="wrap cmg"><div class="rv"><span class="eyebrow">Expat community</span><h2>You are never <span class="ser" style="color:var(--p2);font-weight:600">moving alone</span></h2><p class="l">Join live chat rooms by country and topic. Ask real expats, get quick tips from verified consultants and find your people before you land.</p>
+<section id="community" data-animate-on-scroll style="padding:36px 0 40px;background:linear-gradient(180deg,#ffffff 0%,#faf8ff 50%,#ffffff 100%);"><div class="wrap cmg"><div class="rv"><span class="eyebrow">Expat community</span><h2>You are never <span class="ser" style="color:var(--p2);font-weight:600">moving alone</span></h2><p class="l">Join live chat rooms by country and topic. Ask fellow expats, get quick tips and find your people before you land.</p>
 <div class="cms"><div><b>Pilot</b><span>Launch Cohort</span></div><div><b>12</b><span>Active rooms</span></div><div><b>Live</b><span>Peer Q&amp;A</span></div></div>
 <div class="tp"><span>#expressentry</span><span>#studentvisa</span><span>#housing</span><span>#ielts</span><span>#firstjob</span><span>#schengen</span><span>#banking</span></div>
 <a class="btn g" href="/community">Join the community <svg class="i ar"><use href="#arrow"/></svg></a></div>
 <div class="app rv"><div class="sd"><h6>Rooms</h6><div id="chs" style="display:flex;flex-direction:column;gap:4px"></div><h6 id="topics-hd" style="margin-top:14px">Topics</h6><div id="topics-list" style="display:flex;flex-direction:column;gap:3px"></div></div>
-<div class="mn"><div class="mh"><div class="avs" id="mha"></div><div><b id="chn"># Indians in Canada</b><small id="chm">1,284 members · 96 online</small></div><span class="live2"><span class="pulse"></span>Live</span></div><div class="ms" id="ms"></div><div class="ty" id="ty"><i></i><i></i><i></i></div><form id="cin-form" class="cin" onsubmit="return false;"><input id="cin-input" type="text" placeholder="Ask a question or share a tip..." style="flex:1;background:var(--l1);border:1.5px solid transparent;border-radius:99px;padding:11px 18px;font-size:13.5px;color:var(--ink);outline:none;transition:border-color .2s;"><button type="submit" id="cin-btn" aria-label="Send message" style="cursor:pointer;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg, #430f7a, #581db5, #6c22c3);color:#fff;display:grid;place-items:center;font-size:17px;border:none;box-shadow:0 4px 12px rgba(88,29,181,.35);"><svg class="i"><use href="#send"/></svg></button></form></div>
-<div class="rt2"><h6>Online now</h6><div id="mbs"></div></div></div></div></section>
+<div class="mn"><div class="mh"><div class="avs" id="mha"></div><div><b id="chn"># Indians in Canada</b><small id="chm">Topic discussion room</small></div><span class="live2"><span class="pulse"></span>Live</span></div><div class="ms" id="ms"></div><div class="ty" id="ty"><i></i><i></i><i></i></div><form id="cin-form" class="cin" onsubmit="return false;"><input id="cin-input" type="text" placeholder="Ask a question or share a tip..." style="flex:1;background:var(--l1);border:1.5px solid transparent;border-radius:99px;padding:11px 18px;font-size:13.5px;color:var(--ink);outline:none;transition:border-color .2s;"><button type="submit" id="cin-btn" aria-label="Send message" style="cursor:pointer;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg, #430f7a, #581db5, #6c22c3);color:#fff;display:grid;place-items:center;font-size:17px;border:none;box-shadow:0 4px 12px rgba(88,29,181,.35);"><svg class="i"><use href="#send"/></svg></button></form></div>
+<div class="rt2"><h6>Participants</h6><div id="mbs"></div></div></div></div></section>
 
 <!-- CHECK YOUR VISA READINESS SECTION (Below Cards) -->
 <section class="visa-done-section" id="visa-done" data-animate-on-scroll style="padding:48px 0 20px;background:#ffffff;">
@@ -4517,7 +4517,7 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
         Check Your <span class="grad">Visa Readiness</span>
       </h2>
       <p style="font-size:16px;color:#675f80;max-width:620px;margin:0 auto;line-height:1.5;">
-        Search verified visa routes, licensed experts, study programs and universities across 193+ countries.
+        Search visa routes, immigration experts, study programs and universities worldwide.
       </p>
     </div>
   </div>
@@ -4582,9 +4582,9 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
 <!-- HOW -->
 <section class="how" id="how" data-animate-on-scroll><div class="wrap"><div class="sh c rv"><span class="eyebrow">How Abroad Zen works</span><h2>Five simple steps from <span class="grad">idea to arrival</span></h2><p>No jargon, no guesswork. Here is exactly what happens after you sign up.</p></div>
 <div class="stp" id="stp"></div>
-<div class="esc rv"><div style="position:relative;z-index:1"><span class="eyebrow">Escrow explained</span><h3>Your money moves only when <span class="grad">your milestones do.</span></h3><p>You pay once into Abroad Zen escrow. Funds are released to your consultants as per stages and milestones, so you never pay for work that has not been done.</p>
-<div class="eck"><div><i><svg class="i"><use href="#check"/></svg></i>Funds held by Abroad Zen, not the consultant</div><div><i><svg class="i"><use href="#check"/></svg></i>You confirm every milestone before release</div><div><i><svg class="i"><use href="#check"/></svg></i>Dispute support if a milestone is missed</div></div></div>
-<div class="ev"><div class="top"><span>Standard Escrow Case Breakdown</span><span class="tot" id="et">₹1,20,000</span></div>
+<div class="esc rv"><div style="position:relative;z-index:1"><span class="eyebrow">Milestone payments explained</span><h3>Your money moves only when <span class="grad">your milestones do.</span></h3><p>You pay once into Abroad Zen milestone payments. Funds are released to your consultants as per stages and milestones, so you never pay for work that has not been done.</p>
+<div class="eck"><div><i><svg class="i"><use href="#check"/></svg></i>Funds held securely, released by milestone</div><div><i><svg class="i"><use href="#check"/></svg></i>You confirm every milestone before release</div><div><i><svg class="i"><use href="#check"/></svg></i>Dispute support if a milestone is missed</div></div></div>
+<div class="ev"><div class="top"><span>Sample Milestone Payment Breakdown</span><span class="tot" id="et">₹1,20,000</span></div>
 <div class="ebar"><div class="e1" style="--w:2">Document Check (20%)</div><div class="e2" style="--w:3">Application Filing (30%)</div><div class="e3" style="--w:4">Embassy Submission (40%)</div><div class="e4" style="--w:1">Approval &amp; Handover (10%)</div></div>
 <div class="emil"><div><b>Milestone 1 (20%)</b><span>Document Check</span><em id="a1">₹24,000</em></div><div><b>Milestone 2 (30%)</b><span>Application Filing</span><em id="a2">₹36,000</em></div><div><b>Milestone 3 (40%)</b><span>Embassy Submission</span><em id="a3">₹48,000</em></div><div><b>Milestone 4 (10%)</b><span>Approval &amp; Handover</span><em id="a4">₹12,000</em></div></div>
 <div class="ecalc"><label><span>Try your own case fee</span><span id="ev2">₹1,20,000</span></label><input type="range" class="rg" id="ef" min="20" max="400" value="120"></div>
@@ -4592,19 +4592,19 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
 <!-- SERVICES -->
 <section class="svc" id="services" data-animate-on-scroll><div class="wrap"><div class="sh c rv"><span class="eyebrow">Everything in one place</span><h2>One platform for your <span class="grad">whole move</span></h2><p>From the first visa check to your first week in a new city, Abroad Zen keeps experts, payments and updates together.</p></div>
 <div class="bn">
-<div class="bi b1 rv"><div class="ic"><svg class="i"><use href="#file"/></svg></div><h3>Visas &amp; permanent residency</h3><p>Work, study, family and PR routes handled by licensed consultants. Track every document and deadline live.</p>
+<div class="bi b1 rv"><div class="ic"><svg class="i"><use href="#file"/></svg></div><h3>Visas &amp; permanent residency</h3><p>Work, study, family and PR routes handled by immigration consultants. Track every document and deadline live.</p>
 <div class="tour" style="flex-wrap:wrap;margin-top:22px"><span><svg class="i"><use href="#check"/></svg>Express Entry</span><span><svg class="i"><use href="#check"/></svg>Skilled worker</span><span><svg class="i"><use href="#check"/></svg>Student visa</span><span><svg class="i"><use href="#check"/></svg>Family &amp; spouse visas</span></div>
-<div class="vz"><div class="doc"><div class="ln"><i>&#10003;</i>Passport &amp; ID<em>Verified</em></div><div class="ln"><i>&#10003;</i>Police certificate<em>Verified</em></div><div class="ln w"><i>&#8226;</i>Medical exam<em>Pending</em></div><div class="ln w"><i>&#8226;</i>Proof of funds<em>Upload</em></div></div>
+<div class="vz"><div class="doc"><div class="ln"><i>&#10003;</i>Passport &amp; ID<em>Uploaded</em></div><div class="ln"><i>&#10003;</i>Police certificate<em>Uploaded</em></div><div class="ln w"><i>&#8226;</i>Medical exam<em>Pending</em></div><div class="ln w"><i>&#8226;</i>Proof of funds<em>Upload</em></div></div>
 <div><div style="font-size:13px;font-weight:800;color:var(--p)">Application progress</div><div class="pbar"><i></i></div><div style="font-size:12.5px;color:var(--mut);font-weight:600;margin-bottom:16px">72% complete · next: medical exam</div><a class="lk" href="/find-experts" style="margin:0">Explore visa routes <svg class="i"><use href="#arrow"/></svg></a></div></div></div>
-<div class="bi b2 rv"><div class="ic"><svg class="i"><use href="#lock"/></svg></div><h3>Milestone escrow payments</h3><p>Your money is held safely and released in agreed steps only when each milestone is confirmed.</p><div class="es3"><div style="--w:2">Docs<b>20%</b></div><div style="--w:3">Filing<b>30%</b></div><div style="--w:4">Embassy<b>40%</b></div><div style="--w:1">Approval<b>10%</b></div></div><p style="margin-top:10px;font-size:11px;color:rgba(255,255,255,0.78);line-height:1.4"><em>Note: All milestone and payment percentages shall be decided and mutually agreed upon between the consultant and applicant before starting the process.</em></p></div>
+<div class="bi b2 rv"><div class="ic"><svg class="i"><use href="#lock"/></svg></div><h3>Milestone payments</h3><p>Your money is held safely and released in agreed steps only when each milestone is confirmed.</p><div class="es3"><div style="--w:2">Docs<b>20%</b></div><div style="--w:3">Filing<b>30%</b></div><div style="--w:4">Embassy<b>40%</b></div><div style="--w:1">Approval<b>10%</b></div></div><p style="margin-top:10px;font-size:11px;color:rgba(255,255,255,0.78);line-height:1.4"><em>Note: All milestone and payment percentages shall be decided and mutually agreed upon between the consultant and applicant before starting the process.</em></p></div>
 <div class="bi gi rv"><div class="ic"><svg class="i"><use href="#cap"/></svg></div><h3>Study abroad</h3><p>Admissions, funds proof and student visas in one flow.</p><a class="lk" href="/find-experts?category=student">Explore <svg class="i"><use href="#arrow"/></svg></a></div>
-<div class="bi rv"><div class="ic"><svg class="i"><use href="#brief"/></svg></div><h3>Global Work Permits &amp; Careers</h3><p>Verified international roles with work permit and relocation support.</p><a class="lk" href="/jobs">Explore <svg class="i"><use href="#arrow"/></svg></a></div>
+<div class="bi rv"><div class="ic"><svg class="i"><use href="#brief"/></svg></div><h3>Global Work Permits &amp; Careers</h3><p>International roles with work permit and relocation support.</p><a class="lk" href="/jobs">Explore <svg class="i"><use href="#arrow"/></svg></a></div>
 <div class="bi b6 rv"><div class="ic" style="background:#fff"><svg class="i"><use href="#plane"/></svg></div><h3>Tours &amp; travel packages</h3><p>Curated trips with the visa handled for you: flights, stays and guides in a single price.</p><div class="tour"><span><svg class="i"><use href="#check"/></svg>Visa included</span><span><svg class="i"><use href="#check"/></svg>Flexible dates</span><span><svg class="i"><use href="#check"/></svg>24/7 support</span></div></div>
 <div class="bi b7 rv"><div class="ic"><svg class="i"><use href="#chat"/></svg></div><h3>Expat community</h3><p>Live chat rooms by country with experts and peers.</p><a class="lk" href="#community">Join free <svg class="i"><use href="#arrow"/></svg></a></div>
 </div></div></section>
 
 <!-- EXPERTS -->
-<section id="experts" data-animate-on-scroll><div class="wrap"><div class="sh rv exp-head"><div><span class="eyebrow">Verified consultants</span><h2>Licensed experts you can <span class="grad">actually trust</span></h2><p>Every consultant is checked against official registers (MARA, RCIC and bar associations) before they can take a case.</p></div><a class="btn o" href="/find-experts">Browse verified experts <svg class="i ar"><use href="#arrow"/></svg></a></div>
+<section id="experts" data-animate-on-scroll><div class="wrap"><div class="sh rv exp-head"><div><span class="eyebrow">Immigration consultants</span><h2>Experts you can <span class="grad">compare clearly</span></h2><p>Compare consultant profiles, specialities, and transparent milestone terms before you book.</p></div><a class="btn o" href="/find-experts">Browse experts <svg class="i ar"><use href="#arrow"/></svg></a></div>
 <div class="cg" id="cg"></div><script id="real-experts-data" type="application/json" set:html={JSON.stringify(realExperts)}></script><script id="showcase-real-experts-data" type="application/json" set:html={JSON.stringify(showcaseRealExperts)}></script></div></section>
 <!-- DESTINATIONS -->
 <section id="destinations" data-animate-on-scroll><div class="wrap"><div class="sh rv"><span class="eyebrow">Popular destinations</span><h2>Where will your <span class="ser" style="color:var(--p2);font-weight:600">next chapter</span> begin?</h2><p>Compare visa routes, typical processing times and starting prices before you talk to anyone.</p></div><div class="dg" id="dg"></div></div></section>
@@ -4639,7 +4639,7 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
       <a href="/jobs" class="gc lift" style="padding:28px 24px;border-radius:24px;background:#fff;display:block;text-decoration:none;color:inherit;transition:all .3s">
         <div style="font-size:34px;margin-bottom:12px">💼</div>
         <h3 style="font-size:18px;font-weight:800;color:#1b1233;margin-bottom:6px">Jobs &amp; Careers</h3>
-        <p style="font-size:13px;color:var(--mut);line-height:1.5">Find verified overseas employers offering official work permit pathways.</p>
+        <p style="font-size:13px;color:var(--mut);line-height:1.5">Find overseas employers offering work permit pathways.</p>
         <span style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#6811cc;margin-top:16px">Explore Jobs &rarr;</span>
       </a>
 
@@ -4655,7 +4655,7 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
       <a href="#classifieds" class="gc lift" style="padding:28px 24px;border-radius:24px;background:#fff;display:block;text-decoration:none;color:inherit;transition:all .3s">
         <div style="font-size:34px;margin-bottom:12px">🏷️</div>
         <h3 style="font-size:18px;font-weight:800;color:#1b1233;margin-bottom:6px">Classifieds</h3>
-        <p style="font-size:13px;color:var(--mut);line-height:1.5">Promote your consultancy, service packages, or discover verified community listings.</p>
+        <p style="font-size:13px;color:var(--mut);line-height:1.5">Promote your consultancy, service packages, or discover community listings.</p>
         <span style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#6811cc;margin-top:16px">View Classified Ads &rarr;</span>
       </a>
 
@@ -4663,22 +4663,21 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
   </div>
 </section>
 
-<!-- REVIEWS -->
-<section data-animate-on-scroll><div class="wrap"><div class="sh c rv"><span class="eyebrow">Reviews</span><h2>Loved by people who <span class="grad">made the move</span></h2></div><div class="rvg" id="rvg"></div></div></section>
+<!-- REVIEWS (hidden until backed by real DB reviews) -->
 <!-- FAQ -->
 <section class="srch" data-animate-on-scroll style="background:linear-gradient(180deg,#fff,var(--l1))"><div class="wrap fq"><div class="rv"><span class="eyebrow">FAQ</span><h2>Questions? <span class="ser" style="color:var(--p2);font-weight:600">Answered.</span></h2><p class="l">Everything you need to know before your first consultation. Cannot find it? Our team replies within the hour.</p><a href="/support" class="hlp" style="text-decoration:none;color:inherit;cursor:pointer"><i><svg class="i"><use href="#headset"/></svg></i><div><b>Talk to a human</b><span>Chat or call 24/7 · +91 766 1989 366</span></div></a></div><div id="faq" class="rv"></div></div></section>
 <!-- CTA -->
-<section class="cta" data-animate-on-scroll style="padding-top:90px;background:linear-gradient(180deg,var(--l1),#fff 30%)"><div class="wrap"><div class="ctb rv"><div class="o1"></div><div class="o2"></div><div><h2>Your next country is one<br>conversation away.</h2><p>Create a free account, compare verified experts and start your move with escrow protection from day one.</p><div style="display:flex;gap:14px;flex-wrap:wrap"><a class="btn w" href="/signup">Get started free <svg class="i ar"><use href="#arrow"/></svg></a><a class="btn o" href="/find-experts">Search experts</a></div></div>
-<div class="ctc"><h4>Your move, simplified <span class="bdg"><svg class="i"><use href="#lock"/></svg>Escrow on</span></h4><div class="ln"><i>&#10003;</i>Pick destination &amp; visa<em>Done</em></div><div class="ln"><i>&#10003;</i>Match with verified expert<em>Done</em></div><div class="ln h"><i>3</i>Pay into escrow<em>Next</em></div><div class="ln h"><i>4</i>Track your application<em></em></div></div></div></div></section>
+<section class="cta" data-animate-on-scroll style="padding-top:90px;background:linear-gradient(180deg,var(--l1),#fff 30%)"><div class="wrap"><div class="ctb rv"><div class="o1"></div><div class="o2"></div><div><h2>Your next country is one<br>conversation away.</h2><p>Create a free account, compare experts and start your move with milestone payments from day one.</p><div style="display:flex;gap:14px;flex-wrap:wrap"><a class="btn w" href="/signup">Get started free <svg class="i ar"><use href="#arrow"/></svg></a><a class="btn o" href="/find-experts">Search experts</a></div></div>
+<div class="ctc"><h4>Your move, simplified <span class="bdg"><svg class="i"><use href="#lock"/></svg>Milestones on</span></h4><div class="ln"><i>&#10003;</i>Pick destination &amp; visa<em>Done</em></div><div class="ln"><i>&#10003;</i>Match with an expert<em>Done</em></div><div class="ln h"><i>3</i>Pay by milestone<em>Next</em></div><div class="ln h"><i>4</i>Track your application<em></em></div></div></div></div></section>
 </main>
-<footer><div class="wrap"><div class="fg"><div><img src="/logo.png?v=24" alt="AbroadZen"><p class="ab">The global marketplace for visas, jobs, study and relocation, with licensed experts and escrow-protected payments.</p>
+<footer><div class="wrap"><div class="fg"><div><img src="/logo.png?v=24" alt="AbroadZen"><p class="ab">The global marketplace for visas, jobs, study and relocation, with immigration experts and milestone payments.</p>
 <form id="nl-form" class="nl" onsubmit="return false;"><input id="nl-email" type="email" required placeholder="Your email for visa news"><button type="submit" id="nl-btn" class="btn g s">Subscribe</button></form>
 <div class="so"><a href="https://facebook.com/abroadzen" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg class="i"><use href="#fb"/></svg></a><a href="https://twitter.com/abroadzen" target="_blank" rel="noopener noreferrer" aria-label="X"><svg class="i"><use href="#tw"/></svg></a><a href="https://instagram.com/abroadzen" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="i"><use href="#ig"/></svg></a><a href="https://linkedin.com/company/abroadzen" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="i"><use href="#li"/></svg></a><a href="https://youtube.com/@abroadzen" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg class="i"><use href="#yt"/></svg></a></div></div>
 <div><h5>Services</h5><ul><li><a href="/find-experts">Visas &amp; PR</a></li><li><a href="/find-experts?category=student">Study abroad</a></li><li><a href="/jobs">Jobs abroad</a></li><li><a href="/tours">Tours &amp; packages</a></li><li><a href="/community">Community chat</a></li></ul></div>
 <div><h5>Explore</h5><ul><li><a href="/find-experts">Find consultants</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/community">Community chat</a></li><li><a href="#destinations">Destinations</a></li><li><a href="/visa-guide">Blog &amp; guides</a></li></ul></div>
 <div><h5>Company</h5><ul><li><a href="/channel-partner">Become a consultant</a></li><li><a href="/add-business">Add Your Business</a></li><li><a href="/biz/claim">Claim Your Business</a></li><li><a href="/escrow">Escrow Protection</a></li><li><a href="/privacy">Privacy Policy</a></li><li><button type="button" onclick="window.dispatchEvent(new CustomEvent('open-cookie-settings'))" style="background:none;border:0;padding:0;font:inherit;font-size:14.5px;font-weight:500;color:#4b4268;cursor:pointer;">Cookie Preferences</button></li><li><a href="/refund-policy">Refund Policy</a></li><li><a href="/support">Contact &amp; Support</a></li></ul></div>
 <div><h5>Web Portal</h5><div class="apps" style="flex-direction:column"><a href="/find-experts" aria-label="Open AbroadZen Web Portal"><div class="app-inner"><span style="width:8px;height:8px;border-radius:50%;background:#00b070;display:inline-block;flex-shrink:0"></span><span><small>Browser Access</small><b>Web App Live</b></span></div></a><a href="/ai-tools" aria-label="Explore AbroadZen AI Tools"><div class="app-inner"><span style="width:8px;height:8px;border-radius:50%;background:#581db5;display:inline-block;flex-shrink:0"></span><span><small>iOS &amp; Android Apps</small><b>In Development</b></span></div></a></div></div></div>
-<div class="fb"><span>© 2026 Abroad Zen. All rights reserved. <a href="/terms" style="text-decoration:underline">Terms</a> · <a href="/privacy" style="text-decoration:underline">Privacy</a> · <a href="/refund-policy" style="text-decoration:underline">Refund Policy</a> · <a href="/escrow" style="text-decoration:underline">Escrow policy</a></span><div class="tr"><span><svg class="i"><use href="#lock"/></svg>Escrow secured</span><span><svg class="i"><use href="#shield"/></svg>Licence verified</span></div></div></div></footer>
+<div class="fb"><span>© 2026 Abroad Zen. All rights reserved. <a href="/terms" style="text-decoration:underline">Terms</a> · <a href="/privacy" style="text-decoration:underline">Privacy</a> · <a href="/refund-policy" style="text-decoration:underline">Refund Policy</a> · <a href="/escrow" style="text-decoration:underline">Escrow policy</a></span><div class="tr"><span><svg class="i"><use href="#lock"/></svg>Milestone payments</span><span><svg class="i"><use href="#shield"/></svg>Secure HTTPS</span></div></div></div></footer>
 
 <!-- Airbnb-Style Fixed Mobile Bottom Navigation Bar (Explore, Experts, AI Tools, Account) -->
 <nav id="airbnb-mobile-bottom-bar" class="airbnb-mobile-bottom-bar" aria-label="Mobile Navigation">
@@ -5010,14 +5009,14 @@ const D=[
   ['Germany','DE','de','linear-gradient(135deg,#00b070,#430f7a)',['Opportunity Card','Blue Card','Study'],'4–12 weeks','₹28K','93%','de'],
   ['Japan','JP','jp','linear-gradient(135deg,#6b34b3,#00b070)',['Work Visa','Student','Tourist'],'2–6 weeks','₹14K','96%','jp']
 ];
-$('#dg').innerHTML=D.map(d=>`<a href="/find-experts?destination=${encodeURIComponent(d[0])}" class="dc gc lift rv" style="text-decoration:none;color:inherit;cursor:pointer"><div class="art"><img src="https://flagcdn.com/w640/${d[8]}.png" alt="${d[0]} Flag" class="bg-flag" loading="lazy"><div class="ov"></div><span class="fl">${ic('shield')}Verified experts</span><div class="nm">${d[0]}</div></div><div class="bd"><div class="vt">${d[4].map(v=>`<span>${v}</span>`).join('')}</div><div class="kp"><div><small>Processing</small><b>${d[5]}</b></div><div><small>From</small><b>${d[6]}</b></div><div><small>Success</small><b>${d[7]}</b></div></div><div class="go"><span>Explore ${d[0]} visas</span><i>${ic('arrow')}</i></div></div></a>`).join('');
+$('#dg').innerHTML=D.map(d=>`<a href="/find-experts?destination=${encodeURIComponent(d[0])}" class="dc gc lift rv" style="text-decoration:none;color:inherit;cursor:pointer"><div class="art"><img src="https://flagcdn.com/w640/${d[8]}.png" alt="${d[0]} Flag" class="bg-flag" loading="lazy"><div class="ov"></div><span class="fl">${ic('shield')}Visa pathways</span><div class="nm">${d[0]}</div></div><div class="bd"><div class="vt">${d[4].map(v=>`<span>${v}</span>`).join('')}</div><div class="kp"><div><small>Processing</small><b>${d[5]}</b></div><div><small>From</small><b>${d[6]}</b></div></div><div class="go"><span>Explore ${d[0]} visas</span><i>${ic('arrow')}</i></div></div></a>`).join('');
 /* steps */
 const IL=[`<svg viewBox="0 0 84 84"><circle cx="38" cy="38" r="20" fill="#fff" stroke="#6b34b3" stroke-width="5"/><path d="m54 54 17 17" stroke="#6b34b3" stroke-width="7" stroke-linecap="round"/><path d="M38 26a8 8 0 0 1 8 8c0 6-8 14-8 14s-8-8-8-14a8 8 0 0 1 8-8z" fill="#00b070"/><circle cx="38" cy="34" r="3" fill="#fff"/></svg>`,
 `<svg viewBox="0 0 84 84"><rect x="10" y="14" width="64" height="56" rx="12" fill="#fff" stroke="#c4a6f0" stroke-width="2"/><circle cx="32" cy="38" r="10" fill="#9a6bdc"/><path d="M16 62c2-10 8-14 16-14s14 4 16 14z" fill="#6b34b3"/><rect x="50" y="28" width="18" height="5" rx="2.500" fill="#dccaf7"/><rect x="50" y="38" width="14" height="5" rx="2.500" fill="#dccaf7"/><circle cx="62" cy="60" r="12" fill="#00b070"/><path d="m56 60 5 5 8-9" stroke="#fff" stroke-width="3.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
 `<svg viewBox="0 0 84 84"><path d="M42 8 16 18v22c0 18 11 30 26 36 15-6 26-18 26-36V18z" fill="#fff" stroke="#00b070" stroke-width="4"/><rect x="30" y="38" width="24" height="20" rx="5" fill="#6b34b3"/><path d="M34 38v-6a8 8 0 0 1 16 0v6" fill="none" stroke="#6b34b3" stroke-width="4"/><circle cx="42" cy="48" r="3" fill="#fff"/><circle cx="68" cy="22" r="8" fill="#00b070"/><text x="68" y="26" font-size="11" font-weight="800" text-anchor="middle" fill="#fff" font-family="Sora">$</text></svg>`,
 `<svg viewBox="0 0 84 84"><rect x="20" y="8" width="44" height="58" rx="8" fill="#eee3fc" transform="rotate(-8 42 37)"/><rect x="22" y="12" width="44" height="58" rx="8" fill="#fff" stroke="#6b34b3" stroke-width="3"/><rect x="31" y="24" width="26" height="5" rx="2.500" fill="#c4a6f0"/><rect x="31" y="35" width="20" height="5" rx="2.500" fill="#c4a6f0"/><rect x="31" y="46" width="24" height="5" rx="2.500" fill="#c4a6f0"/><circle cx="60" cy="62" r="13" fill="#00b070"/><path d="m54 62 5 5 8-10" stroke="#fff" stroke-width="3.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
 `<svg viewBox="0 0 84 84"><path d="M8 62c14-34 52-34 68 0" fill="none" stroke="#c4a6f0" stroke-width="3" stroke-dasharray="3 6" stroke-linecap="round"/><path d="M38 24l16-6 6 3-10 10 6 14-5 2-9-10-8 6-3-2 6-9-9-4z" fill="#430f7a" transform="translate(4 4)"/><circle cx="62" cy="62" r="15" fill="none" stroke="#00b070" stroke-width="3" stroke-dasharray="3 3"/><path d="m55 62 5 5 9-10" stroke="#00b070" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`];
-const S=[['Search & compare','Tell us your goal and destination. See verified experts, fixed prices and reviews side by side.','Free · 2 minutes'],['Choose your expert','Pick a MARA or RCIC consultant by licence, language, reviews and timeline.','No hidden costs'],['Discuss Milestone','Discuss milestones and stagewise payments with your expert before proceeding.','Clear milestones'],['Submit Documents & Create file','Upload documents securely to your vault. Your consultant reviews and creates your file.','Secure vault'],['Track to arrival','Follow live status, get answers in chat, and join the expat community on landing.','Support 24/7']];
+const S=[['Search & compare','Tell us your goal and destination. See immigration experts, fixed prices and details side by side.','Free · 2 minutes'],['Choose your expert','Pick an immigration consultant by speciality, language and timeline.','No hidden costs'],['Discuss Milestone','Discuss milestones and stagewise payments with your expert before proceeding.','Clear milestones'],['Submit Documents & Create file','Upload documents over a secure HTTPS connection to your vault. Your consultant reviews and creates your file.','Secure vault'],['Track to arrival','Follow live status, get answers in chat, and join the expat community on landing.','Support 24/7']];
 let si=0;const drawS=()=>{$('#stp').innerHTML=S.map((s,i)=>`<div class="sc2 gc ${i==si?'on':''}" data-i="${i}"><div class="il"><span class="nb">${i+1}</span>${IL[i]}</div><h3>${s[0]}</h3><p>${s[1]}</p><span class="tg">${s[2]}</span></div>`).join('');$$('.sc2').forEach(b=>b.onclick=()=>{si=+b.dataset.i;drawS()})};drawS();if(!ST)setInterval(()=>{si=(si+1)%5;drawS()},3200);
 const fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 $('#ef').oninput=e=>{const v=e.target.value*1000;$('#ev2').textContent=$('#et').textContent=fmt(v);$('#a1').textContent=fmt(v*.2);$('#a2').textContent=fmt(v*.3);$('#a3').textContent=fmt(v*.4);if($('#a4'))$('#a4').textContent=fmt(v*.1);};
@@ -5129,7 +5128,7 @@ const STATIC_CL=[
   {title:'Escorted Tour By Partners',sub:'Europamundo | Cosmos | Globus | Trafalgar & More..',extra:'',btnText:'View More',btnType:'pill',theme:'light',bgImg:'/images/offers/escorted_tour.jpg',overlay:'linear-gradient(180deg,rgba(255,255,255,0.92) 0%,rgba(255,255,255,0.5) 45%,rgba(255,255,255,0) 75%)',cat:'Tours',href:'/tours'},
   {title:'Skilled Work Permits & Jobs',sub:'Germany Opportunity Card • UK Skilled Worker • Gulf Jobs',extra:'',btnText:'Explore Jobs',btnType:'pill',theme:'light',bgImg:'/images/offers/skilled_jobs.jpg',overlay:'linear-gradient(180deg,rgba(255,255,255,0.95) 0%,rgba(255,255,255,0.6) 45%,rgba(255,255,255,0) 75%)',cat:'Jobs',href:'/jobs'},
   {title:'Buy Forex & Earn Travel Rewards',sub:'Up to ₹ 3000.00 worth of Loyalty Points',extra:'',btnText:'Explore Forex',btnType:'pill',theme:'light',bgImg:'/images/offers/buy_forex_rewards.jpg',overlay:'linear-gradient(180deg,rgba(255,255,255,0.94) 0%,rgba(255,255,255,0.5) 45%,rgba(255,255,255,0) 75%)',cat:'Forex',href:'/forex'},
-  {title:'Move Abroad with Zero Risk.',sub:'Pay only when your visa milestones are completed. 100% Escrow Protected.',extra:'',btnText:'Check Eligibility',btnType:'pill',theme:'dark',bgImg:'/images/hero_luxury_relocation.jpg',overlay:'linear-gradient(180deg,rgba(15,23,42,0.9) 0%,rgba(15,23,42,0.58) 55%,rgba(15,23,42,0.28) 100%)',cat:'Visas',href:'/find-experts'},
+  {title:'Move Abroad with Clarity.',sub:'Pay only when your visa milestones are completed with Milestone Payments.',extra:'',btnText:'Check Eligibility',btnType:'pill',theme:'dark',bgImg:'/images/hero_luxury_relocation.jpg',overlay:'linear-gradient(180deg,rgba(15,23,42,0.9) 0%,rgba(15,23,42,0.58) 55%,rgba(15,23,42,0.28) 100%)',cat:'Visas',href:'/find-experts'},
   {title:'Order Forex Online',sub:'Delivered Home with Zero Convenience Fee',extra:'',btnText:'Buy Now',btnType:'pill',theme:'dark',bgImg:'/images/offers/order_forex_online.jpg',overlay:'linear-gradient(180deg,rgba(20,24,33,0.88) 0%,rgba(20,24,33,0.45) 45%,rgba(20,24,33,0) 75%)',cat:'Forex',href:'/forex'},
   {title:'Dubai',sub:'Feel the Wonder, Live the Luxury.',extra:'Starting at ₹ 34 500.00',btnText:'View More',btnType:'pill',theme:'dark',bgImg:'/images/offers/dubai_special.jpg',overlay:'linear-gradient(180deg,rgba(10,22,50,0.9) 0%,rgba(10,22,50,0.5) 50%,rgba(10,22,50,0) 80%)',cat:'Tours',href:'/tours?destination=Dubai'}
 ];
@@ -5273,15 +5272,15 @@ syncLiveClassifieds();
 window.addEventListener('pageshow', (e) => { if (e.persisted) syncLiveClassifieds(); });
 /* chat */
 const R={
-  indians_canada:{label:'Indians in Canada',n:1284,o:96,topics:[['visa-help','canada',3],['express-entry','canada']],m:[['Aman','Just got my Express Entry ITA! Any tips on what to prep first?',2],['Priya Nair','Congrats Aman! Start with police clearance certificates (PCC) and upfront medicals—those take longest.',1,'RCIC'],['me','Good to know! Roughly how long do IRCC medical results take?'],['Neha','Mine updated in about 10 days. Book an IRCC panel physician early.',4]]},
-  chinese_uk:{label:'Chinese in UK',n:972,o:61,topics:[['uk-skilled-worker','uk-skilled-worker',4],['graduate-route-jobs','uk-graduate-route'],['london-manchester-housing','uk-housing'],['nhs-banking-evisa','uk-life-banking']],m:[['Wei Lin','Switching from Graduate Route to Skilled Worker in London—did anyone need a fresh ATAS check?',6],['Daniel Whitfield','ATAS is only required for specific STEM research roles. Happy to check your SOC code.',3,'IAA'],['me','Does the new entrant salary discount apply if I graduated in the UK this year?'],['Mei Chen','Yes, it applies! Also check our #uk-skilled-worker and #london-manchester-housing subgroups.',4]]},
-  american_thailand:{label:'American Expats in Thailand',n:803,o:44,topics:[['dtv-non-o-visa','thailand',2],['bangkok-chiangmai','thailand']],m:[['Mark','Anyone renewing their DTV or Non-O extension in Bangkok this month?',5],['Suda K.','Yes, TM.30 receipt + bank statement worked smoothly at Chaengwattana.',5,'Advisor'],['me','Nice! Did they ask for a Thai bank letter or US statement?']]},
-  uae:{label:'Expats in UAE',n:645,o:52,topics:[['dubai-golden-visa','uae',2],['freezone-banking','uae']],m:[['Karan','Golden Visa process still taking around 2 weeks?',0],['Amira Haddad','Yes, once Emirates ID, degree attestation, and salary proof are ready.',7,'Counsel']]},
-  students:{label:'Global Students',n:2310,o:187,topics:[['ielts-cas-offers','travel',5],['student-housing','lifestyle']],m:[['Ananya','Which IELTS score do UK universities usually ask for?',4],['Liam','Usually 6.5 overall, though Russell Group courses sometimes want 7.0.',2],['me','Thanks both! Checking my university offer letter now.']]}
+  indians_canada:{label:'Indians in Canada',topics:[['visa-help','canada',3],['express-entry','canada']],m:[['Aman','Just got my Express Entry ITA! Any tips on what to prep first?',2],['Priya Nair','Congrats Aman! Start with police clearance certificates (PCC) and upfront medicals—those take longest.',1],['me','Good to know! Roughly how long do IRCC medical results take?'],['Neha','Mine updated in about 10 days. Book an IRCC panel physician early.',4]]},
+  chinese_uk:{label:'Chinese in UK',topics:[['uk-skilled-worker','uk-skilled-worker',4],['graduate-route-jobs','uk-graduate-route'],['london-manchester-housing','uk-housing'],['nhs-banking-evisa','uk-life-banking']],m:[['Wei Lin','Switching from Graduate Route to Skilled Worker in London—did anyone need a fresh ATAS check?',6],['Daniel Whitfield','ATAS is only required for specific STEM research roles. Happy to check your SOC code.',3],['me','Does the new entrant salary discount apply if I graduated in the UK this year?'],['Mei Chen','Yes, it applies! Also check our #uk-skilled-worker and #london-manchester-housing subgroups.',4]]},
+  american_thailand:{label:'American Expats in Thailand',topics:[['dtv-non-o-visa','thailand',2],['bangkok-chiangmai','thailand']],m:[['Mark','Anyone renewing their DTV or Non-O extension in Bangkok this month?',5],['Suda K.','Yes, TM.30 receipt + bank statement worked smoothly at Chaengwattana.',5],['me','Nice! Did they ask for a Thai bank letter or US statement?']]},
+  uae:{label:'Expats in UAE',topics:[['dubai-golden-visa','uae',2],['freezone-banking','uae']],m:[['Karan','Golden Visa process still taking around 2 weeks?',0],['Amira Haddad','Yes, once Emirates ID, degree attestation, and salary proof are ready.',7]]},
+  students:{label:'Global Students',topics:[['ielts-cas-offers','travel',5],['student-housing','lifestyle']],m:[['Ananya','Which IELTS score do UK universities usually ask for?',4],['Liam','Usually 6.5 overall, though Russell Group courses sometimes want 7.0.',2],['me','Thanks both! Checking my university offer letter now.']]}
 };
 let room='indians_canada',mt=[];
 const drawRooms=()=>{
-  $('#chs').innerHTML=Object.keys(R).map(k=>`<button class="ch ${k==room?'on':''}" data-r="${k}"><span class="h">#</span><span>${R[k].label}</span><em>${k==room?'live':R[k].o}</em></button>`).join('');
+  $('#chs').innerHTML=Object.keys(R).map(k=>`<button class="ch ${k==room?'on':''}" data-r="${k}"><span class="h">#</span><span>${R[k].label}</span>${k==room?'<em>live</em>':''}</button>`).join('');
   $$('.ch[data-r]').forEach(b=>b.onclick=()=>{room=b.dataset.r;playChat()});
   const th=$('#topics-hd'),tl=$('#topics-list');
   if(th&&tl){
@@ -5291,18 +5290,15 @@ const drawRooms=()=>{
   }
 };
 const msg=(m,i)=>{const me=m[0]=='me';return`<div class="m ${me?'me':''}">${av(me?0:m[2],34)}<div class="b"><small>${me?'You':m[0]}${m[3]?`<span class="bdg">${m[3]}</span>`:''}</small>${m[1]}</div></div>`};
-function playChat(){mt.forEach(clearTimeout);mt=[];drawRooms();const r=R[room];$('#chn').textContent='# '+r.label;$('#chm').textContent=r.n.toLocaleString('en-US')+' members · '+r.o+' online';$('#ms').innerHTML='';$('#mbs').innerHTML=['Priya N.','Aman K.','Neha S.','Sara L.','Rohan P.'].map((n,i)=>`<div class="mb">${av(i+1,30)}<i></i>${n}</div>`).join('');
+function playChat(){mt.forEach(clearTimeout);mt=[];drawRooms();const r=R[room];$('#chn').textContent='# '+r.label;$('#chm').textContent='Topic discussion room';$('#ms').innerHTML='';$('#mbs').innerHTML=['Priya N.','Aman K.','Neha S.','Sara L.','Rohan P.'].map((n,i)=>`<div class="mb">${av(i+1,30)}<i></i>${n}</div>`).join('');
 if(ST){$('#ms').innerHTML=r.m.map(msg).join('');return}
 r.m.forEach((m,i)=>{mt.push(setTimeout(()=>{$('#ty').style.visibility='visible'},i*1900));mt.push(setTimeout(()=>{$('#ty').style.visibility='hidden';$('#ms').insertAdjacentHTML('beforeend',msg(m,i))},i*1900+1200))});mt.push(setTimeout(playChat,r.m.length*1900+3500))}
 playChat();
 /* compare */
-const CP=[['Payments','Milestone escrow ( Payments stagewise)','Large upfront payment'],['Consultant check','Licence verified (MARA / RCIC)','Self-declared, hard to verify'],['Fees','Fixed price and clearly define milestone','Hidden add-ons and surprises'],['Progress','Live timeline and document vault','Calls and emails to chase'],['If things go wrong','Funds protected, mediated refunds','Little recourse'],['Choice','Compare Multiple experts instantly','One agent, one quote']];
+const CP=[['Payments','Milestone payments (stagewise)','Large upfront payment'],['Consultant profiles','Transparent profiles & pricing','Self-declared, hard to verify'],['Fees','Fixed price and clearly defined milestones','Hidden add-ons and surprises'],['Progress','Live timeline and document vault','Calls and emails to chase'],['If things go wrong','Funds protected, mediated refunds','Little recourse'],['Choice','Compare multiple experts instantly','One agent, one quote']];
 $('#cpt').innerHTML=`<div class="hd"></div><div class="hd tv">${ic('shield')}Abroad Zen</div><div class="hd ot">Traditional agents</div>`+CP.map((r,i)=>`<div class="lb"><b>${r[0]}</b></div><div class="tv ${i==CP.length-1?'lst':''}"><span class="ok">${ic('check')}</span><span class="tx">${r[1]}</span></div><div class="ot"><span class="no">${ic('x')}</span><span class="tx">${r[2]}</span></div>`).join('');
-/* reviews */
-const RV=[['Aman Kapoor','Delhi → Toronto · Express Entry PR','Escrow made the difference. I paid in stages and could see every milestone clear. My ITA came in 4 months and I never felt in the dark.',2],['Sarah Mitchell','Manchester → Sydney · Skilled visa','Found a MARA agent in minutes, compared three quotes and picked the best fit. The live chat answered my questions at midnight.',5],['Chidi Okafor','Lagos → Berlin · Opportunity Card','The community chat helped me find housing before I landed. Fixed fees and a verified consultant, exactly what I needed.',6]];
-$('#rvg').innerHTML=`<div class="rsum gc rv"><b>4.8</b>${stars(5)}<p>Based on 12,480 verified reviews</p><div class="bars">${[[5,88],[4,9],[3,2],[2,1]].map(x=>`<div>${x[0]}<i><s style="width:${x[1]}%"></s></i>${x[1]}%</div>`).join('')}</div></div>`+RV.map(r=>`<article class="rv2 gc lift rv">${stars(5)}<q>${r[2]}</q><div class="who">${av(r[3],46)}<div><b>${r[0]}</b><small>${r[1]}</small></div></div></article>`).join('');
 /* faq */
-const FQ=[['How does Abroad Zen escrow work?','You pay once into Abroad Zen escrow. Funds are released in agreed installments: 1st installment of payment upon document verification, 2nd installment upon application filing, and Final payment upon visa decision. (All milestone and payment percentages shall be decided and mutually agreed upon between the consultant and applicant before starting the process)'],['Are the consultants really licensed?','Yes. We check MARA, RCIC and bar association registers before approval and re-verify licences every quarter. The licence number is shown on every profile.'],['What does it cost to use Abroad Zen?','Searching, comparing and joining the community is free. Consultants set fixed fees shown upfront; Abroad Zen adds a small, transparent service fee at checkout.'],['What if a milestone is not completed?','The funds for that milestone stay in escrow. Our team mediates, and you can request a refund or switch to another verified consultant.'],['Can I use Abroad Zen for tours and study as well?','Yes. Tours with visa support, study applications, global careers and housing are all available on the same platform.'],['Which countries are supported?','62 countries today, including Canada, the UK, Australia, the UAE, Germany, Japan, Ireland and New Zealand, with more added every month.']];
+const FQ=[['How do Abroad Zen milestone payments work?','You pay into Abroad Zen milestone payments. Funds are released in agreed installments: 1st installment upon document review, 2nd installment upon application filing, and Final payment upon visa decision. (All milestone and payment percentages shall be decided and mutually agreed upon between the consultant and applicant before starting the process)'],['How do I choose a consultant?','Compare consultant profiles, specialities, languages, and upfront milestone terms on Abroad Zen before booking.'],['What does it cost to use Abroad Zen?','Searching, comparing and joining the community is free. Consultants set fixed fees shown upfront; Abroad Zen adds a small, transparent service fee at checkout.'],['What if a milestone is not completed?','The funds for that milestone stay protected. Our team mediates, and you can request a refund or switch to another consultant.'],['Can I use Abroad Zen for tours and study as well?','Yes. Tours with visa support, study applications, global careers and housing are all available on the same platform.'],['Which countries are supported?','We support visa guides and mobility pathways across destinations worldwide, including Canada, the UK, Australia, the UAE, Germany, Japan, Ireland and New Zealand.']];
 const drawF=o=>{$('#faq').innerHTML=FQ.map((q,i)=>`<div class="qa ${i==o?'on':''}"><button data-i="${i}">${q[0]}<i>${ic('plus')}</i></button><div class="an">${q[1]}</div></div>`).join('');$$('.qa button').forEach(b=>b.onclick=()=>drawF(b.parentElement.classList.contains('on')?-1:+b.dataset.i))};drawF(0);
 rvObs();
 
@@ -5452,20 +5448,6 @@ const SHOWCASE_DATA = {
         img: '/images/greece-cricket-card.png'
       },
       {
-        title: 'Arjun Mehta',
-        flag: 'ca',
-        sub: 'Canada PR & Study · Hyderabad',
-        badge: '👑 TOP RATED RCIC',
-        col1Label: 'TYPE',
-        col1Val: 'EXPRESS ENTRY',
-        col2Label: 'EXP',
-        col2Val: '10+ YRS',
-        col3Label: 'RATING',
-        col3Val: '★ 4.9 (312)',
-        href: '/expert/d1',
-        img: '/experts/arjun_mehta.jpg'
-      },
-      {
         title: 'UNITED KINGDOM',
         flag: 'gb',
         sub: 'NHS Registered Nurse · Work Permit',
@@ -5524,130 +5506,17 @@ const SHOWCASE_DATA = {
     ]
   },
   experts: {
-    title: 'Verified Visa &amp; <span class="sh-grad">Immigration Experts</span>',
-    subtitle: 'Compare licensed MARA, RCIC, OISC consultants and lawyers with 100% milestone escrow protection',
+    title: 'Visa &amp; <span class="sh-grad">Immigration Experts</span>',
+    subtitle: 'Compare immigration consultants and lawyers with milestone payment protection',
     viewAllHref: '/find-experts',
-    viewAllText: 'Show all experts (150+)',
-    items: [
-      {
-        title: 'Arjun Mehta',
-        flag: 'ca',
-        sub: 'Canada PR & Study · Hyderabad',
-        badge: '',
-        col1Label: 'TYPE',
-        col1Val: 'PR & STUDY',
-        col2Label: 'EXP',
-        col2Val: '10+ YRS',
-        col3Label: 'RATING',
-        col3Val: '★ 4.9 (312)',
-        href: '/expert/d1',
-        img: '/experts/arjun_mehta.jpg'
-      },
-      {
-        title: 'Priya Sharma',
-        flag: 'gb',
-        sub: 'UK & Australia Specialist · Mumbai',
-        badge: '',
-        col1Label: 'TYPE',
-        col1Val: 'SKILLED VISA',
-        col2Label: 'EXP',
-        col2Val: '8+ YRS',
-        col3Label: 'RATING',
-        col3Val: '★ 4.8 (198)',
-        href: '/expert/d2',
-        img: '/experts/priya_sharma.jpg'
-      },
-      {
-        title: 'Karthik Reddy',
-        flag: 'us',
-        sub: 'US Immigration Attorney · Bangalore',
-        badge: '',
-        col1Label: 'TYPE',
-        col1Val: 'H-1B & EB-1',
-        col2Label: 'EXP',
-        col2Val: '12+ YRS',
-        col3Label: 'RATING',
-        col3Val: '★ 5.0 (421)',
-        href: '/expert/d3',
-        img: '/experts/karthik_reddy.jpg'
-      },
-      {
-        title: 'Deepa Nair',
-        flag: 'ca',
-        sub: 'PR & Citizenship · Chennai',
-        badge: '',
-        col1Label: 'TYPE',
-        col1Val: 'CANADIAN PR',
-        col2Label: 'EXP',
-        col2Val: '18+ YRS',
-        col3Label: 'RATING',
-        col3Val: '★ 4.9 (389)',
-        href: '/expert/d6',
-        img: '/experts/deepa_nair.jpg'
-      },
-      {
-        title: 'Rahul Kapoor',
-        flag: 'de',
-        sub: 'Germany Blue Card · Pune',
-        badge: '',
-        col1Label: 'TYPE',
-        col1Val: 'BLUE CARD',
-        col2Label: 'EXP',
-        col2Val: '7+ YRS',
-        col3Label: 'RATING',
-        col3Val: '★ 4.8 (142)',
-        href: '/expert/d5',
-        img: '/experts/rahul_kapoor.jpg'
-      },
-      {
-        title: 'Sneha Joshi',
-        flag: 'au',
-        sub: 'NZ & Australia Skilled · Nagpur',
-        badge: '🛡️ IAA-0023456',
-        col1Label: 'TYPE',
-        col1Val: 'SKILLED PR',
-        col2Label: 'EXP',
-        col2Val: '9+ YRS',
-        col3Label: 'RATING',
-        col3Val: '★ 4.7 (203)',
-        href: '/expert/d8',
-        img: '/experts/sneha_joshi.jpg'
-      },
-      {
-        title: 'Amir Khan',
-        flag: 'gb',
-        sub: 'Immigration Lawyer & Appeals · Hyd',
-        badge: '🛡️ BAR-HYD-3344',
-        col1Label: 'TYPE',
-        col1Val: 'APPEALS & LAW',
-        col2Label: 'EXP',
-        col2Val: '11+ YRS',
-        col3Label: 'RATING',
-        col3Val: '★ 4.9 (97)',
-        href: '/expert/d9',
-        img: '/experts/amir_khan.jpg'
-      },
-      {
-        title: 'Nisha Agarwal',
-        flag: 'ca',
-        sub: 'Student Visa Counsellor · Delhi',
-        badge: '🛡️ STUDY COUNSEL',
-        col1Label: 'TYPE',
-        col1Val: 'STUDENT VISA',
-        col2Label: 'EXP',
-        col2Val: '7+ YRS',
-        col3Label: 'RATING',
-        col3Val: '★ 4.7 (563)',
-        href: '/expert/d4',
-        img: '/experts/nisha_agarwal.jpg'
-      }
-    ]
+    viewAllText: 'Show all experts',
+    items: []
   },
   jobs: {
-    title: 'Verified Global Jobs <span class="sh-grad">&amp; Work Permits</span>',
-    subtitle: 'Direct employer hiring, verified contracts, and work visa support across top destinations',
+    title: 'Global Jobs <span class="sh-grad">&amp; Work Permits</span>',
+    subtitle: 'Direct employer hiring and work visa support across top destinations',
     viewAllHref: '/jobs',
-    viewAllText: 'Show all jobs (120+)',
+    viewAllText: 'Show all jobs',
     items: [
       {
         title: 'GREECE',
@@ -5976,7 +5845,7 @@ const SHOWCASE_DATA = {
         title: 'UNITED ARAB<br>EMIRATES',
         flag: 'ae',
         sub: 'Dubai Luxury Safari & Marina',
-        badge: 'VERIFIED PATHWAY',
+        badge: 'POPULAR PATHWAY',
         col1Label: 'TYPE',
         col1Val: 'E-VISA',
         col2Label: 'VALID',
@@ -6130,7 +5999,7 @@ const SHOWCASE_DATA = {
         col2Label: 'VALID',
         col2Val: '1 YEAR',
         col3Label: 'CONSULT',
-        col3Val: 'ESCROW 100%',
+        col3Val: 'MILESTONE PAY',
         href: '/jobs',
         img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&h=1200&fit=crop&q=90'
       },
@@ -6151,10 +6020,10 @@ const SHOWCASE_DATA = {
     ]
   },
   homes: {
-    title: 'Verified Stays &amp; <span class="sh-grad">Relocation Homes</span>',
-    subtitle: 'Furnished student residences, expat flats, and verified long-term rentals with milestone escrow protection worldwide.',
+    title: 'Relocation Stays &amp; <span class="sh-grad">Homes</span>',
+    subtitle: 'Furnished student residences, expat flats, and long-term rentals with milestone payment support worldwide.',
     viewAllHref: '/self-apply',
-    viewAllText: 'Explore all relocation stays (180+)',
+    viewAllText: 'Explore relocation stays',
     items: [
       {
         title: 'LONDON STUDENT RESIDENCE',
@@ -6202,7 +6071,7 @@ const SHOWCASE_DATA = {
         title: 'MELBOURNE CARLTON RESIDENCE',
         flag: 'au',
         sub: 'University Hub · Steps to UniMelb & RMIT',
-        badge: 'VERIFIED CAMPUS',
+        badge: 'CAMPUS HOUSING',
         col1Label: 'TYPE',
         col1Val: 'STUDENT APARTMENT',
         col2Label: 'ESCROW',
@@ -6229,10 +6098,10 @@ const SHOWCASE_DATA = {
     ]
   },
   visas: {
-    title: 'Verified Visas &amp; <span class="sh-grad">PR Pathways</span>',
-    subtitle: 'Government recognized immigration streams, Express Entry, work permits, and golden visas across 193+ countries.',
+    title: 'Visas &amp; <span class="sh-grad">PR Pathways</span>',
+    subtitle: 'Immigration streams, Express Entry, work permits, and golden visas worldwide.',
     viewAllHref: '/find-experts',
-    viewAllText: 'Explore all visa pathways (300+)',
+    viewAllText: 'Explore all visa pathways',
     items: [
       {
         title: 'CANADA EXPRESS ENTRY PR',
@@ -6244,7 +6113,7 @@ const SHOWCASE_DATA = {
         col2Label: 'TIMELINE',
         col2Val: '6 MONTHS',
         col3Label: 'PROTECT',
-        col3Val: '100% ESCROW',
+        col3Val: 'MILESTONE PAY',
         href: '/visa/canada?purpose=Express+Entry+PR',
         img: 'https://images.unsplash.com/photo-1503614472-8c93d56e92ce?w=800&h=1200&fit=crop&q=90'
       },
@@ -6258,7 +6127,7 @@ const SHOWCASE_DATA = {
         col2Label: 'VALID',
         col2Val: '1 YEAR',
         col3Label: 'CONSULT',
-        col3Val: 'ESCROW 100%',
+        col3Val: 'MILESTONE PAY',
         href: '/visa/germany?purpose=Opportunity+Card',
         img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&h=1200&fit=crop&q=90'
       },
@@ -6410,9 +6279,9 @@ window.scrollCatTrack = function(trackId, dir) {
 };
 
 const AIRBNB_CATEGORIES = [
-  { id: 'experts', title: 'Top Licensed Immigration Experts & Lawyers', href: '/find-experts', key: 'experts' },
+  { id: 'experts', title: 'Immigration Experts & Lawyers', href: '/find-experts', key: 'experts' },
   { id: 'universities', title: 'Top Global Universities & Admissions', href: '/universities', key: 'universities' },
-  { id: 'jobs', title: 'Verified Global Jobs & Work Permits', href: '/jobs', key: 'jobs' },
+  { id: 'jobs', title: 'Global Jobs & Work Permits', href: '/jobs', key: 'jobs' },
   { id: 'tours', title: 'Check out Tours & Travel Packages', href: '/tours', key: 'tours' },
   { id: 'visas', title: 'Popular Visas & PR Pathways', href: '/find-experts', key: 'visas' }
 ];
@@ -6565,12 +6434,12 @@ const airbnbPlaceholders = {
   jobs: 'e.g. Software Engineer, Healthcare in UK...',
   stays: 'e.g. London student loft, Toronto expat condo...',
   tours: 'e.g. Europe tour, Greece Cricket series...',
-  experts: 'e.g. Canada Student Visa, Arjun Mehta RCIC...',
+  experts: 'e.g. Canada Student Visa, PR Consultant...',
   homes: 'e.g. London student loft, Toronto expat condo...',
-  services: 'e.g. Regulated RCIC / MARA consultant...',
+  services: 'e.g. Immigration consultant...',
   experiences: 'e.g. Europe tour, Dubai luxury stay...',
   universities: 'e.g. University of Toronto, Oxford admissions...',
-  offers: 'e.g. Milestone escrow cashback, discounts...'
+  offers: 'e.g. Milestone payments, consultation packages...'
 };
 
 $$('.airbnb-cat-tab').forEach(btn => {
@@ -6969,7 +6838,7 @@ const heroTabHelpers = {
   universities: 'Pick your study destination, degree level and field to explore top global universities.',
   pr: 'Explore permanent residency, Golden Visa, and citizenship pathways across top countries.',
   services: 'Pick the destination, holiday package or travel service and timing that match your trip.',
-  community: 'Connect with verified expats, peers and country communities.'
+  community: 'Connect with expats, peers and country communities.'
 };
 
 const PURPOSE_EXPERT_OPTIONS = {
@@ -6997,7 +6866,7 @@ const PURPOSE_EXPERT_OPTIONS = {
     'Relocation provider'
   ],
   'Permanent residence / Migration': [
-    'Licensed immigration consultant',
+    'Immigration consultant',
     'Immigration lawyer',
     'Skills assessment / Credential evaluation agency',
     'Language test / Coaching provider',
@@ -7557,12 +7426,12 @@ if (cinForm && cinInput) {
       if (ty) ty.style.visibility = 'hidden';
       const replies = [
         "Great question! Make sure to verify your documents in the vault first.",
-        "Yes! Many expats in this group have done this. Check the guide or ask a verified consultant.",
+        "Yes! Many expats in this group have done this. Check the guide or ask an immigration consultant.",
         "Thanks for sharing! You can also check our classifieds and community threads.",
-        "Confirmed! We recommend booking a 15-min discovery call with a licensed consultant."
+        "Confirmed! We recommend booking a 15-min discovery call with an immigration consultant."
       ];
       const botReply = replies[Math.floor(Math.random() * replies.length)];
-      const botMsgHtml = `<div class="m">${av(1,34)}<div class="b"><small>Consultant<span class="bdg">Verified</span></small>${botReply}</div></div>`;
+      const botMsgHtml = `<div class="m">${av(1,34)}<div class="b"><small>Community Bot</small>${botReply}</div></div>`;
       ms.insertAdjacentHTML('beforeend', botMsgHtml);
       ms.scrollTop = ms.scrollHeight;
     }, 1100);

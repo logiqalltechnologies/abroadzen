@@ -3773,22 +3773,22 @@ return (
         <div className="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-xs sm:text-[13px] font-semibold tracking-wide">
           <div className="flex items-center gap-2 text-emerald-400">
             <span className="text-base sm:text-lg">🛡️</span>
-            <span className="text-slate-100 whitespace-nowrap">Milestone Escrow Protection</span>
+            <span className="text-slate-100 whitespace-nowrap">Milestone Payments Protection</span>
           </div>
           <div className="hidden sm:block w-px h-4 bg-slate-700 shrink-0" />
           <div className="flex items-center gap-2 text-sky-400">
             <span className="text-base sm:text-lg">⚖️</span>
-            <span className="text-slate-100 whitespace-nowrap">Licensed MARA &amp; RCIC Affiliates</span>
+            <span className="text-slate-100 whitespace-nowrap">Immigration Consultants &amp; Lawyers</span>
           </div>
           <div className="hidden sm:block w-px h-4 bg-slate-700 shrink-0" />
           <div className="flex items-center gap-2 text-amber-400">
             <span className="text-base sm:text-lg">🔒</span>
-            <span className="text-slate-100 whitespace-nowrap">AES-256 Encrypted Document Vault</span>
+            <span className="text-slate-100 whitespace-nowrap">Secure HTTPS Document Vault</span>
           </div>
           <div className="hidden sm:block w-px h-4 bg-slate-700 shrink-0" />
           <div className="flex items-center gap-2 text-teal-400">
             <span className="text-base sm:text-lg">⚡</span>
-            <span className="text-slate-100 whitespace-nowrap">Verified Consultant Network</span>
+            <span className="text-slate-100 whitespace-nowrap">Consultant Network</span>
           </div>
         </div>
       </section>
@@ -4177,7 +4177,7 @@ return (
                     How Abroad Zen Works?
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
-                    100% Escrow protected visa &amp; immigration pathways in 3 milestone stages.
+                    Milestone-protected visa &amp; immigration pathways in 3 stages.
                   </p>
                 </div>
                 <div className="flex items-center gap-3 shrink-0">
@@ -4400,13 +4400,13 @@ return (
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <span className="inline-block px-2.5 py-0.5 rounded-md bg-amber-500/10 text-amber-900 text-[10px] font-black uppercase tracking-wider mb-2 border border-amber-500/20">
-                        100% ESCROW SAFETY
+                        MILESTONE PAYMENTS
                       </span>
                       <h4 className="text-xl sm:text-2xl font-black text-slate-950 tracking-tight leading-tight">
-                        Verified Legal Experts
+                        Immigration Legal Experts
                       </h4>
                       <p className="mt-1 text-xs sm:text-[13px] font-semibold text-slate-700">
-                        MARA &amp; RCIC Affiliated • Pay in 3 Stages upon Approval
+                        Stagewise Payments • Pay in 3 Milestones
                       </p>
                     </div>
                     <span className="w-10 h-10 rounded-full bg-[#0052cc] text-white flex items-center justify-center shadow-md shrink-0 group-hover:scale-110 group-hover:bg-[#0065ff] transition-all">
@@ -5191,7 +5191,7 @@ return (
                     </span>
                     <div className="flex items-center gap-1.5 text-[10px] text-slate-500 font-medium">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                      <span>1,420+ students &amp; expats online</span>
+                      <span>Active expat discussions</span>
                     </div>
                   </div>
                 </div>
@@ -5435,7 +5435,7 @@ return (
                   <div className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
                     <Check className="w-3 h-3 stroke-[3]" />
                   </div>
-                  <span>100% Escrow Milestone Protection Guarantee</span>
+                  <span>Milestone Payment Protection</span>
                 </div>
               </div>
 
@@ -5462,7 +5462,7 @@ return (
 
                 <div className="flex items-center justify-center gap-1.5 text-[10px] text-slate-500 font-medium">
                   <Lock className="w-3 h-3 text-slate-400" />
-                  <span>256-Bit SSL Secured • Instant Activation</span>
+                  <span>Secure HTTPS Connection • Instant Activation</span>
                 </div>
 
                 {/* Explicit Back / Exit CTA for mobile users */}
