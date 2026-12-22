@@ -166,11 +166,19 @@ async function main() {
     }
 
     // Check private routes noindex headers
-    for (const priv of ['/traveller/dashboard', '/service-provider/dashboard', '/admin', '/checkout', '/job-drives']) {
+    for (const priv of ['/traveller/dashboard', '/service-provider/dashboard', '/admin', '/checkout']) {
       const res = await fetch(`${baseUrl}${priv}`, { redirect: 'manual' });
       const xRobots = (res.headers.get('x-robots-tag') || '').toLowerCase();
       if (!xRobots.includes('noindex')) {
         fail(`${priv}: missing X-Robots-Tag noindex header`);
+      }
+    }
+
+    // Check unpublished routes return 404
+    for (const unpub of ['/job-drives', '/job-drives/canada']) {
+      const res = await fetch(`${baseUrl}${unpub}`, { redirect: 'manual' });
+      if (res.status !== 404) {
+        fail(`${unpub}: expected 404, got ${res.status}`);
       }
     }
 

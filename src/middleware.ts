@@ -6,6 +6,13 @@ export const onRequest = async (context: any, next: any): Promise<Response> => {
   const host = context.request.headers.get('host') || url.host;
   const path = url.pathname;
 
+  if (path === '/job-drives' || path.startsWith('/job-drives/')) {
+    return new Response('Not Found', {
+      status: 404,
+      headers: { 'Content-Type': 'text/plain', 'X-Robots-Tag': 'noindex, nofollow' },
+    });
+  }
+
   // Enforce HTTPS & apex-to-www canonical domain in production
   if (proto === 'http' && !host.includes('localhost') && !host.includes('127.0.0.1')) {
     const targetHost = host === 'abroadzen.com' ? 'www.abroadzen.com' : host;
@@ -47,7 +54,6 @@ export const onRequest = async (context: any, next: any): Promise<Response> => {
     /^\/auth(\/|$)/,
     /^\/admin(\/|$)/,
     /^\/dt(\/|$)/,
-    /^\/job-drives(\/|$)/,
     /^\/login(\/|$)/,
     /^\/signup(\/|$)/,
     /^\/ielts(\/|$)/,
