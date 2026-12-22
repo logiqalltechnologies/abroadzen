@@ -907,7 +907,7 @@ export function JobsPortal() {
                     <label key={item.label} className="flex items-center gap-2 cursor-pointer text-xs text-[#475569] font-medium group">
                       <input type="checkbox" checked={selectedCountry.toLowerCase() === item.match} onChange={() => setSelectedCountry(selectedCountry.toLowerCase() === item.match ? "All" : item.label)} className="rounded text-[#ef4444] border-red-200 w-4 h-4 accent-[#ef4444]" />
                       <span className="flex-1 group-hover:text-navy transition-colors">{item.flag} {item.label}</span>
-                      <span className="text-[10px] text-[#94b0c4] font-bold">{liveCount}</span>
+                      {liveCount > 0 && (<span className="text-[10px] text-[#94b0c4] font-bold">{liveCount}</span>)}
                     </label>
                     );
                   })}
@@ -932,7 +932,7 @@ export function JobsPortal() {
                         <input type="checkbox" checked={selectedCategory === item.label} onChange={() => setSelectedCategory(selectedCategory === item.label ? "All" : item.label)} className="rounded text-[#ef4444] border-red-200 w-4 h-4 accent-[#ef4444]" />
                         <CategoryIcon className="w-3.5 h-3.5 text-[#94b0c4] group-hover:text-[#ef4444] transition-colors" />
                         <span className="flex-1 group-hover:text-navy transition-colors">{item.label}</span>
-                        <span className="text-[10px] text-[#94b0c4] font-bold">{liveCount}</span>
+                        {liveCount > 0 && (<span className="text-[10px] text-[#94b0c4] font-bold">{liveCount}</span>)}
                       </label>
                     );
                   })}

@@ -29,7 +29,7 @@ function Toast({ message, visible, onClose }: { message: string, visible: boolea
 const faqs = [
     {
         question: "How does Abroad Zen Milestone Escrow protect my payments?",
-        answer: "With Abroad Zen Milestone Escrow, your funds are never paid upfront to the consultant. Funds are locked securely in an escrow vault and released only in verified phases: 1st installment of payment on agreement signing and document verification, 02nd installment of payment upon visa filing with official government receipt, and Final payment only when your final visa milestone or decision outcome is reached. (All milestone and payment percentages shall be decided and mutually agreed upon between the consultant and applicant before starting the process).",
+        answer: "With Abroad Zen Milestone Escrow, your funds are never paid upfront to the consultant. Funds are locked securely in an escrow vault and released only in verified phases: 1st installment of payment on agreement signing and document verification, 2nd installment of payment upon visa filing with official government receipt, and Final payment only when your final visa milestone or decision outcome is reached. (All milestone and payment percentages shall be decided and mutually agreed upon between the consultant and applicant before starting the process).",
     },
     {
         question: "How do I book a consultation with a verified immigration lawyer?",

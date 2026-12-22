@@ -1214,7 +1214,7 @@ export const Consultations: React.FC<ConsultationsProps> = ({ activeTab, setActi
             <p className="text-[#675f80] text-[11px]">Released when all mandatory checklist items are verified.</p>
           </div>
           <div className="p-5 bg-[#f7f2fe]/60 rounded-2xl border border-[#dccaf7]/70 space-y-1.5">
-            <span className="text-[10px] font-black uppercase tracking-wider text-[#581db5]">02nd installment of payment</span>
+            <span className="text-[10px] font-black uppercase tracking-wider text-[#581db5]">2nd installment of payment</span>
             <h4 className="font-extrabold text-[#1b1233]">Embassy / VFS Filing</h4>
             <p className="text-[#675f80] text-[11px]">Released when official visa submission receipt is generated.</p>
           </div>
