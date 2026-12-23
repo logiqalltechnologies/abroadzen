@@ -8,7 +8,6 @@ const SITE_URL = 'https://www.abroadzen.com';
 const STATIC_PUBLIC_ROUTES: Array<{ path: string; changefreq: string; priority: string }> = [
   { path: '/', changefreq: 'daily', priority: '1.0' },
   { path: '/find-experts', changefreq: 'daily', priority: '0.9' },
-  { path: '/planner', changefreq: 'weekly', priority: '0.9' },
   { path: '/pr-residency', changefreq: 'weekly', priority: '0.9' },
   { path: '/pricing', changefreq: 'weekly', priority: '0.9' },
   { path: '/universities', changefreq: 'weekly', priority: '0.8' },

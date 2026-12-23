@@ -13,7 +13,6 @@ const ROUTES = [
   '/jobs',
   '/tours',
   '/pr-residency',
-  '/planner',
   '/ai-tools',
   '/community',
   '/login',

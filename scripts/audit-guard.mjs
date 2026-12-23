@@ -67,7 +67,6 @@ async function main() {
       '/tours',
       '/pr-residency',
       '/ai-tools',
-      '/planner',
       '/community',
       '/contact',
       '/visas',
@@ -110,15 +109,12 @@ async function main() {
       }
     }
 
-    // Specific /planner checks
-    const plannerHtml = pageHtml.get('/planner') || '';
-    if (!plannerHtml.includes('name="az-build"')) fail('/planner: missing az-build marker');
+    // Specific /planner removed check
     if (!(pageHtml.get('/') || '').includes('name="az-build"')) fail('/: missing az-build marker');
-    const subtitleCount = (plannerHtml.match(/Everything you need for visas, immigration, and global mobility\./g) || []).length;
-    if (subtitleCount !== 1) fail(`/planner: hero subtitle count is ${subtitleCount}, expected 1`);
-    const trustCount = (plannerHtml.match(/Milestone Payments Protection/g) || []).length;
-    if (trustCount < 1 || trustCount > 2) fail(`/planner: trust strip Milestone Payments Protection count is ${trustCount}`);
-    if (/Chardham|JOIN DISCORD/i.test(plannerHtml)) fail('/planner: Chardham or JOIN DISCORD still present');
+    const plannerRes = await fetch(`${baseUrl}/planner`, { redirect: 'manual' });
+    if (plannerRes.status !== 404) {
+      fail(`/planner: expected HTTP 404 (removed), got ${plannerRes.status}`);
+    }
 
     // Specific /universities checks
     const univHtml = pageHtml.get('/universities') || '';
