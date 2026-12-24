@@ -201,7 +201,7 @@ try {
 <!DOCTYPE html>
 <html lang="en" data-build="AZ-2026-12-22-audit-clean"><head><meta charset="utf-8"><meta name="az-build" content="AZ-2026-12-22-audit-clean"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
 <title>AbroadZen — Visas, Immigration Experts &amp; Global Mobility</title>
-<meta name="description" content="AbroadZen — Compare immigration consultants, explore visa pathways, global universities, jobs, and milestone payments.">
+<meta name="description" content="Abroad Zen helps you move abroad with visa guidance, immigration consultants, study, jobs and tours, with milestone-based payments.">
 <meta property="og:image" content="https://www.abroadzen.com/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.abroadzen.com/og-image.jpg">
@@ -3395,7 +3395,7 @@ section{padding:64px 0;position:relative}
 .cl-viewmore-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border-radius:999px;background:linear-gradient(135deg,#430f7a,#581db5);color:#fff;font-size:12px;font-weight:700;box-shadow:0 8px 18px -6px rgba(88,29,181,0.42)}
 @media(max-width:1200px){.clg{grid-template-columns:repeat(3,1fr);gap:14px}.cl-viewmore-slot{grid-column:span var(--cl-span-md, 1)}}
 @media(max-width:980px){.clg{grid-template-columns:repeat(2,1fr);gap:13px}.cl-viewmore-slot{grid-column:span var(--cl-span-sm, 1)}}
-@media(max-width:640px){.clg{grid-template-columns:1fr;gap:13px}.cl-viewmore-slot{grid-column:span 1;min-height:52px}}
+@media(max-width:640px){.clg{grid-template-columns:1fr;gap:14px}.cl-viewmore-slot{grid-column:span 1;min-height:52px}.cl-card{height:auto;min-height:220px;padding:18px 16px}}
 .cl-card{position:relative;min-height:212px;height:224px;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:16px 15px;border:1.5px solid rgba(67,15,122,.12);box-shadow:0 12px 24px -12px rgba(67,15,122,.12),0 2px 6px rgba(0,0,0,.02);transition:all .35s cubic-bezier(0.16,1,0.3,1);text-decoration:none;cursor:pointer;animation:in .5s both}
 .cl-card:hover{transform:translateY(-4px);border-color:rgba(67,15,122,.28);box-shadow:0 18px 36px -12px rgba(67,15,122,.22)}
 .cl-card .bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(0.16,1,0.3,1);z-index:1}
@@ -4363,11 +4363,6 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
               </div>
             </div>
           </div>
-
-          <button type="button" id="go" class="az-hero-cta-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <span id="az-hero-cta-label">Find matching experts</span>
-          </button>
         </div>
 
         <!-- Dynamic Multi-Select Expert Checkboxes (Visa & Immigration tab) -->
@@ -4376,6 +4371,11 @@ footer h5{font-family:Sora;color:var(--p);margin-bottom:18px;font-size:14px;font
           <p class="az-expert-box-sub">Choose one or more. The options are based on your travel purpose.</p>
           <div id="az-expert-grid" class="az-expert-grid"></div>
         </div>
+
+        <button type="button" id="go" class="az-hero-cta-btn" style="margin-top:10px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span id="az-hero-cta-label">Find matching experts</span>
+        </button>
 
         <div id="az-hero-validation" class="az-hero-validation" role="alert"></div>
         <p class="az-hero-helper" id="az-hero-helper">Select the expert types that you want to contact. You can choose more than one.</p>
@@ -5127,9 +5127,7 @@ const STATIC_CL=[
   {title:'Greece Cricket Tour',sub:'By Rising At Sports',extra:'',btnText:'View More',btnType:'pill',theme:'dark',bgImg:'/images/greece-cricket-card.png',overlay:'linear-gradient(180deg,rgba(10,22,50,0.92) 0%,rgba(10,22,50,0.52) 50%,rgba(10,22,50,0) 80%)',cat:'Tours',href:'/tours?category=sports&country=greece'},
   {title:'Escorted Tour By Partners',sub:'Europamundo | Cosmos | Globus | Trafalgar & More..',extra:'',btnText:'View More',btnType:'pill',theme:'light',bgImg:'/images/offers/escorted_tour.jpg',overlay:'linear-gradient(180deg,rgba(255,255,255,0.92) 0%,rgba(255,255,255,0.5) 45%,rgba(255,255,255,0) 75%)',cat:'Tours',href:'/tours'},
   {title:'Skilled Work Permits & Jobs',sub:'Germany Opportunity Card • UK Skilled Worker • Gulf Jobs',extra:'',btnText:'Explore Jobs',btnType:'pill',theme:'light',bgImg:'/images/offers/skilled_jobs.jpg',overlay:'linear-gradient(180deg,rgba(255,255,255,0.95) 0%,rgba(255,255,255,0.6) 45%,rgba(255,255,255,0) 75%)',cat:'Jobs',href:'/jobs'},
-  {title:'Buy Forex & Earn Travel Rewards',sub:'Up to ₹ 3000.00 worth of Loyalty Points',extra:'',btnText:'Explore Forex',btnType:'pill',theme:'light',bgImg:'/images/offers/buy_forex_rewards.jpg',overlay:'linear-gradient(180deg,rgba(255,255,255,0.94) 0%,rgba(255,255,255,0.5) 45%,rgba(255,255,255,0) 75%)',cat:'Forex',href:'/forex'},
   {title:'Move Abroad with Clarity.',sub:'Pay only when your visa milestones are completed with Milestone Payments.',extra:'',btnText:'Check Eligibility',btnType:'pill',theme:'dark',bgImg:'/images/hero_luxury_relocation.jpg',overlay:'linear-gradient(180deg,rgba(15,23,42,0.9) 0%,rgba(15,23,42,0.58) 55%,rgba(15,23,42,0.28) 100%)',cat:'Visas',href:'/find-experts'},
-  {title:'Order Forex Online',sub:'Delivered Home with Zero Convenience Fee',extra:'',btnText:'Buy Now',btnType:'pill',theme:'dark',bgImg:'/images/offers/order_forex_online.jpg',overlay:'linear-gradient(180deg,rgba(20,24,33,0.88) 0%,rgba(20,24,33,0.45) 45%,rgba(20,24,33,0) 75%)',cat:'Forex',href:'/forex'},
   {title:'Dubai',sub:'Feel the Wonder, Live the Luxury.',extra:'Starting at ₹ 34 500.00',btnText:'View More',btnType:'pill',theme:'dark',bgImg:'/images/offers/dubai_special.jpg',overlay:'linear-gradient(180deg,rgba(10,22,50,0.9) 0%,rgba(10,22,50,0.5) 50%,rgba(10,22,50,0) 80%)',cat:'Tours',href:'/tours?destination=Dubai'}
 ];
 const mapDbAdToCard = (row) => {
@@ -5184,7 +5182,7 @@ const buildClassifiedList = (liveItems) => {
 let CL = buildClassifiedList(LIVE_ADS);
 let cat='All';
 let showAllClassifieds = false;
-const cats=['All','Tours','Jobs','Visas','Forex'];
+const cats=['All','Tours','Jobs','Visas'];
 const drawC=()=>{
   $('#cf').innerHTML=cats.map(c=>`<button class="chip ${c==cat?'on':''}" data-c="${c}">${c}<small>${c=='All'?CL.length:CL.filter(x=>x.cat==c).length}</small></button>`).join('');
   const filteredCL = CL.filter(x=>cat=='All'||x.cat==cat);
@@ -5429,9 +5427,9 @@ function initCustomDropdown(dropId, valInputId, textSpanId) {
 const SHOWCASE_DATA = {
   all: {
     title: 'Explore Everything on <span class="sh-brand-zen" style="color:#0052cc;font-weight:800;">Abroad Zen</span>',
-    subtitle: 'Search verified visa routes, licensed experts, study programs and universities across 193+ countries.',
+    subtitle: 'Search visa routes, immigration consultants, study programs and universities worldwide.',
     viewAllHref: '/find-experts',
-    viewAllText: 'Explore all services (500+)',
+    viewAllText: 'Explore all services',
     items: [
       {
         title: 'GREECE CRICKET TOUR',
@@ -5488,20 +5486,6 @@ const SHOWCASE_DATA = {
         col3Val: '₹3,200',
         href: '/tours?destination=Japan',
         img: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=800&h=1200&fit=crop&q=90'
-      },
-      {
-        title: 'MULTI-CURRENCY FOREX',
-        flag: 'us',
-        sub: 'Zero Extra Markup & Instant Card',
-        badge: 'ZERO CONVENIENCE FEE',
-        col1Label: 'TYPE',
-        col1Val: 'FOREX CARD',
-        col2Label: 'SAVINGS',
-        col2Val: 'UP TO ₹3K',
-        col3Label: 'FEES',
-        col3Val: '₹0 FREE',
-        href: '#classifieds',
-        img: 'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=800&h=1200&fit=crop&q=90'
       }
     ]
   },
@@ -5943,24 +5927,10 @@ const SHOWCASE_DATA = {
   },
   offers: {
     title: 'Exclusive Deals &amp; <span class="sh-grad">Relocation Offers</span>',
-    subtitle: 'Zero convenience fee forex, flight deals, cashbacks, and special partner perks worldwide',
+    subtitle: 'Flight deals, tour packages, and partner perks worldwide',
     viewAllHref: '#classifieds',
     viewAllText: 'Explore all offers & classifieds',
     items: [
-      {
-        title: 'MULTI-CURRENCY FOREX',
-        flag: 'us',
-        sub: 'Zero Extra Markup & Instant Card',
-        badge: 'ZERO CONVENIENCE FEE',
-        col1Label: 'TYPE',
-        col1Val: 'FOREX CARD',
-        col2Label: 'SAVINGS',
-        col2Val: 'UP TO ₹3K',
-        col3Label: 'FEES',
-        col3Val: '₹0 FREE',
-        href: '/forex',
-        img: 'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=800&h=1200&fit=crop&q=90'
-      },
       {
         title: 'EUROPE TOUR DEAL',
         flag: 'eu',
@@ -7104,9 +7074,7 @@ if (goBtn) {
       if (svcType) sParams.set('service', svcType);
       if (svcTiming) sParams.set('timing', svcTiming);
       const qs = sParams.toString() ? '?' + sParams.toString() : '';
-      if (svcLower.includes('forex')) {
-        window.location.href = '/forex' + qs;
-      } else if (svcLower.includes('university')) {
+      if (svcLower.includes('university')) {
         window.location.href = '/universities' + qs;
       } else if (svcLower.includes('escrow')) {
         window.location.href = '/escrow' + qs;

@@ -1194,7 +1194,7 @@ export function FindExpertsPortal() {
                                             fetchExperts(searchText, selectedCountry);
                                         }
                                     }}
-                                    placeholder="Search consultant, country, or visa type..."
+                                    placeholder="Search expert, country, visa..."
                                     className="bg-transparent outline-none text-xs sm:text-sm w-full font-medium text-slate-800 placeholder:text-slate-400 min-w-0"
                                 />
                                 {searchText && (
@@ -1221,7 +1221,7 @@ export function FindExpertsPortal() {
                                         }
                                         fetchExperts(searchText, selectedCountry);
                                     }}
-                                    className="shrink-0 bg-gradient-to-r from-[#6b34b3] to-[#430f7a] hover:brightness-105 active:scale-[0.98] text-white text-xs font-bold px-3.5 sm:px-4 py-2 rounded-lg transition-all flex items-center gap-1.5 shadow-sm cursor-pointer"
+                                    className="shrink-0 bg-gradient-to-r from-[#6b34b3] to-[#430f7a] hover:brightness-105 active:scale-[0.98] text-white text-[11px] sm:text-xs font-bold px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-lg transition-all flex items-center gap-1 sm:gap-1.5 shadow-sm cursor-pointer"
                                 >
                                     <Search className="w-3.5 h-3.5" />
                                     <span>Search</span>
@@ -1306,8 +1306,8 @@ export function FindExpertsPortal() {
                             </div>
                         </div>
 
-                        {/* Zero-Clip Wrapped Category Quick-Filter Pills */}
-                        <div className="pt-3 mt-3 border-t border-[#f3eef9] flex flex-wrap items-center gap-1.5 sm:gap-2">
+                        {/* Mobile Horizontal Scrollable / Desktop Wrapped Category Quick-Filter Pills */}
+                        <div className="pt-3 mt-3 border-t border-[#f3eef9] flex flex-nowrap sm:flex-wrap items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0">
                             {categoryFilters.map(cat => {
                                 const Icon = cat.icon;
                                 const isSelected = category === cat.id || 
@@ -1333,8 +1333,8 @@ export function FindExpertsPortal() {
 
                         {/* Trending Quick-Search Suggestions */}
                         {!searchText && (
-                            <div className="pt-2 mt-2 border-t border-[#f7f4fb] flex flex-wrap items-center gap-1.5 text-[10px]">
-                                <span className="font-bold text-slate-400 mr-0.5">Popular:</span>
+                            <div className="pt-2 mt-2 border-t border-[#f7f4fb] flex flex-nowrap sm:flex-wrap items-center gap-1.5 text-[10px] overflow-x-auto no-scrollbar">
+                                <span className="font-bold text-slate-400 mr-0.5 shrink-0">Popular:</span>
                                 {["Canada PR", "Schengen Tourist", "UK Study Visa", "Germany Work Permit"].map(qSample => (
                                     <button
                                         type="button"
@@ -1345,7 +1345,7 @@ export function FindExpertsPortal() {
                                             setSortBy("relevance");
                                             fetchExperts(qSample, selectedCountry);
                                         }}
-                                        className="px-2 py-0.5 rounded-full bg-white hover:bg-[#f7f2fe] border border-slate-200/80 hover:border-[#dccaf7] text-[10.5px] leading-tight text-slate-600 hover:text-[#430f7a] font-semibold transition-colors cursor-pointer"
+                                        className="px-2.5 py-0.5 rounded-full bg-white hover:bg-[#f7f2fe] border border-slate-200/80 hover:border-[#dccaf7] text-[10.5px] leading-tight text-slate-600 hover:text-[#430f7a] font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
                                     >
                                         {qSample}
                                     </button>

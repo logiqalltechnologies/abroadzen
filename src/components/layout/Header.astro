@@ -12,16 +12,16 @@ const ssrDashboardHref = ssrUser?.type === 'expert' || ssrUser?.role === 'expert
 
 <!-- AbroadZen Fixed Header matching Landing Page Theme -->
 <header id="main-header" class="fixed top-0 left-0 right-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-[rgba(67,15,122,0.08)] shadow-[0_4px_20px_-8px_rgba(67,15,122,0.08)] transition-all duration-200">
-  <div class="max-w-[1360px] mx-auto px-4 sm:px-7 h-[72px] flex items-center justify-between gap-3 xl:gap-4">
+  <div class="max-w-[1360px] mx-auto px-3 sm:px-7 h-[64px] sm:h-[72px] flex items-center justify-between gap-2 xl:gap-4">
     
     <!-- 1. LEFT: Abroad Zen Brand Logo -->
-    <div class="flex items-center gap-3 shrink-0">
+    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
       <a href="/" class="flex items-center gap-2 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#581db5] rounded-lg shrink-0" aria-label="Abroad Zen Home">
         <img 
           id="header-logo-img" 
           src="/logo.png?v=24" 
           alt="AbroadZen Logo" 
-          class="h-7 sm:h-9 min-[1220px]:h-[36px] xl:h-[38px] max-h-[40px] w-auto object-contain transition-transform group-hover:scale-[1.02] duration-150" 
+          class="h-6 sm:h-9 min-[1220px]:h-[36px] xl:h-[38px] max-h-[40px] w-auto object-contain transition-transform group-hover:scale-[1.02] duration-150" 
         />
       </a>
 
@@ -78,14 +78,14 @@ const ssrDashboardHref = ssrUser?.type === 'expert' || ssrUser?.role === 'expert
           <a
             id="az-sub-login-btn"
             href="/login"
-            class="inline-flex items-center justify-center px-2.5 sm:px-3.5 py-1.5 rounded-[10px] bg-white border border-[#dccaf7] hover:bg-[#f7f2fe] hover:border-[#9a6bdc] text-[#1b1233] hover:text-[#430f7a] font-bold text-[11.5px] sm:text-[13px] transition active:scale-95 whitespace-nowrap"
+            class="inline-flex items-center justify-center px-2 sm:px-3.5 py-1.5 rounded-[10px] bg-white border border-[#dccaf7] hover:bg-[#f7f2fe] hover:border-[#9a6bdc] text-[#1b1233] hover:text-[#430f7a] font-bold text-[11px] sm:text-[13px] transition active:scale-95 whitespace-nowrap"
           >
             Log in
           </a>
           <a
             id="az-sub-signup-btn"
             href="/signup"
-            class="inline-flex items-center justify-center px-2.5 sm:px-3.5 py-[7px] rounded-[10px] bg-gradient-to-r from-[#6b34b3] to-[#430f7a] hover:brightness-105 text-white font-bold text-[11.5px] sm:text-[13px] shadow-[0_4px_14px_-3px_rgba(67,15,122,0.42)] transition active:scale-95 whitespace-nowrap"
+            class="inline-flex items-center justify-center px-2.5 sm:px-3.5 py-[6px] sm:py-[7px] rounded-[10px] bg-gradient-to-r from-[#6b34b3] to-[#430f7a] hover:brightness-105 text-white font-bold text-[11px] sm:text-[13px] shadow-[0_4px_14px_-3px_rgba(67,15,122,0.42)] transition active:scale-95 whitespace-nowrap"
           >
             Sign up
           </a>
@@ -163,7 +163,7 @@ const ssrDashboardHref = ssrUser?.type === 'expert' || ssrUser?.role === 'expert
       <button
         id="az-sub-mobile-burger"
         type="button"
-        class="min-[1220px]:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-[#eee3fc] bg-white hover:bg-[#f7f2fe] text-[#430f7a] flex items-center justify-center transition cursor-pointer shrink-0"
+        class="min-[1220px]:hidden w-8 h-8 sm:w-10 sm:h-10 rounded-xl border border-[#eee3fc] bg-white hover:bg-[#f7f2fe] text-[#430f7a] flex items-center justify-center transition cursor-pointer shrink-0"
         aria-label="Toggle navigation menu"
       >
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
