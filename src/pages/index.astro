@@ -216,7 +216,8 @@ try {
 :root{--g:#00b070;--g2:#008f5a;--g3:#00c985;--gl:#e2f7ee;--gl2:#f1fbf6;--p:#005eb0;--p2:#0076d7;--p3:#3b96e6;--l1:#f4f7ff;--l2:#e6f1fc;--l3:#c5dff9;--l4:#99c7f4;--ink:#111827;--mut:#475569;--line:rgba(0,118,215,.14);--sh:0 16px 44px -16px rgba(15,23,42,.10);--r:16px}
 *,*:before,*:after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;overflow-x:hidden;max-width:100vw;width:100%}
-body{font-family:'Manrope',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;max-width:100vw;width:100%;position:relative}
+body,button,input,select,textarea{font-family:'Manrope',sans-serif !important}
+body{font-family:'Manrope',sans-serif !important;color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;max-width:100vw;width:100%;position:relative}
 img,svg,video{max-width:100%;height:auto}
 main{width:100%;max-width:100vw;overflow-x:clip}
 a{text-decoration:none;color:inherit}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}input,select{font:inherit}
@@ -2068,9 +2069,11 @@ section{padding:64px 0;position:relative}
   font-size:15px;
 }
 .az-hero-field .pill-item-title{
-  font-size:13.5px;
-  font-weight:700;
-  color:#1b1233;
+  font-family:'Manrope',sans-serif;
+  font-size:14px;
+  font-weight:500;
+  letter-spacing:normal;
+  color:#111827;
 }
 .az-hero-field .pill-item-sub{
   display:none;
@@ -2118,12 +2121,12 @@ section{padding:64px 0;position:relative}
   gap:2px;
 }
 .az-field-label{
-  font-family:'Manrope',system-ui,sans-serif;
-  font-size:12.5px;
-  font-weight:700;
-  letter-spacing:-0.01em;
+  font-family:'Manrope',sans-serif;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:normal;
   text-transform:none;
-  color:#1b1233;
+  color:#475569;
   line-height:1.25;
   white-space:normal;
 }
@@ -2139,9 +2142,11 @@ section{padding:64px 0;position:relative}
   display:flex;
   align-items:center;
   gap:6px;
-  font-size:13px;
-  font-weight:700;
-  color:#1b1233;
+  font-family:'Manrope',sans-serif;
+  font-size:14px;
+  font-weight:600;
+  letter-spacing:normal;
+  color:#111827;
   overflow:hidden;
   text-overflow:ellipsis;
   white-space:nowrap;
