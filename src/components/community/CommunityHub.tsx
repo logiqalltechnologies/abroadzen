@@ -894,7 +894,7 @@ export default function CommunityHub() {
           <button
             type="button"
             onClick={() => setShowLeftSidebarMobile(!showLeftSidebarMobile)}
-            className="md:hidden p-2 text-[#005eb0] hover:bg-[#eef6ff] rounded-xl transition-colors cursor-pointer shrink-0"
+            className="md:hidden p-2 text-[#007046] hover:bg-[#f1fbf6] rounded-xl transition-colors cursor-pointer shrink-0"
             title="Toggle chat channels"
             aria-label="Toggle chat channels"
           >
@@ -902,7 +902,7 @@ export default function CommunityHub() {
           </button>
 
           <div className="relative flex-1 min-w-0">
-            <Search className="w-4 h-4 text-[#0076d7] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#008f5a] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={globalSearch}
@@ -911,7 +911,7 @@ export default function CommunityHub() {
                 setRoomSearchQuery(e.target.value);
               }}
               placeholder="Search community channels & topics..."
-              className="w-full pl-9 pr-8 py-1.5 bg-[#eef6ff]/70 hover:bg-[#eef6ff] focus:bg-white border border-[#e6f1fc] focus:border-[#0076d7] focus:ring-2 focus:ring-[#005eb0]/10 rounded-full text-[13px] font-medium text-[#111827] placeholder-[#475569] outline-none transition-all"
+              className="w-full pl-9 pr-8 py-1.5 bg-[#f1fbf6]/70 hover:bg-[#f1fbf6] focus:bg-white border border-[#e2f7ee] focus:border-[#008f5a] focus:ring-2 focus:ring-[#007046]/10 rounded-full text-[13px] font-medium text-[#111827] placeholder-[#475569] outline-none transition-all"
             />
             {globalSearch && (
               <button
@@ -920,7 +920,7 @@ export default function CommunityHub() {
                   setGlobalSearch('');
                   setRoomSearchQuery('');
                 }}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#475569] hover:text-[#005eb0] cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#475569] hover:text-[#007046] cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -929,7 +929,7 @@ export default function CommunityHub() {
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#005eb0] bg-[#e6f1fc] border border-[#cfe3fc] px-3 py-1 rounded-full">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#007046] bg-[#e2f7ee] border border-[#a7f3d0] px-3 py-1 rounded-full">
             <span className="w-1.5 h-1.5 rounded-full bg-[#00b070]" />
             Expat Community Hub
           </span>
@@ -970,7 +970,7 @@ export default function CommunityHub() {
               <h2 className="text-sm font-extrabold text-[#111827] tracking-tight">
                 Expat Channels
               </h2>
-              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#e6f1fc] text-[#005eb0] border border-[#cfe3fc]">
+              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#e2f7ee] text-[#007046] border border-[#a7f3d0]">
                 {rooms.length} Active
               </span>
             </div>
@@ -984,13 +984,13 @@ export default function CommunityHub() {
           {/* Search conversations input */}
           <div className="px-3.5 py-2.5 border-b border-[#f1eef9]">
             <div className="relative">
-              <Search className="w-3.5 h-3.5 text-[#0076d7] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-3.5 h-3.5 text-[#008f5a] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={roomSearchQuery}
                 onChange={(e) => setRoomSearchQuery(e.target.value)}
                 placeholder="Search channels..."
-                className="w-full pl-8 pr-3 py-2 bg-[#f8fafd] border border-[#cbd5e1] focus:border-[#0076d7] focus:bg-white rounded-md text-xs font-medium text-[#111827] placeholder-[#475569] outline-none transition-all"
+                className="w-full pl-8 pr-3 py-2 bg-[#f8fafd] border border-[#cbd5e1] focus:border-[#008f5a] focus:bg-white rounded-md text-xs font-medium text-[#111827] placeholder-[#475569] outline-none transition-all"
               />
             </div>
           </div>
@@ -1006,8 +1006,8 @@ export default function CommunityHub() {
                   onClick={() => setActiveCategoryTab(tab)}
                   className={`py-1.5 px-3 rounded-md transition-all text-[11px] cursor-pointer ${
                     isActive
-                      ? 'bg-[#0076d7] text-white font-bold shadow-xs'
-                      : 'text-[#475569] hover:text-[#005eb0] hover:bg-[#eef6ff]'
+                      ? 'bg-[#008f5a] text-white font-bold shadow-xs'
+                      : 'text-[#475569] hover:text-[#007046] hover:bg-[#f1fbf6]'
                   }`}
                 >
                   {tab === 'All' ? `All Channels (${rooms.length})` : 'Joined Rooms'}
@@ -1032,7 +1032,7 @@ export default function CommunityHub() {
                     flex items-center gap-3 cursor-pointer transition-all rounded-2xl border
                     ${room.isSubgroup ? 'ml-4 pl-3 pr-2.5 py-2 border-l-2 border-l-[#d8c7f7]' : 'px-3 py-2.5'}
                     ${isSelected 
-                      ? 'bg-gradient-to-r from-[#eef6ff] to-white border-[#cfe3fc] shadow-xs' 
+                      ? 'bg-gradient-to-r from-[#f1fbf6] to-white border-[#a7f3d0] shadow-xs' 
                       : 'hover:bg-[#f4f7ff] bg-white border-transparent hover:border-[#f1eef9]'
                     }
                   `}
@@ -1040,12 +1040,12 @@ export default function CommunityHub() {
                   {/* Flag Roundel / Subgroup Hash */}
                   {room.isSubgroup ? (
                     <div className={`w-7 h-7 rounded-lg shrink-0 flex items-center justify-center text-xs font-extrabold border ${
-                      isSelected ? 'bg-[#005eb0] text-white border-[#005eb0]' : 'bg-[#eef6ff] text-[#0076d7] border-[#cfe3fc]'
+                      isSelected ? 'bg-[#007046] text-white border-[#007046]' : 'bg-[#f1fbf6] text-[#008f5a] border-[#a7f3d0]'
                     }`}>
                       #
                     </div>
                   ) : (
-                    <div className="w-10 h-10 rounded-full overflow-hidden shrink-0 border border-[#e6f1fc] shadow-2xs flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-full overflow-hidden shrink-0 border border-[#e2f7ee] shadow-2xs flex items-center justify-center">
                       {room.flagComponent ? (
                         room.flagComponent
                       ) : (
@@ -1058,11 +1058,11 @@ export default function CommunityHub() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-1 mb-0.5">
                       <div className="flex items-center gap-1.5 min-w-0">
-                        <h3 className={`truncate ${room.isSubgroup ? 'text-[11.5px]' : 'text-xs'} ${isSelected ? 'font-extrabold text-[#005eb0]' : 'font-bold text-[#111827]'}`}>
+                        <h3 className={`truncate ${room.isSubgroup ? 'text-[11.5px]' : 'text-xs'} ${isSelected ? 'font-extrabold text-[#007046]' : 'font-bold text-[#111827]'}`}>
                           {room.title}
                         </h3>
                         {room.isSubgroup && (
-                          <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#eef6ff] text-[#0076d7] shrink-0">
+                          <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#f1fbf6] text-[#008f5a] shrink-0">
                             Subgroup
                           </span>
                         )}
@@ -1080,7 +1080,7 @@ export default function CommunityHub() {
 
                   {/* Active Indicator Dot */}
                   {isSelected && (
-                    <div className="w-2 h-2 rounded-full bg-[#005eb0] shrink-0 shadow-[0_0_8px_rgba(0,118,215,0.4)]" />
+                    <div className="w-2 h-2 rounded-full bg-[#007046] shrink-0 shadow-[0_0_8px_rgba(0,143,90,0.4)]" />
                   )}
                 </div>
               );
@@ -1089,12 +1089,12 @@ export default function CommunityHub() {
         </aside>
 
         {/* COLUMN 2: CENTER FLOATING CHAT CARD */}
-        <main className="flex-1 flex flex-col bg-white rounded-2xl sm:rounded-3xl border border-[#e6f1fc] shadow-[0_18px_48px_-16px_rgba(0,118,215,0.12)] min-w-0 overflow-hidden relative">
+        <main className="flex-1 flex flex-col bg-white rounded-2xl sm:rounded-3xl border border-[#e2f7ee] shadow-[0_18px_48px_-16px_rgba(0,143,90,0.12)] min-w-0 overflow-hidden relative">
 
           {/* Active Room Header */}
           <div className="h-16 px-4 sm:px-6 border-b border-[#f1eef9] flex items-center justify-between bg-white shrink-0">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-full overflow-hidden shrink-0 border border-[#e6f1fc] shadow-2xs flex items-center justify-center">
+              <div className="w-10 h-10 rounded-full overflow-hidden shrink-0 border border-[#e2f7ee] shadow-2xs flex items-center justify-center">
                 {activeRoom.flagComponent ? (
                   activeRoom.flagComponent
                 ) : (
@@ -1107,8 +1107,8 @@ export default function CommunityHub() {
                   <h1 className="text-sm sm:text-base font-extrabold text-[#111827] truncate">
                     {activeRoom.title}
                   </h1>
-                  <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#e6f1fc] text-[#005eb0] text-[10px] font-extrabold border border-[#cfe3fc]">
-                    <CheckCircle2 className="w-3 h-3 text-[#005eb0]" />
+                  <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#e2f7ee] text-[#007046] text-[10px] font-extrabold border border-[#a7f3d0]">
+                    <CheckCircle2 className="w-3 h-3 text-[#007046]" />
                     <span>Verified</span>
                   </span>
                 </div>
@@ -1120,11 +1120,11 @@ export default function CommunityHub() {
               </div>
             </div>
 
-            <div className="flex items-center gap-1 sm:gap-2 text-[#005eb0]">
+            <div className="flex items-center gap-1 sm:gap-2 text-[#007046]">
               <button
                 type="button"
                 onClick={() => setShowRightDetailsMobile(!showRightDetailsMobile)}
-                className="p-2 hover:text-[#005eb0] hover:bg-[#eef6ff] rounded-xl transition-colors cursor-pointer"
+                className="p-2 hover:text-[#007046] hover:bg-[#f1fbf6] rounded-xl transition-colors cursor-pointer"
                 title="View Channel Details & Members"
               >
                 <Info className="w-4 h-4" />
@@ -1138,21 +1138,21 @@ export default function CommunityHub() {
             {isLoadingMessages && activeMessages.length === 0 ? (
               <div className="space-y-4 p-2 animate-pulse">
                 <div className="flex items-start gap-2.5 max-w-sm">
-                  <div className="w-8 h-8 rounded-full bg-[#e6f1fc] shrink-0" />
+                  <div className="w-8 h-8 rounded-full bg-[#e2f7ee] shrink-0" />
                   <div className="space-y-1.5 flex-1">
-                    <div className="h-3 w-24 bg-[#e6f1fc] rounded" />
+                    <div className="h-3 w-24 bg-[#e2f7ee] rounded" />
                     <div className="h-12 bg-slate-100 rounded-2xl" />
                   </div>
                 </div>
                 <div className="flex items-end justify-end gap-2.5 max-w-sm ml-auto">
-                  <div className="h-10 w-56 bg-[#e6f1fc] rounded-2xl" />
-                  <div className="w-8 h-8 rounded-full bg-[#cfe3fc] shrink-0" />
+                  <div className="h-10 w-56 bg-[#e2f7ee] rounded-2xl" />
+                  <div className="w-8 h-8 rounded-full bg-[#a7f3d0] shrink-0" />
                 </div>
               </div>
             ) : activeMessages.length === 0 ? (
               <div className="min-h-full flex flex-col items-center justify-center text-center p-4 sm:p-8 max-w-lg mx-auto">
-                <div className="bg-white rounded-3xl border border-[#e6f1fc] shadow-[0_24px_60px_-18px_rgba(0,118,215,0.14)] p-6 sm:p-9 w-full flex flex-col items-center">
-                  <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-white shadow-md mb-4 flex items-center justify-center bg-[#eef6ff] ring-4 ring-[#e6f1fc]">
+                <div className="bg-white rounded-3xl border border-[#e2f7ee] shadow-[0_24px_60px_-18px_rgba(0,143,90,0.14)] p-6 sm:p-9 w-full flex flex-col items-center">
+                  <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-white shadow-md mb-4 flex items-center justify-center bg-[#f1fbf6] ring-4 ring-[#e2f7ee]">
                     {activeRoom.flagComponent ? (
                       activeRoom.flagComponent
                     ) : (
@@ -1160,7 +1160,7 @@ export default function CommunityHub() {
                     )}
                   </div>
 
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#e6f1fc] text-[#005eb0] text-[10.5px] font-extrabold uppercase tracking-wider mb-3">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#e2f7ee] text-[#007046] text-[10.5px] font-extrabold uppercase tracking-wider mb-3">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#00b070]" />
                     Official Expat Channel
                   </span>
@@ -1177,14 +1177,14 @@ export default function CommunityHub() {
                     <button
                       type="button"
                       onClick={() => handleSendMessage("Hello everyone! Glad to join this community 👋")}
-                      className="px-4 py-2.5 rounded-2xl bg-[#f4f7ff] hover:bg-[#eef6ff] border border-[#e6f1fc] hover:border-[#0076d7] text-[#111827] hover:text-[#005eb0] text-xs font-bold transition-all cursor-pointer shadow-2xs"
+                      className="px-4 py-2.5 rounded-2xl bg-[#f4f7ff] hover:bg-[#f1fbf6] border border-[#e2f7ee] hover:border-[#008f5a] text-[#111827] hover:text-[#007046] text-xs font-bold transition-all cursor-pointer shadow-2xs"
                     >
                       👋 &ldquo;Hello everyone! Glad to join&rdquo;
                     </button>
                     <button
                       type="button"
                       onClick={() => handleSendMessage("What are current visa processing times?")}
-                      className="px-4 py-2.5 rounded-2xl bg-[#f4f7ff] hover:bg-[#eef6ff] border border-[#e6f1fc] hover:border-[#0076d7] text-[#111827] hover:text-[#005eb0] text-xs font-bold transition-all cursor-pointer shadow-2xs"
+                      className="px-4 py-2.5 rounded-2xl bg-[#f4f7ff] hover:bg-[#f1fbf6] border border-[#e2f7ee] hover:border-[#008f5a] text-[#111827] hover:text-[#007046] text-xs font-bold transition-all cursor-pointer shadow-2xs"
                     >
                       ⏱️ &ldquo;What are current visa processing times?&rdquo;
                     </button>
@@ -1195,7 +1195,7 @@ export default function CommunityHub() {
               <>
                 {/* Centered Date Badge */}
                 <div className="flex items-center justify-center my-2">
-                  <span className="px-3.5 py-1 rounded-full bg-white border border-[#e6f1fc] text-[#475569] text-[11px] font-bold shadow-2xs">
+                  <span className="px-3.5 py-1 rounded-full bg-white border border-[#e2f7ee] text-[#475569] text-[11px] font-bold shadow-2xs">
                     Live Channel Messages
                   </span>
                 </div>
@@ -1205,7 +1205,7 @@ export default function CommunityHub() {
                     return (
                       <div key={msg.id} className="flex items-end justify-end gap-2 sm:gap-2.5 pl-6 sm:pl-16">
                         <div className="flex flex-col items-end max-w-[85%] sm:max-w-md">
-                          <div className="bg-gradient-to-br from-[#0076d7] via-[#0076d7] to-[#005eb0] text-white rounded-2xl rounded-br-sm px-4 py-2.5 text-xs sm:text-sm shadow-[0_8px_20px_-8px_rgba(0,118,215,0.45)] leading-relaxed whitespace-pre-wrap break-words">
+                          <div className="bg-gradient-to-br from-[#008f5a] via-[#008f5a] to-[#007046] text-white rounded-2xl rounded-br-sm px-4 py-2.5 text-xs sm:text-sm shadow-[0_8px_20px_-8px_rgba(0,143,90,0.45)] leading-relaxed whitespace-pre-wrap break-words">
                             {msg.text}
                           </div>
                           
@@ -1219,7 +1219,7 @@ export default function CommunityHub() {
                           <img
                             src={currentUser.avatar}
                             alt="You"
-                            className="w-7 h-7 rounded-full object-cover shrink-0 border border-[#cfe3fc] mb-4"
+                            className="w-7 h-7 rounded-full object-cover shrink-0 border border-[#a7f3d0] mb-4"
                           />
                         ) : (
                           <div className={`w-7 h-7 rounded-full bg-gradient-to-tr ${getAvatarGradient('You')} text-white font-bold text-[10px] flex items-center justify-center mb-4 shadow-2xs shrink-0`}>
@@ -1245,7 +1245,7 @@ export default function CommunityHub() {
                       )}
 
                       <div className="flex flex-col items-start max-w-[85%] sm:max-w-md">
-                        <span className="text-[11px] font-bold text-[#005eb0] mb-1">
+                        <span className="text-[11px] font-bold text-[#007046] mb-1">
                           {msg.senderName}
                         </span>
 
@@ -1304,7 +1304,7 @@ export default function CommunityHub() {
                 <button
                   type="button"
                   onClick={() => setShowEmojiPicker(!showEmojiPicker)}
-                  className="p-2 text-[#475569] hover:text-[#005eb0] rounded-full hover:bg-[#eef6ff] transition-colors cursor-pointer"
+                  className="p-2 text-[#475569] hover:text-[#007046] rounded-full hover:bg-[#f1fbf6] transition-colors cursor-pointer"
                   title="Add Emoji"
                   aria-label="Add Emoji"
                 >
@@ -1312,7 +1312,7 @@ export default function CommunityHub() {
                 </button>
 
                 {showEmojiPicker && (
-                  <div className="absolute bottom-12 left-0 bg-white rounded-2xl border border-[#e6f1fc] shadow-xl p-2.5 grid grid-cols-4 gap-2 z-50 animate-in fade-in zoom-in-95 duration-150">
+                  <div className="absolute bottom-12 left-0 bg-white rounded-2xl border border-[#e2f7ee] shadow-xl p-2.5 grid grid-cols-4 gap-2 z-50 animate-in fade-in zoom-in-95 duration-150">
                     {EMOJIS.map(emoji => (
                       <button
                         key={emoji}
@@ -1321,7 +1321,7 @@ export default function CommunityHub() {
                           setInputText(prev => prev + emoji);
                           setShowEmojiPicker(false);
                         }}
-                        className="w-8 h-8 flex items-center justify-center text-lg hover:bg-[#eef6ff] rounded-lg cursor-pointer"
+                        className="w-8 h-8 flex items-center justify-center text-lg hover:bg-[#f1fbf6] rounded-lg cursor-pointer"
                       >
                         {emoji}
                       </button>
@@ -1342,14 +1342,14 @@ export default function CommunityHub() {
                 }}
                 placeholder={currentUser.isLoggedIn ? "Type your message..." : "Sign in as a Traveller to chat..."}
                 aria-label="Type a community message"
-                className="min-w-0 flex-1 bg-[#eef6ff]/80 hover:bg-[#eef6ff] focus:bg-white border border-[#cfe3fc] focus:border-[#0076d7] focus:ring-2 focus:ring-[#005eb0]/10 rounded-full px-4 py-2.5 text-xs sm:text-sm text-[#111827] placeholder-[#475569] outline-none transition-all"
+                className="min-w-0 flex-1 bg-[#f1fbf6]/80 hover:bg-[#f1fbf6] focus:bg-white border border-[#a7f3d0] focus:border-[#008f5a] focus:ring-2 focus:ring-[#007046]/10 rounded-full px-4 py-2.5 text-xs sm:text-sm text-[#111827] placeholder-[#475569] outline-none transition-all"
               />
 
               <button
                 type="button"
                 onClick={() => handleSendMessage()}
                 disabled={isSending}
-                className="w-10 h-10 rounded-full bg-gradient-to-r from-[#0076d7] to-[#005eb0] hover:brightness-110 disabled:opacity-60 text-white flex items-center justify-center shadow-[0_6px_18px_-4px_rgba(0,118,215,0.45)] transition-all active:scale-95 cursor-pointer shrink-0"
+                className="w-10 h-10 rounded-full bg-gradient-to-r from-[#008f5a] to-[#007046] hover:brightness-110 disabled:opacity-60 text-white flex items-center justify-center shadow-[0_6px_18px_-4px_rgba(0,143,90,0.45)] transition-all active:scale-95 cursor-pointer shrink-0"
                 title="Send Message"
                 aria-label="Send Message"
               >
@@ -1362,20 +1362,20 @@ export default function CommunityHub() {
         {/* COLUMN 3: RIGHT SIDEBAR CARD (Real Group Details & Verified Travellers) */}
         <aside
           className={`
-            fixed xl:relative inset-y-0 right-0 z-40 w-[300px] lg:w-[330px] bg-white border border-[#e6f1fc] xl:rounded-3xl
-            flex flex-col shrink-0 overflow-y-auto transition-transform duration-300 xl:translate-x-0 no-scrollbar shadow-[0_14px_38px_-14px_rgba(0,118,215,0.10)]
+            fixed xl:relative inset-y-0 right-0 z-40 w-[300px] lg:w-[330px] bg-white border border-[#e2f7ee] xl:rounded-3xl
+            flex flex-col shrink-0 overflow-y-auto transition-transform duration-300 xl:translate-x-0 no-scrollbar shadow-[0_14px_38px_-14px_rgba(0,143,90,0.10)]
             ${showRightDetailsMobile ? 'translate-x-0 shadow-2xl' : 'translate-x-full xl:translate-x-0'}
           `}
         >
           {/* Banner Hero with Safe Royal Gradient Backdrop */}
-          <div className="relative w-full h-36 sm:h-40 bg-gradient-to-br from-[#005eb0] via-[#0076d7] to-[#003d73] overflow-hidden shrink-0">
+          <div className="relative w-full h-36 sm:h-40 bg-gradient-to-br from-[#007046] via-[#008f5a] to-[#00442a] overflow-hidden shrink-0">
             <img
               src={activeRoom.bannerImage}
               alt={activeRoom.title}
               className="w-full h-full object-cover"
               onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#111827]/75 via-[#005eb0]/20 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#111827]/75 via-[#007046]/20 to-transparent" />
             
             <button
               type="button"
@@ -1420,7 +1420,7 @@ export default function CommunityHub() {
                   ? 'bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100'
                   : activeRoom.isJoined
                   ? 'bg-[#111827] hover:bg-slate-900 text-white shadow-[0_6px_16px_-4px_rgba(15,23,42,0.3)]'
-                  : 'bg-[#0076d7] hover:bg-[#005eb0] text-white shadow-[0_6px_16px_-4px_rgba(0,118,215,0.35)]'
+                  : 'bg-[#008f5a] hover:bg-[#007046] text-white shadow-[0_6px_16px_-4px_rgba(0,143,90,0.35)]'
                 }
               `}
             >
@@ -1435,9 +1435,9 @@ export default function CommunityHub() {
           <div className="h-px bg-[#f1eef9] my-4 mx-5" />
 
           {/* Guidelines Mini Card */}
-          <div className="mx-5 p-3.5 rounded-2xl bg-[#eef6ff]/80 border border-[#e6f1fc] text-[#111827] text-xs space-y-2 mb-3">
-            <div className="flex items-center gap-1.5 text-[#005eb0] font-extrabold text-[11px]">
-              <Shield className="w-3.5 h-3.5 text-[#005eb0]" />
+          <div className="mx-5 p-3.5 rounded-2xl bg-[#f1fbf6]/80 border border-[#e2f7ee] text-[#111827] text-xs space-y-2 mb-3">
+            <div className="flex items-center gap-1.5 text-[#007046] font-extrabold text-[11px]">
+              <Shield className="w-3.5 h-3.5 text-[#007046]" />
               <span>Community Guidelines</span>
             </div>
             <p className="text-[11px] text-[#475569] leading-relaxed">
@@ -1553,7 +1553,7 @@ export default function CommunityHub() {
                   <p className="text-[11px] font-medium text-slate-600">Want to join the conversation?</p>
                   <a
                     href="/login?redirect=%2Fcommunity"
-                    className="inline-block mt-1.5 text-xs font-bold text-[#005eb0] hover:underline"
+                    className="inline-block mt-1.5 text-xs font-bold text-[#007046] hover:underline"
                   >
                     Log in or Sign Up →
                   </a>
@@ -1611,7 +1611,7 @@ export default function CommunityHub() {
               <X className="w-5 h-5" />
             </button>
 
-            <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-[#eef6ff] border border-[#e6f1fc] flex items-center justify-center text-[#0076d7] shadow-inner">
+            <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-[#f1fbf6] border border-[#e2f7ee] flex items-center justify-center text-[#008f5a] shadow-inner">
               <MessageSquare className="w-7 h-7" />
             </div>
 
@@ -1625,13 +1625,13 @@ export default function CommunityHub() {
             <div className="mt-6 flex flex-col gap-2.5">
               <a
                 href="/login?redirect=%2Fcommunity"
-                className="w-full py-3 px-4 bg-gradient-to-r from-[#0076d7] to-[#005eb0] hover:brightness-105 text-white font-bold rounded-full text-sm transition-all shadow-[0_8px_20px_-6px_rgba(0,118,215,0.45)] active:scale-98 text-center"
+                className="w-full py-3 px-4 bg-gradient-to-r from-[#008f5a] to-[#007046] hover:brightness-105 text-white font-bold rounded-full text-sm transition-all shadow-[0_8px_20px_-6px_rgba(0,143,90,0.45)] active:scale-98 text-center"
               >
                 Log In to Chat
               </a>
               <a
                 href="/signup/traveller?redirect=%2Fcommunity"
-                className="w-full py-3 px-4 bg-[#eef6ff] hover:bg-[#e6f1fc] text-[#005eb0] font-bold rounded-full text-sm transition-all active:scale-98 text-center border border-[#cfe3fc]"
+                className="w-full py-3 px-4 bg-[#f1fbf6] hover:bg-[#e2f7ee] text-[#007046] font-bold rounded-full text-sm transition-all active:scale-98 text-center border border-[#a7f3d0]"
               >
                 Create Traveller Account
               </a>
@@ -1667,7 +1667,7 @@ export default function CommunityHub() {
               <button
                 type="button"
                 onClick={handleSwitchToTraveller}
-                className="w-full py-3 px-4 bg-gradient-to-r from-[#0076d7] to-[#005eb0] hover:brightness-105 text-white font-bold rounded-full text-sm transition-all shadow-[0_8px_20px_-6px_rgba(0,118,215,0.45)] active:scale-98 text-center cursor-pointer"
+                className="w-full py-3 px-4 bg-gradient-to-r from-[#008f5a] to-[#007046] hover:brightness-105 text-white font-bold rounded-full text-sm transition-all shadow-[0_8px_20px_-6px_rgba(0,143,90,0.45)] active:scale-98 text-center cursor-pointer"
               >
                 Switch to a Traveller Account
               </button>
