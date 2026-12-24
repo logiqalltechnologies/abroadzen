@@ -1560,53 +1560,43 @@ export function FindExpertsPortal() {
                                     <div
                                         key={e.id}
                                         onClick={() => handleExpertCardClick(e)}
-                                        className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 hover:shadow-lg hover:border-[#430f7a]/35 transition-all duration-300 flex flex-col md:flex-row gap-6 cursor-pointer group font-sans"
+                                        className="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 hover:shadow-md hover:border-[#581db5]/45 transition-all duration-200 flex flex-col sm:flex-row gap-4 sm:gap-5 cursor-pointer group font-sans"
                                     >
-                                        {/* LEFT SECTION (~60%): Avatar + Core Info */}
-                                        <div className="flex-1 flex flex-col sm:flex-row gap-4 min-w-0">
-                                            {/* Avatar */}
-                                            <div className="relative w-16 h-16 shrink-0">
-                                                {e.image && !e.image.includes('unsplash') ? (
-                                                    <img
-                                                        src={e.image}
-                                                        alt={e.name}
-                                                        className="w-16 h-16 object-cover rounded-xl border border-slate-200 shadow-2xs"
-                                                        onError={(ev) => {
-                                                            (ev.target as HTMLImageElement).style.display = 'none';
-                                                            (ev.target as HTMLImageElement).nextElementSibling?.classList.remove('hidden');
-                                                        }}
-                                                    />
-                                                ) : null}
-                                                <div className={`w-16 h-16 rounded-xl bg-gradient-to-br from-[#430f7a] via-[#581db5] to-[#6c22c3] text-white flex items-center justify-center text-xl font-bold shrink-0 shadow-2xs select-none font-plus-jakarta ${e.image && !e.image.includes('unsplash') ? 'hidden' : ''}`}>
-                                                    {getInitials(e.name || e.businessName)}
-                                                </div>
+                                        {/* LEFT THUMBNAIL / LOGO BOX (Justdial-style) */}
+                                        <div className="relative w-20 h-20 sm:w-36 sm:h-36 shrink-0 rounded-lg overflow-hidden border border-slate-200 bg-slate-50">
+                                            {e.image && !e.image.includes('unsplash') ? (
+                                                <img
+                                                    src={e.image}
+                                                    alt={e.name}
+                                                    className="w-full h-full object-cover"
+                                                    onError={(ev) => {
+                                                        (ev.target as HTMLImageElement).style.display = 'none';
+                                                        (ev.target as HTMLImageElement).nextElementSibling?.classList.remove('hidden');
+                                                    }}
+                                                />
+                                            ) : null}
+                                            <div className={`w-full h-full bg-gradient-to-br from-[#430f7a] via-[#581db5] to-[#6c22c3] text-white flex items-center justify-center text-2xl sm:text-3xl font-extrabold shrink-0 select-none ${e.image && !e.image.includes('unsplash') ? 'hidden' : ''}`}>
+                                                {getInitials(e.name || e.businessName)}
                                             </div>
+                                        </div>
 
-                                            {/* Profile Details */}
-                                            <div className="flex-1 min-w-0 space-y-2.5">
-                                                <div>
-                                                    <h3 className="text-lg font-bold text-slate-900 group-hover:text-[#430f7a] transition-colors flex items-center gap-2 flex-wrap leading-snug font-plus-jakarta">
-                                                        <span>{e.name}</span>
-                                                        {e.isVerified && (
-                                                            <CheckCircle2 className="w-4 h-4 text-blue-500 shrink-0" aria-label="Verified" />
-                                                        )}
-                                                    </h3>
-                                                    <p className="text-sm font-semibold text-[#430f7a] mt-0.5">
-                                                        {e.role || 'Immigration Consultant'}
-                                                    </p>
-                                                </div>
-
-                                                {/* Meta Data Row: Based in & Experience */}
-                                                <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-slate-600">
-                                                    <span className="inline-flex items-center gap-1.5">
-                                                        <MapPin className="w-3.5 h-3.5 text-[#581db5] shrink-0" />
-                                                        <span>Based in: <strong className="text-slate-900 font-semibold">{basedInText}</strong></span>
-                                                    </span>
-                                                    <span className="inline-flex items-center gap-1.5">
-                                                        <Briefcase className="w-3.5 h-3.5 text-[#581db5] shrink-0" />
-                                                        <span>Exp: <strong className="text-slate-900 font-semibold">{formattedExp}</strong></span>
-                                                    </span>
-                                                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#430f7a] bg-[#f7f2fe] border border-[#dccaf7]/80 px-2.5 py-0.5 rounded-full">
+                                        {/* RIGHT DETAILS & ACTIONS COLUMN */}
+                                        <div className="flex-1 min-w-0 flex flex-col justify-between gap-2.5">
+                                            <div className="space-y-2">
+                                                {/* Title + Role */}
+                                                <div className="flex items-start justify-between gap-3">
+                                                    <div className="min-w-0">
+                                                        <h3 className="text-lg sm:text-[20px] font-bold text-[#111827] group-hover:text-[#581db5] transition-colors flex items-center gap-2 flex-wrap leading-snug">
+                                                            <span className="truncate">{e.name}</span>
+                                                            {e.isVerified && (
+                                                                <CheckCircle2 className="w-4 h-4 text-[#0076d7] shrink-0" aria-label="Verified" />
+                                                            )}
+                                                        </h3>
+                                                        <p className="text-[13px] font-semibold text-[#581db5] mt-0.5">
+                                                            {e.role || 'Immigration Consultant'}
+                                                        </p>
+                                                    </div>
+                                                    <span className="shrink-0 text-xs font-bold text-[#430f7a] bg-[#f7f2fe] border border-[#dccaf7] px-2.5 py-1 rounded-[5px]">
                                                         {getConsultationPricingBreakdown({
                                                             consultationFee: e.consultationFee ?? e.hourlyRate ?? 0,
                                                             consultationCurrency: e.consultationCurrency || 'EUR',
@@ -1615,92 +1605,107 @@ export function FindExpertsPortal() {
                                                     </span>
                                                 </div>
 
-                                                {/* Trust Badges: Escrow & Milestone */}
-                                                <div className="flex flex-wrap items-center gap-2.5">
-                                                    <span className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-md border ${
-                                                        escrowYes
-                                                            ? 'text-emerald-700 bg-emerald-50 border-emerald-200'
-                                                            : 'text-slate-500 bg-slate-100 border-slate-200'
-                                                    }`}>
-                                                        <Lock className="w-3 h-3 shrink-0" />
-                                                        <span>{escrowYes ? 'Escrow Accepted' : 'Escrow: No'}</span>
-                                                    </span>
-                                                    <span className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-md border ${
-                                                        milestoneYes
-                                                            ? 'text-blue-700 bg-blue-50 border-blue-200'
-                                                            : 'text-slate-500 bg-slate-100 border-slate-200'
-                                                    }`}>
-                                                        <CreditCard className="w-3 h-3 shrink-0" />
-                                                        <span>{milestoneYes ? 'Milestone Payment' : 'Milestone: No'}</span>
-                                                    </span>
-                                                </div>
-
-                                                {/* Speciality & Destinations */}
-                                                <div className="space-y-2">
-                                                    {specialitiesList.length > 0 && (
-                                                        <div className="flex flex-wrap items-center gap-1.5">
-                                                            <span className="text-xs sm:text-sm font-bold text-slate-800 inline-flex items-center gap-1 mr-0.5">
-                                                                <Award className="w-3.5 h-3.5 text-[#581db5] shrink-0" />
-                                                                <span>Speciality:</span>
-                                                            </span>
-                                                            {specialitiesList.slice(0, 4).map((spec: string, sIdx: number) => (
-                                                                <span
-                                                                    key={sIdx}
-                                                                    className="inline-flex items-center text-xs font-semibold text-[#430f7a] bg-[#f7f2fe] border border-[#dccaf7]/90 px-2.5 py-0.5 rounded-full"
-                                                                >
-                                                                    {spec}
-                                                                </span>
-                                                            ))}
-                                                            {specialitiesList.length > 4 && (
-                                                                <span className="text-xs font-semibold text-[#675f80]">
-                                                                    +{specialitiesList.length - 4} more
-                                                                </span>
-                                                            )}
-                                                        </div>
-                                                    )}
-
-                                                    {/* Destinations Box */}
-                                                    <div className="text-xs sm:text-sm text-slate-600 bg-slate-50 border border-slate-200/70 px-3 py-2 rounded-lg inline-block max-w-full">
-                                                        <strong className="text-slate-800">Destinations:</strong> {destinationsText}
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        {/* RIGHT SECTION (~40%): Rating, Actions & Compare */}
-                                        <div
-                                            className="md:w-64 flex flex-col justify-between items-start md:items-end border-t md:border-t-0 md:border-l border-slate-100 pt-4 md:pt-0 md:pl-6 shrink-0"
-                                            onClick={(evt) => evt.stopPropagation()}
-                                        >
-                                            {/* Rating & Recommendation Pills */}
-                                            <div className="flex flex-col items-start md:items-end gap-1.5">
-                                                <button
-                                                    type="button"
-                                                    onClick={() => {
-                                                        if (!isUserLoggedIn()) {
-                                                            window.location.href = `/login?redirect=${encodeURIComponent(window.location.pathname + window.location.search)}`;
-                                                            return;
-                                                        }
-                                                        setReviewExpert(e);
-                                                        setReviewModalOpen(true);
-                                                    }}
-                                                    className="inline-flex items-center gap-1.5 bg-amber-50 text-amber-700 px-3 py-1 rounded-full text-sm font-bold border border-amber-200 hover:bg-amber-100/70 transition cursor-pointer"
+                                                {/* Justdial-Style Rating + Trust Badges Row */}
+                                                <div
+                                                    className="flex flex-wrap items-center gap-2"
+                                                    onClick={(evt) => evt.stopPropagation()}
                                                 >
-                                                    <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500 shrink-0" />
-                                                    <span>{reviewCount > 0 ? ratingVal.toFixed(1) : 'New'}</span>
-                                                    <span className="text-xs font-normal text-amber-600">
-                                                        ({reviewCount} {reviewCount === 1 ? 'review' : 'reviews'})
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => {
+                                                            if (!isUserLoggedIn()) {
+                                                                window.location.href = `/login?redirect=${encodeURIComponent(window.location.pathname + window.location.search)}`;
+                                                                return;
+                                                            }
+                                                            setReviewExpert(e);
+                                                            setReviewModalOpen(true);
+                                                        }}
+                                                        className="inline-flex items-center gap-1.5 cursor-pointer group/rt"
+                                                    >
+                                                        {reviewCount > 0 ? (
+                                                            <>
+                                                                <span className="inline-flex items-center gap-1 bg-[#008f5a] text-white px-2 py-0.5 rounded-[5px] text-xs font-bold">
+                                                                    <span>{ratingVal.toFixed(1)}</span>
+                                                                    <Star className="w-3 h-3 fill-white text-white shrink-0" />
+                                                                </span>
+                                                                <span className="text-xs font-medium text-slate-600 group-hover/rt:underline">
+                                                                    {reviewCount} {reviewCount === 1 ? 'Rating' : 'Ratings'}
+                                                                </span>
+                                                            </>
+                                                        ) : (
+                                                            <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-700 border border-slate-200 px-2 py-0.5 rounded-[5px] text-xs font-semibold">
+                                                                New · Be first to review
+                                                            </span>
+                                                        )}
+                                                    </button>
+
+                                                    {e.isVerified && (
+                                                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0076d7] bg-[#eef6ff] border border-[#cfe3fc] px-2 py-0.5 rounded-[5px]">
+                                                            <CheckCircle2 className="w-3 h-3 shrink-0" />
+                                                            <span>Verified</span>
+                                                        </span>
+                                                    )}
+                                                    {escrowYes && (
+                                                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-[5px]">
+                                                            <Lock className="w-3 h-3 shrink-0" />
+                                                            <span>Milestone Protected</span>
+                                                        </span>
+                                                    )}
+                                                    {milestoneYes && !escrowYes && (
+                                                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-[5px]">
+                                                            <CreditCard className="w-3 h-3 shrink-0" />
+                                                            <span>Milestone Payment</span>
+                                                        </span>
+                                                    )}
+                                                    {(Number(e.recommendationPercent) > 0 || Number(e.recommendCount) > 0) && (
+                                                        <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-[5px] text-[11px] font-bold border border-emerald-200">
+                                                            {Number(e.recommendationPercent) || 0}% Recommended
+                                                        </span>
+                                                    )}
+                                                </div>
+
+                                                {/* Location & Experience Row */}
+                                                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-slate-600">
+                                                    <span className="inline-flex items-center gap-1.5">
+                                                        <MapPin className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                                                        <span className="text-slate-800 font-medium">{basedInText}</span>
                                                     </span>
-                                                </button>
-                                                {(Number(e.recommendationPercent) > 0 || Number(e.recommendCount) > 0) && (
-                                                    <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 px-2.5 py-0.5 rounded-full text-[11px] font-bold border border-emerald-200">
-                                                        {Number(e.recommendationPercent) || 0}% Recommended
+                                                    <span className="inline-flex items-center gap-1.5">
+                                                        <Briefcase className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                                                        <span>Exp: <strong className="text-slate-800 font-semibold">{formattedExp}</strong></span>
                                                     </span>
+                                                    {destinationsText && (
+                                                        <span className="text-slate-600 truncate max-w-full">
+                                                            · Destinations: <strong className="text-slate-800 font-semibold">{destinationsText}</strong>
+                                                        </span>
+                                                    )}
+                                                </div>
+
+                                                {/* Speciality Chips Row (Clean Justdial-style square pills) */}
+                                                {specialitiesList.length > 0 && (
+                                                    <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                                                        {specialitiesList.slice(0, 4).map((spec: string, sIdx: number) => (
+                                                            <span
+                                                                key={sIdx}
+                                                                className="inline-flex items-center text-xs font-medium text-slate-700 bg-slate-100 border border-slate-200/80 px-2.5 py-0.5 rounded-[5px]"
+                                                            >
+                                                                {spec}
+                                                            </span>
+                                                        ))}
+                                                        {specialitiesList.length > 4 && (
+                                                            <span className="text-xs font-semibold text-slate-500">
+                                                                +{specialitiesList.length - 4} more
+                                                            </span>
+                                                        )}
+                                                    </div>
                                                 )}
                                             </div>
 
-                                            {/* Actions */}
-                                            <div className="flex flex-col w-full gap-2 mt-4">
+                                            {/* Horizontal Action Buttons Row (Justdial-style) */}
+                                            <div
+                                                className="flex flex-wrap items-center gap-2.5 pt-2 border-t border-slate-100"
+                                                onClick={(evt) => evt.stopPropagation()}
+                                            >
                                                 <button
                                                     type="button"
                                                     onClick={() => {
@@ -1711,23 +1716,23 @@ export function FindExpertsPortal() {
                                                         setPaymentExpert(e);
                                                         setPaymentModalOpen(true);
                                                     }}
-                                                    className="w-full py-2.5 bg-gradient-to-r from-[#430f7a] via-[#581db5] to-[#6c22c3] hover:from-[#4f118c] hover:via-[#6c22c3] hover:to-[#892dd8] text-white font-semibold text-sm rounded-xl transition cursor-pointer text-center shadow-md shadow-[rgba(88,29,181,0.28)]"
+                                                    className="px-4 py-2 bg-[#581db5] hover:bg-[#430f7a] text-white font-bold text-[13px] rounded-[6px] transition cursor-pointer inline-flex items-center justify-center gap-1.5 shadow-xs"
                                                 >
                                                     Book Consultation
                                                 </button>
                                                 <a
                                                     href={`/expert/${e.id}`}
                                                     onClick={(ev) => ev.stopPropagation()}
-                                                    className="w-full py-2.5 border border-slate-300 text-slate-700 hover:bg-slate-50 font-semibold text-sm rounded-xl transition text-center block"
+                                                    className="px-4 py-2 border border-slate-300 bg-white text-[#111827] hover:bg-slate-50 hover:border-slate-400 font-semibold text-[13px] rounded-[6px] transition inline-flex items-center justify-center"
                                                 >
                                                     View Profile
                                                 </a>
-                                                <label className="flex items-center justify-center gap-1.5 pt-1 text-xs font-semibold text-slate-500 hover:text-[#430f7a] cursor-pointer select-none">
+                                                <label className={`px-3 py-2 border rounded-[6px] text-[13px] font-semibold cursor-pointer select-none inline-flex items-center gap-1.5 transition ${isCompared ? 'border-[#581db5] bg-[#f7f2fe] text-[#430f7a]' : 'border-slate-300 bg-white text-slate-700 hover:border-[#581db5]'}`}>
                                                     <input
                                                         type="checkbox"
                                                         checked={isCompared}
                                                         onChange={(evt) => toggleCompareExpert(e.id, evt as any)}
-                                                        className="w-3.5 h-3.5 text-[#430f7a] rounded border-slate-300 accent-[#430f7a] cursor-pointer"
+                                                        className="w-3.5 h-3.5 text-[#581db5] rounded border-slate-300 accent-[#581db5] cursor-pointer"
                                                     />
                                                     <span>Compare</span>
                                                 </label>
