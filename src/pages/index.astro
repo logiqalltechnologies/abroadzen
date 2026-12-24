@@ -1783,13 +1783,101 @@ section{padding:64px 0;position:relative}
 .az-hero-inner{
   position:relative;
   z-index:12;
-  max-width:1220px;
+  max-width:1280px;
   margin:0 auto;
   padding:0 24px;
   box-sizing:border-box;
   display:flex;
   flex-direction:column;
+  align-items:stretch;
+}
+.az-hero-split{
+  display:flex;
   align-items:center;
+  justify-content:space-between;
+  gap:36px;
+  width:100%;
+}
+.az-hero-left{
+  flex:1 1 0;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  text-align:left;
+}
+.az-hero-right{
+  flex:0 0 340px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.az-hero-visual-card{
+  position:relative;
+  width:100%;
+  height:390px;
+  border-radius:16px;
+  overflow:visible;
+  background:#ffffff;
+  border:1px solid #e5e7eb;
+  box-shadow:0 16px 40px -12px rgba(15,23,42,0.12);
+}
+.az-hero-visual-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:15px;
+  display:block;
+}
+.az-hero-float-badge{
+  position:absolute;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 14px;
+  background:#ffffff;
+  border:1px solid #e5e7eb;
+  border-radius:12px;
+  box-shadow:0 12px 28px -6px rgba(15,23,42,0.16);
+  font-family:'Manrope',system-ui,sans-serif;
+  font-size:12.5px;
+  font-weight:700;
+  color:#111827;
+  white-space:nowrap;
+}
+.az-hero-float-top{
+  top:20px;
+  left:-22px;
+}
+.az-hero-float-bottom{
+  bottom:22px;
+  right:-12px;
+}
+.az-hero-float-dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#00b070;
+  box-shadow:0 0 0 4px rgba(0,176,112,0.18);
+  flex-shrink:0;
+}
+.az-hero-float-check{
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  background:#e2f7ee;
+  color:#008f5a;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:11px;
+  font-weight:800;
+  flex-shrink:0;
+}
+@media (max-width:1059px){
+  .az-hero-split{flex-direction:column;gap:0;}
+  .az-hero-left{width:100%;align-items:center;text-align:center;}
+  .az-hero-right{display:none;}
 }
 .az-hero-eyebrow-top{
   display:inline-flex;
@@ -1819,12 +1907,12 @@ section{padding:64px 0;position:relative}
 }
 .az-hero-h1{
   font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-  font-size:clamp(28px,3.6vw,44px);
+  font-size:clamp(28px,3.2vw,40px);
   font-weight:500;
   line-height:1.18;
   letter-spacing:-0.02em;
   color:#111827;
-  text-align:center;
+  text-align:left;
   margin:0 0 8px;
 }
 .az-hero-go,
@@ -1833,8 +1921,8 @@ section{padding:64px 0;position:relative}
   color:#0076d7;
   font-weight:800;
   position:relative;
-  text-align:center;
-  padding:0 0.08em 0.04em;
+  text-align:left;
+  padding:0 0.08em 0.04em 0;
 }
 .rotator span{
   display:inline-block;
@@ -1870,18 +1958,23 @@ section{padding:64px 0;position:relative}
   line-height:1.55;
   color:#334155;
   font-weight:500;
-  text-align:center;
-  margin:0 auto 14px;
+  text-align:left;
+  margin:0 0 14px;
   max-width:720px;
 }
 .az-hero-trust-strip{
   display:flex;
   flex-wrap:wrap;
   align-items:center;
-  justify-content:center;
-  gap:14px 36px;
-  margin:22px auto 4px;
+  justify-content:flex-start;
+  gap:14px 28px;
+  margin:18px 0 4px;
   max-width:920px;
+}
+@media (max-width:1059px){
+  .az-hero-h1,.az-hero-go,.rotator,.az-hero-sub{text-align:center;}
+  .az-hero-sub{margin:0 auto 14px;}
+  .az-hero-trust-strip{justify-content:center;margin:20px auto 4px;}
 }
 .az-hero-trust-item{
   display:inline-flex;
@@ -3732,21 +3825,23 @@ footer h5{font-family:'Manrope',sans-serif;color:var(--p);margin-bottom:18px;fon
 <!-- HERO SECTION -->
 <section class="az-hero-section" id="hero-milestones">
   <div class="az-hero-inner">
-    <p class="az-hero-eyebrow-top">
-      <span class="az-hero-eyebrow-dot" aria-hidden="true"></span>
-      <span>YOUR VISA &amp; IMMIGRATION SERVICES DIRECTORY</span>
-    </p>
+    <div class="az-hero-split">
+      <div class="az-hero-left">
+        <p class="az-hero-eyebrow-top">
+          <span class="az-hero-eyebrow-dot" aria-hidden="true"></span>
+          <span>YOUR VISA &amp; IMMIGRATION SERVICES DIRECTORY</span>
+        </p>
 
-    <h1 class="az-hero-h1 hero-title">
-      Find the right expert for
-      <span class="az-hero-go rotator">
-        <span id="rotatingWord">your student visa</span>
-      </span>
-    </h1>
+        <h1 class="az-hero-h1 hero-title">
+          Find the right expert for
+          <span class="az-hero-go rotator">
+            <span id="rotatingWord">your student visa</span>
+          </span>
+        </h1>
 
-    <p class="az-hero-sub">
-      Compare verified visa consultants, immigration lawyers, and migration agents.
-    </p>
+        <p class="az-hero-sub">
+          Compare verified visa consultants, immigration lawyers, and migration agents.
+        </p>
 
     <!-- Floating Pill Search Card (Modern Pill Tabs + Inline Search Bar) -->
     <div class="az-hero-search-wrap animate-fade-in-up delay-300" id="az-hero-search-wrap" data-active-tab="visas">
@@ -4438,6 +4533,22 @@ footer h5{font-family:'Manrope',sans-serif;color:var(--p);margin-bottom:18px;fon
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
         </span>
         <span>Transparent Upfront Pricing</span>
+      </div>
+    </div>
+      </div>
+
+      <div class="az-hero-right" aria-hidden="true">
+        <div class="az-hero-visual-card">
+          <img src="/images/hero_luxury_relocation.jpg" alt="" class="az-hero-visual-img" loading="eager" />
+          <div class="az-hero-float-badge az-hero-float-top">
+            <span class="az-hero-float-dot"></span>
+            <span>Milestone-Protected Payments</span>
+          </div>
+          <div class="az-hero-float-badge az-hero-float-bottom">
+            <span class="az-hero-float-check">&#10003;</span>
+            <span>Verified Consultant Profiles</span>
+          </div>
+        </div>
       </div>
     </div>
 
