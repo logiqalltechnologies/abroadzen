@@ -1194,7 +1194,7 @@ export function FindExpertsPortal() {
                                             fetchExperts(searchText, selectedCountry);
                                         }
                                     }}
-                                    placeholder="Search expert, country, visa..."
+                                    placeholder="Search experts or visas..."
                                     className="bg-transparent outline-none text-xs sm:text-sm w-full font-medium text-slate-800 placeholder:text-slate-400 min-w-0"
                                 />
                                 {searchText && (
