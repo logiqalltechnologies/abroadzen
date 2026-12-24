@@ -79,10 +79,10 @@ try {
   const { rows } = await pool.query(
     `SELECT id, business_name, full_name, advisor_type, city, country, countries_expertise, expertise_tags, service_category, languages_spoken, experience_years, year_established, profile_photo, is_verified, escrow_protected, rating, review_count
      FROM experts
-     WHERE id IN (23, 27, 28, 29, 30, 31, 33)
+     WHERE id IN (21, 23, 27, 28, 29, 30, 32, 33, 34)
        AND COALESCE(is_test, false) = false
        AND COALESCE(verification_status, 'active') != 'archived'
-     ORDER BY array_position(ARRAY[33, 29, 30, 23, 27, 28, 31], id) ASC`
+     ORDER BY array_position(ARRAY[33, 34, 28, 21, 32, 27, 29, 30, 23], id) ASC`
   );
   showcaseRealExperts = rows.map((row: any, idx: number) => {
     const name = (row.business_name || row.full_name || 'Immigration Consultant').trim();
@@ -128,7 +128,7 @@ try {
       gradient: GRADIENTS[idx % GRADIENTS.length],
     };
   });
-  realExperts = showcaseRealExperts.filter((e: any) => [33, 34, 8, 31].includes(e.id));
+  realExperts = showcaseRealExperts.filter((e: any) => [33, 34, 28, 21].includes(e.id));
 } catch (err) {
   console.warn('[index.astro] DB experts fetch fallback:', err);
 }
@@ -5081,20 +5081,20 @@ if (!CN || CN.length === 0) {
       gradient: 'linear-gradient(135deg, #0f172a, #008f5a)'
     },
     {
-      id: 31,
-      name: 'One point advisory group Ltd',
-      role: 'Immigration Consultant · London, United Kingdom',
-      badge: 'United Kingdom, UAE +4 more',
-      languages: ['English', 'Hindi', 'Punjabi'],
-      experience: '5 - 10 Years',
-      countriesCount: 6,
-      est: '2026',
+      id: 34,
+      name: 'Tauriza Partners',
+      role: 'Immigration Consultant · Remote, India',
+      badge: 'Global Pathways',
+      languages: ['English', 'Hindi'],
+      experience: '5+ Years',
+      countriesCount: 4,
+      est: '2024',
       escrowProtected: true,
-      isVerified: false,
-      rating: '4.8',
-      reviews: '12',
+      isVerified: true,
+      rating: null,
+      reviews: null,
       image: '',
-      initials: 'OP',
+      initials: 'TP',
       gradient: 'linear-gradient(135deg, #430f7a, #6b34b3)'
     }
   ];

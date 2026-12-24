@@ -41,11 +41,11 @@
     <circle cx="338" cy="28" r="2.5" fill="#00C9FF" />
   </g>
 
-  <!-- Wordmark VISAFORMULA -->
-  <!-- "VISA" in Purple -->
-  <text x="75" y="145" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="52" font-weight="900" fill="#6A1B8C" letter-spacing="-1">VISA</text>
-  <!-- "FORMULA" in Cyan-Blue Gradient -->
-  <text x="200" y="145" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="52" font-weight="900" fill="url(#cyan-blue-grad-full)" letter-spacing="-1">FORMULA</text>
+  <!-- Wordmark ABROADZEN -->
+  <!-- "ABROAD" in Purple -->
+  <text x="45" y="145" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="48" font-weight="900" fill="#6A1B8C" letter-spacing="-1">ABROAD</text>
+  <!-- "ZEN" in Cyan-Blue Gradient -->
+  <text x="275" y="145" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="48" font-weight="900" fill="url(#cyan-blue-grad-full)" letter-spacing="-1">ZEN</text>
 
   <!-- Tagline: GLOBAL VISA MARKETPLACE -->
   <text x="250" y="180" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="800" fill="#6A1B8C" letter-spacing="1.5" text-anchor="middle">GLOBAL VISA MARKETPLACE</text>
