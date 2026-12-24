@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Caveat:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -39,15 +39,15 @@
   }
 
   body {
-    background-color: #F8FAFC;
+    background-color: #f7faff;
     color: #0f172a;
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body, button, input, select, textarea {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -59,7 +59,7 @@
 
   /* ── 1. Page Title (Hero Display) ── */
   h1, .page-title, .tt-page-title {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-size: 48px;
     line-height: 56px;
     letter-spacing: -0.02em;
@@ -78,7 +78,7 @@
 
   /* ── 2. Section Heading ── */
   h2, .section-heading, .tt-section-heading {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-size: 32px;
     line-height: 40px;
     letter-spacing: -0.02em;
@@ -97,7 +97,7 @@
 
   /* ── 3. Subheader Heading ── */
   h3, .card-heading, .tt-card-heading {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-size: 20px;
     line-height: 28px;
     font-weight: 600;
@@ -108,7 +108,7 @@
   }
 
   h4, h5, h6 {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-size: 16px;
     line-height: 24px;
     font-weight: 700;
@@ -546,7 +546,7 @@ select {
   /* ── HEADINGS (Apple HIG Precision) ── */
   h1, h2, h3, h4, h5, h6,
   .title-class {
-    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+    font-family: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
     font-weight: 600;
     color: #0f172a;
     letter-spacing: -0.025em;
@@ -567,7 +567,7 @@ select {
   header a,
   nav a,
   .nav-link {
-    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     font-weight: 500;
     font-size: 14.5px;
     letter-spacing: -0.01em;
@@ -588,7 +588,7 @@ select {
   .text-meta,
   .text-timestamp,
   .text-date {
-    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     font-weight: 400;
     font-size: 13.5px;
     letter-spacing: -0.006em;
@@ -792,7 +792,7 @@ select {
   /* ── CTA BUTTONS & BADGES ── */
   .btn-cta,
   .badge-cta {
-    font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif;
+    font-family: 'Manrope', 'Montserrat', sans-serif;
     font-weight: 600;
     font-size: 16px;
     text-transform: none;
@@ -820,7 +820,7 @@ select {
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif;
+    font-family: 'Manrope', 'Montserrat', sans-serif;
     font-weight: 600;
     font-size: 15px;
     text-transform: none;
@@ -846,7 +846,7 @@ select {
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif;
+    font-family: 'Manrope', 'Montserrat', sans-serif;
     font-weight: 600;
     font-size: 15px;
     text-transform: none;
@@ -1650,7 +1650,7 @@ h3, h4 {
 /* ── Landing-Page-Aligned Auth Typography (Plus Jakarta Sans + Fraunces Accent, ClearType-Sharp) ── */
 .az-auth-crisp,
 .az-auth-crisp * {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif !important;
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif !important;
   -webkit-font-smoothing: auto !important;
   -moz-osx-font-smoothing: auto !important;
   text-rendering: geometricPrecision !important;

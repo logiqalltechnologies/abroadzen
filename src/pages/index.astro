@@ -79,10 +79,10 @@ try {
   const { rows } = await pool.query(
     `SELECT id, business_name, full_name, advisor_type, city, country, countries_expertise, expertise_tags, service_category, languages_spoken, experience_years, year_established, profile_photo, is_verified, escrow_protected, rating, review_count
      FROM experts
-     WHERE id IN (21, 23, 27, 28, 29, 30, 32, 33, 34)
+     WHERE id IN (21, 23, 27, 28, 29, 30, 33, 34)
        AND COALESCE(is_test, false) = false
        AND COALESCE(verification_status, 'active') != 'archived'
-     ORDER BY array_position(ARRAY[33, 34, 28, 21, 32, 27, 29, 30, 23], id) ASC`
+     ORDER BY array_position(ARRAY[33, 34, 28, 21, 27, 29, 30, 23], id) ASC`
   );
   showcaseRealExperts = rows.map((row: any, idx: number) => {
     const name = (row.business_name || row.full_name || 'Immigration Consultant').trim();
@@ -213,7 +213,7 @@ try {
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style is:global>
-:root{--g:#00b070;--g2:#008f5a;--g3:#00c985;--gl:#e2f7ee;--gl2:#f1fbf6;--p:#430f7a;--p2:#6b34b3;--p3:#9a6bdc;--l1:#f7f2fe;--l2:#eee3fc;--l3:#dccaf7;--l4:#c4a6f0;--ink:#111827;--mut:#475569;--line:rgba(67,15,122,.12);--sh:0 16px 44px -16px rgba(67,15,122,.14);--r:28px}
+:root{--g:#00b070;--g2:#008f5a;--g3:#00c985;--gl:#e2f7ee;--gl2:#f1fbf6;--p:#005eb0;--p2:#0076d7;--p3:#3b96e6;--l1:#f4f7ff;--l2:#e6f1fc;--l3:#c5dff9;--l4:#99c7f4;--ink:#111827;--mut:#475569;--line:rgba(0,118,215,.14);--sh:0 16px 44px -16px rgba(15,23,42,.10);--r:16px}
 *,*:before,*:after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;overflow-x:hidden;max-width:100vw;width:100%}
 body{font-family:'Manrope',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;max-width:100vw;width:100%;position:relative}
@@ -224,7 +224,7 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 svg.i.f{fill:currentColor;stroke:none}
 .wrap{max-width:1280px;width:100%;margin:0 auto;padding:0 40px;box-sizing:border-box}
 h1,h2,h3,h4,.sora{font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;letter-spacing:-.015em}
-.grad{color:#581db5 !important;background:none !important;-webkit-background-clip:unset !important;background-clip:unset !important;-webkit-text-fill-color:#581db5 !important;display:inline !important;font-weight:inherit}
+.grad{color:#0076d7 !important;background:none !important;-webkit-background-clip:unset !important;background-clip:unset !important;-webkit-text-fill-color:#0076d7 !important;display:inline !important;font-weight:inherit}
 .ser{font-family:'Manrope',sans-serif;font-style:normal;font-weight:800;letter-spacing:-.015em}
 section{padding:64px 0;position:relative}
 .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--p);background:var(--l2);padding:7px 15px;border-radius:99px;margin-bottom:18px}
@@ -233,7 +233,7 @@ section{padding:64px 0;position:relative}
 .sh h2{text-wrap:balance;font-size:clamp(28px,3.2vw,42px);line-height:1.18;font-weight:800;letter-spacing:-.015em;color:#111827;margin-bottom:14px}.sh p{color:var(--mut);font-size:17px;font-weight:500;line-height:1.6}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 28px;border-radius:10px;font-weight:700;font-size:15px;transition:.25s;white-space:nowrap;border:1.5px solid transparent}
 .btn svg{font-size:18px;transition:.3s}.btn:hover svg.ar{transform:translateX(4px)}
-.btn.g{background:linear-gradient(135deg,#430f7a,#581db5,#6c22c3);color:#fff;box-shadow:0 8px 20px -6px rgba(88,29,181,.4)}.btn.g:hover{background:linear-gradient(135deg,#4f118c,#6c22c3,#892dd8);transform:translateY(-2px);box-shadow:0 12px 24px -6px rgba(88,29,181,.55)}
+.btn.g{background:#0076d7;color:#fff;box-shadow:0 8px 20px -6px rgba(0,118,215,.4)}.btn.g:hover{background:#005eb0;transform:translateY(-2px);box-shadow:0 12px 24px -6px rgba(0,118,215,.5)}
 .btn.p{background:var(--p);color:#fff;box-shadow:0 10px 24px -10px rgba(67,15,122,.45)}.btn.p:hover{transform:translateY(-2px);background:#340c5f}
 .btn.o{background:#fff;border-color:#d1d5db;color:#111827}.btn.o:hover{border-color:var(--p);color:var(--p);transform:translateY(-2px)}
 .btn.w{background:#fff;color:var(--p)}.btn.w:hover{transform:translateY(-2px)}
@@ -1830,7 +1830,7 @@ section{padding:64px 0;position:relative}
 .az-hero-go,
 .rotator{
   display:block;
-  color:#6545bc;
+  color:#0076d7;
   font-weight:800;
   position:relative;
   text-align:center;
@@ -1969,22 +1969,22 @@ section{padding:64px 0;position:relative}
   opacity:0.88;
 }
 .az-hero-tab:hover:not(.active){
-  background:#eee7fc;
-  border-color:#cbbcf5;
-  color:#3b1685;
+  background:#e6f1fc;
+  border-color:#99c7f4;
+  color:#005eb0;
 }
 .az-hero-tab.active{
-  background:linear-gradient(135deg,#6226cc 0%,#44169c 100%);
+  background:#0076d7;
   border-color:transparent;
   color:#ffffff;
-  box-shadow:0 6px 16px -4px rgba(84,31,184,0.38);
+  box-shadow:0 6px 16px -4px rgba(0,118,215,0.35);
 }
 .az-hero-tab.active svg{
   opacity:1;
 }
 .az-hero-bar-shell{
-  background:#faf9fd;
-  border:1px solid #ede8f7;
+  background:#f8fafd;
+  border:1px solid #e2ecf7;
   border-radius:12px;
   padding:8px;
   display:flex;
@@ -2097,8 +2097,8 @@ section{padding:64px 0;position:relative}
 }
 .az-field-box:hover,
 .az-hero-field.c-drop.open .az-field-box{
-  border-color:#8b5cf6;
-  box-shadow:0 0 0 3px rgba(101,69,188,0.12);
+  border-color:#0076d7;
+  box-shadow:0 0 0 3px rgba(0,118,215,0.12);
 }
 .az-field-ico{
   width:18px;
@@ -2264,19 +2264,19 @@ section{padding:64px 0;position:relative}
   padding:0 22px;
   border-radius:10px;
   border:none;
-  background:linear-gradient(135deg,#6226cc 0%,#44169c 100%);
+  background:#0076d7;
   color:#ffffff;
   font-family:'Manrope',system-ui,sans-serif;
-  font-size:13.5px;
-  font-weight:700;
+  font-size:14px;
+  font-weight:800;
   display:inline-flex;
   align-items:center;
   justify-content:center;
   gap:8px;
   cursor:pointer;
   white-space:nowrap;
-  box-shadow:0 10px 24px -6px rgba(84,31,184,0.48);
-  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;
+  box-shadow:0 8px 20px -4px rgba(0,118,215,0.38);
+  transition:transform .16s ease,box-shadow .16s ease,background .16s ease;
 }
 .az-hero-cta-btn svg{
   width:16px;
@@ -2284,9 +2284,9 @@ section{padding:64px 0;position:relative}
   flex-shrink:0;
 }
 .az-hero-cta-btn:hover{
+  background:#005eb0;
   transform:translateY(-1px);
-  box-shadow:0 14px 28px -6px rgba(84,31,184,0.56);
-  filter:brightness(1.06);
+  box-shadow:0 12px 24px -4px rgba(0,118,215,0.48);
 }
 .az-hero-cta-btn:active{
   transform:scale(0.98);
@@ -2345,7 +2345,7 @@ section{padding:64px 0;position:relative}
 }
 .az-dir-quick-card:hover{
   transform:translateY(-3px);
-  border-color:#581db5;
+  border-color:#0076d7;
   box-shadow:0 10px 28px -6px rgba(15,23,42,0.10);
 }
 .az-dir-quick-icon{
@@ -3487,9 +3487,9 @@ section{padding:64px 0;position:relative}
 .fq{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
 .fq h2{font-size:44px;line-height:1.1;font-weight:800;margin-bottom:16px}.fq .l{color:var(--mut);font-size:17px;margin-bottom:28px}
 .hlp{padding:26px;border-radius:24px;background:linear-gradient(140deg,#faf5ff,#f3e8ff);display:flex;gap:16px;align-items:center}.hlp i{width:54px;height:54px;border-radius:18px;background:#fff;color:#6811cc;display:grid;place-items:center;font-size:26px;flex:none;box-shadow:0 10px 20px -12px rgba(67,15,122,.35)}.hlp b{display:block;font-family:'Manrope',sans-serif;font-size:16px}.hlp span{font-size:13.5px;color:var(--mut);font-weight:500}
-.qa{border-radius:16px;background:#fff;border:1px solid #e5e5e5;margin-bottom:16px;overflow:hidden;transition:.25s;box-shadow:none}.qa.on{border-color:#581db5;box-shadow:0 6px 20px -6px rgba(15,23,42,.08)}
+.qa{border-radius:16px;background:#fff;border:1px solid #e5e5e5;margin-bottom:16px;overflow:hidden;transition:.25s;box-shadow:none}.qa.on{border-color:#0076d7;box-shadow:0 6px 20px -6px rgba(15,23,42,.08)}
 .qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;font-weight:600;font-size:17px;color:#111827;text-align:left;font-family:'Manrope',sans-serif;letter-spacing:0}
-.qa button i{width:34px;height:34px;border-radius:50%;background:var(--l2);display:grid;place-items:center;font-size:17px;color:var(--p);transition:.3s;flex:none}.qa.on button i{background:#6811cc;color:#fff;transform:rotate(45deg)}
+.qa button i{width:34px;height:34px;border-radius:50%;background:var(--l2);display:grid;place-items:center;font-size:17px;color:var(--p);transition:.3s;flex:none}.qa.on button i{background:#0076d7;color:#fff;transform:rotate(45deg)}
 .qa .an{max-height:0;overflow:hidden;transition:max-height .4s ease;color:var(--mut);font-size:15.5px;padding:0 26px}.qa.on .an{max-height:220px;padding-bottom:24px}
 /* CTA */
 .cta{padding:30px 0 120px}
@@ -4666,9 +4666,6 @@ footer h5{font-family:'Manrope',sans-serif;color:var(--p);margin-bottom:18px;fon
 <!-- EXPERTS -->
 <section id="experts" data-animate-on-scroll><div class="wrap"><div class="sh rv exp-head"><div><span class="eyebrow">Immigration consultants</span><h2>Experts you can <span class="grad">compare clearly</span></h2><p>Compare consultant profiles, specialities, and transparent milestone terms before you book.</p></div><a class="btn o" href="/find-experts">Browse experts <svg class="i ar"><use href="#arrow"/></svg></a></div>
 <div class="cg" id="cg"></div><script id="real-experts-data" type="application/json" set:html={JSON.stringify(realExperts)}></script><script id="showcase-real-experts-data" type="application/json" set:html={JSON.stringify(showcaseRealExperts)}></script></div></section>
-<!-- DESTINATIONS -->
-<section id="destinations" data-animate-on-scroll><div class="wrap"><div class="sh rv"><span class="eyebrow">Popular destinations</span><h2>Where will your <span class="ser" style="color:var(--p2);font-weight:600">next chapter</span> begin?</h2><p>Compare visa routes, typical processing times and starting prices before you talk to anyone.</p></div><div class="dg" id="dg"></div></div></section>
-
 <!-- COMPARE -->
 <section class="cmp" data-animate-on-scroll><div class="wrap"><div class="sh c rv"><span class="eyebrow">Why Abroad Zen</span><h2>Abroad Zen vs <span class="grad">traditional agents</span></h2><p>Same goal, a much safer and clearer way to get there.</p></div>
 <div class="cpt-scroll-box" style="width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:12px;scrollbar-width:thin">
@@ -4734,7 +4731,7 @@ footer h5{font-family:'Manrope',sans-serif;color:var(--p);margin-bottom:18px;fon
 <form id="nl-form" class="nl" onsubmit="return false;"><input id="nl-email" type="email" required placeholder="Your email for visa news"><button type="submit" id="nl-btn" class="btn g s">Subscribe</button></form>
 <div class="so"><a href="https://facebook.com/abroadzen" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg class="i"><use href="#fb"/></svg></a><a href="https://twitter.com/abroadzen" target="_blank" rel="noopener noreferrer" aria-label="X"><svg class="i"><use href="#tw"/></svg></a><a href="https://instagram.com/abroadzen" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="i"><use href="#ig"/></svg></a><a href="https://linkedin.com/company/abroadzen" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="i"><use href="#li"/></svg></a><a href="https://youtube.com/@abroadzen" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg class="i"><use href="#yt"/></svg></a></div></div>
 <div><h5>Services</h5><ul><li><a href="/find-experts">Visas &amp; PR</a></li><li><a href="/find-experts?category=student">Study abroad</a></li><li><a href="/jobs">Jobs abroad</a></li><li><a href="/tours">Tours &amp; packages</a></li><li><a href="/community">Community chat</a></li></ul></div>
-<div><h5>Explore</h5><ul><li><a href="/find-experts">Find consultants</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/community">Community chat</a></li><li><a href="#destinations">Destinations</a></li><li><a href="/visa-guide">Blog &amp; guides</a></li></ul></div>
+<div><h5>Explore</h5><ul><li><a href="/find-experts">Find consultants</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/community">Community chat</a></li><li><a href="/find-experts">Destinations</a></li><li><a href="/visa-guide">Blog &amp; guides</a></li></ul></div>
 <div><h5>Company</h5><ul><li><a href="/channel-partner">Become a consultant</a></li><li><a href="/add-business">Add Your Business</a></li><li><a href="/biz/claim">Claim Your Business</a></li><li><a href="/escrow">Escrow Protection</a></li><li><a href="/privacy">Privacy Policy</a></li><li><button type="button" onclick="window.dispatchEvent(new CustomEvent('open-cookie-settings'))" style="background:none;border:0;padding:0;font:inherit;font-size:14.5px;font-weight:500;color:#4b4268;cursor:pointer;">Cookie Preferences</button></li><li><a href="/refund-policy">Refund Policy</a></li><li><a href="/support">Contact &amp; Support</a></li></ul></div></div>
 <div class="fb"><span>© 2026 Abroad Zen. All rights reserved. <a href="/terms" style="text-decoration:underline">Terms</a> · <a href="/privacy" style="text-decoration:underline">Privacy</a> · <a href="/refund-policy" style="text-decoration:underline">Refund Policy</a> · <a href="/escrow" style="text-decoration:underline">Escrow policy</a></span><div class="tr"><span><svg class="i"><use href="#lock"/></svg>Milestone payments</span><span><svg class="i"><use href="#shield"/></svg>Secure HTTPS</span></div></div></div></footer>
 
@@ -5053,22 +5050,6 @@ const mqh=a=>a.map((m,i)=>`<a href="#search" class="mc ${i%2?'alt':''}" data-des
 if ($('#mq1')) $('#mq1').innerHTML=mqh(MQ)+mqh(MQ);
 if ($('#mq2')) $('#mq2').innerHTML=mqh(MQ.slice().reverse())+mqh(MQ.slice().reverse());
 
-/* destinations */
-const SK={ca:'<path d="M0 176V120l50-52 40 40 40-60 60 80 40-30 50 40 50-60 70 80v18z" fill="#fff" opacity=".28"/><path d="M0 176v-30l60-44 50 34 70-50 60 46 60-30 100 60v14z" fill="#fff" opacity=".4"/><rect x="318" y="40" width="5" height="110" fill="#fff"/><ellipse cx="320.500" cy="92" rx="13" ry="7" fill="#fff"/><circle cx="320.500" cy="40" r="3" fill="#fff"/>',
-uk:'<path d="M0 176v-24c40-10 80 10 120 0s80-10 120 0 80 10 160 0v24z" fill="#fff" opacity=".35"/><rect x="290" y="62" width="40" height="100" fill="#fff" opacity=".95"/><path d="M286 62l24-38 24 38z" fill="#fff"/><circle cx="310" cy="84" r="11" fill="none" stroke="#6b34b3" stroke-width="3"/><path d="M310 78v6l4 2" stroke="#6b34b3" stroke-width="2" fill="none"/><rect x="330" y="112" width="40" height="50" fill="#fff" opacity=".6"/><rect x="80" y="110" width="30" height="55" fill="#fff" opacity=".35"/><rect x="120" y="90" width="34" height="75" fill="#fff" opacity=".28"/>',
-au:'<path d="M0 176v-18c60-8 120 6 200 0s140-8 200 0v18z" fill="#fff" opacity=".4"/><path d="M200 150c0-50 20-90 70-100-20 25-30 60-30 100z" fill="#fff"/><path d="M160 150c0-40 18-72 56-82-16 20-24 50-24 82z" fill="#fff" opacity=".8"/><path d="M270 150c0-30 12-52 40-60-12 14-16 36-16 60z" fill="#fff" opacity=".7"/><path d="M120 150c0-26 12-46 36-54-10 12-14 30-14 54z" fill="#fff" opacity=".55"/>',
-ae:'<rect x="40" y="110" width="30" height="60" fill="#fff" opacity=".3"/><rect x="80" y="86" width="34" height="84" fill="#fff" opacity=".4"/><rect x="250" y="100" width="36" height="70" fill="#fff" opacity=".35"/><rect x="300" y="118" width="30" height="52" fill="#fff" opacity=".28"/><path d="M200 12l5 40 10 30 12 88h-54l12-88 10-30z" fill="#fff"/><path d="M0 176h400v-6H0z" fill="#fff" opacity=".4"/>',
-de:'<path d="M0 176v-14h400v14z" fill="#fff" opacity=".4"/><rect x="110" y="56" width="180" height="14" fill="#fff"/><rect x="104" y="48" width="192" height="9" fill="#fff" opacity=".85"/><g fill="#fff">'+[0,1,2,3,4,5].map(i=>`<rect x="${122+i*30}" y="70" width="12" height="92"/>`).join('')+'</g><path d="M190 48c0-10 20-10 20 0z" fill="#fff"/><rect x="40" y="110" width="28" height="52" fill="#fff" opacity=".3"/><rect x="330" y="100" width="30" height="62" fill="#fff" opacity=".3"/>',
-jp:'<circle cx="300" cy="62" r="26" fill="#fff" opacity=".9"/><path d="M0 176l100-90 40 36 40-36 80 90z" fill="#fff" opacity=".3"/><path d="M60 176l120-96 20 16 20-16 110 96z" fill="#fff" opacity=".35"/><g fill="#fff"><rect x="110" y="70" width="8" height="90"/><rect x="170" y="70" width="8" height="90"/><path d="M96 66h96l-6 12H102z"/><rect x="106" y="90" width="76" height="6"/></g>'};
-const D=[
-  ['Canada','CA','ca','linear-gradient(135deg,#00b070,#6b34b3)',['Express Entry','Study Permit','Work Permit'],'6–8 months','₹45K','94%','ca'],
-  ['United Kingdom','UK','uk','linear-gradient(135deg,#6b34b3,#9a6bdc)',['Skilled Worker','Student','Global Talent'],'3–8 weeks','₹32K','92%','gb'],
-  ['Australia','AU','au','linear-gradient(135deg,#00c985,#2ba58f 45%,#9a6bdc)',['Subclass 189','482 Work','Student 500'],'4–9 months','₹58K','91%','au'],
-  ['UAE','AE','ae','linear-gradient(135deg,#9a6bdc,#00b070)',['Golden Visa','Work Visa','Investor'],'1–3 weeks','₹18K','97%','ae'],
-  ['Germany','DE','de','linear-gradient(135deg,#00b070,#430f7a)',['Opportunity Card','Blue Card','Study'],'4–12 weeks','₹28K','93%','de'],
-  ['Japan','JP','jp','linear-gradient(135deg,#6b34b3,#00b070)',['Work Visa','Student','Tourist'],'2–6 weeks','₹14K','96%','jp']
-];
-$('#dg').innerHTML=D.map(d=>`<a href="/find-experts?destination=${encodeURIComponent(d[0])}" class="dc gc lift rv" style="text-decoration:none;color:inherit;cursor:pointer"><div class="art"><img src="https://flagcdn.com/w640/${d[8]}.png" alt="${d[0]} Flag" class="bg-flag" loading="lazy"><div class="ov"></div><span class="fl">${ic('shield')}Visa pathways</span><div class="nm">${d[0]}</div></div><div class="bd"><div class="vt">${d[4].map(v=>`<span>${v}</span>`).join('')}</div><div class="kp"><div><small>Processing</small><b>${d[5]}</b></div><div><small>From</small><b>${d[6]}</b></div></div><div class="go"><span>Explore ${d[0]} visas</span><i>${ic('arrow')}</i></div></div></a>`).join('');
 /* steps */
 const IL=[`<svg viewBox="0 0 84 84"><circle cx="38" cy="38" r="20" fill="#fff" stroke="#6b34b3" stroke-width="5"/><path d="m54 54 17 17" stroke="#6b34b3" stroke-width="7" stroke-linecap="round"/><path d="M38 26a8 8 0 0 1 8 8c0 6-8 14-8 14s-8-8-8-14a8 8 0 0 1 8-8z" fill="#00b070"/><circle cx="38" cy="34" r="3" fill="#fff"/></svg>`,
 `<svg viewBox="0 0 84 84"><rect x="10" y="14" width="64" height="56" rx="12" fill="#fff" stroke="#c4a6f0" stroke-width="2"/><circle cx="32" cy="38" r="10" fill="#9a6bdc"/><path d="M16 62c2-10 8-14 16-14s14 4 16 14z" fill="#6b34b3"/><rect x="50" y="28" width="18" height="5" rx="2.500" fill="#dccaf7"/><rect x="50" y="38" width="14" height="5" rx="2.500" fill="#dccaf7"/><circle cx="62" cy="60" r="12" fill="#00b070"/><path d="m56 60 5 5 8-9" stroke="#fff" stroke-width="3.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
@@ -6287,10 +6268,12 @@ if (showcaseDbExperts.length > 0 && SHOWCASE_DATA.experts) {
       gradient: c.gradient || 'linear-gradient(135deg, #1e1b4b, #312e81)'
     };
   });
-  const isOnePoint = (it) => String(it?.title || it?.name || '').toLowerCase().includes('one point');
-  const nonOnePointReal = realShowcaseExperts.filter((it) => !isOnePoint(it));
-  const onePointReal = realShowcaseExperts.filter(isOnePoint);
-  SHOWCASE_DATA.experts.items = [...nonOnePointReal, ...SHOWCASE_DATA.experts.items, ...onePointReal];
+  const isExcludedHomepageExpert = (it) => {
+    const n = String(it?.title || it?.name || '').toLowerCase();
+    return n.includes('one point') || n.includes('accelerate 10x');
+  };
+  const filteredReal = realShowcaseExperts.filter((it) => !isExcludedHomepageExpert(it));
+  SHOWCASE_DATA.experts.items = [...filteredReal, ...SHOWCASE_DATA.experts.items];
 }
 
 // Aliases for 3D Category Tabs
