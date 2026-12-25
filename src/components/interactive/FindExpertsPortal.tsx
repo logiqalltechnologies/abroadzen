@@ -1746,16 +1746,9 @@ export function FindExpertsPortal() {
                                                     }}
                                                     className="px-4 py-2 bg-[#581db5] hover:bg-[#430f7a] text-white font-bold text-[13px] rounded-[6px] transition cursor-pointer inline-flex items-center justify-center gap-1.5 shadow-xs"
                                                 >
-                                                    Book Consultation
+                                                    Contact Details
                                                 </button>
-                                                <a
-                                                    href={`/expert/${e.id}`}
-                                                    onClick={(ev) => ev.stopPropagation()}
-                                                    className="px-4 py-2 border border-slate-300 bg-white text-[#111827] hover:bg-slate-50 hover:border-slate-400 font-semibold text-[13px] rounded-[6px] transition inline-flex items-center justify-center"
-                                                >
-                                                    View Profile
-                                                </a>
-                                                <label className={`px-3 py-2 border rounded-[6px] text-[13px] font-semibold cursor-pointer select-none inline-flex items-center gap-1.5 transition ${isCompared ? 'border-[#581db5] bg-[#f7f2fe] text-[#430f7a]' : 'border-slate-300 bg-white text-slate-700 hover:border-[#581db5]'}`}>
+                                                <label className={`px-3.5 py-2 border rounded-[6px] text-[13px] font-semibold cursor-pointer select-none inline-flex items-center gap-1.5 transition ${isCompared ? 'border-[#581db5] bg-[#f7f2fe] text-[#430f7a]' : 'border-slate-300 bg-white text-[#111827] hover:border-[#581db5]'}`}>
                                                     <input
                                                         type="checkbox"
                                                         checked={isCompared}
@@ -1764,6 +1757,13 @@ export function FindExpertsPortal() {
                                                     />
                                                     <span>Compare</span>
                                                 </label>
+                                                <a
+                                                    href={`/expert/${e.id}#section-services`}
+                                                    onClick={(ev) => ev.stopPropagation()}
+                                                    className="px-4 py-2 border border-slate-300 bg-white text-[#111827] hover:bg-slate-50 hover:border-slate-400 font-semibold text-[13px] rounded-[6px] transition inline-flex items-center justify-center"
+                                                >
+                                                    Classifieds
+                                                </a>
                                             </div>
                                         </div>
                                     </div>
