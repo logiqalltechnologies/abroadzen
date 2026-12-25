@@ -136,11 +136,18 @@ const availFilters = ["Anytime", "Today", "This Week", "Emergency 24/7"];
 const typeFilters = ["All", "Freelancer", "Registered Agency"];
 const modeFilters = ["All", "Online", "Offline"];
 
+const EXPERT_AVATAR_GRADIENTS = [
+  "linear-gradient(135deg, #064e3b, #00b070)",
+  "linear-gradient(135deg, #1e1b4b, #430f7a)",
+  "linear-gradient(135deg, #0f172a, #008f5a)",
+  "linear-gradient(135deg, #430f7a, #6b34b3)",
+];
+
 const getInitials = (nameStr: string) => {
-  if (!nameStr) return "TT";
+  if (!nameStr) return "EX";
   const parts = nameStr.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+  return parts[0].slice(0, 2).toUpperCase();
 };
 
 export function FindExpertsPortal() {
@@ -1549,7 +1556,7 @@ export function FindExpertsPortal() {
                     {/* List View with Clean 2-Column Airbnb/Upwork Card Layout */}
                     {viewMode === "list" && !loading ? (
                         <div className="space-y-4">
-                            {sorted.map(e => {
+                            {sorted.map((e, expertIdx) => {
                                 const basedInText = [e.country, e.city]
                                     .map((v: any) => String(v || '').trim())
                                     .filter((v: string) => v && v.toLowerCase() !== 'remote')
@@ -1591,8 +1598,13 @@ export function FindExpertsPortal() {
                                                     }}
                                                 />
                                             ) : null}
-                                            <div className={`w-full h-full bg-gradient-to-br from-[#430f7a] via-[#581db5] to-[#6c22c3] text-white flex items-center justify-center text-2xl sm:text-3xl font-extrabold shrink-0 select-none ${e.image && !e.image.includes('unsplash') ? 'hidden' : ''}`}>
-                                                {getInitials(e.name || e.businessName)}
+                                            <div
+                                                style={{ background: EXPERT_AVATAR_GRADIENTS[expertIdx % EXPERT_AVATAR_GRADIENTS.length] }}
+                                                className={`w-full h-full flex items-center justify-center shrink-0 select-none ${e.image && !e.image.includes('unsplash') ? 'hidden' : ''}`}
+                                            >
+                                                <div className="w-12 h-12 sm:w-[74px] sm:h-[74px] rounded-full bg-white/15 backdrop-blur-md border-2 border-white/35 flex items-center justify-center text-white text-lg sm:text-[26px] font-extrabold tracking-[-0.02em] shadow-[0_8px_24px_rgba(0,0,0,0.18)]">
+                                                    {getInitials(e.name || e.businessName)}
+                                                </div>
                                             </div>
                                         </div>
 
