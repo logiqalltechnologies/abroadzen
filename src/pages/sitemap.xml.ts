@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getPool } from '../backend/db';
+import { getExpertSlug } from '../lib/expertSlug';
 
 export const prerender = false;
 
@@ -41,7 +42,7 @@ export const GET: APIRoute = async () => {
   try {
     const pool = getPool();
     const res = await pool.query(
-      `SELECT id, updated_at, created_at FROM experts
+      `SELECT id, business_name, full_name, updated_at, created_at FROM experts
        WHERE business_name IS NOT NULL
          AND TRIM(business_name) != ''
          AND COALESCE(is_test, false) = false
@@ -53,7 +54,7 @@ export const GET: APIRoute = async () => {
       if (row?.id) {
         const ts = row.updated_at || row.created_at;
         expertRoutes.push({
-          path: `/expert/${row.id}`,
+          path: `/expert/${getExpertSlug(row.business_name || row.full_name, row.id)}`,
           changefreq: 'weekly',
           priority: '0.8',
           lastmod: ts ? new Date(ts).toISOString() : defaultLastmod,

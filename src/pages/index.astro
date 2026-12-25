@@ -4,6 +4,7 @@ import { ALL_COUNTRIES } from '../data/countries';
 import { getPool, runMigrations } from '../backend/db';
 import { CookieConsent } from '../components/legal/CookieConsent';
 import CountryDropdownMenu from '../components/common/CountryDropdownMenu.astro';
+import { getExpertSlug, isValidExpertPhoto } from '../lib/expertSlug';
 
 const ssrUser = (Astro.locals as any)?.user || null;
 const ssrDisplayName = ssrUser ? (ssrUser.name || ssrUser.displayName || ssrUser.email || 'Account') : '';
@@ -108,6 +109,7 @@ try {
 
     return {
       id: row.id,
+      slug: getExpertSlug(name, row.id),
       name,
       role: roleStr,
       badge: badgeStr,
@@ -123,7 +125,7 @@ try {
       isVerified: Boolean(row.is_verified),
       rating: row.rating ? String(row.rating) : null,
       reviews: row.review_count != null ? String(row.review_count) : null,
-      image: row.profile_photo && String(row.profile_photo).trim() ? String(row.profile_photo).trim() : '',
+      image: isValidExpertPhoto(row.profile_photo) ? String(row.profile_photo).trim() : '',
       initials: getInitials(name),
       gradient: GRADIENTS[idx % GRADIENTS.length],
     };
@@ -5200,7 +5202,8 @@ $('#cg').innerHTML=CN.map(c=>{
   const leftLabel = c.experience ? 'Experience' : 'Coverage';
   const rightVal = c.escrowProtected ? 'Protected' : (c.isVerified ? 'Verified' : 'Active');
   const rightLabel = c.escrowProtected ? 'Escrow' : 'Status';
-  const profileUrl = c.id ? `/expert/${c.id}` : `/find-experts?search=${encodeURIComponent(c.name)}`;
+  const profileSlug = c.slug || (c.id ? `${String(c.name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 64)}-${c.id}` : '');
+  const profileUrl = profileSlug ? `/expert/${profileSlug}` : `/find-experts?search=${encodeURIComponent(c.name)}`;
   return `<article class="cn gc lift rv" style="cursor:pointer;position:relative" onclick="window.location.href='${profileUrl}'">
   <button type="button" class="cn-share-btn" aria-label="Share consultant" title="Share consultant" onclick="event.preventDefault();event.stopPropagation();window.shareItem('${c.name.replace(/'/g, "\\'")}', '${profileUrl}');">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -6316,7 +6319,7 @@ if (showcaseDbExperts.length > 0 && SHOWCASE_DATA.experts) {
       col1Val: c.niche || '',
       hideMetaLeft: !c.niche && !c.primarySpec,
       rating: c.rating ? String(c.rating) : null,
-      href: `/expert/${c.id}`,
+      href: `/expert/${c.slug || `${String(c.name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 64)}-${c.id}`}`,
       img: c.image || '',
       initials: c.initials || (c.name || 'EX').slice(0, 2).toUpperCase(),
       gradient: c.gradient || 'linear-gradient(135deg, #1e1b4b, #312e81)'

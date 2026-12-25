@@ -4,6 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 import { ExpertProfileDetail } from '../../components/interactive/ExpertProfileDetail';
 import { runMigrations, getReadPool } from '../../backend/db';
 import { computeRecommendationPercent } from '../../lib/recommendations';
+import { getExpertSlug, extractExpertIdFromParam, isValidExpertPhoto } from '../../lib/expertSlug';
 
 export const prerender = false;
 
@@ -15,8 +16,7 @@ let related: any[] = [];
 let isDraftOrTestExpert = false;
 
 const pool = getReadPool();
-const cleanId = expertIdStr.replace(/^(?:db_|expert_)/i, '').trim();
-const numId = /^\d+$/.test(cleanId) ? parseInt(cleanId, 10) : NaN;
+const { numId, cleanId } = extractExpertIdFromParam(expertIdStr);
 
 if (!expert && expertIdStr) {
   const fetchExpertRow = async () => {
@@ -45,6 +45,10 @@ if (!expert && expertIdStr) {
     }
 
     if (dbRow) {
+      const canonicalSlug = getExpertSlug(dbRow.business_name || dbRow.full_name, dbRow.id);
+      if (expertIdStr !== canonicalSlug) {
+        return Astro.redirect(`/expert/${canonicalSlug}${Astro.url.search}`, 301);
+      }
       const parseArray = (val: any): string[] => {
         if (!val) return [];
         if (Array.isArray(val)) return val.map(x => String(x).replace(/^[\{\"\s]+|[\}\"\s]+$/g, '')).filter(Boolean);
@@ -161,13 +165,13 @@ if (!expert && expertIdStr) {
 
       if (relSettled.status === 'fulfilled' && relSettled.value.rows?.length) {
         related = relSettled.value.rows.map((row: any) => ({
-          id: `db_${row.id}`,
+          id: getExpertSlug(row.business_name || row.full_name, row.id),
           name: row.business_name || row.full_name || 'Immigration Consultant',
           role: row.advisor_type || 'Immigration Consultant',
           city: row.city || '',
           country: row.country || 'India',
           isVerified: row.is_verified === true || row.verification_status === 'active',
-          image: (row.profile_photo && !String(row.profile_photo).includes('unsplash.com')) ? row.profile_photo : ''
+          image: isValidExpertPhoto(row.profile_photo) ? row.profile_photo : ''
         }));
       }
 
@@ -192,7 +196,7 @@ if (!expert && expertIdStr) {
         tags,
         countries,
         budgetRanges,
-        image: (dbRow.profile_photo && !dbRow.profile_photo.includes('unsplash.com')) ? dbRow.profile_photo : '',
+        image: isValidExpertPhoto(dbRow.profile_photo) ? dbRow.profile_photo : '',
         rating: calcAvgRating,
         reviews: calcReviewsCount,
         recommendCount,

@@ -15,6 +15,7 @@ import { getCountryCodeByName } from '../../data/countries';
 import { computeRecommendationPercent, getNumericExpertId } from '../../lib/recommendations';
 import { getConsultationPricingBreakdown } from '../../lib/pricing';
 import { resolveExpertSpecialities } from '../../lib/specialities';
+import { isValidExpertPhoto } from '../../lib/expertSlug';
 
 export interface ExpertProfileDetailProps {
   expert: {
@@ -425,17 +426,17 @@ export function ExpertProfileDetail({
     .join('') || 'AZ';
 
   return (
-    <div className={`w-full bg-transparent text-[#1b1233] font-sans ${isModal ? 'p-0' : 'min-h-screen py-4 sm:py-6'}`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    <div className={`w-full overflow-x-hidden bg-transparent text-[#1b1233] font-sans ${isModal ? 'p-0' : 'min-h-screen py-3 sm:py-6'}`}>
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-4 sm:space-y-6">
 
         {/* TOP BREADCRUMBS (Minimal & Clean) */}
-        <div className="flex items-center justify-between text-xs text-[#675f80] font-medium">
-          <div className="flex items-center gap-1.5 flex-wrap">
+        <div className="flex items-center justify-between gap-2 text-xs text-[#675f80] font-medium">
+          <div className="flex items-center gap-1.5 flex-wrap min-w-0">
             <a href="/" className="hover:text-[#430f7a] transition-colors">Home</a>
             <span className="text-slate-300">›</span>
             <a href="/find-experts" className="hover:text-[#430f7a] transition-colors">Find Experts</a>
             <span className="text-slate-300">›</span>
-            <span className="text-[#1b1233] font-bold truncate max-w-[220px] sm:max-w-none">{displayName}</span>
+            <span className="text-[#1b1233] font-bold truncate max-w-[160px] sm:max-w-none">{displayName}</span>
           </div>
 
           <div className="flex items-center gap-2">
@@ -464,7 +465,7 @@ export function ExpertProfileDetail({
         </div>
 
         {/* HERO BANNER CARD (Scenic Skyline + Overlapping Circular Avatar + Inline Metrics) */}
-        <section id="section-overview" className="scroll-mt-24 relative rounded-[28px] border border-[#dccaf7]/90 shadow-[0_18px_46px_-18px_rgba(67,15,122,0.18)] overflow-hidden bg-[#f6f8ff]">
+        <section id="section-overview" className="scroll-mt-24 relative rounded-[20px] sm:rounded-[28px] border border-[#dccaf7]/90 shadow-[0_18px_46px_-18px_rgba(67,15,122,0.18)] overflow-hidden bg-[#f6f8ff]">
           {/* Scenic Skyline Image Layer on Right + Crisp Frosted Fade on Left */}
           <img
             src="/images/hero_landmarks_skyline.jpg"
@@ -476,45 +477,48 @@ export function ExpertProfileDetail({
           <div className="absolute inset-0 bg-gradient-to-t from-white/85 via-transparent to-white/25 pointer-events-none" />
 
           {/* Top-Right Status Pill */}
-          <div className="relative z-10 flex justify-end px-5 pt-4 sm:px-7 sm:pt-5">
-            <span className="inline-flex items-center gap-1.5 bg-white/95 backdrop-blur-md border border-amber-200/90 text-[#1b1233] text-[11px] font-extrabold px-3.5 py-1.5 rounded-full shadow-sm">
+          <div className="relative z-10 flex justify-end px-4 pt-3 sm:px-7 sm:pt-5">
+            <span className="inline-flex items-center gap-1.5 bg-white/95 backdrop-blur-md border border-amber-200/90 text-[#1b1233] text-[10.5px] sm:text-[11px] font-extrabold px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full shadow-sm">
               <Crown className="w-3.5 h-3.5 text-amber-500 fill-amber-400" />
               <span>{expert.isVerified ? 'Verified Service Provider' : 'Registered Service Provider'}</span>
             </span>
           </div>
 
           {/* Main Hero Content */}
-          <div className="relative z-10 px-5 pb-6 pt-2 sm:px-8 sm:pb-8 flex flex-col md:flex-row items-start md:items-center gap-6">
+          <div className="relative z-10 px-4 pb-5 pt-2 sm:px-8 sm:pb-8 flex flex-col md:flex-row items-start md:items-center gap-4 sm:gap-6">
             {/* Overlapping Large Circular Brand Logo */}
             <div className="relative shrink-0">
-              <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white p-1.5 border-4 border-white shadow-[0_14px_34px_-10px_rgba(67,15,122,0.28)] overflow-hidden flex items-center justify-center">
-                {expert.image && !expert.image.includes('unsplash') ? (
+              <div className="w-20 h-20 sm:w-32 sm:h-32 rounded-full bg-white p-1 sm:p-1.5 border-4 border-white shadow-[0_14px_34px_-10px_rgba(67,15,122,0.28)] overflow-hidden flex items-center justify-center">
+                {isValidExpertPhoto(expert.image) ? (
                   <img
                     src={expert.image}
                     alt={displayName}
                     className="w-full h-full object-cover rounded-full"
-                    onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
+                    onError={(e) => {
+                      const imgEl = e.currentTarget as HTMLImageElement;
+                      imgEl.style.display = 'none';
+                      imgEl.nextElementSibling?.classList.remove('hidden');
+                    }}
                   />
-                ) : (
-                  <div className="w-full h-full rounded-full bg-gradient-to-br from-[#430f7a] via-[#581db5] to-[#6c22c3] text-white flex flex-col items-center justify-center font-black">
-                    <span className="text-3xl tracking-tight leading-none">{initials}</span>
-                  </div>
-                )}
+                ) : null}
+                <div className={`w-full h-full rounded-full bg-gradient-to-br from-[#064e3b] to-[#00b070] text-white flex flex-col items-center justify-center font-black ${isValidExpertPhoto(expert.image) ? 'hidden' : ''}`}>
+                  <span className="text-2xl sm:text-3xl tracking-tight leading-none">{initials}</span>
+                </div>
               </div>
               {expert.isVerified && (
                 <span
-                  className="absolute bottom-1.5 right-1.5 w-8 h-8 rounded-full bg-[#2563eb] text-white flex items-center justify-center ring-4 ring-white shadow-md"
+                  className="absolute bottom-0.5 right-0.5 sm:bottom-1.5 sm:right-1.5 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-[#2563eb] text-white flex items-center justify-center ring-2 sm:ring-4 ring-white shadow-md"
                   title="Verified Provider"
                 >
-                  <Check className="w-4 h-4 stroke-[3]" />
+                  <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[3]" />
                 </span>
               )}
             </div>
 
             {/* Center/Left Provider Identity & Metrics */}
-            <div className="flex-1 min-w-0 max-w-3xl space-y-2.5">
-              <div className="flex items-center gap-2.5 flex-wrap">
-                <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-[#1b1233] tracking-[-0.025em] leading-tight">
+            <div className="flex-1 min-w-0 max-w-3xl space-y-2.5 w-full">
+              <div className="flex items-center gap-2 sm:gap-2.5 flex-wrap">
+                <h1 className="text-xl sm:text-3xl lg:text-[34px] font-extrabold text-[#1b1233] tracking-[-0.025em] leading-tight break-words">
                   {displayName}
                 </h1>
                 {expert.isVerified && (
@@ -660,8 +664,8 @@ export function ExpertProfileDetail({
         </section>
 
         {/* HORIZONTAL PILL NAVIGATION BAR + SHARE PROFILE */}
-        <div className="sticky top-2 sm:top-3 z-30 bg-white/95 backdrop-blur-xl rounded-[20px] border border-[#dccaf7]/80 px-3 py-2.5 shadow-[0_12px_34px_-14px_rgba(67,15,122,0.16)] flex items-center justify-between gap-3">
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <div className="sticky top-2 sm:top-3 z-30 bg-white/95 backdrop-blur-xl rounded-[14px] sm:rounded-[20px] border border-[#dccaf7]/80 px-2.5 py-2 sm:px-3 sm:py-2.5 shadow-[0_12px_34px_-14px_rgba(67,15,122,0.16)] flex items-center justify-between gap-2 sm:gap-3">
+          <div className="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar">
             {[
               { id: 'overview' as const, label: 'Overview', icon: Sparkles },
               { id: 'about' as const, label: 'About', icon: Building2 },
@@ -678,7 +682,7 @@ export function ExpertProfileDetail({
                   key={tab.id}
                   type="button"
                   onClick={() => scrollToSection(tab.id)}
-                  className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                     isActive
                       ? 'bg-gradient-to-r from-[#430f7a] via-[#581db5] to-[#6c22c3] text-white shadow-[0_6px_16px_-4px_rgba(88,29,181,0.45)]'
                       : 'text-[#4b4268] hover:text-[#430f7a] hover:bg-[#f7f2fe]'

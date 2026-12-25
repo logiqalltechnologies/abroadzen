@@ -13,6 +13,7 @@ import { DisputeReportModal } from "./DisputeReportModal";
 import { PaymentCheckoutModal } from "./PaymentCheckoutModal";
 import { getConsultationPricingBreakdown } from "../../lib/pricing";
 import { resolveExpertSpecialities } from "../../lib/specialities";
+import { getExpertSlug, isValidExpertPhoto } from "../../lib/expertSlug";
 import { CompareBar } from "../compare/CompareBar";
 
 const categoryFilters = [
@@ -274,7 +275,7 @@ export function FindExpertsPortal() {
 
     const handleExpertCardClick = (expertObj: any) => {
         if (typeof window !== "undefined" && expertObj?.id) {
-            window.location.href = `/expert/${expertObj.id}`;
+            window.location.href = `/expert/${getExpertSlug(expertObj.name || expertObj.businessName, expertObj.id)}`;
             return;
         }
         setSelectedProfileExpert(expertObj);
@@ -384,12 +385,11 @@ export function FindExpertsPortal() {
                 let displayName = rawName;
                 let role = e.role || e.advisor_type || 'Licensed Immigration Consultant';
                 let img = e.image || e.profile_photo || '';
-                if (img.includes('unsplash.com')) img = '';
+                if (!isValidExpertPhoto(img)) img = '';
 
                 if (isTravelPlay) {
                     displayName = 'Travel and Play';
                     role = 'Licensed Work & Tourist Migration Specialist';
-                    if (!img) img = 'https://lh3.googleusercontent.com/a/ACg8ocJmQW2u-EWw3U7kmjdmoO1wThNVBE0ybnuDQ_Gw-UtEFOVjqw=s96-c';
                 } else if (isRisingat) {
                     displayName = 'Risingat Sports';
                     role = 'Sports, Tourist & International Mobility Consultant';
@@ -1587,7 +1587,7 @@ export function FindExpertsPortal() {
                                     >
                                         {/* LEFT THUMBNAIL / LOGO BOX (Justdial-style) */}
                                         <div className="relative w-24 h-24 sm:w-44 sm:h-44 shrink-0 rounded-lg overflow-hidden border border-slate-200 bg-slate-50">
-                                            {e.image && !e.image.includes('unsplash') ? (
+                                            {isValidExpertPhoto(e.image) ? (
                                                 <img
                                                     src={e.image}
                                                     alt={e.name}
@@ -1600,7 +1600,7 @@ export function FindExpertsPortal() {
                                             ) : null}
                                             <div
                                                 style={{ background: EXPERT_AVATAR_GRADIENTS[expertIdx % EXPERT_AVATAR_GRADIENTS.length] }}
-                                                className={`w-full h-full flex items-center justify-center shrink-0 select-none ${e.image && !e.image.includes('unsplash') ? 'hidden' : ''}`}
+                                                className={`w-full h-full flex items-center justify-center shrink-0 select-none ${isValidExpertPhoto(e.image) ? 'hidden' : ''}`}
                                             >
                                                 <div className="w-14 h-14 sm:w-[88px] sm:h-[88px] rounded-full bg-white/15 backdrop-blur-md border-2 border-white/35 flex items-center justify-center text-white text-xl sm:text-[30px] font-extrabold tracking-[-0.02em] shadow-[0_8px_24px_rgba(0,0,0,0.18)]">
                                                     {getInitials(e.name || e.businessName)}
@@ -1758,7 +1758,7 @@ export function FindExpertsPortal() {
                                                     <span>Compare</span>
                                                 </label>
                                                 <a
-                                                    href={`/expert/${e.id}#section-services`}
+                                                    href={`/expert/${getExpertSlug(e.name || e.businessName, e.id)}#section-services`}
                                                     onClick={(ev) => ev.stopPropagation()}
                                                     className="px-4 py-2 border border-slate-300 bg-white text-[#111827] hover:bg-slate-50 hover:border-slate-400 font-semibold text-[13px] rounded-[6px] transition inline-flex items-center justify-center"
                                                 >

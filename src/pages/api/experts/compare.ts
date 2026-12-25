@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { runMigrations, getReadPool } from '../../../backend/db';
 import { resolveExpertSpecialities } from '../../../lib/specialities';
 import { formatConsultationPrice } from '../../../lib/pricing';
+import { getExpertSlug } from '../../../lib/expertSlug';
 
 export const prerender = false;
 
@@ -170,7 +171,7 @@ export const GET: APIRoute = async ({ url }) => {
           languages,
           location,
           escrowProtected: row.escrow_protected !== false,
-          profileUrl: `/expert/db_${row.id}`
+          profileUrl: `/expert/${getExpertSlug(row.business_name || row.full_name, row.id)}`
         };
       });
     }
