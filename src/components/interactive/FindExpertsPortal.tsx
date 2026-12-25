@@ -1666,7 +1666,7 @@ export function FindExpertsPortal() {
                                 const rawExp = String(e.experience || e.experienceYears || e.experience_years || '').trim();
                                 const formattedExp = rawExp
                                     ? (/year|yr/i.test(rawExp) ? rawExp : `${rawExp} Years`)
-                                    : 'Not specified';
+                                    : '';
 
                                 const destinationsText = Array.isArray(e.countries) && e.countries.length > 0
                                     ? e.countries.join(', ')
@@ -1683,10 +1683,10 @@ export function FindExpertsPortal() {
                                     <div
                                         key={e.id}
                                         onClick={() => handleExpertCardClick(e)}
-                                        className="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 hover:shadow-md hover:border-[#581db5]/45 transition-all duration-200 flex flex-col sm:flex-row gap-4 sm:gap-5 cursor-pointer group font-sans"
+                                        className="bg-white rounded-[8px] border border-[#cbd5e1] p-4 sm:p-5 shadow-[0_1px_3px_rgba(15,23,42,0.06)] hover:shadow-[0_6px_18px_-4px_rgba(15,23,42,0.12)] hover:border-[#581db5]/60 transition-all duration-150 flex flex-col sm:flex-row gap-4 sm:gap-5 cursor-pointer group font-sans"
                                     >
-                                        {/* LEFT THUMBNAIL / LOGO BOX (Justdial-style) */}
-                                        <div className="relative w-24 h-24 sm:w-44 sm:h-44 shrink-0 rounded-lg overflow-hidden border border-slate-200 bg-slate-50">
+                                        {/* LEFT THUMBNAIL / LOGO BOX (Sharp Justdial-style) */}
+                                        <div className="relative w-24 h-24 sm:w-44 sm:h-44 shrink-0 rounded-[6px] overflow-hidden border border-[#cbd5e1] bg-slate-50">
                                             {isValidExpertPhoto(e.image) ? (
                                                 <img
                                                     src={e.image}
@@ -1733,7 +1733,7 @@ export function FindExpertsPortal() {
                                                             })()}
                                                         </p>
                                                     </div>
-                                                    <span className="shrink-0 text-xs font-bold text-[#430f7a] bg-[#f7f2fe] border border-[#dccaf7] px-2.5 py-1 rounded-[5px]">
+                                                    <span className="shrink-0 text-xs font-bold text-[#430f7a] bg-[#f7f2fe] border border-[#d8b4fe] px-2.5 py-1 rounded-[4px]">
                                                         {getConsultationPricingBreakdown({
                                                             consultationFee: e.consultationFee ?? e.hourlyRate ?? 0,
                                                             consultationCurrency: e.consultationCurrency || 'EUR',
@@ -1816,10 +1816,12 @@ export function FindExpertsPortal() {
                                                         <MapPin className="w-3.5 h-3.5 text-slate-500 shrink-0" />
                                                         <span className="text-slate-800 font-medium">{basedInText}</span>
                                                     </span>
-                                                    <span className="inline-flex items-center gap-1.5">
-                                                        <Briefcase className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-                                                        <span>Exp: <strong className="text-slate-800 font-semibold">{formattedExp}</strong></span>
-                                                    </span>
+                                                    {formattedExp && (
+                                                        <span className="inline-flex items-center gap-1.5">
+                                                            <Briefcase className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                                                            <span>Exp: <strong className="text-slate-800 font-semibold">{formattedExp}</strong></span>
+                                                        </span>
+                                                    )}
                                                     {destinationsText && (
                                                         <span className="text-slate-600 inline-flex items-center gap-1.5 flex-wrap max-w-full">
                                                             <span>· Destinations:</span>
@@ -1864,7 +1866,7 @@ export function FindExpertsPortal() {
                                                         {specialitiesList.slice(0, 4).map((spec: string, sIdx: number) => (
                                                             <span
                                                                 key={sIdx}
-                                                                className="inline-flex items-center text-xs font-medium text-slate-700 bg-slate-100 border border-slate-200/80 px-2.5 py-0.5 rounded-[5px]"
+                                                                className="inline-flex items-center text-xs font-semibold text-[#334155] bg-[#f8fafc] border border-[#cbd5e1]/90 px-2.5 py-0.5 rounded-[4px]"
                                                             >
                                                                 {spec}
                                                             </span>
@@ -1878,9 +1880,9 @@ export function FindExpertsPortal() {
                                                 )}
                                             </div>
 
-                                            {/* Horizontal Action Buttons Row (Justdial-style) */}
+                                            {/* Horizontal Action Buttons Row (Sharp Justdial-style) */}
                                             <div
-                                                className="flex flex-wrap items-center gap-2.5 pt-2 border-t border-slate-100"
+                                                className="flex flex-wrap items-center gap-2.5 pt-2.5 border-t border-[#e2e8f0]"
                                                 onClick={(evt) => evt.stopPropagation()}
                                             >
                                                 <button
@@ -1893,24 +1895,24 @@ export function FindExpertsPortal() {
                                                         setPaymentExpert(e);
                                                         setPaymentModalOpen(true);
                                                     }}
-                                                    className="px-4 py-2 bg-emerald-50 hover:bg-emerald-100 text-[#047857] border border-emerald-200 font-bold text-[13px] rounded-[6px] transition cursor-pointer inline-flex items-center justify-center gap-1.5"
+                                                    className="px-4 py-2 bg-emerald-50 hover:bg-emerald-100 text-[#047857] border border-emerald-300 font-bold text-[13px] rounded-[5px] transition cursor-pointer inline-flex items-center justify-center gap-1.5"
                                                 >
                                                     <Lock className="w-3.5 h-3.5 shrink-0" />
                                                     <span>Contact Details</span>
                                                 </button>
-                                                <label className={`px-3.5 py-2 border rounded-[6px] text-[13px] font-semibold cursor-pointer select-none inline-flex items-center gap-1.5 transition ${isCompared ? 'border-[#581db5] bg-[#f7f2fe] text-[#430f7a]' : 'border-slate-300 bg-white text-[#111827] hover:border-[#581db5]'}`}>
+                                                <label className={`px-3.5 py-2 border rounded-[5px] text-[13px] font-semibold cursor-pointer select-none inline-flex items-center gap-1.5 transition ${isCompared ? 'border-[#581db5] bg-[#f7f2fe] text-[#430f7a]' : 'border-[#cbd5e1] bg-white text-[#111827] hover:border-[#581db5]'}`}>
                                                     <input
                                                         type="checkbox"
                                                         checked={isCompared}
                                                         onChange={(evt) => toggleCompareExpert(e.id, evt as any)}
-                                                        className="w-3.5 h-3.5 text-[#581db5] rounded border-slate-300 accent-[#581db5] cursor-pointer"
+                                                        className="w-3.5 h-3.5 text-[#581db5] rounded-[3px] border-[#cbd5e1] accent-[#581db5] cursor-pointer"
                                                     />
                                                     <span>Compare</span>
                                                 </label>
                                                 <a
                                                     href={`/expert/${getExpertSlug(e.name || e.businessName, e.id)}#section-services`}
                                                     onClick={(ev) => ev.stopPropagation()}
-                                                    className="px-4 py-2 border border-slate-300 bg-white text-[#111827] hover:bg-slate-50 hover:border-slate-400 font-semibold text-[13px] rounded-[6px] transition inline-flex items-center justify-center"
+                                                    className="px-4 py-2 border border-[#cbd5e1] bg-white text-[#111827] hover:bg-slate-50 hover:border-slate-400 font-semibold text-[13px] rounded-[5px] transition inline-flex items-center justify-center"
                                                 >
                                                     Classifieds
                                                 </a>

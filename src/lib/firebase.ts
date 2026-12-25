@@ -12,6 +12,8 @@ let getRedirectResultFn: any = null;
 let preloadPromise: Promise<void> | null = null;
 
 export async function preloadFirebase() {
+  if (typeof window === 'undefined') return;
+  if (auth && googleProvider) return;
   if (preloadPromise) return preloadPromise;
   preloadPromise = (async () => {
     try {
@@ -28,6 +30,10 @@ export async function preloadFirebase() {
         appId: import.meta.env.PUBLIC_FIREBASE_APP_ID || import.meta.env.NEXT_PUBLIC_FIREBASE_APP_ID,
         measurementId: import.meta.env.PUBLIC_FIREBASE_MEASUREMENT_ID || import.meta.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID,
       };
+
+      if (!firebaseConfig.apiKey || !firebaseConfig.projectId) {
+        throw new Error('Firebase environment configuration is missing');
+      }
       
       firebaseApp = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
       auth = getAuth(firebaseApp);
@@ -40,6 +46,7 @@ export async function preloadFirebase() {
       signInWithRedirectFn = signInWithRedirect;
       getRedirectResultFn = getRedirectResult;
     } catch (e) {
+      preloadPromise = null;
       console.warn('[Firebase] Preload failed:', e);
     }
   })();
