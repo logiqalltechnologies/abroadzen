@@ -1744,7 +1744,7 @@ export function FindExpertsPortal() {
                                                         setPaymentExpert(e);
                                                         setPaymentModalOpen(true);
                                                     }}
-                                                    className="px-4 py-2 bg-[#008f5a] hover:bg-[#007046] text-white font-bold text-[13px] rounded-[6px] transition cursor-pointer inline-flex items-center justify-center gap-1.5 shadow-xs"
+                                                    className="px-4 py-2 bg-emerald-50 hover:bg-emerald-100 text-[#047857] border border-emerald-200 font-bold text-[13px] rounded-[6px] transition cursor-pointer inline-flex items-center justify-center gap-1.5"
                                                 >
                                                     Contact Details
                                                 </button>
