@@ -179,6 +179,27 @@ if (!expert && expertIdStr) {
         isDraftOrTestExpert = true;
       }
 
+      const currentUser = (Astro.locals as any)?.user || null;
+      let canViewContact = false;
+      if (currentUser?.email) {
+        const isProUser = Boolean(
+          currentUser.isPro ||
+          currentUser.is_pro ||
+          String(currentUser.plan || currentUser.plan_type || '').toLowerCase() === 'pro'
+        );
+        if (isProUser || String(currentUser.email).toLowerCase() === String(dbRow.email || '').toLowerCase()) {
+          canViewContact = true;
+        } else {
+          try {
+            const paidCheck = await pool.query(
+              `SELECT 1 FROM bookings WHERE LOWER(seeker_email) = LOWER($1) AND LOWER(expert_email) = LOWER($2) AND LOWER(COALESCE(payment_status,'')) IN ('paid','completed','escrow_held','released') LIMIT 1`,
+              [currentUser.email, dbRow.email || '']
+            );
+            if (paidCheck.rows?.length) canViewContact = true;
+          } catch {}
+        }
+      }
+
       expert = {
         id: `db_${dbRow.id}`,
         name: dbRow.business_name || dbRow.full_name || 'Verified Consultant',
@@ -188,10 +209,10 @@ if (!expert && expertIdStr) {
         city: dbRow.city || '',
         state: dbRow.state || '',
         country: dbRow.country || '',
-        address: dbRow.office_address || '',
+        address: canViewContact ? (dbRow.office_address || '') : '',
         bio: dbRow.about_me || '',
-        email: dbRow.email || '',
-        phone: dbRow.contact_number || '',
+        email: canViewContact ? (dbRow.email || '') : '',
+        phone: canViewContact ? (dbRow.contact_number || '') : '',
         govReg: dbRow.gov_registration_number || '',
         tags,
         countries,

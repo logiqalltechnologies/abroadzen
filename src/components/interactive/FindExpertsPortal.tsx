@@ -1854,7 +1854,8 @@ export function FindExpertsPortal() {
                                                     }}
                                                     className="px-4 py-2 bg-emerald-50 hover:bg-emerald-100 text-[#047857] border border-emerald-200 font-bold text-[13px] rounded-[6px] transition cursor-pointer inline-flex items-center justify-center gap-1.5"
                                                 >
-                                                    Contact Details
+                                                    <Lock className="w-3.5 h-3.5 shrink-0" />
+                                                    <span>Contact Details</span>
                                                 </button>
                                                 <label className={`px-3.5 py-2 border rounded-[6px] text-[13px] font-semibold cursor-pointer select-none inline-flex items-center gap-1.5 transition ${isCompared ? 'border-[#581db5] bg-[#f7f2fe] text-[#430f7a]' : 'border-slate-300 bg-white text-[#111827] hover:border-[#581db5]'}`}>
                                                     <input

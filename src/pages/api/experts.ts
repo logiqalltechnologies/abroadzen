@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { runMigrations, getReadPool } from '../../backend/db';
 import { cacheGet, cacheSet } from '../../backend/redis';
 import { computeRecommendationPercent } from '../../lib/recommendations';
+import { isValidExpertPhoto } from '../../lib/expertSlug';
 
 export const prerender = false;
 
@@ -223,15 +224,16 @@ export const GET: APIRoute = async ({ url }) => {
         city: row.city || row.office_address || 'Remote',
         state: row.state || '',
         country: row.country || 'India',
-        address: row.office_address || '',
+        address: '',
         bio: row.about_me || 'Verified Abroad Zen Immigration Consultant.',
-        email: row.email || '',
-        phone: row.contact_number || '',
+        email: '',
+        phone: '',
+        hasContactDetails: Boolean(row.email || row.contact_number),
         govReg: row.gov_registration_number || '',
         portfolio: row.portfolio_link || '',
         tags: tags.length > 0 ? tags : ['Visa Consultation', 'Immigration'],
         countries: countries.length > 0 ? countries : ['Worldwide'],
-        image: (row.profile_photo && !row.profile_photo.includes('unsplash.com')) ? row.profile_photo : '',
+        image: isValidExpertPhoto(row.profile_photo) ? row.profile_photo : '',
         rating: row.reviews_count > 0 ? Number(row.avg_rating) : (Number(row.rating) || 0),
         reviews: row.reviews_count > 0 ? Number(row.reviews_count) : (Number(row.review_count) || 0),
         recommendCount: Number(row.recommend_count) || 0,

@@ -1533,16 +1533,40 @@ section{padding:64px 0;position:relative}
   min-width:0;
 }
 .az-header-logo{
-  display:flex;
+  display:inline-flex;
   align-items:center;
+  gap:8px;
   flex:0 0 auto;
+  text-decoration:none;
 }
-.az-header-logo img{
-  height:40px;
-  max-height:42px;
+.az-brand-icon{
+  height:36px;
   width:auto;
-  display:block;
   object-fit:contain;
+  display:block;
+}
+.az-brand-wordmark{
+  font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  font-size:21px;
+  font-weight:800;
+  letter-spacing:-0.03em;
+  line-height:1;
+  display:inline-flex;
+  align-items:baseline;
+  white-space:nowrap;
+}
+.az-brand-abroad{
+  color:#111827;
+}
+.az-brand-zen{
+  color:#581db5;
+}
+.az-brand-tm{
+  font-size:9px;
+  font-weight:700;
+  color:#6b7280;
+  margin-left:1px;
+  vertical-align:super;
 }
 .az-logo-divider{
   width:1px;
@@ -2530,7 +2554,8 @@ section{padding:64px 0;position:relative}
 @media(max-width:1220px){
   .az-header-inner{padding:0 16px;gap:8px}
   .az-header-left{gap:8px}
-  .az-header-logo img{height:34px}
+  .az-brand-icon{height:30px}
+  .az-brand-wordmark{font-size:18px}
   .az-nav-trigger{padding:6px 6px;font-size:12px;gap:3px}
   .az-login-btn{padding:6px 11px;font-size:12.5px}
   .az-signup-btn{padding:7px 12px;font-size:12.5px}
@@ -2542,7 +2567,8 @@ section{padding:64px 0;position:relative}
 }
 @media(max-width:640px){
   .az-header-inner{height:64px;padding:0 12px;gap:8px}
-  .az-header-logo img{height:30px}
+  .az-brand-icon{height:28px}
+  .az-brand-wordmark{font-size:17px}
   .az-header-right{gap:6px}
   .az-header-search-btn{width:34px;height:34px}
   .az-header-search-btn svg{width:17px;height:17px}
@@ -2574,7 +2600,8 @@ section{padding:64px 0;position:relative}
   .az-dir-quick-sub{font-size:11px}
 }
 @media(max-width:380px){
-  .az-header-logo img{height:26px}
+  .az-brand-icon{height:24px}
+  .az-brand-wordmark{font-size:15.5px}
   .az-header-search-btn{width:32px;height:32px}
   .az-login-btn{padding:5px 8px;font-size:11.5px}
   .az-signup-btn{padding:6px 9px;font-size:11.5px}
@@ -3627,7 +3654,10 @@ footer h5{font-family:'Manrope',sans-serif;color:var(--p);margin-bottom:18px;fon
   <div class="az-header-inner">
     <div class="az-header-left">
       <a href="/" class="az-header-logo" aria-label="AbroadZen Home">
-        <img src="/logo.png?v=24" alt="AbroadZen" />
+        <img src="/logo-icon.png?v=1" alt="" aria-hidden="true" class="az-brand-icon" />
+        <span class="az-brand-wordmark">
+          <span class="az-brand-abroad">Abroad</span><span class="az-brand-zen">Zen</span><sup class="az-brand-tm">™</sup>
+        </span>
       </a>
       <span class="az-logo-divider" aria-hidden="true"></span>
     </div>
