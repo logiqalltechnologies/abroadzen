@@ -173,6 +173,7 @@ export function FindExpertsPortal() {
     const [consultantType, setConsultantType] = useState("All");
     const [consultantMode, setConsultantMode] = useState("All");
     const [sortOpen, setSortOpen] = useState(false);
+    const [openFilterMenu, setOpenFilterMenu] = useState<'sort' | 'category' | 'country' | 'type' | 'mode' | null>(null);
     const [selectedProfileExpert, setSelectedProfileExpert] = useState<any>(null);
     const debounceTimerRef = useRef<any>(null);
     const allExpertsCacheRef = useRef<any[]>([]);
@@ -193,6 +194,22 @@ export function FindExpertsPortal() {
     const [showLoginModal, setShowLoginModal] = useState(false);
     const [isConsultantUser, setIsConsultantUser] = useState(false);
     const [comparedIds, setComparedIds] = useState<string[]>([]);
+
+    useEffect(() => {
+        const closeMenus = () => {
+            setSortOpen(false);
+            setOpenFilterMenu(null);
+        };
+        const onKeyDown = (ev: KeyboardEvent) => {
+            if (ev.key === 'Escape') closeMenus();
+        };
+        window.addEventListener('click', closeMenus);
+        window.addEventListener('keydown', onKeyDown);
+        return () => {
+            window.removeEventListener('click', closeMenus);
+            window.removeEventListener('keydown', onKeyDown);
+        };
+    }, []);
 
     useEffect(() => {
         const updateComparedList = () => {
@@ -580,6 +597,22 @@ export function FindExpertsPortal() {
     }, []);
 
     useEffect(() => {
+        const closeMenus = () => {
+            setSortOpen(false);
+            setOpenFilterMenu(null);
+        };
+        const onKeyDown = (ev: KeyboardEvent) => {
+            if (ev.key === 'Escape') closeMenus();
+        };
+        window.addEventListener('click', closeMenus);
+        window.addEventListener('keydown', onKeyDown);
+        return () => {
+            window.removeEventListener('click', closeMenus);
+            window.removeEventListener('keydown', onKeyDown);
+        };
+    }, []);
+
+    useEffect(() => {
         if (!sortOpen) return;
         const handleOutside = () => setSortOpen(false);
         window.addEventListener("click", handleOutside);
@@ -587,6 +620,22 @@ export function FindExpertsPortal() {
     }, [sortOpen]);
 
     // Read URL params once on mount and trigger initial fetch
+    useEffect(() => {
+        const closeMenus = () => {
+            setSortOpen(false);
+            setOpenFilterMenu(null);
+        };
+        const onKeyDown = (ev: KeyboardEvent) => {
+            if (ev.key === 'Escape') closeMenus();
+        };
+        window.addEventListener('click', closeMenus);
+        window.addEventListener('keydown', onKeyDown);
+        return () => {
+            window.removeEventListener('click', closeMenus);
+            window.removeEventListener('keydown', onKeyDown);
+        };
+    }, []);
+
     useEffect(() => {
         let initQ = "";
         let initCountry = "All";
@@ -1229,21 +1278,21 @@ export function FindExpertsPortal() {
                     </div>
 
                     {/* Justdial-Style Single Horizontal Filter Bar */}
-                    <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-4 border-b border-slate-200">
+                    <div className="flex flex-wrap items-center gap-2 pb-3 mb-4 border-b border-slate-200 overflow-visible">
                         {/* Sort by Dropdown */}
                         <div className="relative shrink-0" onClick={e => e.stopPropagation()}>
                             <button
                                 type="button"
-                                onClick={() => setSortOpen(!sortOpen)}
-                                className="bg-white hover:bg-slate-50 border border-slate-300 rounded-[6px] py-2 pl-3 pr-7 text-xs font-semibold text-[#111827] cursor-pointer flex items-center gap-1.5 whitespace-nowrap"
+                                onClick={() => setOpenFilterMenu(openFilterMenu === 'sort' ? null : 'sort')}
+                                className={`border rounded-[6px] py-2 pl-3 pr-7 text-xs font-semibold cursor-pointer flex items-center gap-1.5 whitespace-nowrap transition ${openFilterMenu === 'sort' || sortBy !== 'recommended' ? 'bg-[#f7f2fe] border-[#581db5] text-[#430f7a]' : 'bg-white hover:bg-slate-50 border-slate-300 text-[#111827]'}`}
                             >
                                 <span>
                                     Sort by: {sortBy === "relevance" ? "Relevance" : sortBy === "rating" ? "Top Rated" : sortBy === "price-low" ? "Price Low" : sortBy === "price-high" ? "Price High" : "Recommended"}
                                 </span>
-                                <ChevronDown className="w-3.5 h-3.5 text-slate-500 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
+                                <ChevronDown className={`w-3.5 h-3.5 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none transition-transform ${openFilterMenu === 'sort' ? 'rotate-180 text-[#581db5]' : 'text-slate-500'}`} />
                             </button>
-                            {sortOpen && (
-                                <div className="absolute top-full left-0 bg-white border border-slate-200 rounded-[6px] shadow-lg mt-1 py-1 z-50 min-w-[165px] font-sans">
+                            {openFilterMenu === 'sort' && (
+                                <div className="absolute top-full left-0 bg-white border border-slate-200 rounded-[8px] shadow-[0_12px_30px_-6px_rgba(15,23,42,0.16)] mt-1.5 py-1.5 z-50 min-w-[185px] font-sans">
                                     {[
                                         { id: "recommended", label: "Recommended" },
                                         { id: "rating", label: "Highest Rated" },
@@ -1254,77 +1303,127 @@ export function FindExpertsPortal() {
                                         <button
                                             key={opt.id}
                                             type="button"
-                                            onClick={() => { setSortBy(opt.id); setSortOpen(false); }}
-                                            className={`w-full text-left px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${sortBy === opt.id ? "bg-[#f7f2fe] text-[#430f7a]" : "text-slate-700 hover:bg-slate-50"}`}
+                                            onClick={() => { setSortBy(opt.id); setOpenFilterMenu(null); }}
+                                            className={`w-full text-left px-3.5 py-2 text-xs font-semibold flex items-center justify-between gap-2 transition-colors cursor-pointer ${sortBy === opt.id ? "bg-[#f7f2fe] text-[#430f7a]" : "text-[#111827] hover:bg-slate-50"}`}
                                         >
-                                            {opt.label}
+                                            <span>{opt.label}</span>
+                                            {sortBy === opt.id && <Check className="w-3.5 h-3.5 text-[#581db5] shrink-0" />}
                                         </button>
                                     ))}
                                 </div>
                             )}
                         </div>
 
-                        {/* Visa Category Select */}
-                        <div className="relative shrink-0">
-                            <select
-                                value={category}
-                                onChange={(e) => setCategory(e.target.value)}
+                        {/* Visa Category Custom Dropdown */}
+                        <div className="relative shrink-0" onClick={e => e.stopPropagation()}>
+                            <button
+                                type="button"
+                                onClick={() => setOpenFilterMenu(openFilterMenu === 'category' ? null : 'category')}
                                 aria-label="Filter by visa category"
-                                className="appearance-none bg-white hover:bg-slate-50 border border-slate-300 rounded-[6px] py-2 pl-3 pr-7 text-xs font-semibold text-[#111827] outline-none cursor-pointer"
+                                className={`border rounded-[6px] py-2 pl-3 pr-7 text-xs font-semibold cursor-pointer flex items-center gap-1.5 whitespace-nowrap transition ${openFilterMenu === 'category' || category !== 'All' ? 'bg-[#f7f2fe] border-[#581db5] text-[#430f7a]' : 'bg-white hover:bg-slate-50 border-slate-300 text-[#111827]'}`}
                             >
-                                {categoryFilters.map(cat => (
-                                    <option key={cat.id} value={cat.id}>{cat.id === "All" ? "Category: All" : cat.label}</option>
-                                ))}
-                            </select>
-                            <ChevronDown className="w-3.5 h-3.5 text-slate-500 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
+                                <span>{category === "All" ? "Category: All" : (categoryFilters.find(c => c.id === category)?.label || category)}</span>
+                                <ChevronDown className={`w-3.5 h-3.5 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none transition-transform ${openFilterMenu === 'category' ? 'rotate-180 text-[#581db5]' : 'text-slate-500'}`} />
+                            </button>
+                            {openFilterMenu === 'category' && (
+                                <div className="absolute top-full left-0 bg-white border border-slate-200 rounded-[8px] shadow-[0_12px_30px_-6px_rgba(15,23,42,0.16)] mt-1.5 py-1.5 z-50 min-w-[220px] max-h-[280px] overflow-y-auto font-sans">
+                                    {categoryFilters.map(cat => (
+                                        <button
+                                            key={cat.id}
+                                            type="button"
+                                            onClick={() => { setCategory(cat.id); setOpenFilterMenu(null); }}
+                                            className={`w-full text-left px-3.5 py-2 text-xs font-semibold flex items-center justify-between gap-2 transition-colors cursor-pointer ${category === cat.id ? "bg-[#f7f2fe] text-[#430f7a]" : "text-[#111827] hover:bg-slate-50"}`}
+                                        >
+                                            <span>{cat.id === "All" ? "All Categories" : cat.label}</span>
+                                            {category === cat.id && <Check className="w-3.5 h-3.5 text-[#581db5] shrink-0" />}
+                                        </button>
+                                    ))}
+                                </div>
+                            )}
                         </div>
 
-                        {/* Destination Select */}
-                        <div className="relative shrink-0">
-                            <select
-                                value={selectedCountry}
-                                onChange={(e) => setSelectedCountry(e.target.value)}
+                        {/* Destination Custom Dropdown */}
+                        <div className="relative shrink-0" onClick={e => e.stopPropagation()}>
+                            <button
+                                type="button"
+                                onClick={() => setOpenFilterMenu(openFilterMenu === 'country' ? null : 'country')}
                                 aria-label="Filter by destination country"
-                                className="appearance-none bg-white hover:bg-slate-50 border border-slate-300 rounded-[6px] py-2 pl-3 pr-7 text-xs font-semibold text-[#111827] outline-none cursor-pointer"
+                                className={`border rounded-[6px] py-2 pl-3 pr-7 text-xs font-semibold cursor-pointer flex items-center gap-1.5 whitespace-nowrap transition ${openFilterMenu === 'country' || selectedCountry !== 'All' ? 'bg-[#f7f2fe] border-[#581db5] text-[#430f7a]' : 'bg-white hover:bg-slate-50 border-slate-300 text-[#111827]'}`}
                             >
-                                {countryFilters.map(c => (
-                                    <option key={c} value={c}>{c === "All" ? "Destination: All" : c}</option>
-                                ))}
-                                {selectedCountry !== "All" && !countryFilters.includes(selectedCountry) && (
-                                    <option value={selectedCountry}>{selectedCountry}</option>
-                                )}
-                            </select>
-                            <ChevronDown className="w-3.5 h-3.5 text-slate-500 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
+                                <span>{selectedCountry === "All" ? "Destination: All" : selectedCountry}</span>
+                                <ChevronDown className={`w-3.5 h-3.5 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none transition-transform ${openFilterMenu === 'country' ? 'rotate-180 text-[#581db5]' : 'text-slate-500'}`} />
+                            </button>
+                            {openFilterMenu === 'country' && (
+                                <div className="absolute top-full left-0 bg-white border border-slate-200 rounded-[8px] shadow-[0_12px_30px_-6px_rgba(15,23,42,0.16)] mt-1.5 py-1.5 z-50 min-w-[200px] max-h-[280px] overflow-y-auto font-sans">
+                                    {(selectedCountry !== "All" && !countryFilters.includes(selectedCountry) ? [...countryFilters, selectedCountry] : countryFilters).map(c => (
+                                        <button
+                                            key={c}
+                                            type="button"
+                                            onClick={() => { setSelectedCountry(c); setOpenFilterMenu(null); }}
+                                            className={`w-full text-left px-3.5 py-2 text-xs font-semibold flex items-center justify-between gap-2 transition-colors cursor-pointer ${selectedCountry === c ? "bg-[#f7f2fe] text-[#430f7a]" : "text-[#111827] hover:bg-slate-50"}`}
+                                        >
+                                            <span>{c === "All" ? "All Destinations" : c}</span>
+                                            {selectedCountry === c && <Check className="w-3.5 h-3.5 text-[#581db5] shrink-0" />}
+                                        </button>
+                                    ))}
+                                </div>
+                            )}
                         </div>
 
-                        {/* Consultant Type Select */}
-                        <div className="relative shrink-0">
-                            <select
-                                value={consultantType}
-                                onChange={(e) => setConsultantType(e.target.value)}
+                        {/* Consultant Type Custom Dropdown */}
+                        <div className="relative shrink-0" onClick={e => e.stopPropagation()}>
+                            <button
+                                type="button"
+                                onClick={() => setOpenFilterMenu(openFilterMenu === 'type' ? null : 'type')}
                                 aria-label="Filter by consultant type"
-                                className="appearance-none bg-white hover:bg-slate-50 border border-slate-300 rounded-[6px] py-2 pl-3 pr-7 text-xs font-semibold text-[#111827] outline-none cursor-pointer"
+                                className={`border rounded-[6px] py-2 pl-3 pr-7 text-xs font-semibold cursor-pointer flex items-center gap-1.5 whitespace-nowrap transition ${openFilterMenu === 'type' || consultantType !== 'All' ? 'bg-[#f7f2fe] border-[#581db5] text-[#430f7a]' : 'bg-white hover:bg-slate-50 border-slate-300 text-[#111827]'}`}
                             >
-                                {typeFilters.map(t => (
-                                    <option key={t} value={t}>{t === "All" ? "Type: All" : t}</option>
-                                ))}
-                            </select>
-                            <ChevronDown className="w-3.5 h-3.5 text-slate-500 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
+                                <span>{consultantType === "All" ? "Type: All" : consultantType}</span>
+                                <ChevronDown className={`w-3.5 h-3.5 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none transition-transform ${openFilterMenu === 'type' ? 'rotate-180 text-[#581db5]' : 'text-slate-500'}`} />
+                            </button>
+                            {openFilterMenu === 'type' && (
+                                <div className="absolute top-full left-0 bg-white border border-slate-200 rounded-[8px] shadow-[0_12px_30px_-6px_rgba(15,23,42,0.16)] mt-1.5 py-1.5 z-50 min-w-[185px] font-sans">
+                                    {typeFilters.map(t => (
+                                        <button
+                                            key={t}
+                                            type="button"
+                                            onClick={() => { setConsultantType(t); setOpenFilterMenu(null); }}
+                                            className={`w-full text-left px-3.5 py-2 text-xs font-semibold flex items-center justify-between gap-2 transition-colors cursor-pointer ${consultantType === t ? "bg-[#f7f2fe] text-[#430f7a]" : "text-[#111827] hover:bg-slate-50"}`}
+                                        >
+                                            <span>{t === "All" ? "All Types" : t}</span>
+                                            {consultantType === t && <Check className="w-3.5 h-3.5 text-[#581db5] shrink-0" />}
+                                        </button>
+                                    ))}
+                                </div>
+                            )}
                         </div>
 
-                        {/* Mode Select */}
-                        <div className="relative shrink-0">
-                            <select
-                                value={consultantMode}
-                                onChange={(e) => setConsultantMode(e.target.value)}
+                        {/* Mode Custom Dropdown */}
+                        <div className="relative shrink-0" onClick={e => e.stopPropagation()}>
+                            <button
+                                type="button"
+                                onClick={() => setOpenFilterMenu(openFilterMenu === 'mode' ? null : 'mode')}
                                 aria-label="Filter by consultation mode"
-                                className="appearance-none bg-white hover:bg-slate-50 border border-slate-300 rounded-[6px] py-2 pl-3 pr-7 text-xs font-semibold text-[#111827] outline-none cursor-pointer"
+                                className={`border rounded-[6px] py-2 pl-3 pr-7 text-xs font-semibold cursor-pointer flex items-center gap-1.5 whitespace-nowrap transition ${openFilterMenu === 'mode' || consultantMode !== 'All' ? 'bg-[#f7f2fe] border-[#581db5] text-[#430f7a]' : 'bg-white hover:bg-slate-50 border-slate-300 text-[#111827]'}`}
                             >
-                                {modeFilters.map(m => (
-                                    <option key={m} value={m}>{m === "All" ? "Mode: All" : m}</option>
-                                ))}
-                            </select>
-                            <ChevronDown className="w-3.5 h-3.5 text-slate-500 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
+                                <span>{consultantMode === "All" ? "Mode: All" : consultantMode}</span>
+                                <ChevronDown className={`w-3.5 h-3.5 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none transition-transform ${openFilterMenu === 'mode' ? 'rotate-180 text-[#581db5]' : 'text-slate-500'}`} />
+                            </button>
+                            {openFilterMenu === 'mode' && (
+                                <div className="absolute top-full left-0 bg-white border border-slate-200 rounded-[8px] shadow-[0_12px_30px_-6px_rgba(15,23,42,0.16)] mt-1.5 py-1.5 z-50 min-w-[165px] font-sans">
+                                    {modeFilters.map(m => (
+                                        <button
+                                            key={m}
+                                            type="button"
+                                            onClick={() => { setConsultantMode(m); setOpenFilterMenu(null); }}
+                                            className={`w-full text-left px-3.5 py-2 text-xs font-semibold flex items-center justify-between gap-2 transition-colors cursor-pointer ${consultantMode === m ? "bg-[#f7f2fe] text-[#430f7a]" : "text-[#111827] hover:bg-slate-50"}`}
+                                        >
+                                            <span>{m === "All" ? "All Modes" : m}</span>
+                                            {consultantMode === m && <Check className="w-3.5 h-3.5 text-[#581db5] shrink-0" />}
+                                        </button>
+                                    ))}
+                                </div>
+                            )}
                         </div>
 
                         {/* Quick Response Toggle */}

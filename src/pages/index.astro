@@ -1975,10 +1975,12 @@ section{padding:64px 0;position:relative}
   transition:background-color .16s ease,color .16s ease,border-color .16s ease,box-shadow .16s ease;
 }
 .az-hero-tab svg{
-  width:15px;
-  height:15px;
+  width:16px;
+  height:16px;
   flex-shrink:0;
-  opacity:0.88;
+  opacity:1;
+  stroke-width:2.25;
+  shape-rendering:geometricPrecision;
 }
 .az-hero-tab:hover:not(.active){
   background:#e2f7ee;
@@ -2115,9 +2117,12 @@ section{padding:64px 0;position:relative}
   box-shadow:0 0 0 3px rgba(88,29,181,0.12);
 }
 .az-field-ico{
-  width:18px;
-  height:18px;
-  color:#059669;
+  width:32px;
+  height:32px;
+  border-radius:6px;
+  background:#ecfdf5;
+  border:1px solid #ccebd9;
+  color:#047857;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -2126,6 +2131,8 @@ section{padding:64px 0;position:relative}
 .az-field-ico svg{
   width:17px;
   height:17px;
+  stroke-width:2.2;
+  shape-rendering:geometricPrecision;
 }
 .az-field-meta{
   flex:1;
