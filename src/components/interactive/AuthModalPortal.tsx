@@ -4,6 +4,7 @@ import {
     Sparkles, ShieldCheck, GraduationCap, Briefcase, Plane, Home, X, Globe, User, Phone, MapPin, Edit2, Loader2 
 } from "lucide-react";
 import { useAuth, AuthProvider } from "../providers/auth-provider";
+import { BrandLogo } from "../BrandLogo";
 import { CountryCodeSelect } from "../common/CountryCodeSelect";
 
 const goals = [
@@ -439,7 +440,7 @@ export function AuthModalPortalContent({ defaultTab = "signup", onClose }: AuthM
                     {/* Logo + Header Title & Subtitle */}
                     <div className="text-center sm:text-left space-y-1.5">
                         <div className="flex justify-center sm:justify-start pb-1">
-                            <img src="/logo.png?v=24" alt="Abroad Zen Logo" className="h-8 w-auto object-contain" />
+                            <BrandLogo iconClassName="h-8 w-auto object-contain" textClassName="text-[19px]" />
                         </div>
                         <h1 className="text-2xl sm:text-[26px] font-extrabold text-[#1b1233] tracking-tight">
                             {activeTab === "login" ? (

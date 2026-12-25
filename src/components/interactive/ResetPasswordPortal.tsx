@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { ArrowLeft, Eye, EyeOff, CheckCircle, Lock, Loader2 } from "lucide-react";
+import { BrandLogo } from "../BrandLogo";
 
 export function ResetPasswordPortal() {
     const [token, setToken] = useState("");
@@ -81,7 +82,7 @@ export function ResetPasswordPortal() {
                     {/* Centered Logo */}
                     <div className="flex justify-center">
                         <a href="/" className="inline-block">
-                            <img src="/logo.png?v=24" alt="Abroad Zen Logo" className="h-7 w-auto max-h-[30px] object-contain mx-auto" />
+                            <BrandLogo iconClassName="h-7 w-auto object-contain" textClassName="text-[18px]" />
                         </a>
                     </div>
 

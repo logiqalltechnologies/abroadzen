@@ -2,6 +2,7 @@ import React, { useState, useRef } from "react";
 import { Mail, Lock, Eye, EyeOff, ArrowRight, ArrowLeft, Loader2, X } from "lucide-react";
 import { useAuth, AuthProvider } from "../providers/auth-provider";
 import { ForgotEmailModal } from "./ForgotEmailModal";
+import { BrandLogo } from "../BrandLogo";
 
 function LoginPortalContent() {
     const { signIn, signInWithGoogle } = useAuth();
@@ -272,7 +273,7 @@ function LoginPortalContent() {
                     {/* Centered Logo */}
                     <div className="flex justify-center">
                         <a href="/" className="inline-block">
-                            <img src="/logo.png?v=24" alt="Abroad Zen Logo" className="h-8 w-auto max-h-[34px] object-contain mx-auto" />
+                            <BrandLogo iconClassName="h-8 w-auto object-contain" textClassName="text-[19px]" />
                         </a>
                     </div>
 

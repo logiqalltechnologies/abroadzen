@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { AuthModalPortalContent } from "./AuthModalPortal";
 import { AuthProvider } from "../providers/auth-provider";
+import { BrandLogo } from "../BrandLogo";
 
 interface SignupFlowPortalProps {
     initialMode?: "selection" | "seeker" | "expert";
@@ -68,11 +69,7 @@ function SignupFlowPortalInner({ initialMode = "seeker" }: SignupFlowPortalProps
 
                         {/* Site Logo */}
                         <div className="flex items-center justify-center pt-1">
-                            <img 
-                                src="/logo.png?v=24" 
-                                alt="Abroad Zen Logo" 
-                                className="h-11 sm:h-13 max-h-[54px] w-auto object-contain transition-all duration-200" 
-                            />
+                            <BrandLogo iconClassName="h-9 sm:h-10 w-auto object-contain" textClassName="text-[21px] sm:text-[24px]" />
                         </div>
 
                         {/* Title & Subtitle (Landing Page Font & Fraunces Accent) */}

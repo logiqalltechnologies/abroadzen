@@ -11,34 +11,37 @@ const { variant = 'navbar-light', className = '' } = Astro.props;
 
 {variant === 'icon' && (
   <img
-    src="/logo-mark.png"
+    src="/logo-icon.png?v=2"
     alt="AbroadZen Logo"
-    class={`h-10 w-auto ${className}`}
+    class={`h-10 w-auto object-contain ${className}`}
   />
 )}
 
 {variant === 'navbar-light' && (
-  <img
-    src="/logo.png?v=24"
-    alt="AbroadZen"
-    class={`h-8 sm:h-8.5 lg:h-[34px] max-h-[36px] w-auto object-contain navbar-logo ${className}`}
-  />
+  <span class={`inline-flex items-center gap-2 select-none ${className}`}>
+    <img src="/logo-icon.png?v=2" alt="" aria-hidden="true" class="h-8 sm:h-9 w-auto object-contain" />
+    <span class="font-['Manrope'] font-extrabold tracking-[-0.03em] text-[18px] sm:text-[21px] leading-none inline-flex items-baseline whitespace-nowrap antialiased">
+      <span class="text-[#111827]">Abroad</span><span class="text-[#581db5]">Zen</span><sup class="text-[9px] font-bold text-slate-500 ml-0.5">™</sup>
+    </span>
+  </span>
 )}
 
 {variant === 'navbar-dark' && (
-  <img
-    src="/logo-white.png?v=20"
-    alt="AbroadZen"
-    class={`h-8 sm:h-8.5 lg:h-[34px] max-h-[36px] w-auto object-contain navbar-logo navbar-logo-dark ${className}`}
-  />
+  <span class={`inline-flex items-center gap-2 select-none ${className}`}>
+    <img src="/logo-icon.png?v=2" alt="" aria-hidden="true" class="h-8 sm:h-9 w-auto object-contain" />
+    <span class="font-['Manrope'] font-extrabold tracking-[-0.03em] text-[18px] sm:text-[21px] leading-none inline-flex items-baseline whitespace-nowrap antialiased">
+      <span class="text-white">Abroad</span><span class="text-[#c4b5fd]">Zen</span><sup class="text-[9px] font-bold text-slate-300 ml-0.5">™</sup>
+    </span>
+  </span>
 )}
 
 {variant === 'footer' && (
-  <img
-    src="/logo.png?v=24"
-    alt="AbroadZen"
-    class={`h-14 sm:h-16 w-auto object-contain footer-logo ${className}`}
-  />
+  <span class={`inline-flex items-center gap-2.5 select-none ${className}`}>
+    <img src="/logo-icon.png?v=2" alt="" aria-hidden="true" class="h-10 sm:h-11 w-auto object-contain" />
+    <span class="font-['Manrope'] font-extrabold tracking-[-0.03em] text-[22px] sm:text-[24px] leading-none inline-flex items-baseline whitespace-nowrap antialiased">
+      <span class="text-[#111827]">Abroad</span><span class="text-[#581db5]">Zen</span><sup class="text-[9px] font-bold text-slate-500 ml-0.5">™</sup>
+    </span>
+  </span>
 )}
 
 <style is:global>

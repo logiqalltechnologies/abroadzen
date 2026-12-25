@@ -485,7 +485,7 @@ select {
 
   /* ── GLOBAL BODY (HD Luxury Ambient Apple 2030 Background) ── */
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
     font-size: 14.5px;
     line-height: 1.6;
     font-weight: 400;
@@ -1075,7 +1075,7 @@ select {
   /* ── SHARP CRISP TYPOGRAPHY FOR VISA READINESS & DASHBOARD ── */
   .sharp-typography,
   .visa-readiness-scope {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
     -webkit-font-smoothing: antialiased !important;
     -moz-osx-font-smoothing: grayscale !important;
     text-rendering: optimizeLegibility !important;
@@ -1088,7 +1088,7 @@ select {
   .visa-readiness-scope h4,
   .visa-readiness-scope h5,
   .visa-readiness-scope h6 {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
     letter-spacing: -0.02em !important;
     text-rendering: optimizeLegibility !important;
     -webkit-font-smoothing: antialiased !important;
@@ -1096,7 +1096,7 @@ select {
   }
 
   .visa-readiness-scope label {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
     letter-spacing: -0.015em;
     text-rendering: optimizeLegibility;
   }
@@ -1105,7 +1105,7 @@ select {
   .visa-readiness-scope select,
   .visa-readiness-scope textarea,
   .visa-readiness-scope button {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

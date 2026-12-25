@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
+import { BrandLogo } from '../BrandLogo';
 import HCaptcha from '@hcaptcha/react-hcaptcha';
 import {
   GraduationCap,
@@ -537,7 +538,7 @@ export default function VisaReadinessEngine() {
             <ArrowLeft className="w-4 h-4" /> <span className="hidden sm:inline">Back to </span>Home
           </a>
           <a href="/" className="shrink-0">
-            <img src="/logo.png?v=17" alt="Abroad Zen" className="h-6 sm:h-7 w-auto object-contain" />
+            <BrandLogo iconClassName="h-6 sm:h-7 w-auto object-contain" textClassName="text-[16px] sm:text-[18px]" />
           </a>
         </div>
 
@@ -555,7 +556,7 @@ export default function VisaReadinessEngine() {
 
           {/* Centered Logo & Title Banner */}
           <div className="flex justify-center pt-1 mb-2">
-            <img src="/logo.png?v=17" alt="Abroad Zen" className="h-8 sm:h-9 w-auto max-h-[38px] object-contain mx-auto" />
+            <BrandLogo iconClassName="h-8 sm:h-9 w-auto object-contain" textClassName="text-[19px] sm:text-[21px]" />
           </div>
 
           <div className="mb-4 border-b border-slate-100 pb-3 text-center font-sans">
