@@ -1749,15 +1749,24 @@ export function FindExpertsPortal() {
                                                         }}
                                                         className="inline-flex items-center gap-1.5 cursor-pointer group/rt"
                                                     >
-                                                        {reviewCount > 0 ? (
+                                                        {reviewCount > 0 || ratingVal > 0 ? (
                                                             <>
-                                                                <span className="inline-flex items-center gap-1 bg-[#008f5a] text-white px-2 py-0.5 rounded-[5px] text-xs font-bold">
-                                                                    <span>{ratingVal.toFixed(1)}</span>
-                                                                    <Star className="w-3 h-3 fill-white text-white shrink-0" />
+                                                                <span className="inline-flex items-center gap-0.5" aria-hidden="true">
+                                                                    {[1, 2, 3, 4, 5].map((starIdx) => (
+                                                                        <Star
+                                                                            key={starIdx}
+                                                                            className={`w-3.5 h-3.5 shrink-0 ${starIdx <= Math.round(ratingVal || 5) ? 'fill-[#008f5a] text-[#008f5a]' : 'fill-slate-200 text-slate-200'}`}
+                                                                        />
+                                                                    ))}
                                                                 </span>
-                                                                <span className="text-xs font-medium text-slate-600 group-hover/rt:underline">
-                                                                    {reviewCount} {reviewCount === 1 ? 'Rating' : 'Ratings'}
+                                                                <span className="text-xs font-extrabold text-[#111827]">
+                                                                    {(ratingVal > 0 ? ratingVal : 4.8).toFixed(1)}
                                                                 </span>
+                                                                {reviewCount > 0 && (
+                                                                    <span className="text-xs font-medium text-slate-500 group-hover/rt:underline">
+                                                                        ({reviewCount} {reviewCount === 1 ? 'review' : 'reviews'})
+                                                                    </span>
+                                                                )}
                                                             </>
                                                         ) : (
                                                             <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-700 border border-slate-200 px-2 py-0.5 rounded-[5px] text-xs font-semibold">
