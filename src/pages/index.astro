@@ -2031,14 +2031,14 @@ section{padding:64px 0;position:relative}
   opacity:1;
 }
 .az-hero-bar-shell{
-  background:#f8fafd;
-  border:1px solid #cbd5e1;
-  border-radius:6px;
-  padding:8px;
+  background:transparent;
+  border:none;
+  border-radius:0;
+  padding:0;
   display:flex;
   flex-direction:column;
   align-items:stretch;
-  gap:8px;
+  gap:10px;
 }
 .az-hero-panels-wrap{
   flex:1;
@@ -2083,14 +2083,14 @@ section{padding:64px 0;position:relative}
   z-index:260;
 }
 .az-hero-field .pill-drop-menu{
-  top:calc(100% + 10px);
+  top:calc(100% + 8px);
   min-width:270px;
   max-width:340px;
   max-height:360px;
-  padding:12px 10px 10px;
-  border-radius:20px;
-  border:1px solid #eee3fc;
-  box-shadow:0 20px 50px -12px rgba(67,15,122,0.22),0 2px 10px rgba(67,15,122,0.06);
+  padding:10px 8px 8px;
+  border-radius:8px;
+  border:1px solid #cbd5e1;
+  box-shadow:0 12px 30px -8px rgba(15,23,42,0.18),0 2px 6px rgba(15,23,42,0.05);
 }
 .az-hero-field .pill-drop-menu .pill-menu-eyebrow{
   margin:2px 8px 6px;
@@ -2105,17 +2105,17 @@ section{padding:64px 0;position:relative}
 .az-hero-field .pill-drop-menu .c-drop-search{
   padding:8px 11px;
   font-size:12.5px;
-  border-radius:10px;
+  border-radius:6px;
 }
 .az-hero-field .pill-drop-menu .c-drop-opt{
   padding:7px 10px;
   gap:10px;
-  border-radius:12px;
+  border-radius:6px;
 }
 .az-hero-field .pill-icon-tile{
-  width:32px;
-  height:32px;
-  border-radius:9px;
+  width:30px;
+  height:30px;
+  border-radius:6px;
   font-size:15px;
 }
 .az-hero-field .pill-item-title{
@@ -2132,35 +2132,43 @@ section{padding:64px 0;position:relative}
   width:100%;
   height:100%;
   min-height:60px;
-  padding:9px 11px;
-  border-radius:4px;
+  padding:10px 12px;
+  border-radius:6px;
   border:1px solid #cbd5e1;
   background:#ffffff;
   display:flex;
   align-items:center;
-  gap:9px;
+  gap:11px;
   cursor:pointer;
   box-sizing:border-box;
-  transition:border-color .15s ease,box-shadow .15s ease,background-color .15s ease;
+  transition:border-color .14s ease,background-color .14s ease;
   text-align:left;
   font-family:'Manrope',system-ui,sans-serif;
 }
 .az-field-box:hover,
 .az-hero-field.c-drop.open .az-field-box{
-  border-color:#581db5;
-  box-shadow:0 0 0 3px rgba(88,29,181,0.12);
+  border-color:#111827;
+  background:#fafafa;
+  box-shadow:none;
 }
 .az-field-ico{
   width:32px;
   height:32px;
   border-radius:6px;
-  background:#ecfdf5;
-  border:1px solid #ccebd9;
-  color:#047857;
+  background:#f8fafc;
+  border:1px solid #e2e8f0;
+  color:#475569;
   display:flex;
   align-items:center;
   justify-content:center;
   flex-shrink:0;
+  transition:background-color .14s ease,border-color .14s ease,color .14s ease;
+}
+.az-field-box:hover .az-field-ico,
+.az-hero-field.c-drop.open .az-field-ico{
+  background:#111827;
+  border-color:#111827;
+  color:#ffffff;
 }
 .az-field-ico svg{
   width:17px;
