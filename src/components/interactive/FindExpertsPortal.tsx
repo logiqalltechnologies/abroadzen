@@ -14,6 +14,7 @@ import { PaymentCheckoutModal } from "./PaymentCheckoutModal";
 import { getConsultationPricingBreakdown } from "../../lib/pricing";
 import { resolveExpertSpecialities } from "../../lib/specialities";
 import { getExpertSlug, isValidExpertPhoto } from "../../lib/expertSlug";
+import { getCountryCodeByName } from "../../data/countries";
 import { CompareBar } from "../compare/CompareBar";
 
 const categoryFilters = [
@@ -1719,8 +1720,17 @@ export function FindExpertsPortal() {
                                                                 <CheckCircle2 className="w-4 h-4 text-[#0076d7] shrink-0" aria-label="Verified" />
                                                             )}
                                                         </h3>
-                                                        <p className="text-[13px] font-semibold text-[#581db5] mt-0.5">
-                                                            {e.role || 'Immigration Consultant'}
+                                                        <p className="text-[13px] font-semibold text-[#581db5] mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                                                            <span>{e.role || 'Immigration Consultant'}</span>
+                                                            {(() => {
+                                                                const roleLower = String(e.role || 'Immigration Consultant').toLowerCase();
+                                                                const secondSpec = specialitiesList.find((s: string) => s.toLowerCase() !== roleLower)
+                                                                    || (e.serviceCategory && String(e.serviceCategory).replace(/_/g, ' ').replace(/\b\w/g, (ch: string) => ch.toUpperCase()))
+                                                                    || '';
+                                                                return secondSpec && secondSpec.toLowerCase() !== roleLower ? (
+                                                                    <span className="text-slate-600 font-medium">· {secondSpec}</span>
+                                                                ) : null;
+                                                            })()}
                                                         </p>
                                                     </div>
                                                     <span className="shrink-0 text-xs font-bold text-[#430f7a] bg-[#f7f2fe] border border-[#dccaf7] px-2.5 py-1 rounded-[5px]">
@@ -1811,8 +1821,39 @@ export function FindExpertsPortal() {
                                                         <span>Exp: <strong className="text-slate-800 font-semibold">{formattedExp}</strong></span>
                                                     </span>
                                                     {destinationsText && (
-                                                        <span className="text-slate-600 truncate max-w-full">
-                                                            · Destinations: <strong className="text-slate-800 font-semibold">{destinationsText}</strong>
+                                                        <span className="text-slate-600 inline-flex items-center gap-1.5 flex-wrap max-w-full">
+                                                            <span>· Destinations:</span>
+                                                            {(() => {
+                                                                const destArr = Array.isArray(e.countries)
+                                                                    ? e.countries
+                                                                    : String(destinationsText).split(/[,·]/).map((s: string) => s.trim()).filter(Boolean);
+                                                                const shownFlags = destArr.slice(0, 3).map((cn: string) => {
+                                                                    const low = cn.toLowerCase();
+                                                                    let code = getCountryCodeByName(cn) || '';
+                                                                    if (!code && (low.includes('schengen') || low.includes('europe'))) code = 'eu';
+                                                                    if (!code && (low.includes('worldwide') || low.includes('global'))) code = 'globe';
+                                                                    return { cn, code };
+                                                                }).filter((x: any) => x.code);
+                                                                return shownFlags.length > 0 ? (
+                                                                    <span className="inline-flex items-center gap-1">
+                                                                        {shownFlags.map((f: any, fIdx: number) =>
+                                                                            f.code === 'globe' ? (
+                                                                                <span key={fIdx} title={f.cn} className="text-xs leading-none">🌍</span>
+                                                                            ) : (
+                                                                                <img
+                                                                                    key={fIdx}
+                                                                                    src={`https://flagcdn.com/w40/${f.code}.png`}
+                                                                                    alt={f.cn}
+                                                                                    title={f.cn}
+                                                                                    className="w-4 h-3 rounded-[2px] object-cover shadow-2xs border border-slate-200/70"
+                                                                                    loading="lazy"
+                                                                                />
+                                                                            )
+                                                                        )}
+                                                                    </span>
+                                                                ) : null;
+                                                            })()}
+                                                            <strong className="text-slate-800 font-semibold truncate">{destinationsText}</strong>
                                                         </span>
                                                     )}
                                                 </div>
