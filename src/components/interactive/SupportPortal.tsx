@@ -179,8 +179,8 @@ export function SupportPortal() {
                             <Mail className="w-5 h-5" />
                         </div>
                         <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 block mb-1 font-plus-jakarta">Support Desk</span>
-                        <a href="mailto:hello@abroadzen.com" className="text-lg font-extrabold text-slate-900 group-hover:text-[#430f7a] transition-colors block mb-1 font-plus-jakarta truncate">
-                            hello@abroadzen.com
+                        <a href="mailto:support@abroadzen.com" className="text-lg font-extrabold text-slate-900 group-hover:text-[#430f7a] transition-colors block mb-1 font-plus-jakarta truncate">
+                            support@abroadzen.com
                         </a>
                         <p className="text-xs text-slate-500 font-medium">Fast email replies in under 2 hours</p>
                     </div>

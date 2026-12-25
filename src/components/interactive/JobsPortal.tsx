@@ -512,7 +512,8 @@ export function JobsPortal() {
             datePosted="2026-01-01"
             validThrough="2026-12-31"
             hiringOrganization={activeJob.company || "Abroad Zen Global Career Network"}
-            country={activeJob.country || "Global"}
+            country={activeJob.country || "Canada"}
+            addressLocality={activeJob.location || undefined}
             currency={activeJob.salary?.includes("EUR") ? "EUR" : activeJob.salary?.includes("CAD") ? "CAD" : activeJob.salary?.includes("GBP") ? "GBP" : "USD"}
             minSalary={45000}
             maxSalary={95000}

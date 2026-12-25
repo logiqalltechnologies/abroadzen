@@ -914,7 +914,7 @@ export function AgentsPortal() {
                   </div>
                 ))}
               </div>
-              <button onClick={() => showToast("Contact partner desk at hello@abroadzen.com to update verified KYC details.")} className="bg-[#0c1a2e] hover:bg-[#0f2a40] text-white font-bold px-6 py-3 rounded-xl text-sm shadow-md hover:shadow-lg transition-all active:scale-[0.97] outline-none">
+              <button onClick={() => showToast("Contact partner desk at support@abroadzen.com to update verified KYC details.")} className="bg-[#0c1a2e] hover:bg-[#0f2a40] text-white font-bold px-6 py-3 rounded-xl text-sm shadow-md hover:shadow-lg transition-all active:scale-[0.97] outline-none">
                 Edit Profile
               </button>
             </div>
