@@ -1112,50 +1112,26 @@ export function FindExpertsPortal() {
         </div>
     );
 
+    const hasActiveFilter = category !== "All" || city !== "All Cities" || rating !== "Any" || avail !== "Anytime" || selectedCountry !== "All" || consultantType !== "All" || consultantMode !== "All" || !!searchText;
+
     return (
-        <div className="bg-[#FBFBFE] min-h-screen font-sans relative overflow-x-clip">
-            {/* Ambient background glows matching landing page */}
-            <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-purple-200/20 rounded-full blur-3xl pointer-events-none -z-10" />
-            <div className="absolute top-40 right-10 w-[450px] h-[450px] bg-emerald-200/20 rounded-full blur-3xl pointer-events-none -z-10" />
-            <main className="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-start pt-2 pb-8 px-4 sm:px-6 gap-5 lg:gap-6 font-sans w-full min-w-0">
-                {/* Desktop Sidebar */}
-                <aside className="hidden lg:block w-[275px] xl:w-[290px] shrink-0 lg:sticky lg:top-[80px] self-start">
-                    <div className="bg-white rounded-2xl border border-[#e7dff4] p-4 sm:p-5 shadow-[0_10px_30px_-14px_rgba(67,15,122,0.12)] font-sans">
-                        <div className="flex items-center justify-between mb-3 pb-2.5 border-b border-[#f3eef9]">
-                            <h2 className="font-plus-jakarta text-base font-extrabold text-slate-900">Filters</h2>
-                            <span className="text-[11px] font-bold text-[#6b34b3] bg-[#f7f2fe] px-2 py-0.5 rounded-md">Live Sync</span>
-                        </div>
-                        <FilterSidebar />
-                    </div>
-                </aside>
-
-                {/* Mobile Filter Button */}
-                <button 
-                    onClick={() => setShowMobileFilters(true)} 
-                    className="lg:hidden flex items-center justify-center gap-2 bg-white border border-slate-200 rounded-2xl px-4 py-3.5 font-bold text-xs tracking-wider text-slate-900 shadow-sm"
-                >
-                    <Filter className="w-4 h-4 text-[#430f7a]" /> 
-                    <span>Filters &amp; Categories</span>
-                    {(category !== "All" || city !== "All Cities" || rating !== "Any" || avail !== "Anytime" || selectedCountry !== "All") && (
-                        <span className="bg-[#430f7a] text-white text-[10px] px-1.5 py-0.5 rounded-full font-bold ml-1">Active</span>
-                    )}
-                </button>
-
+        <div className="bg-[#f8fafc] min-h-screen font-sans relative overflow-x-clip">
+            <main className="max-w-6xl mx-auto pt-4 pb-10 px-4 sm:px-6 font-sans w-full min-w-0">
                 {/* Mobile Filter Drawer */}
                 {showMobileFilters && (
                     <div className="fixed inset-0 z-50 lg:hidden">
                         <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={() => setShowMobileFilters(false)} />
-                        <div className="absolute bottom-0 left-0 right-0 bg-white rounded-t-3xl p-6 max-h-[85vh] overflow-auto shadow-2xl">
+                        <div className="absolute bottom-0 left-0 right-0 bg-white rounded-t-2xl p-6 max-h-[85vh] overflow-auto shadow-2xl">
                             <div className="flex justify-between items-center mb-4">
-                                <h3 className="font-plus-jakarta font-extrabold text-slate-900 text-lg">Filters</h3>
+                                <h3 className="font-extrabold text-slate-900 text-lg">All Filters</h3>
                                 <button onClick={() => setShowMobileFilters(false)} className="p-1 text-slate-400 hover:text-slate-600">
                                     <X className="w-5 h-5" />
                                 </button>
                             </div>
                             <FilterSidebar />
-                            <button 
-                                onClick={() => setShowMobileFilters(false)} 
-                                className="w-full mt-6 bg-[#430f7a] hover:bg-[#350b64] text-white py-3.5 rounded-xl font-bold text-xs tracking-wider shadow-md"
+                            <button
+                                onClick={() => setShowMobileFilters(false)}
+                                className="w-full mt-6 bg-[#581db5] hover:bg-[#430f7a] text-white py-3 rounded-[6px] font-bold text-xs tracking-wider shadow-sm"
                             >
                                 Apply Filters
                             </button>
@@ -1163,22 +1139,38 @@ export function FindExpertsPortal() {
                     </div>
                 )}
 
-                {/* Main Content Area */}
-                <section className="flex-1 min-w-0 w-full overflow-visible">
-                    {/* Spotlight Search, Sort & Category Quick-Filter Deck */}
-                    <div className="bg-white rounded-2xl border border-[#e7dff4] shadow-[0_10px_30px_-14px_rgba(67,15,122,0.14)] p-3 sm:p-4 mb-5 w-full">
-                        <div className="flex flex-col md:flex-row gap-2.5 items-stretch md:items-center w-full">
-                            {/* Unified Search Input with Inline Purple CTA */}
-                            <div className="flex-1 min-w-0 flex items-center gap-2 bg-[#faf8fd] hover:bg-white focus-within:bg-white border border-[#e5dcf4] focus-within:border-[#6b34b3] focus-within:ring-4 focus-within:ring-[#6b34b3]/10 rounded-xl pl-3.5 pr-1.5 py-1.5 transition-all">
-                                <Search className="w-4 h-4 text-[#6b34b3] shrink-0" />
+                {/* Main Directory Area (Full-Width Justdial Style) */}
+                <section className="w-full min-w-0 overflow-visible">
+                    {/* Breadcrumb */}
+                    <nav aria-label="Breadcrumb" className="text-xs text-slate-500 font-medium mb-1.5 flex items-center gap-1.5 flex-wrap">
+                        <a href="/" className="hover:text-[#581db5]">Home</a>
+                        <span>›</span>
+                        <span className="text-slate-700">Find Experts</span>
+                        {category !== "All" && (
+                            <>
+                                <span>›</span>
+                                <span className="text-slate-700">{category}</span>
+                            </>
+                        )}
+                        <span>›</span>
+                        <span className="text-slate-800 font-semibold">{sorted.length} {sorted.length === 1 ? "Listing" : "Listings"}</span>
+                    </nav>
+
+                    {/* Title + Compact Search Row */}
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+                        <h1 className="text-xl sm:text-2xl font-extrabold text-[#111827] tracking-tight leading-snug">
+                            Visa &amp; Immigration Experts{selectedCountry !== "All" ? ` for ${selectedCountry}` : ""}
+                        </h1>
+
+                        <div className="flex items-center gap-2 w-full md:w-auto md:min-w-[360px]">
+                            <div className="flex-1 min-w-0 flex items-center gap-2 bg-white border border-slate-300 focus-within:border-[#581db5] focus-within:ring-2 focus-within:ring-[#581db5]/15 rounded-[6px] pl-3 pr-1 py-1 transition-all">
+                                <Search className="w-4 h-4 text-slate-400 shrink-0" />
                                 <input
                                     value={searchText}
                                     onChange={e => {
                                         const val = e.target.value;
                                         setSearchText(val);
-                                        if (val.trim()) {
-                                            setCategory("All");
-                                        }
+                                        if (val.trim()) setCategory("All");
                                         if (debounceTimerRef.current) clearTimeout(debounceTimerRef.current);
                                         debounceTimerRef.current = setTimeout(() => {
                                             fetchExperts(val, selectedCountry);
@@ -1198,15 +1190,15 @@ export function FindExpertsPortal() {
                                     className="bg-transparent outline-none text-xs sm:text-sm w-full font-medium text-slate-800 placeholder:text-slate-400 min-w-0"
                                 />
                                 {searchText && (
-                                    <button 
+                                    <button
                                         type="button"
-                                        onClick={() => { 
+                                        onClick={() => {
                                             if (debounceTimerRef.current) clearTimeout(debounceTimerRef.current);
-                                            setSearchText(''); 
-                                            fetchExperts('', selectedCountry); 
-                                        }} 
+                                            setSearchText('');
+                                            fetchExperts('', selectedCountry);
+                                        }}
                                         aria-label="Clear search"
-                                        className="p-1.5 rounded-lg text-slate-400 hover:text-[#430f7a] hover:bg-[#f4effb] transition-colors cursor-pointer shrink-0"
+                                        className="p-1 rounded text-slate-400 hover:text-[#430f7a] cursor-pointer shrink-0"
                                     >
                                         <X className="w-3.5 h-3.5" />
                                     </button>
@@ -1221,136 +1213,160 @@ export function FindExpertsPortal() {
                                         }
                                         fetchExperts(searchText, selectedCountry);
                                     }}
-                                    className="shrink-0 bg-gradient-to-r from-[#6b34b3] to-[#430f7a] hover:brightness-105 active:scale-[0.98] text-white text-[11px] sm:text-xs font-bold px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-lg transition-all flex items-center gap-1 sm:gap-1.5 shadow-sm cursor-pointer"
+                                    className="shrink-0 bg-[#581db5] hover:bg-[#430f7a] text-white text-xs font-bold px-3 py-1.5 rounded-[4px] transition-colors flex items-center gap-1 cursor-pointer"
                                 >
-                                    <Search className="w-3.5 h-3.5" />
                                     <span>Search</span>
                                 </button>
                             </div>
+                        </div>
+                    </div>
 
-                            {/* Right Sort & View Controls */}
-                            <div className="flex items-center gap-2 w-full md:w-auto justify-between md:justify-end shrink-0">
-                                <div className="relative flex-1 md:flex-initial" onClick={e => e.stopPropagation()}>
-                                    <button
-                                        type="button"
-                                        onClick={() => setSortOpen(!sortOpen)}
-                                        className="w-full appearance-none bg-[#faf8fd] hover:bg-[#f4effb] border border-[#e5dcf4] hover:border-[#cbb6ec] rounded-xl py-2.5 pl-3.5 pr-8 text-xs font-bold text-slate-800 outline-none cursor-pointer flex items-center justify-between min-w-[135px] sm:min-w-[148px] text-left transition-colors"
-                                    >
-                                        <span>
-                                            {sortBy === "relevance" && "Relevance"}
-                                            {sortBy === "recommended" && "Recommended"}
-                                            {sortBy === "rating" && "Highest Rated"}
-                                            {sortBy === "price-low" && "Price: Low → High"}
-                                            {sortBy === "price-high" && "Price: High → Low"}
-                                        </span>
-                                        <ChevronDown className="w-3.5 h-3.5 text-[#6b34b3] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                                    </button>
-                                    {sortOpen && (
-                                        <div className="absolute top-full right-0 bg-white border border-[#e7dff4] rounded-xl shadow-xl mt-1.5 py-1.5 z-50 min-w-[165px] font-sans">
-                                            <button
-                                                type="button"
-                                                onClick={() => { setSortBy("recommended"); setSortOpen(false); }}
-                                                className="w-full text-left px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-[#f7f2fe] hover:text-[#430f7a] transition-colors cursor-pointer"
-                                            >
-                                                Recommended
-                                            </button>
-                                            <button
-                                                type="button"
-                                                onClick={() => { setSortBy("rating"); setSortOpen(false); }}
-                                                className="w-full text-left px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-[#f7f2fe] hover:text-[#430f7a] transition-colors cursor-pointer"
-                                            >
-                                                Highest Rated
-                                            </button>
-                                            <button
-                                                type="button"
-                                                onClick={() => { setSortBy("relevance"); setSortOpen(false); }}
-                                                className="w-full text-left px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-[#f7f2fe] hover:text-[#430f7a] transition-colors cursor-pointer"
-                                            >
-                                                Relevance
-                                            </button>
-                                            <button
-                                                type="button"
-                                                onClick={() => { setSortBy("price-low"); setSortOpen(false); }}
-                                                className="w-full text-left px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-[#f7f2fe] hover:text-[#430f7a] transition-colors cursor-pointer"
-                                            >
-                                                Price: Low → High
-                                            </button>
-                                            <button
-                                                type="button"
-                                                onClick={() => { setSortBy("price-high"); setSortOpen(false); }}
-                                                className="w-full text-left px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-[#f7f2fe] hover:text-[#430f7a] transition-colors cursor-pointer"
-                                            >
-                                                Price: High → Low
-                                            </button>
-                                        </div>
-                                    )}
+                    {/* Justdial-Style Single Horizontal Filter Bar */}
+                    <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-4 border-b border-slate-200">
+                        {/* Sort by Dropdown */}
+                        <div className="relative shrink-0" onClick={e => e.stopPropagation()}>
+                            <button
+                                type="button"
+                                onClick={() => setSortOpen(!sortOpen)}
+                                className="bg-white hover:bg-slate-50 border border-slate-300 rounded-[6px] py-2 pl-3 pr-7 text-xs font-semibold text-[#111827] cursor-pointer flex items-center gap-1.5 whitespace-nowrap"
+                            >
+                                <span>
+                                    Sort by: {sortBy === "relevance" ? "Relevance" : sortBy === "rating" ? "Top Rated" : sortBy === "price-low" ? "Price Low" : sortBy === "price-high" ? "Price High" : "Recommended"}
+                                </span>
+                                <ChevronDown className="w-3.5 h-3.5 text-slate-500 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
+                            </button>
+                            {sortOpen && (
+                                <div className="absolute top-full left-0 bg-white border border-slate-200 rounded-[6px] shadow-lg mt-1 py-1 z-50 min-w-[165px] font-sans">
+                                    {[
+                                        { id: "recommended", label: "Recommended" },
+                                        { id: "rating", label: "Highest Rated" },
+                                        { id: "relevance", label: "Relevance" },
+                                        { id: "price-low", label: "Price: Low → High" },
+                                        { id: "price-high", label: "Price: High → Low" }
+                                    ].map(opt => (
+                                        <button
+                                            key={opt.id}
+                                            type="button"
+                                            onClick={() => { setSortBy(opt.id); setSortOpen(false); }}
+                                            className={`w-full text-left px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${sortBy === opt.id ? "bg-[#f7f2fe] text-[#430f7a]" : "text-slate-700 hover:bg-slate-50"}`}
+                                        >
+                                            {opt.label}
+                                        </button>
+                                    ))}
                                 </div>
-                                <div className="flex bg-[#f4effb] border border-[#ebe3f8] rounded-xl p-1 shrink-0">
-                                    <button
-                                        type="button"
-                                        onClick={() => setViewMode("list")}
-                                        aria-label="List view"
-                                        className={`p-2 rounded-lg transition-all cursor-pointer ${viewMode === "list" ? "bg-white shadow-xs text-[#430f7a]" : "text-slate-400 hover:text-slate-700"}`}
-                                    >
-                                        <List className="w-4 h-4" />
-                                    </button>
-                                    <button
-                                        type="button"
-                                        onClick={() => setViewMode("map")}
-                                        aria-label="Map view"
-                                        className={`p-2 rounded-lg transition-all cursor-pointer ${viewMode === "map" ? "bg-white shadow-xs text-[#430f7a]" : "text-slate-400 hover:text-slate-700"}`}
-                                    >
-                                        <MapIcon className="w-4 h-4" />
-                                    </button>
-                                </div>
-                            </div>
+                            )}
                         </div>
 
-                        {/* Mobile Horizontal Scrollable / Desktop Wrapped Category Quick-Filter Pills */}
-                        <div className="pt-3 mt-3 border-t border-[#f3eef9] flex flex-nowrap sm:flex-wrap items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0">
-                            {categoryFilters.map(cat => {
-                                const Icon = cat.icon;
-                                const isSelected = category === cat.id || 
-                                    (cat.id === "Work Permit" && category === "Work") || 
-                                    (cat.id === "Student Visa" && category === "Study");
-                                return (
-                                    <button
-                                        type="button"
-                                        key={cat.id}
-                                        onClick={() => setCategory(cat.id)}
-                                        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11.5px] sm:text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
-                                            isSelected
-                                                ? "bg-gradient-to-r from-[#430f7a] to-[#6b34b3] text-white shadow-sm shadow-purple-900/15"
-                                                : "bg-[#faf8fd] border border-[#e7dff4] text-slate-700 hover:bg-[#f2ebfc] hover:border-[#cbb6ec] hover:text-[#430f7a]"
-                                        }`}
-                                    >
-                                        <Icon className={`w-3.5 h-3.5 shrink-0 ${isSelected ? "text-emerald-300" : "text-[#6b34b3]/70"}`} />
-                                        <span>{cat.label}</span>
-                                    </button>
-                                );
-                            })}
-                        </div>
-
-                        {/* Trending Quick-Search Suggestions */}
-                        {!searchText && (
-                            <div className="pt-2 mt-2 border-t border-[#f7f4fb] flex flex-nowrap sm:flex-wrap items-center gap-1.5 text-[10px] overflow-x-auto no-scrollbar">
-                                <span className="font-bold text-slate-400 mr-0.5 shrink-0">Popular:</span>
-                                {["Canada PR", "Schengen Tourist", "UK Study Visa", "Germany Work Permit"].map(qSample => (
-                                    <button
-                                        type="button"
-                                        key={qSample}
-                                        onClick={() => {
-                                            setSearchText(qSample);
-                                            setCategory("All");
-                                            setSortBy("relevance");
-                                            fetchExperts(qSample, selectedCountry);
-                                        }}
-                                        className="px-2.5 py-0.5 rounded-full bg-white hover:bg-[#f7f2fe] border border-slate-200/80 hover:border-[#dccaf7] text-[10.5px] leading-tight text-slate-600 hover:text-[#430f7a] font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
-                                    >
-                                        {qSample}
-                                    </button>
+                        {/* Visa Category Select */}
+                        <div className="relative shrink-0">
+                            <select
+                                value={category}
+                                onChange={(e) => setCategory(e.target.value)}
+                                aria-label="Filter by visa category"
+                                className="appearance-none bg-white hover:bg-slate-50 border border-slate-300 rounded-[6px] py-2 pl-3 pr-7 text-xs font-semibold text-[#111827] outline-none cursor-pointer"
+                            >
+                                {categoryFilters.map(cat => (
+                                    <option key={cat.id} value={cat.id}>{cat.id === "All" ? "Category: All" : cat.label}</option>
                                 ))}
-                            </div>
+                            </select>
+                            <ChevronDown className="w-3.5 h-3.5 text-slate-500 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        </div>
+
+                        {/* Destination Select */}
+                        <div className="relative shrink-0">
+                            <select
+                                value={selectedCountry}
+                                onChange={(e) => setSelectedCountry(e.target.value)}
+                                aria-label="Filter by destination country"
+                                className="appearance-none bg-white hover:bg-slate-50 border border-slate-300 rounded-[6px] py-2 pl-3 pr-7 text-xs font-semibold text-[#111827] outline-none cursor-pointer"
+                            >
+                                {countryFilters.map(c => (
+                                    <option key={c} value={c}>{c === "All" ? "Destination: All" : c}</option>
+                                ))}
+                                {selectedCountry !== "All" && !countryFilters.includes(selectedCountry) && (
+                                    <option value={selectedCountry}>{selectedCountry}</option>
+                                )}
+                            </select>
+                            <ChevronDown className="w-3.5 h-3.5 text-slate-500 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        </div>
+
+                        {/* Consultant Type Select */}
+                        <div className="relative shrink-0">
+                            <select
+                                value={consultantType}
+                                onChange={(e) => setConsultantType(e.target.value)}
+                                aria-label="Filter by consultant type"
+                                className="appearance-none bg-white hover:bg-slate-50 border border-slate-300 rounded-[6px] py-2 pl-3 pr-7 text-xs font-semibold text-[#111827] outline-none cursor-pointer"
+                            >
+                                {typeFilters.map(t => (
+                                    <option key={t} value={t}>{t === "All" ? "Type: All" : t}</option>
+                                ))}
+                            </select>
+                            <ChevronDown className="w-3.5 h-3.5 text-slate-500 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        </div>
+
+                        {/* Mode Select */}
+                        <div className="relative shrink-0">
+                            <select
+                                value={consultantMode}
+                                onChange={(e) => setConsultantMode(e.target.value)}
+                                aria-label="Filter by consultation mode"
+                                className="appearance-none bg-white hover:bg-slate-50 border border-slate-300 rounded-[6px] py-2 pl-3 pr-7 text-xs font-semibold text-[#111827] outline-none cursor-pointer"
+                            >
+                                {modeFilters.map(m => (
+                                    <option key={m} value={m}>{m === "All" ? "Mode: All" : m}</option>
+                                ))}
+                            </select>
+                            <ChevronDown className="w-3.5 h-3.5 text-slate-500 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        </div>
+
+                        {/* Quick Response Toggle */}
+                        <button
+                            type="button"
+                            onClick={() => setAvail(avail === "Available Today" ? "Anytime" : "Available Today")}
+                            className={`shrink-0 px-3 py-2 rounded-[6px] border text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition ${avail === "Available Today" ? "bg-[#581db5] text-white border-[#581db5]" : "bg-white text-[#111827] border-slate-300 hover:bg-slate-50"}`}
+                        >
+                            <span>⚡ Quick Response</span>
+                        </button>
+
+                        {/* Top Rated Toggle */}
+                        <button
+                            type="button"
+                            onClick={() => setRating(rating === "4.5+ Stars" ? "Any" : "4.5+ Stars")}
+                            className={`shrink-0 px-3 py-2 rounded-[6px] border text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition ${rating === "4.5+ Stars" ? "bg-[#581db5] text-white border-[#581db5]" : "bg-white text-[#111827] border-slate-300 hover:bg-slate-50"}`}
+                        >
+                            <span>★ Top Rated</span>
+                        </button>
+
+                        {/* Mobile More Filters */}
+                        <button
+                            type="button"
+                            onClick={() => setShowMobileFilters(true)}
+                            className="lg:hidden shrink-0 px-3 py-2 rounded-[6px] border border-slate-300 bg-white text-xs font-semibold text-[#111827] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                        >
+                            <Filter className="w-3.5 h-3.5 text-[#581db5]" />
+                            <span>More</span>
+                        </button>
+
+                        {/* Reset */}
+                        {hasActiveFilter && (
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setCategory("All");
+                                    setCity("All Cities");
+                                    setSelectedCountry("All");
+                                    setConsultantType("All");
+                                    setConsultantMode("All");
+                                    setRating("Any");
+                                    setAvail("Anytime");
+                                    setSearchText("");
+                                    fetchExperts("", "All");
+                                }}
+                                className="shrink-0 px-2.5 py-2 text-xs font-bold text-[#581db5] hover:underline cursor-pointer whitespace-nowrap"
+                            >
+                                Reset
+                            </button>
                         )}
                     </div>
 
