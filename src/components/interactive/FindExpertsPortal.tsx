@@ -1586,7 +1586,7 @@ export function FindExpertsPortal() {
                                         className="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 hover:shadow-md hover:border-[#581db5]/45 transition-all duration-200 flex flex-col sm:flex-row gap-4 sm:gap-5 cursor-pointer group font-sans"
                                     >
                                         {/* LEFT THUMBNAIL / LOGO BOX (Justdial-style) */}
-                                        <div className="relative w-20 h-20 sm:w-36 sm:h-36 shrink-0 rounded-lg overflow-hidden border border-slate-200 bg-slate-50">
+                                        <div className="relative w-24 h-24 sm:w-44 sm:h-44 shrink-0 rounded-lg overflow-hidden border border-slate-200 bg-slate-50">
                                             {e.image && !e.image.includes('unsplash') ? (
                                                 <img
                                                     src={e.image}
@@ -1602,7 +1602,7 @@ export function FindExpertsPortal() {
                                                 style={{ background: EXPERT_AVATAR_GRADIENTS[expertIdx % EXPERT_AVATAR_GRADIENTS.length] }}
                                                 className={`w-full h-full flex items-center justify-center shrink-0 select-none ${e.image && !e.image.includes('unsplash') ? 'hidden' : ''}`}
                                             >
-                                                <div className="w-12 h-12 sm:w-[74px] sm:h-[74px] rounded-full bg-white/15 backdrop-blur-md border-2 border-white/35 flex items-center justify-center text-white text-lg sm:text-[26px] font-extrabold tracking-[-0.02em] shadow-[0_8px_24px_rgba(0,0,0,0.18)]">
+                                                <div className="w-14 h-14 sm:w-[88px] sm:h-[88px] rounded-full bg-white/15 backdrop-blur-md border-2 border-white/35 flex items-center justify-center text-white text-xl sm:text-[30px] font-extrabold tracking-[-0.02em] shadow-[0_8px_24px_rgba(0,0,0,0.18)]">
                                                     {getInitials(e.name || e.businessName)}
                                                 </div>
                                             </div>
@@ -1744,7 +1744,7 @@ export function FindExpertsPortal() {
                                                         setPaymentExpert(e);
                                                         setPaymentModalOpen(true);
                                                     }}
-                                                    className="px-4 py-2 bg-[#581db5] hover:bg-[#430f7a] text-white font-bold text-[13px] rounded-[6px] transition cursor-pointer inline-flex items-center justify-center gap-1.5 shadow-xs"
+                                                    className="px-4 py-2 bg-[#111827] hover:bg-black text-white font-bold text-[13px] rounded-[6px] transition cursor-pointer inline-flex items-center justify-center gap-1.5 shadow-xs"
                                                 >
                                                     Contact Details
                                                 </button>
