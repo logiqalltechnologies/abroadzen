@@ -60,6 +60,14 @@ interface UniversityConsultant {
 
 const studyConsultantsList: UniversityConsultant[] = [];
 
+const getCompactFeeLabel = (fees: string): string => {
+  if (!fees || fees === "Details on request") return "Details on request";
+  if (fees.includes("€5,500") && fees.includes("€7,500")) return "€5,500 – €7,500";
+  if (fees.includes("$4,200")) return "$4,200 (after visa)";
+  if (fees.includes("$4,000")) return "$4,000";
+  return fees;
+};
+
 const featuredPartnerUniversities: University[] = [...PARTNER_INSTITUTIONS]
   .sort((a, b) => a.featuredOrder - b.featuredOrder)
   .map((p) => ({
@@ -69,8 +77,8 @@ const featuredPartnerUniversities: University[] = [...PARTNER_INSTITUTIONS]
     country: p.country,
     countryCode: p.countryCode,
     category: "Higher Education",
-    tuition: p.fees,
-    tuitionNote: p.representation,
+    tuition: getCompactFeeLabel(p.fees),
+    tuitionNote: p.courses !== "Details on request" ? p.courses : "",
     posted: "Partner Institution",
     degreeType: p.courses,
     pgwp: true,
@@ -844,61 +852,48 @@ export function UniversitiesPortal() {
                     <div
                       key={univ.id}
                       onClick={() => setActiveUniv(univ)}
-                      className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 hover:shadow-md hover:border-[#581db5]/50 transition-all duration-200 cursor-pointer space-y-3 group"
+                      className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 hover:shadow-md hover:border-slate-300 transition-all duration-200 cursor-pointer flex flex-col sm:flex-row gap-3.5 sm:gap-4 items-start sm:items-center justify-between group"
                     >
-                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                        <div className="flex gap-3.5 items-start min-w-0 flex-1">
-                          <img src={univ.logo} alt={univ.name} className="w-14 h-14 rounded-lg object-cover border border-slate-200 shrink-0" />
-                          <div className="min-w-0 flex-1">
-                            <div className="flex items-center gap-2 flex-wrap">
-                              <h3 className="font-sans font-bold text-base text-slate-900 leading-snug group-hover:text-[#581db5] transition-colors">
-                                {univ.name}
-                              </h3>
-                              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">
-                                <img src={`https://flagcdn.com/w40/${univ.countryCode}.png`} alt={univ.country} className="w-3.5 h-2.5 object-cover rounded-[1px]" />
-                                <span>{univ.country}</span>
-                              </span>
-                            </div>
-                            <p className="text-xs font-semibold text-[#581db5] mt-1">
-                              Representation: {univ.representation}
-                            </p>
+                      <div className="flex gap-3.5 sm:gap-4 items-center min-w-0 flex-1 w-full">
+                        <img src={univ.logo} alt={univ.name} className="w-14 h-14 rounded-2xl object-cover border border-slate-100 shrink-0 shadow-xs" />
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-2 mb-1 flex-wrap">
+                            <h3 className="font-sans font-bold text-sm sm:text-base text-slate-900 leading-snug group-hover:text-purple-700 transition-colors">
+                              {univ.name}
+                            </h3>
+                            <span className="text-[11px] font-semibold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-md border border-purple-100 shrink-0">
+                              {univ.representation}
+                            </span>
+                          </div>
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 font-medium">
+                            <span className="inline-flex items-center gap-1 shrink-0">
+                              <img src={`https://flagcdn.com/w40/${univ.countryCode}.png`} alt={univ.country} className="w-3.5 h-2.5 object-cover rounded-[1px]" />
+                              {univ.country}
+                            </span>
+                            <span className="text-slate-300">•</span>
+                            <span className={univ.tuition === "Details on request" ? "text-slate-400 italic" : "text-emerald-700 font-semibold"}>
+                              {univ.tuition}
+                            </span>
+                            {univ.tuitionNote && (
+                              <>
+                                <span className="text-slate-300 hidden sm:inline">•</span>
+                                <span className="text-slate-500 font-normal truncate max-w-full sm:max-w-[260px]">
+                                  {univ.tuitionNote}
+                                </span>
+                              </>
+                            )}
                           </div>
                         </div>
+                      </div>
+                      <div className="shrink-0 flex items-center justify-end w-full sm:w-auto pt-3 sm:pt-0 border-t sm:border-t-0 border-slate-100">
                         <button
                           type="button"
                           onClick={(e) => { e.stopPropagation(); setActiveUniv(univ); }}
-                          className="shrink-0 bg-[#581db5] hover:bg-[#430f7a] text-white font-bold text-xs px-4 py-2 rounded-lg inline-flex items-center gap-1.5 transition-all cursor-pointer self-start sm:self-center"
+                          className="w-full sm:w-auto bg-purple-900 hover:bg-purple-800 text-white font-bold text-xs tracking-wide px-4 py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition-all shadow-xs active:scale-95 cursor-pointer"
                         >
                           <span>View Details</span>
                           <ArrowRight className="w-3.5 h-3.5" />
                         </button>
-                      </div>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2.5 border-t border-slate-100 text-xs">
-                        <div>
-                          <span className="font-bold text-slate-700 block">Courses</span>
-                          <span className={univ.courses === "Details on request" ? "text-slate-400 italic" : "text-slate-700 font-medium"}>
-                            {univ.courses}
-                          </span>
-                        </div>
-                        <div>
-                          <span className="font-bold text-slate-700 block">Fees</span>
-                          <span className={univ.fees === "Details on request" ? "text-slate-400 italic" : "text-emerald-700 font-semibold"}>
-                            {univ.fees}
-                          </span>
-                        </div>
-                        <div>
-                          <span className="font-bold text-slate-700 block">Intakes</span>
-                          <span className={univ.intakes === "Details on request" ? "text-slate-400 italic" : "text-slate-600"}>
-                            {univ.intakes}
-                          </span>
-                        </div>
-                        <div>
-                          <span className="font-bold text-slate-700 block">Admission requirements</span>
-                          <span className={univ.requirements === "Details on request" ? "text-slate-400 italic" : "text-slate-600"}>
-                            {univ.requirements}
-                          </span>
-                        </div>
                       </div>
                     </div>
                   ) : (
@@ -1204,10 +1199,10 @@ export function UniversitiesPortal() {
             </button>
 
             {/* Banner Image Container */}
-            <div className="relative rounded-2xl overflow-hidden mb-4 border border-slate-100 shadow-xs bg-white w-full flex items-center justify-center shrink-0">
-              <img src={activeUniv.heroImg} alt={activeUniv.location} className="w-full h-auto max-h-[320px] sm:max-h-[420px] object-contain rounded-xl" />
-              <div className="absolute bottom-3 left-4 flex items-center gap-2 bg-black/70 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/20 shadow-md">
-                <img src={`https://flagcdn.com/w40/${activeUniv.countryCode}.png`} alt="flag" className="h-4 rounded shadow" />
+            <div className="relative rounded-2xl overflow-hidden mb-4 border border-slate-100 shadow-xs bg-slate-100 w-full shrink-0">
+              <img src={activeUniv.heroImg} alt={activeUniv.name} className="w-full h-44 sm:h-64 object-cover" />
+              <div className="absolute bottom-3 left-3 sm:left-4 flex items-center gap-2 bg-black/70 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/20 shadow-md">
+                <img src={`https://flagcdn.com/w40/${activeUniv.countryCode}.png`} alt="flag" className="h-3.5 rounded shadow" />
                 <span className="text-white font-bold text-xs flex items-center gap-1.5 font-sans">
                   <MapPin className="w-3.5 h-3.5 text-red-400" /> {activeUniv.location}
                 </span>
@@ -1215,33 +1210,36 @@ export function UniversitiesPortal() {
             </div>
 
             {activeUniv.isPartnerInstitution ? (
-              <div className="text-left space-y-3.5">
+              <div className="text-left space-y-4">
                 <div>
+                  <span className="inline-block text-[10px] font-bold text-purple-700 bg-purple-50 border border-purple-100 px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-1.5">
+                    {activeUniv.representation}
+                  </span>
                   <h2 className="font-sans font-extrabold text-lg sm:text-xl text-[#0c1a2e] leading-snug">{activeUniv.name}</h2>
-                  <p className="text-xs text-slate-600 font-semibold mt-1">{activeUniv.country} • Representation: {activeUniv.representation}</p>
+                  <p className="text-xs text-slate-500 font-medium mt-0.5">{activeUniv.country}</p>
                 </div>
-                <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3 text-xs">
-                  <div>
-                    <span className="font-bold text-slate-800 block">Courses</span>
-                    <span className={activeUniv.courses === "Details on request" ? "text-slate-400 italic" : "text-slate-700"}>{activeUniv.courses}</span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 sm:p-4 text-xs">
+                  <div className="bg-white rounded-xl p-3 border border-slate-100">
+                    <span className="font-bold text-slate-800 block mb-1">Courses</span>
+                    <span className={activeUniv.courses === "Details on request" ? "text-slate-400 italic" : "text-slate-700 leading-relaxed"}>{activeUniv.courses}</span>
                   </div>
-                  <div>
-                    <span className="font-bold text-slate-800 block">Fees</span>
-                    <span className={activeUniv.fees === "Details on request" ? "text-slate-400 italic" : "text-emerald-700 font-semibold"}>{activeUniv.fees}</span>
+                  <div className="bg-white rounded-xl p-3 border border-slate-100">
+                    <span className="font-bold text-slate-800 block mb-1">Intakes</span>
+                    <span className={activeUniv.intakes === "Details on request" ? "text-slate-400 italic" : "text-slate-700 leading-relaxed"}>{activeUniv.intakes}</span>
                   </div>
-                  <div>
-                    <span className="font-bold text-slate-800 block">Intakes</span>
-                    <span className={activeUniv.intakes === "Details on request" ? "text-slate-400 italic" : "text-slate-700"}>{activeUniv.intakes}</span>
+                  <div className="bg-white rounded-xl p-3 border border-slate-100 sm:col-span-2">
+                    <span className="font-bold text-slate-800 block mb-1">Fees</span>
+                    <span className={activeUniv.fees === "Details on request" ? "text-slate-400 italic" : "text-emerald-700 font-semibold leading-relaxed"}>{activeUniv.fees}</span>
                   </div>
-                  <div>
-                    <span className="font-bold text-slate-800 block">Admission requirements</span>
-                    <span className={activeUniv.requirements === "Details on request" ? "text-slate-400 italic" : "text-slate-700"}>{activeUniv.requirements}</span>
+                  <div className="bg-white rounded-xl p-3 border border-slate-100 sm:col-span-2">
+                    <span className="font-bold text-slate-800 block mb-1">Admission requirements</span>
+                    <span className={activeUniv.requirements === "Details on request" ? "text-slate-400 italic" : "text-slate-700 leading-relaxed"}>{activeUniv.requirements}</span>
                   </div>
                 </div>
-                <div className="pt-2 flex justify-end">
+                <div className="pt-1 flex justify-end">
                   <a
                     href="/find-experts?category=student"
-                    className="bg-[#581db5] hover:bg-[#430f7a] text-white font-bold text-xs px-5 py-2.5 rounded-lg inline-flex items-center gap-1.5 transition-all"
+                    className="w-full sm:w-auto bg-purple-900 hover:bg-purple-800 text-white font-bold text-xs px-5 py-3 rounded-xl inline-flex items-center justify-center gap-1.5 transition-all shadow-xs"
                   >
                     <span>Connect with Study Consultant</span>
                     <ArrowRight className="w-3.5 h-3.5" />
