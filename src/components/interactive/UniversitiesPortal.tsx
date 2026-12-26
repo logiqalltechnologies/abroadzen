@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { PARTNER_INSTITUTIONS } from "../../data/partnerInstitutions";
 import {
   GraduationCap, MapPin, Clock, Search, Filter, CheckCircle, Globe,
   ArrowRight, Shield, Plane, Star, BadgeCheck, DollarSign,
@@ -28,6 +29,13 @@ interface University {
   rank: string;
   ieltsMin: string;
   detailUrl?: string;
+  representation?: string;
+  courses?: string;
+  fees?: string;
+  intakes?: string;
+  requirements?: string;
+  featuredOrder?: number;
+  isPartnerInstitution?: boolean;
 }
 
 interface UniversityConsultant {
@@ -52,122 +60,40 @@ interface UniversityConsultant {
 
 const studyConsultantsList: UniversityConsultant[] = [];
 
+const featuredPartnerUniversities: University[] = [...PARTNER_INSTITUTIONS]
+  .sort((a, b) => a.featuredOrder - b.featuredOrder)
+  .map((p) => ({
+    id: p.id,
+    name: p.name,
+    location: p.country,
+    country: p.country,
+    countryCode: p.countryCode,
+    category: "Higher Education",
+    tuition: p.fees,
+    tuitionNote: p.representation,
+    posted: "Partner Institution",
+    degreeType: p.courses,
+    pgwp: true,
+    scholarships: p.fees.toLowerCase().includes("scholarship"),
+    featured: true,
+    urgent: false,
+    logo: p.logo,
+    heroImg: p.heroImg,
+    tags: [p.representation],
+    desc: p.courses,
+    rank: p.representation,
+    ieltsMin: p.requirements,
+    representation: p.representation,
+    courses: p.courses,
+    fees: p.fees,
+    intakes: p.intakes,
+    requirements: p.requirements,
+    featuredOrder: p.featuredOrder,
+    isPartnerInstitution: true,
+  }));
+
 const initialUniversities: University[] = [
-  {
-    id: "gatebridge-germany",
-    name: "Gatebridge Germany",
-    location: "Munich, Germany",
-    country: "Germany",
-    countryCode: "de",
-    category: "Business",
-    tuition: "Pathway Program",
-    tuitionNote: "EU Degree",
-    posted: "Direct Admission",
-    degreeType: "Preparation & EU Degree",
-    pgwp: true,
-    scholarships: true,
-    featured: false,
-    urgent: false,
-    logo: "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=200&h=200&fit=crop&q=90",
-    heroImg: "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=800&h=400&fit=crop&q=90",
-    tags: ["EU Degree Pathway", "Munich Campus"],
-    desc: "Gatebridge Germany offers preparation programmes and pathways to degree courses in partnership with EU Business School, Munich.",
-    rank: "Partner Campus",
-    ieltsMin: "Contact for Details",
-    detailUrl: "/universities/gatebridge-germany"
-  },
-  {
-    id: "bpg-mauritius",
-    name: "BPG College",
-    location: "Port Louis, Mauritius",
-    country: "Mauritius",
-    countryCode: "mu",
-    category: "Business",
-    tuition: "$4,200 / yr",
-    tuitionNote: "Pay After Visa Approval",
-    posted: "Direct Admission",
-    degreeType: "Business Management Diploma",
-    pgwp: true,
-    scholarships: true,
-    featured: false,
-    urgent: false,
-    logo: "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=200&h=200&fit=crop&q=90",
-    heroImg: "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&h=400&fit=crop&q=90",
-    tags: ["Pay After Visa", "No IELTS Required"],
-    desc: "BPG is a forward-thinking education provider delivering practical, industry-aligned training with global pathways to UK and Europe.",
-    rank: "MQA Approved",
-    ieltsMin: "IELTS Not Required",
-    detailUrl: "/universities/bpg-mauritius"
-  },
-  {
-    id: "griboyedov-moscow",
-    name: "A.S. Griboyedov Moscow University",
-    location: "Moscow, Russia",
-    country: "Russia",
-    countryCode: "ru",
-    category: "Higher Education",
-    tuition: "56,000 RUB / yr",
-    tuitionNote: "State Accredited",
-    posted: "Direct Admission",
-    degreeType: "Bachelor's / Master's",
-    pgwp: true,
-    scholarships: true,
-    featured: false,
-    urgent: false,
-    logo: "https://images.unsplash.com/photo-1513326738677-b964603b136d?w=200&h=200&fit=crop&q=90",
-    heroImg: "https://images.unsplash.com/photo-1513326738677-b964603b136d?w=800&h=400&fit=crop&q=90",
-    tags: ["State Accredited", "32 Yrs Experience"],
-    desc: "Founded in 1993, A.S. Griboyedov Moscow University offers programs in Economics, Law, Journalism, Psychology, and Linguistics.",
-    rank: "State Accredited",
-    ieltsMin: "Direct Entrance",
-    detailUrl: "/universities/griboyedov-moscow"
-  },
-  {
-    id: "cda-college-cyprus",
-    name: "CDA College",
-    location: "Nicosia & Larnaca, Cyprus",
-    country: "Cyprus",
-    countryCode: "cy",
-    category: "Higher Education",
-    tuition: "€3,500 – €4,500 / yr",
-    tuitionNote: "Special Offer",
-    posted: "Direct Admission",
-    degreeType: "BA / MBA",
-    pgwp: true,
-    scholarships: true,
-    featured: false,
-    urgent: false,
-    logo: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=200&h=200&fit=crop&q=90",
-    heroImg: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&h=400&fit=crop&q=90",
-    tags: ["Special Offer", "Erasmus+ Member"],
-    desc: "One of the largest colleges in Cyprus with 50 years of experience and campuses in 4 cities offering special discounted tuition.",
-    rank: "Ministry of Ed Registered",
-    ieltsMin: "Internal Test Available",
-    detailUrl: "/universities/cda-college-cyprus"
-  },
-  {
-    id: "uclan-cyprus",
-    name: "UCLan Cyprus",
-    location: "Larnaca, Cyprus",
-    country: "Cyprus",
-    countryCode: "cy",
-    category: "Higher Education",
-    tuition: "€6,000 – €6,500 / yr",
-    tuitionNote: "After €1,000 Bursary",
-    posted: "Direct Admission",
-    degreeType: "UK Accredited Bachelor's & Master's",
-    pgwp: true,
-    scholarships: true,
-    featured: false,
-    urgent: false,
-    logo: "https://images.unsplash.com/photo-1562774053-701939374585?w=200&h=200&fit=crop&q=90",
-    heroImg: "https://images.unsplash.com/photo-1562774053-701939374585?w=800&h=400&fit=crop&q=90",
-    tags: ["UK Degree Awarded", "English Taught"],
-    desc: "UCLan Cyprus is a branch campus of the UK's University of Central Lancashire, offering UK-accredited degrees in a Mediterranean setting.",
-    rank: "UK Branch Campus",
-    ieltsMin: "Waiver Available",
-    detailUrl: "/universities/uclan-cyprus"
-  },
+  ...featuredPartnerUniversities,
   {
     id: "cyprus-west-university",
     name: "Cyprus West University",
@@ -414,11 +340,20 @@ export function UniversitiesPortal() {
   // Universities filtering
   const applyFilters = () => {
     let f = initialUniversities;
-    if (searchQuery) f = f.filter(u =>
-      u.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      u.location.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      u.tags.some(t => t.toLowerCase().includes(searchQuery.toLowerCase()))
-    );
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      f = f.filter(u =>
+        u.name.toLowerCase().includes(q) ||
+        u.country.toLowerCase().includes(q) ||
+        u.location.toLowerCase().includes(q) ||
+        (u.courses && u.courses.toLowerCase().includes(q)) ||
+        (u.fees && u.fees.toLowerCase().includes(q)) ||
+        (u.intakes && u.intakes.toLowerCase().includes(q)) ||
+        (u.requirements && u.requirements.toLowerCase().includes(q)) ||
+        (u.representation && u.representation.toLowerCase().includes(q)) ||
+        u.tags.some(t => t.toLowerCase().includes(q))
+      );
+    }
     if (selectedCountry !== "All Countries") f = f.filter(u => u.country.toLowerCase() === selectedCountry.toLowerCase());
     if (selectedCategory !== "All Categories") f = f.filter(u => u.category.toLowerCase() === selectedCategory.toLowerCase());
     if (pgwpOnly) f = f.filter(u => u.pgwp);
@@ -817,18 +752,29 @@ export function UniversitiesPortal() {
                   <div className="space-y-2">
                     <span className="text-xs font-bold text-slate-800 tracking-normal block">Country</span>
                     {[
-                      { flag: "🇨🇾", label: "Cyprus",          count: "15" },
-                      { flag: "🇨🇦", label: "Canada",          count: "150" },
-                      { flag: "🇸🇬", label: "Singapore",        count: "45"   },
-                      { flag: "🇬🇧", label: "United Kingdom",  count: "120"   },
-                      { flag: "🇦🇺", label: "Australia",       count: "85"   },
-                    ].map(item => (
-                      <label key={item.label} className="flex items-center gap-2 cursor-pointer text-xs text-slate-600 font-medium group">
-                        <input type="checkbox" className="rounded border-slate-200 w-4 h-4 accent-slate-900" />
-                        <span className="flex-1 group-hover:text-slate-900 transition-colors">{item.flag} {item.label}</span>
-                        <span className="text-[10px] text-slate-400 font-bold">{item.count}</span>
-                      </label>
-                    ))}
+                      { flag: "🇨🇾", label: "Cyprus", value: "Cyprus" },
+                      { flag: "🇲🇺", label: "Mauritius", value: "Mauritius" },
+                      { flag: "🇷🇺", label: "Russia", value: "Russia" },
+                      { flag: "🇩🇪", label: "Germany", value: "Germany" },
+                      { flag: "🇨🇦", label: "Canada", value: "Canada" },
+                      { flag: "🇬🇧", label: "United Kingdom", value: "UK" },
+                      { flag: "🇦🇺", label: "Australia", value: "Australia" },
+                    ].map(item => {
+                      const realCount = initialUniversities.filter(u => u.country.toLowerCase() === item.value.toLowerCase()).length;
+                      const isChecked = selectedCountry.toLowerCase() === item.value.toLowerCase();
+                      return (
+                        <label key={item.label} className="flex items-center gap-2 cursor-pointer text-xs text-slate-600 font-medium group">
+                          <input
+                            type="checkbox"
+                            checked={isChecked}
+                            onChange={() => setSelectedCountry(isChecked ? "All Countries" : item.value)}
+                            className="rounded border-slate-200 w-4 h-4 accent-slate-900 cursor-pointer"
+                          />
+                          <span className={`flex-1 transition-colors ${isChecked ? "text-slate-900 font-bold" : "group-hover:text-slate-900"}`}>{item.flag} {item.label}</span>
+                          {realCount > 0 && <span className="text-[10px] text-slate-400 font-bold">{realCount}</span>}
+                        </label>
+                      );
+                    })}
                   </div>
 
                   <div className="h-px bg-slate-100"></div>
@@ -894,6 +840,68 @@ export function UniversitiesPortal() {
                 </div>
 
                 {universities.map(univ => (
+                  univ.isPartnerInstitution ? (
+                    <div
+                      key={univ.id}
+                      onClick={() => setActiveUniv(univ)}
+                      className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 hover:shadow-md hover:border-[#581db5]/50 transition-all duration-200 cursor-pointer space-y-3 group"
+                    >
+                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                        <div className="flex gap-3.5 items-start min-w-0 flex-1">
+                          <img src={univ.logo} alt={univ.name} className="w-14 h-14 rounded-lg object-cover border border-slate-200 shrink-0" />
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <h3 className="font-sans font-bold text-base text-slate-900 leading-snug group-hover:text-[#581db5] transition-colors">
+                                {univ.name}
+                              </h3>
+                              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">
+                                <img src={`https://flagcdn.com/w40/${univ.countryCode}.png`} alt={univ.country} className="w-3.5 h-2.5 object-cover rounded-[1px]" />
+                                <span>{univ.country}</span>
+                              </span>
+                            </div>
+                            <p className="text-xs font-semibold text-[#581db5] mt-1">
+                              Representation: {univ.representation}
+                            </p>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={(e) => { e.stopPropagation(); setActiveUniv(univ); }}
+                          className="shrink-0 bg-[#581db5] hover:bg-[#430f7a] text-white font-bold text-xs px-4 py-2 rounded-lg inline-flex items-center gap-1.5 transition-all cursor-pointer self-start sm:self-center"
+                        >
+                          <span>View Details</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2.5 border-t border-slate-100 text-xs">
+                        <div>
+                          <span className="font-bold text-slate-700 block">Courses</span>
+                          <span className={univ.courses === "Details on request" ? "text-slate-400 italic" : "text-slate-700 font-medium"}>
+                            {univ.courses}
+                          </span>
+                        </div>
+                        <div>
+                          <span className="font-bold text-slate-700 block">Fees</span>
+                          <span className={univ.fees === "Details on request" ? "text-slate-400 italic" : "text-emerald-700 font-semibold"}>
+                            {univ.fees}
+                          </span>
+                        </div>
+                        <div>
+                          <span className="font-bold text-slate-700 block">Intakes</span>
+                          <span className={univ.intakes === "Details on request" ? "text-slate-400 italic" : "text-slate-600"}>
+                            {univ.intakes}
+                          </span>
+                        </div>
+                        <div>
+                          <span className="font-bold text-slate-700 block">Admission requirements</span>
+                          <span className={univ.requirements === "Details on request" ? "text-slate-400 italic" : "text-slate-600"}>
+                            {univ.requirements}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
                   <div
                     key={univ.id}
                     onClick={() => {
@@ -950,6 +958,7 @@ export function UniversitiesPortal() {
                       </a>
                     </div>
                   </div>
+                  )
                 ))}
               </div>
             </div>
@@ -1205,6 +1214,41 @@ export function UniversitiesPortal() {
               </div>
             </div>
 
+            {activeUniv.isPartnerInstitution ? (
+              <div className="text-left space-y-3.5">
+                <div>
+                  <h2 className="font-sans font-extrabold text-lg sm:text-xl text-[#0c1a2e] leading-snug">{activeUniv.name}</h2>
+                  <p className="text-xs text-slate-600 font-semibold mt-1">{activeUniv.country} • Representation: {activeUniv.representation}</p>
+                </div>
+                <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3 text-xs">
+                  <div>
+                    <span className="font-bold text-slate-800 block">Courses</span>
+                    <span className={activeUniv.courses === "Details on request" ? "text-slate-400 italic" : "text-slate-700"}>{activeUniv.courses}</span>
+                  </div>
+                  <div>
+                    <span className="font-bold text-slate-800 block">Fees</span>
+                    <span className={activeUniv.fees === "Details on request" ? "text-slate-400 italic" : "text-emerald-700 font-semibold"}>{activeUniv.fees}</span>
+                  </div>
+                  <div>
+                    <span className="font-bold text-slate-800 block">Intakes</span>
+                    <span className={activeUniv.intakes === "Details on request" ? "text-slate-400 italic" : "text-slate-700"}>{activeUniv.intakes}</span>
+                  </div>
+                  <div>
+                    <span className="font-bold text-slate-800 block">Admission requirements</span>
+                    <span className={activeUniv.requirements === "Details on request" ? "text-slate-400 italic" : "text-slate-700"}>{activeUniv.requirements}</span>
+                  </div>
+                </div>
+                <div className="pt-2 flex justify-end">
+                  <a
+                    href="/find-experts?category=student"
+                    className="bg-[#581db5] hover:bg-[#430f7a] text-white font-bold text-xs px-5 py-2.5 rounded-lg inline-flex items-center gap-1.5 transition-all"
+                  >
+                    <span>Connect with Study Consultant</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </div>
+            ) : (
             <div className="text-left space-y-4">
               <div>
                 <div className="flex items-center gap-2 mb-2">
@@ -1277,6 +1321,7 @@ export function UniversitiesPortal() {
                 </a>
               </div>
             </div>
+            )}
           </div>
         </div>
       )}
